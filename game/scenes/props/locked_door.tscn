@@ -7,7 +7,7 @@
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="b"]
-size = Vector2(28, 24)
+size = Vector2(44, 30)
 
 [node name="LockedDoor" type="StaticBody2D"]
 script = ExtResource("1")
