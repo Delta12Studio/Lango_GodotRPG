@@ -17,6 +17,7 @@ const ACTIONS := {
 	"attack": [20.0, false], "dash": [14.0, false], "hurt": [8.0, false],
 	"push": [8.0, true], "death": [10.0, false], "hop": [10.0, true],
 	"fly": [12.0, true], "cast": [12.0, false],
+	"charge": [6.0, true], "spin": [20.0, false],
 }
 
 
