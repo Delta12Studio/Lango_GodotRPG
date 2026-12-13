@@ -1,0 +1,126 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/attack/south/frame_000.png" id="1_uqyuy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/attack/south/frame_001.png" id="2_ju0tn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/attack/south/frame_002.png" id="3_342lf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/attack/south/frame_003.png" id="4_w75k6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/attack/south/frame_004.png" id="5_fxqmt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/attack/south/frame_005.png" id="6_ujyc7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/rotations/east.png" id="7_0io3n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/rotations/north.png" id="8_tqxo2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/rotations/north-east.png" id="9_i5que"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/rotations/north-west.png" id="10_kiej7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/idle/south/frame_000.png" id="11_8o7g4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/idle/south/frame_001.png" id="12_78cbo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/idle/south/frame_002.png" id="13_achcp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/idle/south/frame_003.png" id="14_xnidx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/idle/south/frame_004.png" id="15_qo012"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/animations/idle/south/frame_005.png" id="16_7b6n8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/rotations/south-east.png" id="17_fmxbq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/rotations/south-west.png" id="18_sohw6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/vine_plant/rotations/west.png" id="19_da7nu"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uqyuy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ju0tn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_342lf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_w75k6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fxqmt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ujyc7")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_0io3n")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_tqxo2")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_i5que")
+}],
+"loop": 1,
+"name": &"idle_north_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_kiej7")
+}],
+"loop": 1,
+"name": &"idle_north_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_8o7g4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_78cbo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_achcp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xnidx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_qo012")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_7b6n8")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_fmxbq")
+}],
+"loop": 1,
+"name": &"idle_south_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_sohw6")
+}],
+"loop": 1,
+"name": &"idle_south_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_da7nu")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 1.0
+}]

@@ -1,40 +1,98 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_000.png" id="1_0n646"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_001.png" id="2_8r2xw"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_002.png" id="3_ffdde"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_003.png" id="4_x16mi"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_004.png" id="5_nncm1"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_005.png" id="6_sjcqb"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_006.png" id="7_6oard"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_007.png" id="8_gj36f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/attack/south/frame_000.png" id="1_04704"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/attack/south/frame_001.png" id="2_bqo1w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/attack/south/frame_002.png" id="3_q6shr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/attack/south/frame_003.png" id="4_qgemx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/attack/south/frame_004.png" id="5_1og8q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/attack/south/frame_005.png" id="6_yelj0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/death/south/frame_000.png" id="7_7vnp0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/death/south/frame_001.png" id="8_pmlyv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/death/south/frame_002.png" id="9_htp4f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/death/south/frame_003.png" id="10_n5go6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/death/south/frame_004.png" id="11_43fxu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/animations/death/south/frame_005.png" id="12_pvyon"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_000.png" id="13_u2dii"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_001.png" id="14_au1kr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_002.png" id="15_fvlnx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_003.png" id="16_8jwqx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_004.png" id="17_gicr2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_005.png" id="18_mwavt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_006.png" id="19_1378o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_007.png" id="20_fufqa"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_0n646")
+"texture": ExtResource("1_04704")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_8r2xw")
+"texture": ExtResource("2_bqo1w")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_ffdde")
+"texture": ExtResource("3_q6shr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_x16mi")
+"texture": ExtResource("4_qgemx")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_nncm1")
+"texture": ExtResource("5_1og8q")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_sjcqb")
+"texture": ExtResource("6_yelj0")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_7vnp0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_6oard")
+"texture": ExtResource("8_pmlyv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_gj36f")
+"texture": ExtResource("9_htp4f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_n5go6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_43fxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_pvyon")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_u2dii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_au1kr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_fvlnx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_8jwqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_gicr2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_mwavt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_1378o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_fufqa")
 }],
 "loop": 1,
 "name": &"idle",

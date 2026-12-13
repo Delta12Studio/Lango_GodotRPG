@@ -1,0 +1,341 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/east/frame_000.png" id="1_oxfb1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/east/frame_001.png" id="2_pp2kn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/east/frame_002.png" id="3_ja3fi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/east/frame_003.png" id="4_8fn7d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/east/frame_004.png" id="5_lk4rj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/east/frame_005.png" id="6_e5uw2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/east/frame_006.png" id="7_v3f5y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/east/frame_007.png" id="8_qte1c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/north/frame_000.png" id="9_uxmdd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/north/frame_001.png" id="10_qcrft"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/north/frame_002.png" id="11_injf8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/north/frame_003.png" id="12_tllkw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/north/frame_004.png" id="13_ewhvh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/north/frame_005.png" id="14_8h7rx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/north/frame_006.png" id="15_24y1v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/north/frame_007.png" id="16_0x0bp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/south/frame_000.png" id="17_pug1t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/south/frame_001.png" id="18_ucjyl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/south/frame_002.png" id="19_0gyrx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/south/frame_003.png" id="20_n5ph7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/south/frame_004.png" id="21_repp8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/south/frame_005.png" id="22_oxiwk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/south/frame_006.png" id="23_0p7mb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/south/frame_007.png" id="24_7syvr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/west/frame_000.png" id="25_lulx5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/west/frame_001.png" id="26_pfpqq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/west/frame_002.png" id="27_fag0s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/west/frame_003.png" id="28_m32f6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/west/frame_004.png" id="29_c5p4g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/west/frame_005.png" id="30_y506j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/west/frame_006.png" id="31_osuav"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/attack/west/frame_007.png" id="32_j5eel"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/rotations/east.png" id="33_r0nct"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/rotations/north.png" id="34_gcjsb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/rotations/north-east.png" id="35_q786s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/rotations/north-west.png" id="36_5gd2h"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/rotations/south.png" id="37_w77gn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/rotations/south-east.png" id="38_xnw3y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/rotations/south-west.png" id="39_p0lq2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/rotations/west.png" id="40_fr071"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/east/frame_000.png" id="41_nabgl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/east/frame_001.png" id="42_47q3t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/east/frame_002.png" id="43_5v4e1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/east/frame_003.png" id="44_o0der"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/east/frame_004.png" id="45_ilyra"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/east/frame_005.png" id="46_1nff4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/north/frame_000.png" id="47_t6b30"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/north/frame_001.png" id="48_nmq27"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/north/frame_002.png" id="49_llff6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/north/frame_003.png" id="50_2slct"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/north/frame_004.png" id="51_01r2a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/north/frame_005.png" id="52_gllvm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/south/frame_000.png" id="53_vxh7i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/south/frame_001.png" id="54_mjda8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/south/frame_002.png" id="55_fkvtv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/south/frame_003.png" id="56_jau6c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/south/frame_004.png" id="57_yfyi0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/south/frame_005.png" id="58_4v56k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/west/frame_000.png" id="59_vtj0i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/west/frame_001.png" id="60_pqy2d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/west/frame_002.png" id="61_hn6lo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/west/frame_003.png" id="62_u3j3g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/west/frame_004.png" id="63_fveey"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/goblin_boss/animations/walk/west/frame_005.png" id="64_b8khj"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_oxfb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pp2kn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ja3fi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8fn7d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lk4rj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_e5uw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_v3f5y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qte1c")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_uxmdd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qcrft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_injf8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_tllkw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ewhvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_8h7rx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_24y1v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_0x0bp")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_pug1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ucjyl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_0gyrx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_n5ph7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_repp8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_oxiwk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_0p7mb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_7syvr")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_lulx5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_pfpqq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_fag0s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_m32f6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_c5p4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_y506j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_osuav")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_j5eel")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_r0nct")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_gcjsb")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_q786s")
+}],
+"loop": 1,
+"name": &"idle_north_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("36_5gd2h")
+}],
+"loop": 1,
+"name": &"idle_north_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_w77gn")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_xnw3y")
+}],
+"loop": 1,
+"name": &"idle_south_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("39_p0lq2")
+}],
+"loop": 1,
+"name": &"idle_south_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("40_fr071")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41_nabgl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_47q3t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_5v4e1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_o0der")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_ilyra")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_1nff4")
+}],
+"loop": 1,
+"name": &"walk_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("47_t6b30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_nmq27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_llff6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_2slct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_01r2a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_gllvm")
+}],
+"loop": 1,
+"name": &"walk_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("53_vxh7i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_mjda8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_fkvtv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_jau6c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_yfyi0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_4v56k")
+}],
+"loop": 1,
+"name": &"walk_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("59_vtj0i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_pqy2d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_hn6lo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_u3j3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_fveey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_b8khj")
+}],
+"loop": 1,
+"name": &"walk_west",
+"speed": 10.0
+}]
