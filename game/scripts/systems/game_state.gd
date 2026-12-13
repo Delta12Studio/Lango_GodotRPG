@@ -319,6 +319,8 @@ func _setup_input() -> void:
 	_bind(&"debug_hitboxes", [KEY_F3], [], [])
 	_bind(&"use_item", [KEY_L, KEY_Q], [JOY_BUTTON_X], [])
 	_bind(&"item_cycle", [KEY_TAB], [JOY_BUTTON_RIGHT_SHOULDER], [])
+	# Hold to raise the shield (needs the Leaf Shield).
+	_bind(&"shield", [KEY_U, KEY_V], [JOY_BUTTON_LEFT_SHOULDER], [[JOY_AXIS_TRIGGER_LEFT, 1.0]])
 
 
 func _bind(action: StringName, keys_: Array, buttons: Array, axes: Array) -> void:

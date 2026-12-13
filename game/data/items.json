@@ -8,14 +8,14 @@
 	},
 	"shield": {
 		"name": "Leaf Shield",
-		"description": "Hold to block attacks from the front.",
+		"description": "Hold U / V (LB, or the S button) to block attacks from the front.",
 		"kind": "gear",
-		"icon": "",
+		"icon": "res://assets/ui/icons/shield.png",
 		"equippable": false
 	},
 	"bow": {
 		"name": "Starwood Bow",
-		"description": "Shoots arrows. Hits switches from afar.",
+		"description": "Equip it and press L / Q (X) to shoot. Arrows hit eye targets from afar.",
 		"kind": "tool",
 		"icon": "res://assets/ui/icons/bow.png",
 		"equippable": true,
@@ -26,7 +26,7 @@
 		"name": "Arrows",
 		"description": "Ammo for the bow.",
 		"kind": "ammo",
-		"icon": "res://assets/ui/icons/bow.png",
+		"icon": "res://assets/items/arrows.png",
 		"stackable": true,
 		"max_count": 30,
 		"price": 10,
@@ -34,7 +34,7 @@
 	},
 	"bomb": {
 		"name": "Bombs",
-		"description": "Blows open cracked walls.",
+		"description": "Press L / Q (X) to set one down. Blows open cracked rocks.",
 		"kind": "tool",
 		"icon": "res://assets/ui/icons/bomb.png",
 		"equippable": true,

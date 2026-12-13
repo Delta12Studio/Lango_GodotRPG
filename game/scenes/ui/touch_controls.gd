@@ -19,6 +19,7 @@ var buttons_layout: Array = [
 	{"action": &"dash", "label": "»", "pos": Vector2(-70, -66), "scale": 1.0},
 	{"action": &"shield", "label": "S", "pos": Vector2(-34, -82), "scale": 1.0},
 	{"action": &"interact", "label": "!", "pos": Vector2(-108, -40), "scale": 1.0},
+	{"action": &"item_cycle", "label": "<>", "pos": Vector2(-108, -78), "scale": 0.8},
 ]
 const STICK_RADIUS := 24.0
 const DEADZONE := 0.2
@@ -97,12 +98,26 @@ func _process(_delta: float) -> void:
 	var in_game := get_tree().get_first_node_in_group("player") != null
 	var hide_buttons := not in_game or DialogueManager.is_active() or _pause_menu_open()
 	for b in _buttons:
-		b["node"].visible = not hide_buttons
+		b["node"].visible = not hide_buttons and _button_available(b["action"])
 	_pause_button.visible = in_game and not DialogueManager.is_active()
 	if hide_buttons and (_stick_touch != -1 or not _button_touches.is_empty()):
 		_release_all()
 	if _stick_touch == -1:
 		_set_stick_visible(false)
+
+
+## Item buttons only show once Kiana has something for them.
+func _button_available(action: StringName) -> bool:
+	match action:
+		&"shield": return GameState.has_item(&"shield")
+		&"use_item": return GameState.equipped_item != &""
+		&"item_cycle":
+			var n := 0
+			for id in GameState.owned_items:
+				if GameState.get_item(id).get("equippable", false):
+					n += 1
+			return n > 1
+	return true
 
 
 func _input(event: InputEvent) -> void:

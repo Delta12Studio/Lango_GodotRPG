@@ -29,7 +29,7 @@ func _ready() -> void:
 func _on_area(a: Area2D) -> void:
 	if lit:
 		return
-	if a.is_in_group(&"fire") or (light_by_sword and a is Hitbox and a.collision_layer & 8):
+	if a.is_in_group(&"fire") or (light_by_sword and a is Hitbox and a.collision_layer & 8 and not a.is_in_group(&"arrow")):
 		light()
 
 
