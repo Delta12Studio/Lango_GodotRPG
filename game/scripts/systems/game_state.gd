@@ -316,6 +316,7 @@ func _setup_input() -> void:
 	_bind(&"dash", [KEY_K, KEY_SHIFT, KEY_X], [JOY_BUTTON_B], [])
 	_bind(&"interact", [KEY_E, KEY_ENTER, KEY_C], [JOY_BUTTON_Y], [])
 	_bind(&"pause", [KEY_ESCAPE, KEY_P], [JOY_BUTTON_START], [])
+	_bind(&"debug_hitboxes", [KEY_F3], [], [])
 	_bind(&"use_item", [KEY_L, KEY_Q], [JOY_BUTTON_X], [])
 	_bind(&"item_cycle", [KEY_TAB], [JOY_BUTTON_RIGHT_SHOULDER], [])
 

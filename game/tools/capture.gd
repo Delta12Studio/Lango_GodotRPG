@@ -36,6 +36,19 @@ func _physics_process(_d: float) -> bool:
 		img.save_png("%s/shot_%02d.png" % [out_dir, _shot])
 		_shot += 1
 		return false
+	if s == "hitboxes":
+		HitboxDebug.enabled = true
+		return false
+	if s.begins_with("area:"):
+		get_first_node_in_group(&"main").change_area(s.substr(5), &"start", false)
+		_wait = 30
+		return false
+	if s.begins_with("hold:"):
+		Input.action_press(s.substr(5))
+		return false
+	if s.begins_with("release:"):
+		Input.action_release(s.substr(8))
+		return false
 	if s == "noenemies":
 		for e in get_nodes_in_group(&"enemies"):
 			e.queue_free()
@@ -43,6 +56,8 @@ func _physics_process(_d: float) -> bool:
 	if s == "log":
 		for n in get_nodes_in_group(&"player") + get_nodes_in_group(&"pushable"):
 			print("LOG ", n.name, " ", n.global_position)
+		for e in get_nodes_in_group(&"enemies"):
+			print("LOG ", e.name, " ", e.global_position, " hp=", e.get("hp"))
 		var area: Node = get_first_node_in_group(&"main").area
 		for nm in ["Switch", "Chest", "LockedDoor"]:
 			var n = area.get_node_or_null("Entities/" + nm)
@@ -50,6 +65,13 @@ func _physics_process(_d: float) -> bool:
 				print("LOG ", nm, " visible=", n.visible, " pressed=", n.get("is_pressed"), " open=", n.get("is_open"), " opened=", n.get("opened"))
 		var gs := root.get_node("GameState")
 		print("LOG keys=", gs.keys, " hp=", gs.health, "/", gs.max_health)
+		return false
+	if s.begins_with("place:"):   # place:<entity>;x;y  (relative to the player)
+		var a := s.substr(6).split(";")
+		var area: Node = get_first_node_in_group(&"main").area
+		var e: Node2D = area.get_node_or_null("Entities/" + a[0])
+		if e:
+			e.global_position = get_first_node_in_group(&"player").global_position + Vector2(float(a[1]), float(a[2]))
 		return false
 	if s.begins_with("tp:"):
 		var xy := s.substr(3).split(";")

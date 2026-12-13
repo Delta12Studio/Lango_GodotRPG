@@ -1,8 +1,7 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/kiana.gd" id="1"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/kiana/kiana_frames.tres" id="2"]
-[ext_resource type="Script" path="res://scripts/core/hitbox.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/core/hurtbox.gd" id="4"]
 
 [sub_resource type="RectangleShape2D" id="body"]
@@ -10,9 +9,6 @@ size = Vector2(12, 8)
 
 [sub_resource type="RectangleShape2D" id="hurt"]
 size = Vector2(14, 26)
-
-[sub_resource type="RectangleShape2D" id="sword"]
-size = Vector2(26, 26)
 
 [sub_resource type="CircleShape2D" id="probe"]
 radius = 8.0
@@ -44,15 +40,6 @@ script = ExtResource("4")
 [node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
 position = Vector2(0, -13)
 shape = SubResource("hurt")
-
-[node name="Sword" type="Area2D" parent="."]
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("3")
-damage = 2
-
-[node name="Shape" type="CollisionShape2D" parent="Sword"]
-shape = SubResource("sword")
 
 [node name="InteractProbe" type="Area2D" parent="."]
 collision_layer = 0

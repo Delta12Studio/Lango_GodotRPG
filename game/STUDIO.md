@@ -85,6 +85,21 @@ Extend `Enemy` (`scripts/enemies/enemy.gd`), override `_ai(delta)` and set `velo
 Scene needs `Sprite` (AnimatedSprite2D, anim `idle`), `Hurtbox`, `Contact` (Hitbox), body shape.
 Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is in half hearts.
 
+### Sword combat (effects are the hitbox)
+- `EffectHitbox` (`scripts/core/effect_hitbox.gd`) plays an effect sheet and traces each frame's
+  opaque pixels (alpha >= 0.5) into collision polygons. The drawn effect IS the damage area, frame by frame.
+  Frames with no solid pixels deal no damage. Every hitbox hits a given hurtbox once.
+- Kiana's effects live in `assets/vfx/kiana/` (`kiana-slash`, `kiana-spin`, `sword-wave`, `charge-glow`).
+  Draw them facing **east** with `meta.pixelfx.pivot` at Kiana's feet; code rotates them per direction.
+  Change the art and the hitbox changes with it. No code edit needed.
+- Timing: wind-up 0.045 s, swing 0.24 s, 3-hit combo (2nd hit is the backhand, 3rd lunges further).
+  Hold attack 0.55 s for full charge, release for the spin (damage 4, knockback 320).
+  At full health a slash also fires a sword wave (120 px range).
+- Hit feedback: spark at the contact side, hitstop (0.05 s, 0.09 s on kills or spin), knockback away
+  from Kiana. Slashes clang off pushables (layer 32) with a spark and no damage.
+- Debug: **F3** toggles the hitbox view (red = attack, green = hurtbox). On web, add `?hitboxes` to the URL.
+- Optional Kiana animations the code picks up when present: `charge`, `spin`.
+
 ### Physics layers
 1 world · 2 player · 3 enemy · 4 player_attack · 5 enemy_attack · 6 pushable · 7 trigger.
 TileSet collision for walls/water goes on layer 1.
