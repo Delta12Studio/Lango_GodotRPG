@@ -1,0 +1,81 @@
+{
+	"sword": {
+		"name": "Elven Sword",
+		"description": "A light blade, sung into shape by forest smiths.",
+		"kind": "weapon",
+		"icon": "",
+		"equippable": false
+	},
+	"shield": {
+		"name": "Leaf Shield",
+		"description": "Hold to block attacks from the front.",
+		"kind": "gear",
+		"icon": "",
+		"equippable": false
+	},
+	"bow": {
+		"name": "Starwood Bow",
+		"description": "Shoots arrows. Hits switches from afar.",
+		"kind": "tool",
+		"icon": "res://assets/ui/icons/bow.png",
+		"equippable": true,
+		"ammo": "arrows",
+		"price": 120
+	},
+	"arrows": {
+		"name": "Arrows",
+		"description": "Ammo for the bow.",
+		"kind": "ammo",
+		"icon": "res://assets/ui/icons/bow.png",
+		"stackable": true,
+		"max_count": 30,
+		"price": 10,
+		"shop_count": 10
+	},
+	"bomb": {
+		"name": "Bombs",
+		"description": "Blows open cracked walls.",
+		"kind": "tool",
+		"icon": "res://assets/ui/icons/bomb.png",
+		"equippable": true,
+		"stackable": true,
+		"max_count": 10,
+		"price": 20,
+		"shop_count": 5
+	},
+	"fire_rod": {
+		"name": "Ember Rod",
+		"description": "Casts a fireball. Lights torches. Uses magic.",
+		"kind": "magic",
+		"icon": "res://assets/ui/icons/fire_rod.png",
+		"equippable": true,
+		"magic_cost": 4
+	},
+	"lantern": {
+		"name": "Glow Lantern",
+		"description": "Lights torches and dark rooms.",
+		"kind": "tool",
+		"icon": "res://assets/ui/icons/lantern.png",
+		"equippable": true,
+		"price": 60
+	},
+	"potion": {
+		"name": "Heart Potion",
+		"description": "Refills all hearts.",
+		"kind": "consumable",
+		"icon": "res://assets/ui/icons/potion.png",
+		"equippable": true,
+		"stackable": true,
+		"max_count": 3,
+		"price": 40,
+		"shop_count": 1
+	},
+	"heart_piece": {
+		"name": "Heart Piece",
+		"description": "Four make a new heart container.",
+		"kind": "upgrade",
+		"icon": "res://assets/ui/heart_q1.png",
+		"stackable": true,
+		"max_count": 99
+	}
+}

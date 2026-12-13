@@ -1,0 +1,439 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/area.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tiles/sandbox_ground.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/props/bush.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slime.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bat.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/push_block.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/props/floor_switch.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/chest.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/props/locked_door.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/props/heart_container.tscn" id="12"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(960, 16)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(960, 16)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(16, 272)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(16, 272)
+
+[sub_resource type="RectangleShape2D" id="s5"]
+size = Vector2(16, 144)
+
+[sub_resource type="RectangleShape2D" id="s6"]
+size = Vector2(16, 104)
+
+[sub_resource type="RectangleShape2D" id="s7"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s8"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s9"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s10"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s11"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s12"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s13"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s14"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s15"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s16"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s17"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s18"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s19"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s20"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s21"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s22"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s23"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s24"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s25"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s26"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s27"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s28"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s29"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="s30"]
+size = Vector2(16, 16)
+
+[node name="Sandbox" type="Node2D"]
+script = ExtResource("1")
+area_name = "Sunleaf Glade (sandbox)"
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("2")
+centered = false
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="B0" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(480, -8)
+shape = SubResource("s1")
+
+[node name="B1" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(480, 280)
+shape = SubResource("s2")
+
+[node name="B2" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-8, 136)
+shape = SubResource("s3")
+
+[node name="B3" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(968, 136)
+shape = SubResource("s4")
+
+[node name="B4" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(872, 72)
+shape = SubResource("s5")
+
+[node name="B5" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(872, 220)
+shape = SubResource("s6")
+
+[node name="B6" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(104, 24)
+shape = SubResource("s7")
+
+[node name="B7" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(120, 24)
+shape = SubResource("s8")
+
+[node name="B8" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(136, 24)
+shape = SubResource("s9")
+
+[node name="B9" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(152, 24)
+shape = SubResource("s10")
+
+[node name="B10" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(72, 40)
+shape = SubResource("s11")
+
+[node name="B11" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(88, 40)
+shape = SubResource("s12")
+
+[node name="B12" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(104, 40)
+shape = SubResource("s13")
+
+[node name="B13" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(120, 40)
+shape = SubResource("s14")
+
+[node name="B14" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(136, 40)
+shape = SubResource("s15")
+
+[node name="B15" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(152, 40)
+shape = SubResource("s16")
+
+[node name="B16" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(168, 40)
+shape = SubResource("s17")
+
+[node name="B17" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(184, 40)
+shape = SubResource("s18")
+
+[node name="B18" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(72, 56)
+shape = SubResource("s19")
+
+[node name="B19" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(88, 56)
+shape = SubResource("s20")
+
+[node name="B20" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(104, 56)
+shape = SubResource("s21")
+
+[node name="B21" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(120, 56)
+shape = SubResource("s22")
+
+[node name="B22" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(136, 56)
+shape = SubResource("s23")
+
+[node name="B23" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(152, 56)
+shape = SubResource("s24")
+
+[node name="B24" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(168, 56)
+shape = SubResource("s25")
+
+[node name="B25" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(184, 56)
+shape = SubResource("s26")
+
+[node name="B26" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(104, 72)
+shape = SubResource("s27")
+
+[node name="B27" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(120, 72)
+shape = SubResource("s28")
+
+[node name="B28" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(136, 72)
+shape = SubResource("s29")
+
+[node name="B29" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(152, 72)
+shape = SubResource("s30")
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Tree1" parent="Entities" instance=ExtResource("3")]
+position = Vector2(260, 22)
+
+[node name="Tree2" parent="Entities" instance=ExtResource("3")]
+position = Vector2(304, 22)
+
+[node name="Tree3" parent="Entities" instance=ExtResource("3")]
+position = Vector2(348, 22)
+
+[node name="Tree4" parent="Entities" instance=ExtResource("3")]
+position = Vector2(392, 22)
+
+[node name="Tree5" parent="Entities" instance=ExtResource("3")]
+position = Vector2(436, 22)
+
+[node name="Tree6" parent="Entities" instance=ExtResource("3")]
+position = Vector2(480, 22)
+
+[node name="Tree7" parent="Entities" instance=ExtResource("3")]
+position = Vector2(524, 22)
+
+[node name="Tree8" parent="Entities" instance=ExtResource("3")]
+position = Vector2(568, 22)
+
+[node name="Tree9" parent="Entities" instance=ExtResource("3")]
+position = Vector2(612, 22)
+
+[node name="Tree10" parent="Entities" instance=ExtResource("3")]
+position = Vector2(656, 22)
+
+[node name="Tree11" parent="Entities" instance=ExtResource("3")]
+position = Vector2(700, 22)
+
+[node name="Tree12" parent="Entities" instance=ExtResource("3")]
+position = Vector2(744, 22)
+
+[node name="Tree13" parent="Entities" instance=ExtResource("3")]
+position = Vector2(788, 22)
+
+[node name="Tree14" parent="Entities" instance=ExtResource("3")]
+position = Vector2(832, 22)
+
+[node name="Tree15" parent="Entities" instance=ExtResource("3")]
+position = Vector2(876, 22)
+
+[node name="Tree16" parent="Entities" instance=ExtResource("3")]
+position = Vector2(920, 22)
+
+[node name="Tree17" parent="Entities" instance=ExtResource("3")]
+position = Vector2(16, 282)
+
+[node name="Tree18" parent="Entities" instance=ExtResource("3")]
+position = Vector2(60, 282)
+
+[node name="Tree19" parent="Entities" instance=ExtResource("3")]
+position = Vector2(104, 282)
+
+[node name="Tree20" parent="Entities" instance=ExtResource("3")]
+position = Vector2(148, 282)
+
+[node name="Tree21" parent="Entities" instance=ExtResource("3")]
+position = Vector2(192, 282)
+
+[node name="Tree22" parent="Entities" instance=ExtResource("3")]
+position = Vector2(236, 282)
+
+[node name="Tree23" parent="Entities" instance=ExtResource("3")]
+position = Vector2(280, 282)
+
+[node name="Tree24" parent="Entities" instance=ExtResource("3")]
+position = Vector2(324, 282)
+
+[node name="Tree25" parent="Entities" instance=ExtResource("3")]
+position = Vector2(368, 282)
+
+[node name="Tree26" parent="Entities" instance=ExtResource("3")]
+position = Vector2(412, 282)
+
+[node name="Tree27" parent="Entities" instance=ExtResource("3")]
+position = Vector2(456, 282)
+
+[node name="Tree28" parent="Entities" instance=ExtResource("3")]
+position = Vector2(500, 282)
+
+[node name="Tree29" parent="Entities" instance=ExtResource("3")]
+position = Vector2(544, 282)
+
+[node name="Tree30" parent="Entities" instance=ExtResource("3")]
+position = Vector2(588, 282)
+
+[node name="Tree31" parent="Entities" instance=ExtResource("3")]
+position = Vector2(632, 282)
+
+[node name="Tree32" parent="Entities" instance=ExtResource("3")]
+position = Vector2(676, 282)
+
+[node name="Tree33" parent="Entities" instance=ExtResource("3")]
+position = Vector2(720, 282)
+
+[node name="Tree34" parent="Entities" instance=ExtResource("3")]
+position = Vector2(764, 282)
+
+[node name="Tree35" parent="Entities" instance=ExtResource("3")]
+position = Vector2(808, 282)
+
+[node name="Tree36" parent="Entities" instance=ExtResource("3")]
+position = Vector2(852, 282)
+
+[node name="Tree37" parent="Entities" instance=ExtResource("3")]
+position = Vector2(896, 282)
+
+[node name="Tree38" parent="Entities" instance=ExtResource("3")]
+position = Vector2(940, 282)
+
+[node name="Tree39" parent="Entities" instance=ExtResource("3")]
+position = Vector2(872, 40)
+
+[node name="Tree40" parent="Entities" instance=ExtResource("3")]
+position = Vector2(872, 70)
+
+[node name="Tree41" parent="Entities" instance=ExtResource("3")]
+position = Vector2(872, 100)
+
+[node name="Tree42" parent="Entities" instance=ExtResource("3")]
+position = Vector2(872, 216)
+
+[node name="Tree43" parent="Entities" instance=ExtResource("3")]
+position = Vector2(872, 246)
+
+[node name="Tree44" parent="Entities" instance=ExtResource("3")]
+position = Vector2(16, 60)
+
+[node name="Tree45" parent="Entities" instance=ExtResource("3")]
+position = Vector2(20, 230)
+
+[node name="Tree46" parent="Entities" instance=ExtResource("3")]
+position = Vector2(430, 60)
+
+[node name="Sign" parent="Entities" instance=ExtResource("4")]
+position = Vector2(112, 124)
+text = "Sunleaf Glade. Push the rune block onto the switch to the east!\n(Move: WASD / arrows   Sword: J or Space, hold for a spin   Dash: K or Shift   Talk: E)"
+
+[node name="Bush0" parent="Entities" instance=ExtResource("5")]
+position = Vector2(200, 200)
+
+[node name="Bush1" parent="Entities" instance=ExtResource("5")]
+position = Vector2(222, 214)
+
+[node name="Bush2" parent="Entities" instance=ExtResource("5")]
+position = Vector2(246, 200)
+
+[node name="Bush3" parent="Entities" instance=ExtResource("5")]
+position = Vector2(300, 86)
+
+[node name="Bush4" parent="Entities" instance=ExtResource("5")]
+position = Vector2(324, 96)
+
+[node name="Bush5" parent="Entities" instance=ExtResource("5")]
+position = Vector2(560, 232)
+
+[node name="Bush6" parent="Entities" instance=ExtResource("5")]
+position = Vector2(590, 240)
+
+[node name="Slime1" parent="Entities" instance=ExtResource("6")]
+position = Vector2(320, 200)
+
+[node name="Slime2" parent="Entities" instance=ExtResource("6")]
+position = Vector2(380, 116)
+
+[node name="Bat1" parent="Entities" instance=ExtResource("7")]
+position = Vector2(560, 70)
+
+[node name="Bat2" parent="Entities" instance=ExtResource("7")]
+position = Vector2(830, 236)
+
+[node name="PushBlock" parent="Entities" instance=ExtResource("8")]
+position = Vector2(656, 112)
+
+[node name="Switch" parent="Entities" instance=ExtResource("9")]
+position = Vector2(720, 176)
+targets = Array[NodePath]([NodePath("../Chest")])
+flag = &"sandbox_switch"
+
+[node name="Chest" parent="Entities" instance=ExtResource("10")]
+position = Vector2(800, 96)
+hidden_until_revealed = true
+contents = 0
+
+[node name="LockedDoor" parent="Entities" instance=ExtResource("11")]
+position = Vector2(872, 160)
+
+[node name="HeartContainer" parent="Entities" instance=ExtResource("12")]
+position = Vector2(924, 150)
+kind = 2
+flag = &"sandbox_heart"
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(64, 140)

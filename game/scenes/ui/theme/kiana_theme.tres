@@ -1,0 +1,65 @@
+[gd_resource type="Theme" load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/Jersey15.ttf" id="1_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel.png" id="2_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_accent.png" id="3_accent"]
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+texture = ExtResource("2_panel")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="button_focus"]
+texture = ExtResource("3_accent")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="button_normal"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="dim"]
+bg_color = Color(0.06, 0.05, 0.14, 0.6)
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 16
+Button/colors/font_color = Color(0.86, 0.84, 1, 1)
+Button/colors/font_focus_color = Color(1, 0.96, 0.77, 1)
+Button/colors/font_hover_color = Color(1, 0.96, 0.77, 1)
+Button/colors/font_pressed_color = Color(1, 0.84, 0.36, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.48, 0.62, 1)
+Button/colors/font_outline_color = Color(0.08, 0.06, 0.16, 1)
+Button/constants/outline_size = 2
+Button/styles/disabled = SubResource("button_normal")
+Button/styles/focus = SubResource("button_focus")
+Button/styles/hover = SubResource("button_focus")
+Button/styles/normal = SubResource("button_normal")
+Button/styles/pressed = SubResource("button_focus")
+CheckButton/styles/focus = SubResource("button_focus")
+Label/colors/font_color = Color(0.95, 0.94, 1, 1)
+Label/colors/font_outline_color = Color(0.08, 0.06, 0.16, 1)
+Label/constants/outline_size = 2
+Panel/styles/panel = SubResource("panel")
+PanelContainer/styles/panel = SubResource("panel")
+RichTextLabel/colors/default_color = Color(0.95, 0.94, 1, 1)
+RichTextLabel/colors/font_outline_color = Color(0.08, 0.06, 0.16, 1)
+RichTextLabel/constants/outline_size = 0
+DimPanel/base_type = &"Panel"
+DimPanel/styles/panel = SubResource("dim")

@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/pickup.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="s"]
+radius = 8.0
+
+[node name="HeartPickup" type="Area2D"]
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1")
+kind = 0
+effect = &"heart-pickup"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("s")

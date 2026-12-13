@@ -1,0 +1,193 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/rotations/east.png" id="1_mchwa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/rotations/north.png" id="2_mddv0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/rotations/north-east.png" id="3_wvhkl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/rotations/north-west.png" id="4_ec48w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/rotations/south.png" id="5_kujyk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/rotations/south-east.png" id="6_ghkmt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/rotations/south-west.png" id="7_w86ap"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/rotations/west.png" id="8_wl3l6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/east/frame_000.png" id="9_pl58s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/east/frame_001.png" id="10_igduk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/east/frame_002.png" id="11_vykqt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/east/frame_003.png" id="12_7h4rb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/east/frame_004.png" id="13_baxca"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/east/frame_005.png" id="14_31mr8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/north/frame_000.png" id="15_mu2cp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/north/frame_001.png" id="16_joxe2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/north/frame_002.png" id="17_tok4u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/north/frame_003.png" id="18_iginp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/north/frame_004.png" id="19_5fwwp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/north/frame_005.png" id="20_t572y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/south/frame_000.png" id="21_4biwy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/south/frame_001.png" id="22_p836g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/south/frame_002.png" id="23_vbria"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/south/frame_003.png" id="24_a1do8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/south/frame_004.png" id="25_a7t02"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/south/frame_005.png" id="26_ayovh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/west/frame_000.png" id="27_w3o5f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/west/frame_001.png" id="28_222w7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/west/frame_002.png" id="29_lhgcc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/west/frame_003.png" id="30_fx7q1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/west/frame_004.png" id="31_ylydy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/boar/animations/run/west/frame_005.png" id="32_v4lmv"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mchwa")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mddv0")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wvhkl")
+}],
+"loop": 1,
+"name": &"idle_north_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ec48w")
+}],
+"loop": 1,
+"name": &"idle_north_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_kujyk")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ghkmt")
+}],
+"loop": 1,
+"name": &"idle_south_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_w86ap")
+}],
+"loop": 1,
+"name": &"idle_south_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_wl3l6")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_pl58s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_igduk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vykqt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_7h4rb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_baxca")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_31mr8")
+}],
+"loop": 1,
+"name": &"run_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_mu2cp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_joxe2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_tok4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_iginp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_5fwwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_t572y")
+}],
+"loop": 1,
+"name": &"run_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_4biwy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_p836g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_vbria")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_a1do8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_a7t02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_ayovh")
+}],
+"loop": 1,
+"name": &"run_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_w3o5f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_222w7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_lhgcc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_fx7q1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_ylydy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_v4lmv")
+}],
+"loop": 1,
+"name": &"run_west",
+"speed": 12.0
+}]

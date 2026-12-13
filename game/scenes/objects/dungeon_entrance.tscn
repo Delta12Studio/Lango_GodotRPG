@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/dungeon_entrance.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/dungeon_entrance.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="3"]
+
+[sub_resource type="RectangleShape2D" id="back"]
+size = Vector2(64, 56)
+
+[sub_resource type="RectangleShape2D" id="pillar"]
+size = Vector2(14, 14)
+
+[node name="DungeonEntrance" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(1, -29)
+texture = ExtResource("2")
+
+[node name="Back" type="CollisionShape2D" parent="."]
+position = Vector2(0, -40)
+shape = SubResource("back")
+
+[node name="PillarL" type="CollisionShape2D" parent="."]
+position = Vector2(-24, -6)
+shape = SubResource("pillar")
+
+[node name="PillarR" type="CollisionShape2D" parent="."]
+position = Vector2(24, -6)
+shape = SubResource("pillar")
+
+[node name="Warp" parent="." instance=ExtResource("3")]
+position = Vector2(0, -9)

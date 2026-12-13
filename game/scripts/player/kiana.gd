@@ -1,0 +1,462 @@
+class_name Kiana
+extends CharacterBody2D
+## Kiana, the player. Top-down 8-way movement, sword (tap) / spin slash (hold),
+## dash with i-frames, block pushing, interaction and knockback.
+##
+## Animation contract (see STUDIO.md): $Sprite.sprite_frames has animations named
+## "<action>_<direction>", e.g. "walk_east", "attack_north", with direction one of
+## south, south_east, east, north_east, north, north_west, west, south_west.
+## Missing ones fall back to the nearest direction, then to "idle_<dir>".
+
+signal attacked(kind: StringName)
+
+enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH }
+
+const DIRS := [&"east", &"south_east", &"south", &"south_west", &"west", &"north_west", &"north", &"north_east"]
+
+@export var speed: float = 92.0
+@export var dash_speed: float = 270.0
+@export var dash_time: float = 0.17
+@export var dash_cooldown: float = 0.35
+@export var attack_time: float = 0.26
+@export var spin_charge_time: float = 0.55
+@export var hurt_time: float = 0.22
+@export var invuln_after_hit: float = 1.0
+
+var state: State = State.MOVE
+var facing: Vector2 = Vector2.DOWN        ## last 8-way movement direction (normalized)
+var facing4: Vector2 = Vector2.DOWN       ## cardinal facing for attacks
+var _t: float = 0.0
+var _dash_cd: float = 0.0
+var _charge: float = 0.0
+var _push_t: float = 0.0
+var _knock: Vector2 = Vector2.ZERO
+var _ghost_t: float = 0.0
+var _anim_time: float = 0.0
+
+@onready var sprite: AnimatedSprite2D = $Sprite
+@onready var hurtbox: Hurtbox = $Hurtbox
+@onready var interact_probe: Area2D = $InteractProbe
+
+
+func _ready() -> void:
+	add_to_group(&"player")
+	hurtbox.hurt.connect(_on_hurt)
+	GameState.player_died.connect(_on_died)
+	_play(&"idle")
+
+
+func lock(locked: bool) -> void:
+	## Cutscenes, room transitions and dialogue lock the player.
+	if state == State.DEAD:
+		return
+	state = State.LOCKED if locked else State.MOVE
+	velocity = Vector2.ZERO
+	if not locked:
+		_play(&"idle")
+
+
+func _physics_process(delta: float) -> void:
+	_dash_cd = maxf(_dash_cd - delta, 0.0)
+	_grace = maxf(_grace - delta, 0.0)
+	_anim_time += delta
+	match state:
+		State.MOVE: _state_move(delta)
+		State.ATTACK: _state_attack(delta)
+		State.CHARGE_SPIN: _state_charge(delta)
+		State.DASH: _state_dash(delta)
+		State.HURT: _state_hurt(delta)
+		State.PUSH: _state_push(delta)
+		_: velocity = Vector2.ZERO
+	# i-frame flicker
+	sprite.visible = not (hurtbox.is_invulnerable() and state != State.DASH and fmod(_anim_time, 0.1) < 0.05)
+
+
+func _input_dir() -> Vector2:
+	return Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
+
+
+func _state_move(delta: float) -> void:
+	var dir := _input_dir()
+	if dir.length() > 0.1:
+		facing = _snap8(dir)
+		if absf(dir.x) > absf(dir.y) + 0.05:
+			facing4 = Vector2(signf(dir.x), 0)
+		elif absf(dir.y) > 0.0:
+			facing4 = Vector2(0, signf(dir.y))
+		velocity = dir.normalized() * speed * minf(dir.length() * 1.2, 1.0)
+		_play(&"walk")
+	else:
+		velocity = Vector2.ZERO
+		_play(&"idle")
+	move_and_slide()
+	_try_push(dir, delta)
+	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
+
+	if Input.is_action_just_pressed(&"attack"):
+		_start_attack()
+	elif Input.is_action_just_pressed(&"dash") and _dash_cd <= 0.0:
+		_start_dash(dir)
+	elif Input.is_action_just_pressed(&"interact"):
+		_interact()
+
+
+# --- sword ---------------------------------------------------------------------
+# Every swing has the same timing, reach and arc in all four directions: the slash
+# effect is drawn facing east and rotated to the facing, and the effect's own
+# opaque pixels are the damage area (EffectHitbox).
+
+const SWING_WINDUP := 0.08      ## 2 wind-up frames of 6; the slash starts on the strike frame
+const SWING_TIME := 0.24         ## whole swing incl. recovery
+const COMBO_OPEN := 0.09         ## from here a tap queues the next hit
+const COMBO_GRACE := 0.12        ## after the swing, still chains if tapped
+const SPIN_TIME := 0.42
+const CHEST := Vector2(0, -14)
+
+## [effect, folder, scale, speed]; the first available entry is used.
+const FX_SLASH := [[&"kiana-slash", "res://assets/vfx/kiana/", 1.0, 1.0], [&"sword-slash", "res://assets/vfx/pixelfx/", 0.5, 1.7]]
+const FX_SPIN := [[&"kiana-spin", "res://assets/vfx/kiana/", 1.0, 1.0], [&"spin-slash", "res://assets/vfx/pixelfx/", 0.75, 1.3]]
+const FX_WAVE := [[&"sword-wave", "res://assets/vfx/kiana/", 1.0, 1.0], [&"sword-slash", "res://assets/vfx/pixelfx/", 0.4, 0.9]]
+const FX_CHARGE := [[&"charge-glow", "res://assets/vfx/kiana/", 1.0, 1.0]]
+
+var combo := 0                   ## 1..3 during a combo
+var _queued := false
+var _grace := 0.0
+var _swung := false
+var _charge_fx: Node2D
+var _charged := false
+var _wave: Node2D
+
+
+func _start_attack() -> void:
+	if _grace <= 0.0:
+		combo = 0
+	combo = combo % 3 + 1
+	_grace = 0.0
+	state = State.ATTACK
+	_t = 0.0
+	_queued = false
+	_swung = false
+	facing = facing4
+	velocity = facing4 * (55.0 if combo == 3 else 30.0)
+	_play_timed(&"attack", SWING_TIME)
+
+
+func _state_attack(delta: float) -> void:
+	_t += delta
+	velocity = velocity.move_toward(Vector2.ZERO, 500.0 * delta)
+	move_and_slide()
+	if not _swung and _t >= SWING_WINDUP:
+		_swung = true
+		_swing()
+	if _t >= COMBO_OPEN and Input.is_action_just_pressed(&"attack") and combo < 3:
+		_queued = true
+	if _t >= SWING_TIME:
+		sprite.speed_scale = 1.0
+		if _queued:
+			_start_attack()
+		elif Input.is_action_pressed(&"attack"):
+			_start_charge()
+		else:
+			_grace = COMBO_GRACE if combo < 3 else 0.0
+			state = State.MOVE
+
+
+func _swing() -> void:
+	var fx := _make_fx(FX_SLASH)
+	if fx == null:
+		return
+	fx.damage = 2
+	fx.knockback = 260.0 if combo == 3 else 170.0
+	fx.flip_v = combo == 2          # backhand on the 2nd hit, same arc and reach
+	fx.center_on_axis = true
+	fx.clang_mask = 32              # sparks off the push block
+	fx.position = CHEST
+	fx.rotation = facing4.angle()
+	fx.z_index = -1 if facing4.y < 0 else 1
+	add_child(fx)
+	attacked.emit(&"slash")
+	if GameState.health >= GameState.max_health and not is_instance_valid(_wave):
+		_fire_wave()
+
+
+func _fire_wave() -> void:
+	var w := _make_fx(FX_WAVE)
+	if w == null:
+		return
+	w.damage = 2
+	w.knockback = 120.0
+	w.velocity_local = 210.0
+	w.max_distance = 120.0
+	w.loop_until_distance = w.effect == &"sword-wave"
+	w.center_on_axis = true
+	w.rotation = facing4.angle()
+	get_parent().add_child(w)
+	w.global_position = global_position + CHEST + facing4 * 18.0
+	_wave = w
+
+
+func _start_charge() -> void:
+	state = State.CHARGE_SPIN
+	_charge = 0.0
+	_charged = false
+
+
+func _state_charge(delta: float) -> void:
+	_charge += delta
+	var dir := _input_dir()
+	velocity = dir.normalized() * speed * 0.45 if dir.length() > 0.1 else Vector2.ZERO
+	move_and_slide()
+	_play(&"charge" if _has_action(&"charge") else (&"walk" if velocity != Vector2.ZERO else &"idle"))
+	if not _charged and _charge >= spin_charge_time:
+		_charged = true
+		_fx(&"collect-burst", global_position + CHEST, 0.0)
+		var o: Array = FX_CHARGE[0]
+		if EffectHitbox.available(o[0], o[1]):
+			var g := AnimatedSprite2D.new()   # visual only, never hits
+			g.sprite_frames = SheetFrames.get_frames(o[0], o[1])
+			g.sprite_frames.set_animation_loop(&"default", true)
+			g.offset = SheetFrames.pivot(o[0], o[1])
+			g.z_index = 1
+			add_child(g)
+			g.play(&"default")
+			_charge_fx = g
+	# full-charge glow pulse (works with or without the glow sheet)
+	sprite.modulate = Color(1.5, 1.6, 2.0) if _charged and fmod(_anim_time, 0.14) < 0.07 else Color.WHITE
+	if not Input.is_action_pressed(&"attack"):
+		_end_charge()
+		if _charged:
+			_start_spin()
+		else:
+			state = State.MOVE
+
+
+func _end_charge() -> void:
+	sprite.modulate = Color.WHITE
+	if is_instance_valid(_charge_fx):
+		_charge_fx.queue_free()
+	_charge_fx = null
+
+
+func _start_spin() -> void:
+	state = State.ATTACK
+	combo = 3
+	_t = SWING_TIME - SPIN_TIME     # reuse the swing timer, longer
+	_swung = true
+	_queued = false
+	velocity = Vector2.ZERO
+	_play_timed(&"spin" if _has_action(&"spin") else &"attack", SPIN_TIME)
+	var fx := _make_fx(FX_SPIN)
+	if fx:
+		fx.damage = 4
+		fx.knockback = 320.0
+		fx.clang_mask = 32
+		fx.position = Vector2.ZERO
+		add_child(fx)
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx and vfx.has_method(&"hitstop"):
+		vfx.hitstop(0.04)
+	attacked.emit(&"spin")
+
+
+func _make_fx(options: Array) -> EffectHitbox:
+	for o in options:
+		if EffectHitbox.available(o[0], o[1]):
+			var fx := EffectHitbox.new()
+			fx.effect = o[0]
+			fx.root = o[1]
+			fx.scale = Vector2(o[2], o[2])
+			fx.speed = o[3]
+			fx.source = self
+			return fx
+	return null
+
+
+func _play_timed(action: StringName, duration: float) -> void:
+	_play(action, true)
+	var frames := sprite.sprite_frames
+	var n := frames.get_frame_count(sprite.animation)
+	var fps := frames.get_animation_speed(sprite.animation)
+	sprite.speed_scale = (n / fps) / duration if fps > 0.0 and n > 1 else 1.0
+
+
+func _has_action(action: StringName) -> bool:
+	return sprite.sprite_frames.has_animation(StringName(String(action) + "_south"))
+
+
+func _start_dash(dir: Vector2) -> void:
+	state = State.DASH
+	_t = dash_time
+	_dash_cd = dash_cooldown + dash_time
+	var d := dir.normalized() if dir.length() > 0.1 else facing
+	facing = _snap8(d)
+	velocity = d * dash_speed
+	hurtbox.set_invulnerable(dash_time + 0.05)
+	_ghost_t = 0.0
+	_play(&"dash", true)
+	_fx(&"dust", global_position, 0.0)
+	attacked.emit(&"dash")
+
+
+func _state_dash(delta: float) -> void:
+	_t -= delta
+	_ghost_t -= delta
+	if _ghost_t <= 0.0:
+		_ghost_t = 0.035
+		_spawn_ghost()
+	move_and_slide()
+	if _t <= 0.0:
+		velocity = Vector2.ZERO
+		state = State.MOVE
+
+
+func _spawn_ghost() -> void:
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx and vfx.has_method(&"afterimage"):
+		vfx.afterimage(sprite)
+		return
+	var g := Sprite2D.new()
+	g.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	g.global_position = sprite.global_position
+	g.offset = sprite.offset
+	g.flip_h = sprite.flip_h
+	g.modulate = Color(0.55, 0.85, 1.0, 0.55)
+	g.z_index = -1
+	get_parent().add_child(g)
+	var tw := g.create_tween()
+	tw.tween_property(g, "modulate:a", 0.0, 0.22)
+	tw.tween_callback(g.queue_free)
+
+
+func _on_hurt(hb: Hitbox) -> void:
+	if state == State.DEAD or state == State.LOCKED:
+		return
+	_end_charge()
+	sprite.speed_scale = 1.0
+	GameState.damage(hb.damage)
+	if state == State.DEAD:
+		return
+	hurtbox.set_invulnerable(invuln_after_hit)
+	var from := hb.global_position
+	_knock = (global_position - from).normalized() * hb.knockback * 1.3
+	if _knock == Vector2.ZERO:
+		_knock = -facing * hb.knockback
+	state = State.HURT
+	_t = hurt_time
+	sprite.modulate = Color.WHITE
+	_play(&"hurt", true)
+	_fx(&"hit-spark", global_position + Vector2(0, -14), (from - global_position).angle())
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx and vfx.has_method(&"flash"):
+		vfx.flash(sprite)
+	var cam := get_viewport().get_camera_2d()
+	if cam and cam.has_method(&"shake"):
+		cam.shake(3.0, 0.2)
+
+
+func _state_hurt(delta: float) -> void:
+	_t -= delta
+	velocity = _knock
+	_knock = _knock.move_toward(Vector2.ZERO, 900.0 * delta)
+	move_and_slide()
+	if _t <= 0.0:
+		state = State.MOVE
+
+
+func _on_died() -> void:
+	state = State.DEAD
+	velocity = Vector2.ZERO
+	_play(&"hurt", true)
+	var tw := create_tween()
+	tw.tween_property(sprite, "rotation", PI * 0.5, 0.4)
+	tw.parallel().tween_property(sprite, "modulate", Color(1, 0.5, 0.5, 0.0), 0.8)
+
+
+func _try_push(dir: Vector2, delta: float) -> void:
+	## Pushing: keep walking straight into a pushable for a moment.
+	var col := get_last_slide_collision()
+	if col == null or dir.length() < 0.5:
+		_push_t = 0.0
+		return
+	var other := col.get_collider()
+	if other and other.has_method(&"push"):
+		var card := Vector2(signf(dir.x), 0) if absf(dir.x) > absf(dir.y) else Vector2(0, signf(dir.y))
+		if card.dot(-col.get_normal()) > 0.7:
+			_push_t += delta
+			_play(&"push")
+			if _push_t > 0.3:
+				_push_t = 0.0
+				if other.push(card):
+					# walk along with the block so we never overlap it mid-slide
+					state = State.PUSH
+					_t = other.push_time
+					velocity = card * (other.step / other.push_time) * 0.92
+			return
+	_push_t = 0.0
+
+
+func _state_push(delta: float) -> void:
+	_t -= delta
+	_play(&"push")
+	move_and_slide()
+	if _t <= 0.0:
+		velocity = Vector2.ZERO
+		state = State.MOVE
+
+
+func _interact() -> void:
+	var found: Array[Node] = []
+	found.append_array(interact_probe.get_overlapping_bodies())
+	found.append_array(interact_probe.get_overlapping_areas())
+	for n in found:
+		var target: Node = n
+		while target and not target.has_method(&"interact"):
+			target = target.get_parent() if target.get_parent() is Node2D else null
+		if target:
+			target.interact(self)
+			return
+
+
+# --- animation ----------------------------------------------------------------
+
+func _snap8(v: Vector2) -> Vector2:
+	var a := snappedf(v.angle(), PI / 4.0)
+	return Vector2.from_angle(a)
+
+
+func _dir_name(v: Vector2) -> StringName:
+	var i := wrapi(roundi(v.angle() / (PI / 4.0)), 0, 8)
+	return DIRS[i]
+
+
+func _play(action: StringName, restart := false) -> void:
+	var dir_idx := wrapi(roundi(facing.angle() / (PI / 4.0)), 0, 8)
+	var frames := sprite.sprite_frames
+	var name := _pick(frames, action, dir_idx)
+	if name == &"":
+		name = _pick(frames, &"idle", dir_idx)
+	if name == &"":
+		return
+	if sprite.animation != name or restart:
+		sprite.play(name)
+	# Procedural bob until real walk cycles exist.
+	var has_walk := frames.has_animation(StringName("walk_" + DIRS[dir_idx])) or frames.has_animation(&"walk_south")
+	if action == &"walk" and not has_walk:
+		sprite.position.y = -22 - absf(sin(_anim_time * 14.0)) * 1.5
+	else:
+		sprite.position.y = -22
+
+
+func _pick(frames: SpriteFrames, action: StringName, dir_idx: int) -> StringName:
+	# exact, then neighbours outward (so a 4-direction walk still works in 8 directions)
+	for off in [0, 1, -1, 2, -2, 3, -3, 4]:
+		var n := StringName(String(action) + "_" + String(DIRS[wrapi(dir_idx + off, 0, 8)]))
+		if frames.has_animation(n):
+			return n
+	return &""
+
+
+func _fx(effect: StringName, pos: Vector2, rot: float) -> void:
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx:
+		vfx.spawn(effect, pos, rot)
