@@ -16,8 +16,29 @@ func _cut() -> void:
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		vfx.spawn(&"grass-cut", global_position + Vector2(0, -6), 0.0)
-	if randf() < drop_chance:
+	var roll := randf()
+	if roll < drop_chance:
 		var h: Node2D = load("res://scenes/props/heart_pickup.tscn").instantiate()
 		h.position = position
 		get_parent().call_deferred(&"add_child", h)
+	elif roll < drop_chance + 0.2:
+		_drop_ammo()
+
+
+## Once Kiana owns the bow / bombs, bushes sometimes hide ammo for them.
+func _drop_ammo() -> void:
+	var options: Array = []
+	if GameState.has_item(&"bow"):
+		options.append([&"arrows", 5])
+	if GameState.has_item(&"bomb"):
+		options.append([&"bomb", 2])
+	if options.is_empty():
+		return
+	var pick: Array = options.pick_random()
+	var p := ItemPickup.new()
+	p.item_id = pick[0]
+	p.count = pick[1]
+	p.lifetime = 12.0
+	p.position = position
+	get_parent().call_deferred(&"add_child", p)
 	queue_free()

@@ -226,7 +226,7 @@ def build_overworld():
                 disc(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, width, width, T_DIRT)
 
     # Dirt paths: start glade -> east meadow; start -> north -> shrine entrance.
-    path([(60, 420), (300, 420), (870, 420)])
+    path([(60, 420), (300, 420), (870, 420), (960, 420)])   # east end: cracked rock -> Dunegate Pass
     path([(300, 420), (300, 150), (720, 150), (720, 104)])
     disc(300, 420, 40, 34, T_DIRT)              # little crossroads plaza
     disc(720, 118, 34, 26, T_DIRT)              # clearing in front of the shrine
@@ -271,7 +271,8 @@ def build_overworld():
     # Tree walls: collision bands + trees drawn along them. Gaps = screen exits.
     bands = [
         # outer frame (top band has the shrine in it)
-        (0, 0, 664, 30), (776, 0, 960, 30), (0, 514, 960, 544), (0, 0, 22, 544), (938, 0, 960, 544),
+        (0, 0, 664, 30), (776, 0, 960, 30), (0, 514, 960, 544), (0, 0, 22, 544),
+        (938, 0, 960, 408), (938, 438, 960, 544),   # east exit, blocked by a cracked rock
         # (0,0)|(1,0): open where the path crosses (y 150)
         (466, 0, 494, 116), (466, 184, 494, 272),
         # (0,1)|(1,1): open at y 420
@@ -300,7 +301,7 @@ def build_overworld():
 
     tree_row(10, 24, 650, 24); tree_row(790, 24, 950, 24)
     tree_row(14, 538, 946, 538)
-    tree_row(10, 70, 10, 500, 40); tree_row(950, 70, 950, 500, 40)
+    tree_row(10, 70, 10, 500, 40); tree_row(950, 70, 950, 390, 40)
     tree_row(480, 52, 480, 104, 40); tree_row(480, 214, 480, 270, 40)
     tree_row(480, 300, 480, 374, 40); tree_row(480, 486, 480, 512, 40)
     tree_row(40, 282, 250, 282); tree_row(350, 282, 470, 282)
@@ -321,7 +322,7 @@ def build_overworld():
 
     # Interior trees, bushes and boulders (only on grass, off the paths).
     interior_trees = [(90, 330), (60, 450), (205, 345), (410, 340), (405, 480), (560, 330),
-                      (630, 480), (900, 480), (560, 70), (880, 90), (610, 220), (880, 210),
+                      (630, 480), (560, 70), (880, 90), (610, 220), (880, 210),
                       (380, 80), (250, 230)]
     for x, y in interior_trees:
         if free_at(x, y):
@@ -349,10 +350,124 @@ def build_overworld():
     put(P + "heart_pickup.tscn", 900, 440, "Heart")
     put(P + "heart_pickup.tscn", 40, 200, "Heart")
 
+    # --- Items: shield near the start, bow by the pond, bombs across the east pond.
+    put(P + "chest.tscn", 360, 372, "ShieldChest", {
+        "contents": 3, "item_id": '&"shield"', "flag": '&"chest_shield"',
+        "message": '"You got the Leaf Shield! Hold U or V (LB, or the S button) to raise it and block hits from the front."'})
+    put(P + "chest.tscn", 196, 190, "BowChest", {
+        "contents": 3, "item_id": '&"bow"', "flag": '&"chest_bow"',
+        "message": '"You got the Starwood Bow and 15 arrows! Press L or Q (X) to shoot. Tab (RB) switches items."'})
+    # Stone eye on the far bank of the east pond: only an arrow reaches it.
+    put(P + "eye_target.tscn", 842, 300, "PondEye", {
+        "targets": paths(["../BombChest"]), "flag": '&"eye_pond"'})
+    sc.node("BombChest", parent="Entities", instance=P + "chest.tscn", props={
+        "position": v2(760, 336), "contents": 3, "item_id": '&"bomb"', "item_count": 5,
+        "hidden_until_revealed": "true", "flag": '&"chest_bombs"',
+        "message": '"You got 5 Bombs! Press L or Q (X) to set one down. Cracked rocks will not stand a chance."'})
+    put(P + "sign.tscn", 892, 448, "Sign", {
+        "text": '"East: Dunegate Pass and the Sunscar Desert. (Rockslide! Road closed.)"'})
+    put(P + "cracked_rock.tscn", 944, 432, "EastRock", {
+        "flag": '&"rock_east_pass"', "broken_message": '"The way east is open!"'})
+    sc.node("ToDunegate", parent=".", instance=P + "warp.tscn", props={
+        "position": v2(958, 423), "rotation": "1.5708",
+        "target_area": '"res://scenes/levels/desert_pass.tscn"', "target_spawn": '&"from_forest"'})
+
     sc.node("Spawns", "Node2D")
     sc.node("start", "Marker2D", "Spawns", {"position": v2(120, 420)})
     sc.node("from_dungeon", "Marker2D", "Spawns", {"position": v2(720, 128)})
+    sc.node("from_dunegate", "Marker2D", "Spawns", {"position": v2(918, 423)})
+    sc.node("DayNight", parent=".", instance="res://scenes/vfx/day_night.tscn")
+    sc.node("Weather", parent=".", instance="res://scenes/vfx/weather.tscn", props={
+        "mode": 3, "auto_fireflies": "true"})
     sc.save("scenes/levels/overworld.tscn")
+
+
+# =========================================================================== DUNEGATE PASS
+
+
+def build_desert_pass():
+    """One screen east of Sunleaf Woods, past the cracked rock: the forest thins into
+    sand. Placeholder for the desert biome (uses the overworld grass/dirt tiles)."""
+    gd = load_meta("grass_dirt")
+    T_DIRT, T_GRASS = 0, 1
+    look = {}
+    for t in gd:
+        look[tuple(T_DIRT if c == "lower" else T_GRASS for c in t["c"])] = t["atlas"]
+    W, H = RW, RH
+    rng = random.Random(11)
+    V = [[T_GRASS] * (W + 1) for _ in range(H + 1)]
+    for vy in range(H + 1):
+        for vx in range(W + 1):
+            # sand everywhere inside, grass hugging the west edge and the borders
+            edge = vx < 4 + rng.randint(0, 2) or vy < 3 or vy > H - 2 or vx > W - 2
+            if not edge or (6 <= vy <= 12 and vx >= 0):
+                V[vy][vx] = T_DIRT
+    for vx, vy in [(9, 5), (10, 5), (18, 12), (19, 12), (23, 4)]:   # little grass tufts
+        V[vy][vx] = T_GRASS
+    cells = {}
+    for ty in range(H):
+        for tx in range(W):
+            a = look[(V[ty][tx], V[ty][tx + 1], V[ty + 1][tx], V[ty + 1][tx + 1])]
+            cells[(tx, ty)] = (0, a[0], a[1])
+
+    sc = Scene()
+    sc.node("DunegatePass", "Node2D", parent=None, props={
+        "script": sc.res("Script", "res://scripts/core/area.gd"),
+        "area_name": '"Dunegate Pass"'})
+    sc.node("Ground", "TileMapLayer", props={
+        "z_index": -10,
+        "tile_map_data": f"PackedByteArray({cells_bytes(cells)})",
+        "tile_set": sc.res("TileSet", "res://assets/tiles/overworld_tiles.tres")})
+    add_bounds(sc, [
+        (0, 0, 480, 34), (0, 248, 480, 272), (0, 0, 14, 132), (0, 172, 14, 272), (462, 0, 480, 272),
+        # walled nook in the north-east, closed by a shutter the eye opens
+        (370, 34, 386, 118), (370, 112, 404, 128), (436, 112, 462, 128),
+    ])
+    sc.node("Entities", "Node2D", props={"y_sort_enabled": "true"})
+    n = [0]
+
+    def put(scene, x, y, base="Obj", props=None):
+        n[0] += 1
+        sc.node(f"{base}{n[0]}", parent="Entities", instance=scene,
+                props={"position": v2(round(x), round(y)), **(props or {})})
+
+    for x in range(10, 480, 36):                      # forest edge, top and bottom
+        put(P + "tree.tscn", x + rng.randint(-3, 3), 26, "Tree")
+        put(P + "tree.tscn", x + rng.randint(-3, 3), 266, "Tree")
+    for y in range(60, 130, 34):
+        put(P + "tree.tscn", 8, y, "Tree")
+    for y in range(196, 250, 34):
+        put(P + "tree.tscn", 8, y, "Tree")
+    for y in range(50, 250, 22):                      # rock wall to the east (the dunes)
+        put(O + "boulder.tscn", 470, y, "Boulder")
+    for y in range(44, 120, 18):                      # the nook's walls
+        put(O + "boulder.tscn", 378, y, "Boulder")
+    for x in (386, 450):
+        put(O + "boulder.tscn", x, 124, "Boulder")
+    for x, y in [(150, 90), (300, 210), (210, 200), (330, 70)]:
+        put(O + "boulder.tscn", x, y, "Boulder")
+    sc.node("NookShutter", parent="Entities", instance=P + "shutter_door.tscn", props={
+        "position": v2(420, 124), "flag": '&"dunegate_shutter"'})
+    sc.node("NookChest", parent="Entities", instance=P + "chest.tscn", props={
+        "position": v2(420, 72), "contents": 1, "flag": '&"chest_dunegate_heart"'})
+    put(P + "eye_target.tscn", 250, 42, "Eye", {
+        "targets": paths(["../NookShutter"]), "flag": '&"eye_dunegate"'})
+    put(P + "sign.tscn", 420, 180, "Sign", {
+        "text": '"Dunegate Pass. Beyond the dunes lies the Sunscar Desert. The old road is still buried in sand, for now."'})
+    put(P + "sign.tscn", 60, 128, "Sign", {
+        "text": '"An eye of stone watches the pass. They say it blinks for good archers."'})
+    for x, y in [(200, 130), (320, 160)]:
+        put(E + "slime.tscn", x, y, "Slime")
+    put(P + "item_pickup.tscn", 290, 120, "Arrows", {"item_id": '&"arrows"', "count": 5})
+
+    sc.node("ToForest", parent=".", instance=P + "warp.tscn", props={
+        "position": v2(2, 152), "rotation": "1.5708",
+        "target_area": '"res://scenes/levels/overworld.tscn"', "target_spawn": '&"from_dunegate"'})
+    sc.node("Spawns", "Node2D")
+    sc.node("start", "Marker2D", "Spawns", {"position": v2(34, 152)})
+    sc.node("from_forest", "Marker2D", "Spawns", {"position": v2(34, 152)})
+    sc.node("DayNight", parent=".", instance="res://scenes/vfx/day_night.tscn")
+    sc.save("scenes/levels/desert_pass.tscn")
 
 
 # =========================================================================== DUNGEON
@@ -527,6 +642,13 @@ def build_dungeon():
 
 
 if __name__ == "__main__":
-    build_overworld()
-    build_dungeon()
-    print("levels written")
+    import sys
+    # python3 gen_levels.py [overworld] [dungeon] [desert_pass]   (default: all)
+    which = sys.argv[1:] or ["overworld", "dungeon", "desert_pass"]
+    if "overworld" in which:
+        build_overworld()
+    if "dungeon" in which:
+        build_dungeon()
+    if "desert_pass" in which:
+        build_desert_pass()
+    print("levels written:", ", ".join(which))

@@ -44,7 +44,8 @@ Godot **4.8** project (this `game/` folder). The repo root still holds the old G
   Touch controls should call `Input.action_press/release` with these names.
 - `VFX` (`scripts/vfx/vfx.gd`, VFX thread): `VFX.spawn(name, pos, rotation := 0.0, parent := null)`,
   `VFX.flash(canvas_item)`. Gameplay code calls it via `get_node_or_null("/root/VFX")` so the game runs without it.
-  Effects used by gameplay today: `sword-slash`, `spin-slash`, `hit-spark`, `poof`, `collect-burst`, `chest-open`.
+  Effects used by gameplay today: `sword-slash`, `spin-slash`, `hit-spark`, `poof`, `collect-burst`, `chest-open`,
+  `arrow`, `parry`, `shield-block`, `small-explosion`, `dirt-explosion`.
 
 ### UI plug-in points
 `scenes/core/main.tscn` instances, **if the file exists**, into its `UI` CanvasLayer (layer 10):
@@ -100,6 +101,34 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - Debug: **F3** toggles the hitbox view (red = attack, green = hurtbox). On web, add `?hitboxes` to the URL.
 - Optional Kiana animations the code picks up when present: `charge`, `spin`.
 
+### Items: shield, bow, bombs (items thread)
+- **Shield** (`shield` item, not equippable): hold the `shield` action (U / V, LB or left trigger, touch "S").
+  Kiana strafes at 45 % speed with her facing locked; hits whose source is in front of her
+  (dot > 0.25) are blocked: no damage, `parry` + `hit-spark` (+ `shield-block` dome east/west),
+  she slides back a little and the attacker gets `knock_back(dir, force)` (added to `Enemy`).
+  A hitbox with a `blocked(by)` method is told (arrows use it; enemy projectiles can too).
+  `Kiana.is_shielding()` for other code.
+- **Use item** (`use_item`): `Kiana._use_item()` dispatches on `GameState.equipped_item`:
+  `bow` -> 0.36 s draw, arrow on 0.2 s; `bomb` -> sets one down (max 2 out). Add new items there.
+- **Arrow** (`scripts/items/arrow.gd`, a `Hitbox` built in code): damage 2, 260 px/s, 230 px range,
+  layer player_attack. Flies over water tiles, stops on trees/rocks/walls, calls `arrow_hit(arrow)` on
+  whatever it stops on (or an Area2D on the trigger layer). Group `arrow` (braziers ignore it).
+- **Bomb** (`scripts/items/bomb.gd`): 1.7 s fuse, damage 4 in 30 px, calls `bomb_blast(bomb)` on
+  group `bombable` within 40 px. Visual: pixelfx `small-explosion`.
+- **Props**: `scenes/props/eye_target.tscn` (`EyeTarget`: arrow-only switch, `targets` -> open(), `flag`,
+  optional `resets_after`), `cracked_rock.tscn` (`CrackedRock`: bombable, swords clang, `flag`),
+  `item_pickup.tscn` (`ItemPickup`: `item_id`, `count`, `flag`, `lifetime`). Bushes drop arrows/bombs
+  once Kiana owns the bow/bombs. Chests: `contents = ITEM` (3) with `item_id`/`item_count`; a bow
+  from a chest comes with 15 arrows.
+- **Where they are**: Leaf Shield chest by the start crossroads, Starwood Bow chest south of the
+  north-west pond, stone eye across the east pond reveals the Bombs chest, the cracked rock at the
+  east end of the forest path opens the way to **Dunegate Pass** (`scenes/levels/desert_pass.tscn`,
+  placeholder for the desert; its eye opens a nook with a Heart Container).
+- **HUD/touch**: the item slot shows arrows/bombs left; a shield badge sits left of the slot.
+  Touch: "S" (shield) and "B" (use) appear once there is something to use, "<>" cycles items.
+- Kiana animations `shield_<dir>` and `bow_<dir>` (PixelLab v3 on Kiana v2; bow west is east mirrored).
+- Test: `xvfb-run godot --path game --script res://tools/items_test.gd -- /tmp/items` (prints ITEMS TEST PASS).
+
 ### Physics layers
 1 world · 2 player · 3 enemy · 4 player_attack · 5 enemy_attack · 6 pushable · 7 trigger.
 TileSet collision for walls/water goes on layer 1.
@@ -124,6 +153,8 @@ Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` expo
 | Tileset dungeon sandstone floor / tall dark wall (pro, 25 tiles) | 4977a845-97eb-4fc0-82a2-c3b1870c2625 |
 | Tileset dungeon (older, weak look) | f169d29e-09a1-41ee-92b8-aa9c1573bb66 |
 | Tree / bush / push block / floor switch / locked door / dungeon entrance | 7703adb5…, 35eb7879…, dd263a6c…, 9738136f…, 27db2e50…, 4a0365dd… |
+| Kiana anims `shield` / `bow` (+ `bow_south`, `bow_north` retries) | groups 42e41c08…, e9c0add5…, 1a6e705a…, 84257e83… |
+| Items: cracked rock, eye open/shut, bomb, arrows, shield (tag `kiana-items`) | 71adc30e…, d64708cc…, 892f2e5d…, f2853633…, 23948fa1…, 15c68455… |
 
 ## Credits
 See `CREDITS.md`.
