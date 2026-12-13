@@ -248,6 +248,8 @@ func _start_spin() -> void:
 	_play_timed(&"spin" if _has_action(&"spin") else &"attack", SPIN_TIME)
 	var fx := _make_fx(FX_SPIN)
 	if fx:
+		if fx.effect == &"kiana-spin":
+			fx.visual = &"spin-slash-kiana"   # pixelfx spin slash fitted to the kiana-spin hit ring
 		fx.damage = 4
 		fx.knockback = 320.0
 		fx.clang_mask = 32
