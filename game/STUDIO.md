@@ -92,7 +92,7 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - Kiana's effects live in `assets/vfx/kiana/` (`kiana-slash`, `kiana-spin`, `sword-wave`, `charge-glow`).
   Draw them facing **east** with `meta.pixelfx.pivot` at Kiana's feet; code rotates them per direction.
   Change the art and the hitbox changes with it. No code edit needed.
-- Timing: wind-up 0.045 s, swing 0.24 s, 3-hit combo (2nd hit is the backhand, 3rd lunges further).
+- Timing: wind-up 0.08 s (2 of 6 attack frames), swing 0.24 s, 3-hit combo (2nd hit is the backhand, 3rd lunges further).
   Hold attack 0.55 s for full charge, release for the spin (damage 4, knockback 320).
   At full health a slash also fires a sword wave (120 px range).
 - Hit feedback: spark at the contact side, hitstop (0.05 s, 0.09 s on kills or spin), knockback away

@@ -106,7 +106,7 @@ func _state_move(delta: float) -> void:
 # effect is drawn facing east and rotated to the facing, and the effect's own
 # opaque pixels are the damage area (EffectHitbox).
 
-const SWING_WINDUP := 0.045      ## wind-up before the effect appears
+const SWING_WINDUP := 0.08      ## 2 wind-up frames of 6; the slash starts on the strike frame
 const SWING_TIME := 0.24         ## whole swing incl. recovery
 const COMBO_OPEN := 0.09         ## from here a tap queues the next hit
 const COMBO_GRACE := 0.12        ## after the swing, still chains if tapped
