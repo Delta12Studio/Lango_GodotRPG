@@ -1,0 +1,239 @@
+extends Control
+## Title screen: Continue / New Game / Load Game / Settings / Quit, with a 3-slot picker.
+## After a slot is chosen it changes to `game_scene`; the world reads SaveManager.checkpoint
+## (empty on a new game) to pick the starting room and spawn point.
+
+const CURSOR := preload("res://assets/ui/cursor.png")
+const GLIMMER := preload("res://assets/ui/glimmer.png")
+
+@export_file("*.tscn") var game_scene: String = "res://scenes/core/main.tscn"
+
+enum PickMode { NEW, LOAD }
+
+var _menu: VBoxContainer
+var _slots_panel: PanelContainer
+var _slots_box: VBoxContainer
+var _slots_title: Label
+var _pick_mode: PickMode = PickMode.NEW
+var _confirm_slot: int = -1
+var _stars: Array = []
+var _time: float = 0.0
+var _title: Label
+var _subtitle: Label
+
+
+func _ready() -> void:
+	get_tree().paused = false
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for i in 70:
+		_stars.append([Vector2(rng.randf_range(0, 480), rng.randf_range(0, 150)), rng.randf_range(0, TAU), rng.randf_range(0.5, 2.0)])
+	_build()
+	_show_menu()
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	_title.position.y = 46 + sin(_time * 1.6) * 2.0
+	queue_redraw()
+
+
+# ------------------------------------------------------------------ background
+func _draw() -> void:
+	# Dusk sky gradient, banded like pixel art.
+	var top := Color(0.13, 0.11, 0.33)
+	var mid := Color(0.55, 0.26, 0.55)
+	var low := Color(1.0, 0.56, 0.42)
+	var bands := 14
+	for i in bands:
+		var t := float(i) / (bands - 1)
+		var c := top.lerp(mid, t * 2.0) if t < 0.5 else mid.lerp(low, (t - 0.5) * 2.0)
+		draw_rect(Rect2(0, i * 12, 480, 12), c)
+	for s in _stars:
+		var a: float = 0.5 + 0.5 * sin(_time * s[2] + s[1])
+		if a > 0.25:
+			draw_rect(Rect2(s[0].floor(), Vector2.ONE), Color(1, 0.95, 0.85, a))
+	# Big moon.
+	draw_circle(Vector2(392, 58), 22, Color(1, 0.93, 0.78))
+	draw_circle(Vector2(384, 52), 5, Color(0.97, 0.86, 0.7))
+	draw_circle(Vector2(399, 66), 3, Color(0.97, 0.86, 0.7))
+	# Layered hills / forest silhouettes with gentle parallax.
+	_hills(150, 18.0, 0.010, 0.0, Color(0.36, 0.2, 0.46), 0.15)
+	_hills(176, 14.0, 0.023, 2.0, Color(0.21, 0.14, 0.36), 0.35)
+	_trees(196, Color(0.12, 0.09, 0.24), 0.6)
+	draw_rect(Rect2(0, 222, 480, 48), Color(0.08, 0.06, 0.17))
+	# Fireflies.
+	for i in 12:
+		var p := Vector2(fmod(i * 47.0 + _time * (6 + i % 3), 500.0) - 10, 200 + sin(_time * 1.3 + i) * 14 + (i % 4) * 8)
+		draw_rect(Rect2(p.floor(), Vector2(1, 1)), Color(0.74, 1, 0.6, 0.6 + 0.4 * sin(_time * 3 + i)))
+
+
+func _hills(base: float, amp: float, freq: float, phase: float, color: Color, speed: float) -> void:
+	var pts := PackedVector2Array()
+	var off := _time * speed * 8.0
+	for x in range(0, 481, 4):
+		var fx := float(x) + off
+		pts.append(Vector2(x, floor(base - amp * (0.6 * sin(fx * freq + phase) + 0.4 * sin(fx * freq * 2.3 + phase * 3)))))
+	pts.append(Vector2(480, 270))
+	pts.append(Vector2(0, 270))
+	draw_colored_polygon(pts, color)
+
+
+func _trees(base: float, color: Color, speed: float) -> void:
+	var off := fmod(_time * speed * 8.0, 24.0)
+	draw_rect(Rect2(0, base, 480, 30), color)
+	for i in 22:
+		var x := i * 24.0 - off
+		var h := 18.0 + float((i * 7) % 5) * 4.0
+		draw_colored_polygon(PackedVector2Array([Vector2(x, base + 1), Vector2(x + 9, base - h), Vector2(x + 18, base + 1)]), color)
+
+
+# ------------------------------------------------------------------ menu
+func _build() -> void:
+	_title = Label.new()
+	_title.text = "The Legend of Kiana"
+	_title.add_theme_font_size_override("font_size", 32)
+	_title.add_theme_color_override("font_color", Color(1, 0.86, 0.42))
+	_title.add_theme_color_override("font_outline_color", Color(0.16, 0.07, 0.24))
+	_title.add_theme_constant_override("outline_size", 4)
+	_title.add_theme_color_override("font_shadow_color", Color(0.98, 0.42, 0.55))
+	_title.add_theme_constant_override("shadow_offset_y", 2)
+	_title.add_theme_constant_override("shadow_offset_x", 0)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.size = Vector2(480, 40)
+	_title.position = Vector2(0, 46)
+	add_child(_title)
+	_subtitle = Label.new()
+	_subtitle.text = "~ a tale of hidden treasures ~"
+	_subtitle.add_theme_color_override("font_color", Color(0.86, 0.84, 1))
+	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_subtitle.size = Vector2(480, 14)
+	_subtitle.position = Vector2(0, 88)
+	add_child(_subtitle)
+
+	_menu = VBoxContainer.new()
+	_menu.add_theme_constant_override("separation", 0)
+	_menu.position = Vector2(190, 132)
+	_menu.custom_minimum_size = Vector2(100, 0)
+	add_child(_menu)
+
+	_slots_panel = PanelContainer.new()
+	_slots_panel.position = Vector2(110, 110)
+	_slots_panel.custom_minimum_size = Vector2(260, 0)
+	add_child(_slots_panel)
+	var v := VBoxContainer.new()
+	_slots_panel.add_child(v)
+	_slots_title = Label.new()
+	_slots_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_slots_title.add_theme_color_override("font_color", Color(1, 0.84, 0.36))
+	v.add_child(_slots_title)
+	_slots_box = VBoxContainer.new()
+	_slots_box.add_theme_constant_override("separation", 0)
+	v.add_child(_slots_box)
+
+
+func _show_menu() -> void:
+	_slots_panel.visible = false
+	_menu.visible = true
+	for c in _menu.get_children():
+		_menu.remove_child(c)
+		c.queue_free()
+	var latest := SaveManager.latest_slot()
+	if latest >= 0:
+		_button(_menu, "Continue", func(): _start_from_slot(latest))
+	_button(_menu, "New Game", func(): _open_slots(PickMode.NEW))
+	if SaveManager.has_any_save():
+		_button(_menu, "Load Game", func(): _open_slots(PickMode.LOAD))
+	if not OS.has_feature("web") and not OS.has_feature("mobile"):
+		_button(_menu, "Quit", func(): get_tree().quit())
+	(_menu.get_child(0) as Button).grab_focus()
+
+
+func _open_slots(mode: PickMode) -> void:
+	_pick_mode = mode
+	_confirm_slot = -1
+	_menu.visible = false
+	_slots_panel.visible = true
+	_slots_title.text = "Choose a file" if mode == PickMode.NEW else "Load which file?"
+	_fill_slots()
+
+
+func _fill_slots() -> void:
+	for c in _slots_box.get_children():
+		_slots_box.remove_child(c)
+		c.queue_free()
+	var first: Button = null
+	for i in SaveManager.SLOT_COUNT:
+		var info := SaveManager.slot_summary(i)
+		var text := "File %d   " % (i + 1)
+		if info["exists"]:
+			text += "%s   %s Glimmers" % [_format_time(info["play_time"]), info["glimmers"]]
+		else:
+			text += "- empty -"
+		if _confirm_slot == i:
+			text = "Overwrite File %d?  Press again" % (i + 1)
+		var b := _button(_slots_box, text, _on_slot_pressed.bind(i))
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		if _pick_mode == PickMode.LOAD and not info["exists"]:
+			b.disabled = true
+		if info["exists"]:
+			b.icon = GLIMMER
+		if first == null and not b.disabled:
+			first = b
+		if _confirm_slot == i:
+			first = b
+	_button(_slots_box, "Back", _show_menu)
+	if first:
+		first.grab_focus()
+
+
+func _on_slot_pressed(slot: int) -> void:
+	if _pick_mode == PickMode.LOAD:
+		_start_from_slot(slot)
+		return
+	if SaveManager.has_save(slot) and _confirm_slot != slot:
+		_confirm_slot = slot
+		_fill_slots()
+		return
+	SaveManager.delete_save(slot)
+	SaveManager.new_game(slot)
+	_go_to_game()
+
+
+func _start_from_slot(slot: int) -> void:
+	if SaveManager.load_game(slot):
+		_go_to_game()
+
+
+func _go_to_game() -> void:
+	_menu.visible = false
+	_slots_panel.visible = false
+	var fade := ColorRect.new()
+	fade.color = Color(0.05, 0.04, 0.08, 0.0)
+	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(fade)
+	var tw := create_tween()
+	tw.tween_property(fade, "color:a", 1.0, 0.3)
+	await tw.finished
+	get_tree().change_scene_to_file(game_scene)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _slots_panel.visible and event.is_action_pressed(&"ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_show_menu()
+
+
+func _button(parent: Control, text: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.pressed.connect(cb)
+	b.mouse_entered.connect(func(): if not b.disabled: b.grab_focus())
+	parent.add_child(b)
+	return b
+
+
+func _format_time(seconds: float) -> String:
+	var s := int(seconds)
+	return "%d:%02d" % [s / 3600, (s / 60) % 60]

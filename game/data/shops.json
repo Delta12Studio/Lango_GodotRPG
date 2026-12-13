@@ -1,0 +1,13 @@
+{
+	"forest_shop": {
+		"name": "Pip's Pantry",
+		"keeper": "Pip",
+		"greeting": "Welcome, welcome! Take a look!",
+		"stock": [
+			{"item": "potion"},
+			{"item": "arrows", "requires": "item:bow"},
+			{"item": "bomb", "price": 25},
+			{"item": "lantern", "once": true}
+		]
+	}
+}

@@ -7,13 +7,15 @@ config_version=5
 
 config/name="The Legend of Kiana"
 config/description="A cozy, vibrant top-down action adventure."
-run/main_scene="res://scenes/core/main.tscn"
+run/main_scene="res://scenes/ui/title_screen.tscn"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
 GameState="*res://scripts/systems/game_state.gd"
+SaveManager="*res://scripts/systems/save_manager.gd"
+DialogueManager="*res://scripts/systems/dialogue_manager.gd"
 
 [display]
 
