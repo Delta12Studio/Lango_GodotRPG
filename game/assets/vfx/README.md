@@ -30,7 +30,8 @@ Tuning (speed, scale, light, z) lives in `VFX.TUNING`.
 
 | Use | Effects |
 |---|---|
-| Sword | `sword-slash`, `spin-slash`, `double-slash` (drawn facing right) |
+| Sword (Kiana-sized, our own) | `kiana-slash` (reach 34 px), `kiana-spin` (ring 64x40 px), `sword-wave` (24x16 loop, move it in code), `charge-glow` (loop at her feet). In `assets/vfx/kiana/`, made by `tools/make_kiana_vfx.py`. Active frames are alpha 255, leftover sparkles alpha < 128, so opaque pixels = hit area |
+| Sword (pixelfx, big) | `sword-slash`, `spin-slash`, `double-slash` (drawn facing right) |
 | Hits | `hit-spark`, `crit-hit`, `blunt-hit`, `parry`, `shield-block` |
 | Death / spawn | `poof`, `smoke-bomb` |
 | Bombs | `small-explosion`, `dirt-explosion` |
