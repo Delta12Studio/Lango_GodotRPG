@@ -15,7 +15,7 @@ func _ready() -> void:
 func _cut() -> void:
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
-		vfx.spawn(&"poof", global_position + Vector2(0, -6), 0.0)
+		vfx.spawn(&"grass-cut", global_position + Vector2(0, -6), 0.0)
 	if randf() < drop_chance:
 		var h: Node2D = load("res://scenes/props/heart_pickup.tscn").instantiate()
 		h.position = position

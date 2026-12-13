@@ -20,6 +20,7 @@ collision_mask = 37
 motion_mode = 1
 script = ExtResource("1")
 max_hp = 4
+death_effect = &"goo"
 
 [node name="Shadow" type="Polygon2D" parent="."]
 color = Color(0, 0, 0, 0.25)

@@ -82,6 +82,9 @@ func _on_hurt(hb: Hitbox) -> void:
 	_stun = 0.18
 	_flash()
 	_fx(&"hit-spark", global_position + Vector2(0, -8), away.angle() + PI)
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx and vfx.has_method(&"hitstop"):
+		vfx.hitstop(0.09 if hp <= 0 or hb.damage >= 4 else 0.05)
 	if hp <= 0:
 		_die()
 

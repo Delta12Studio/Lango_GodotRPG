@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/guardian_statue.tscn" id="e13"]
 [ext_resource type="Script" path="res://scripts/objects/brazier_puzzle.gd" id="e14"]
 [ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e15"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="101"]
 
 [node name="Dungeon" type="Node2D"]
 script = ExtResource("e1")
@@ -184,3 +185,6 @@ position = Vector2(712, 150)
 position = Vector2(712, 810)
 target_area = "res://scenes/levels/overworld.tscn"
 target_spawn = &"from_dungeon"
+
+[node name="Weather" parent="." instance=ExtResource("101")]
+mode = 7

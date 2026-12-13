@@ -182,6 +182,7 @@ func _start_dash(dir: Vector2) -> void:
 	hurtbox.set_invulnerable(dash_time + 0.05)
 	_ghost_t = 0.0
 	_play(&"dash", true)
+	_fx(&"dust", global_position, 0.0)
 	attacked.emit(&"dash")
 
 
@@ -198,6 +199,10 @@ func _state_dash(delta: float) -> void:
 
 
 func _spawn_ghost() -> void:
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx and vfx.has_method(&"afterimage"):
+		vfx.afterimage(sprite)
+		return
 	var g := Sprite2D.new()
 	g.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	g.global_position = sprite.global_position

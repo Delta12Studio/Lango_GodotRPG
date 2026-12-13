@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="e7"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slime.tscn" id="e8"]
 [ext_resource type="PackedScene" path="res://scenes/props/heart_pickup.tscn" id="e9"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="101"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="102"]
 
 [sub_resource type="RectangleShape2D" id="s1"]
 size = Vector2(664, 30)
@@ -572,3 +574,9 @@ position = Vector2(120, 420)
 
 [node name="from_dungeon" type="Marker2D" parent="Spawns"]
 position = Vector2(720, 128)
+
+[node name="DayNight" parent="." instance=ExtResource("101")]
+
+[node name="Weather" parent="." instance=ExtResource("102")]
+mode = 3
+auto_fireflies = true
