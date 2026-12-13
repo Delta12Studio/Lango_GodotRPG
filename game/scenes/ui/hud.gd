@@ -1,0 +1,270 @@
+extends Control
+## HUD: hearts (top-left), Glimmers and small keys (under the hearts), item slot (top-right),
+## and a small "Saved" toast. Everything comes from GameState / SaveManager signals.
+## Health is in half hearts (STUDIO.md), so hp_per_heart = 2. 4 would draw quarter hearts.
+
+const HEART_FULL := preload("res://assets/ui/heart_full.png")
+const HEART_HALF := preload("res://assets/ui/heart_half.png")
+const HEART_EMPTY := preload("res://assets/ui/heart_empty.png")
+const HEART_Q1 := preload("res://assets/ui/heart_q1.png")
+const HEART_Q3 := preload("res://assets/ui/heart_q3.png")
+const GLIMMER := preload("res://assets/ui/glimmer.png")
+const KEY := preload("res://assets/ui/key.png")
+const ITEM_SLOT := preload("res://assets/ui/item_slot.png")
+
+const HEARTS_PER_ROW := 10
+const MARGIN := Vector2(8, 6)
+
+@export var hp_per_heart: int = 2
+## Input action name shown on the item slot (as its first key).
+@export var item_action: StringName = &"use_item"
+
+var _hearts_box: GridContainer
+var _glimmer_label: Label
+var _key_row: HBoxContainer
+var _key_label: Label
+var _slot: TextureRect
+var _item_icon: TextureRect
+var _item_count: Label
+var _item_hint: Label
+var _shown_glimmers: float = 0.0
+var _target_glimmers: int = 0
+var _hp: int = 6
+var _max_hp: int = 6
+var _toast: Label
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS   # the toast must also show from the pause menu
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_build()
+	GameState.health_changed.connect(set_health)
+	GameState.glimmers_changed.connect(_on_glimmers_changed)
+	GameState.keys_changed.connect(_on_keys_changed)
+	GameState.item_equipped.connect(func(_i): _refresh_item())
+	GameState.items_changed.connect(_refresh_item)
+	SaveManager.saved.connect(func(_slot): toast("Saved"))
+	_refresh_all()
+	_hp = GameState.health
+	set_health(GameState.health, GameState.max_health)
+
+
+func _process(delta: float) -> void:
+	# Count the money up/down like a till.
+	if int(_shown_glimmers) != _target_glimmers:
+		var step := maxf(30.0 * delta, absf(_target_glimmers - _shown_glimmers) * 6.0 * delta)
+		_shown_glimmers = move_toward(_shown_glimmers, _target_glimmers, step)
+		_glimmer_label.text = "%03d" % int(round(_shown_glimmers))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if get_tree().paused:
+		return
+	if InputMap.has_action(&"item_cycle") and event.is_action_pressed(&"item_cycle"):
+		GameState.cycle_item(1)
+		_pop(_slot)
+
+
+## current / max are in health points; hp_per_heart of them make one heart.
+func set_health(current: int, maximum: int) -> void:
+	var grew := maximum > _max_hp
+	var hurt := current < _hp
+	_hp = clampi(current, 0, maximum)
+	_max_hp = maximum
+	var heart_count := ceili(float(maximum) / hp_per_heart)
+	while _hearts_box.get_child_count() < heart_count:
+		var t := TextureRect.new()
+		t.texture = HEART_EMPTY
+		t.pivot_offset = Vector2(5.5, 5)
+		_hearts_box.add_child(t)
+	while _hearts_box.get_child_count() > heart_count:
+		var last := _hearts_box.get_child(_hearts_box.get_child_count() - 1)
+		_hearts_box.remove_child(last)
+		last.queue_free()
+	for i in heart_count:
+		var fill := clampi(_hp - i * hp_per_heart, 0, hp_per_heart)
+		var heart: TextureRect = _hearts_box.get_child(i)
+		heart.texture = _heart_texture(fill)
+	if hurt:
+		_shake(_hearts_box)
+	if grew and heart_count > 0:
+		_pop(_hearts_box.get_child(heart_count - 1))
+	_pulse_low_health()
+
+
+func _heart_texture(fill: int) -> Texture2D:
+	if fill <= 0:
+		return HEART_EMPTY
+	if fill >= hp_per_heart:
+		return HEART_FULL
+	var ratio := float(fill) / hp_per_heart
+	if ratio <= 0.25:
+		return HEART_Q1
+	if ratio < 0.75:
+		return HEART_HALF
+	return HEART_Q3
+
+
+# ------------------------------------------------------------------ build
+func _build() -> void:
+	var left := VBoxContainer.new()
+	left.position = MARGIN
+	left.add_theme_constant_override("separation", 3)
+	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(left)
+
+	_hearts_box = GridContainer.new()
+	_hearts_box.columns = HEARTS_PER_ROW
+	_hearts_box.add_theme_constant_override("h_separation", 1)
+	_hearts_box.add_theme_constant_override("v_separation", 1)
+	left.add_child(_hearts_box)
+
+	var money := HBoxContainer.new()
+	money.add_theme_constant_override("separation", 3)
+	left.add_child(money)
+	money.add_child(_icon(GLIMMER))
+	_glimmer_label = _label("000")
+	money.add_child(_glimmer_label)
+
+	_key_row = HBoxContainer.new()
+	_key_row.add_theme_constant_override("separation", 3)
+	_key_row.add_child(_icon(KEY))
+	_key_label = _label("x0")
+	_key_row.add_child(_key_label)
+	money.add_child(_spacer(6))
+	money.add_child(_key_row)
+
+	# Item slot, top-right.
+	_slot = TextureRect.new()
+	_slot.texture = ITEM_SLOT
+	_slot.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_slot.position = Vector2(-MARGIN.x - 26, MARGIN.y)
+	_slot.pivot_offset = Vector2(13, 13)
+	add_child(_slot)
+	_item_icon = TextureRect.new()
+	_item_icon.position = Vector2(5, 5)
+	_item_icon.size = Vector2(16, 16)
+	_item_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	_slot.add_child(_item_icon)
+	_item_count = _label("")
+	_item_count.position = Vector2(17, 12)
+	_slot.add_child(_item_count)
+	_item_hint = _label(_action_key_name(item_action))
+	_item_hint.position = Vector2(-9, -4)
+	_item_hint.add_theme_color_override("font_color", Color(1, 0.84, 0.36))
+	_slot.add_child(_item_hint)
+	for c in [_slot, _item_icon, _item_count, _item_hint]:
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	_toast = _label("")
+	_toast.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_toast.position = Vector2(-80, -20)
+	_toast.size = Vector2(72, 14)
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_toast.add_theme_color_override("font_color", Color(0.3, 0.94, 0.82))
+	_toast.modulate.a = 0.0
+	add_child(_toast)
+
+
+## Short message bottom-right that fades away ("Saved", "Got 5 bombs" ...).
+func toast(text: String) -> void:
+	_toast.text = text
+	var tw := create_tween()
+	tw.tween_property(_toast, "modulate:a", 1.0, 0.15)
+	tw.tween_interval(1.2)
+	tw.tween_property(_toast, "modulate:a", 0.0, 0.4)
+
+
+func _icon(tex: Texture2D) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = tex
+	t.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
+func _label(text: String) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+func _spacer(w: int) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(w, 0)
+	return c
+
+
+func _action_key_name(action: StringName) -> String:
+	if not InputMap.has_action(action):
+		return ""
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventKey:
+			var code: int = ev.physical_keycode if ev.physical_keycode != 0 else ev.keycode
+			return OS.get_keycode_string(code)
+	return ""
+
+
+# ------------------------------------------------------------------ refresh
+func _refresh_all() -> void:
+	_target_glimmers = GameState.glimmers
+	_shown_glimmers = GameState.glimmers
+	_glimmer_label.text = "%03d" % GameState.glimmers
+	_refresh_keys()
+	_refresh_item()
+
+
+func _on_glimmers_changed(amount: int) -> void:
+	_target_glimmers = amount
+
+
+func _on_keys_changed(_keys: int) -> void:
+	_refresh_keys()
+	_pop(_key_row)
+
+
+func _refresh_keys() -> void:
+	_key_row.visible = GameState.keys > 0
+	_key_label.text = "x%d" % GameState.keys
+
+
+func _refresh_item() -> void:
+	var id := GameState.equipped_item
+	var data := GameState.get_item(id)
+	var icon_path: String = data.get("icon", "")
+	_item_icon.texture = load(icon_path) if icon_path != "" and ResourceLoader.exists(icon_path) else null
+	var count_id: String = data.get("ammo", id if data.get("stackable", false) else "")
+	_item_count.text = str(GameState.item_count(StringName(count_id))) if count_id != "" else ""
+	_slot.modulate.a = 1.0 if id != &"" else 0.6
+
+
+# ------------------------------------------------------------------ juice
+func _shake(node: Control) -> void:
+	var base := node.position
+	var tw := create_tween()
+	for i in 4:
+		tw.tween_property(node, "position", base + Vector2(randf_range(-2, 2), randf_range(-1, 1)), 0.03)
+	tw.tween_property(node, "position", base, 0.03)
+
+
+func _pop(node: Control) -> void:
+	node.pivot_offset = node.size / 2
+	var tw := create_tween()
+	tw.tween_property(node, "scale", Vector2(1.3, 1.3), 0.08)
+	tw.tween_property(node, "scale", Vector2.ONE, 0.12)
+
+
+var _low_tween: Tween
+func _pulse_low_health() -> void:
+	var low := _hp > 0 and _hp <= hp_per_heart
+	if low and _low_tween == null:
+		_low_tween = create_tween().set_loops()
+		_low_tween.tween_property(_hearts_box, "modulate", Color(1.6, 1.2, 1.2), 0.35)
+		_low_tween.tween_property(_hearts_box, "modulate", Color.WHITE, 0.35)
+	elif not low and _low_tween != null:
+		_low_tween.kill()
+		_low_tween = null
+		_hearts_box.modulate = Color.WHITE

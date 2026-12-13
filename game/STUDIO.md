@@ -29,7 +29,7 @@ Godot **4.8** project (this `game/` folder). The repo root still holds the old G
 | `scenes/enemies/`, `scripts/enemies/` | Lead (AI) / Art (sprites) | `Enemy` base + slime, bat |
 | `scenes/props/`, `scripts/props/` | Lead | push block, floor switch, doors, chest, pickups, bush, sign, tree |
 | `scenes/levels/` | World | areas (overworld, dungeon). `sandbox.tscn` is the lead's test area |
-| `scenes/ui/`, `scripts/systems/` | UI | HUD, dialogue, save, touch controls, menus |
+| `scenes/ui/`, `scripts/systems/`, `assets/ui/`, `data/` | UI | HUD, dialogue, save, touch controls, menus, items/quests/dialogue data |
 | `scenes/vfx/`, `scripts/vfx/` | VFX | `VFX` autoload, loop scene, weather, day/night |
 | `tools/` | anyone | headless dev scripts (sprite frame builder, screenshot capture) |
 
@@ -51,6 +51,26 @@ Godot **4.8** project (this `game/` folder). The repo root still holds the old G
 `res://scenes/ui/hud.tscn`, `res://scenes/ui/dialogue.tscn`, `res://scenes/ui/touch_controls.tscn`.
 Dialogue: listen to `GameState.message`; while a box is open, lock the player with
 `get_tree().get_first_node_in_group("player").lock(true)`.
+
+### UI & systems (UI thread)
+- Autoloads: `SaveManager` (3 JSON slots in `user://saves/`, settings in `user://settings.cfg`)
+  and `DialogueManager` (branching dialogue from `data/dialogue/*.json`). `GameState` also holds
+  Glimmers (the currency), items, quests and play time; all of it is in `to_dict()`.
+- Flow: `run/main_scene` is the title screen (`scenes/ui/title_screen.tscn`); New Game / Continue
+  set up `GameState` and change to `scenes/core/main.tscn`. Running `main.tscn` directly still works.
+- Autosave: every `GameArea.room_changed` writes the current slot (on by default, rate-limited).
+  Continue puts Kiana at `GameState.spawn_area/spawn_point`. Nodes in group `persist` with
+  `save_data()/load_data()` are saved too; other systems can `SaveManager.register_provider()`.
+- Dialogue: `GameState.say(text)` shows a one-page box; `DialogueManager.start("mira")` runs a file.
+  NPCs: `scripts/systems/dialogue_npc.gd` with `dialogue_id`. The game is paused and Kiana locked
+  while a box is open. Data formats: `data/README.md`.
+- Extra input actions: `use_item` (L/Q, X button) and `item_cycle` (Tab, RB). The HUD shows the
+  equipped item; using it is gameplay code (`GameState.equipped_item`, `consume_item`).
+- Pause menu (`pause` action): Resume, Quests, Settings, Save, Title. Touch controls appear on
+  touchscreens (setting: Auto/On/Off) and press the same input actions.
+- UI look: `scenes/ui/theme/kiana_theme.tres` (Jersey 15 font at 16 px, gold-trim navy panels),
+  art in `assets/ui/` from `tools/make_ui_art.py`. Screens test: `tools/ui_capture.gd`.
+- Web export: preset "Web" in `export_presets.cfg` (no threads, so it runs on any static host).
 
 ### Kiana animations
 `assets/characters/kiana/kiana_frames.tres` is built by `tools/build_sprite_frames.gd`

@@ -1,0 +1,21 @@
+{
+	"lost_satchel": {
+		"title": "The Lost Satchel",
+		"giver": "mira",
+		"stages": [
+			{"text": "Mira lost her satchel near the old well. Find it."},
+			{"text": "Bring the satchel back to Mira."}
+		],
+		"rewards": {"glimmers": 30}
+	},
+	"goblin_king": {
+		"title": "Trouble in the Hollow",
+		"giver": "elder",
+		"stages": [
+			{"text": "A big goblin has taken over the Mossy Hollow. Find the dungeon in the east woods."},
+			{"text": "Defeat the goblin chief."},
+			{"text": "Return to the Elder."}
+		],
+		"rewards": {"glimmers": 100, "items": ["potion"]}
+	}
+}

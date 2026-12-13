@@ -1,0 +1,17 @@
+{
+	"start": "ask",
+	"nodes": {
+		"ask": {
+			"speaker": "",
+			"lines": ["A warm light hums softly. Save your journey?"],
+			"choices": [
+				{"text": "Save", "next": "saved", "actions": [{"heal": 99}, {"save_game": true}]},
+				{"text": "Not now"}
+			]
+		},
+		"saved": {
+			"speaker": "",
+			"lines": ["Your journey was saved. Your hearts feel full."]
+		}
+	}
+}
