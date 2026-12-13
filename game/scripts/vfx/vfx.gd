@@ -12,6 +12,8 @@ extends Node
 ## Credits: res://assets/vfx/pixelfx/LICENSE and NOTICE.md.
 
 const SHEET_DIR := "res://assets/vfx/pixelfx/"
+## Same layout, drawn for this game by tools/make_kiana_vfx.py (Kiana-sized sword effects).
+const SHEET_DIRS := ["res://assets/vfx/pixelfx/", "res://assets/vfx/kiana/"]
 const PARTICLE_DIR := "res://assets/vfx/particles/"
 const FLASH_SHADER := preload("res://assets/vfx/shaders/flash.gdshader")
 const DEFAULT_Z := 50
@@ -124,15 +126,16 @@ func make(effect: StringName) -> Node2D:
 ## Names of every available effect (sheets found on disk + particle presets).
 func list_effects() -> PackedStringArray:
 	var out := PackedStringArray()
-	for d in DirAccess.get_directories_at(SHEET_DIR):
-		if FileAccess.file_exists(SHEET_DIR + d + "/sheet.json"):
-			out.append(d)
+	for root in SHEET_DIRS:
+		for d in DirAccess.get_directories_at(root):
+			if FileAccess.file_exists(root + d + "/sheet.json"):
+				out.append(d)
 	out.append_array(VfxParticles.preset_names())
 	return out
 
 
 func has_effect(effect: StringName) -> bool:
-	return VfxParticles.has_preset(effect) or FileAccess.file_exists(SHEET_DIR + String(effect) + "/sheet.json")
+	return VfxParticles.has_preset(effect) or sheet_dir(effect) != ""
 
 
 ## Seconds a one-shot effect lasts (0 for loops). Handy for timing hitboxes to a slash.
@@ -273,16 +276,25 @@ func make_light(color: Color, radius_px := 64.0) -> PointLight2D:
 func get_frames(effect: StringName) -> SpriteFrames:
 	if _frames_cache.has(effect):
 		return _frames_cache[effect]
-	var base := SHEET_DIR + String(effect) + "/"
-	if not FileAccess.file_exists(base + "sheet.json"):
+	var root := sheet_dir(effect)
+	if root == "":
 		return null
-	var frames := SheetFrames.get_frames(effect, SHEET_DIR)  # shared loader/cache with props
+	var base := root + String(effect) + "/"
+	var frames := SheetFrames.get_frames(effect, root)  # shared loader/cache with props
 	if frames == null:
 		return null
 	var data = JSON.parse_string(FileAccess.get_file_as_string(base + "sheet.json"))
 	_meta_cache[effect] = data.get("meta", {}).get("pixelfx", {}) if data is Dictionary else {}
 	_frames_cache[effect] = frames
 	return frames
+
+
+## Folder (one of SHEET_DIRS) holding <effect>/sheet.json, or "" if none.
+func sheet_dir(effect: StringName) -> String:
+	for root in SHEET_DIRS:
+		if FileAccess.file_exists(root + String(effect) + "/sheet.json"):
+			return root
+	return ""
 
 
 func _pivot(effect: StringName) -> Vector2:
