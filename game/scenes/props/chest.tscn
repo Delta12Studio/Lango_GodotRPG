@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/props/chest.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/props/chest_frames.tres" id="2"]
 
 [sub_resource type="RectangleShape2D" id="s"]
 size = Vector2(22, 12)
@@ -9,6 +10,8 @@ size = Vector2(22, 12)
 script = ExtResource("1")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
+offset = Vector2(0, -10)
+sprite_frames = ExtResource("2")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
