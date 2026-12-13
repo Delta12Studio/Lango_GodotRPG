@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/chest_closed.png" id="1_closed"]
+[ext_resource type="Texture2D" path="res://assets/props/chest_open.png" id="2_open"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_closed")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_open")
+}],
+"loop": false,
+"name": &"default",
+"speed": 6.0
+}]
