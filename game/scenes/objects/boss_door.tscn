@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/door.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/boss_door.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="s"]
+size = Vector2(32, 16)
+
+[node name="BossDoor" type="StaticBody2D"]
+script = ExtResource("1")
+kind = 1
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -18)
+texture = ExtResource("2")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("s")

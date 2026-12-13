@@ -25,7 +25,7 @@ var keys: int = 0                      ## small keys, per dungeon in later miles
 var flags: Dictionary = {}             ## persistent world state: chests opened, doors unlocked, ...
 
 ## Where to put the player when an area loads (set by warps / save system).
-var spawn_area: String = "res://scenes/levels/sandbox.tscn"
+var spawn_area: String = "res://scenes/levels/overworld.tscn"
 var spawn_point: StringName = &"start"
 
 ## Glimmers: the currency. The wallet can grow with upgrades.
