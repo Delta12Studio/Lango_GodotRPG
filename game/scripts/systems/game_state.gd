@@ -25,7 +25,8 @@ var keys: int = 0                      ## small keys, per dungeon in later miles
 var flags: Dictionary = {}             ## persistent world state: chests opened, doors unlocked, ...
 
 ## Where to put the player when an area loads (set by warps / save system).
-var spawn_area: String = "res://scenes/levels/overworld.tscn"
+const START_AREA := "res://scenes/levels/overworld.tscn"
+var spawn_area: String = START_AREA
 var spawn_point: StringName = &"start"
 
 ## Glimmers: the currency. The wallet can grow with upgrades.
@@ -65,7 +66,7 @@ func reset_run() -> void:
 	health = max_health
 	keys = 0
 	flags.clear()
-	spawn_area = "res://scenes/levels/sandbox.tscn"
+	spawn_area = START_AREA
 	spawn_point = &"start"
 	glimmers = 0
 	max_glimmers = 99
