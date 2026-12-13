@@ -170,6 +170,7 @@ func _swing() -> void:
 	fx.knockback = 260.0 if combo == 3 else 170.0
 	fx.flip_v = combo == 2          # backhand on the 2nd hit, same arc and reach
 	fx.center_on_axis = true
+	fx.clang_mask = 32              # sparks off the push block
 	fx.position = CHEST
 	fx.rotation = facing4.angle()
 	fx.z_index = -1 if facing4.y < 0 else 1
@@ -210,12 +211,15 @@ func _state_charge(delta: float) -> void:
 	if not _charged and _charge >= spin_charge_time:
 		_charged = true
 		_fx(&"collect-burst", global_position + CHEST, 0.0)
-		var g := _make_fx(FX_CHARGE)
-		if g:
-			g.collision_layer = 0
-			g.loop_until_distance = true
-			g.position = Vector2.ZERO
+		var o: Array = FX_CHARGE[0]
+		if EffectHitbox.available(o[0], o[1]):
+			var g := AnimatedSprite2D.new()   # visual only, never hits
+			g.sprite_frames = SheetFrames.get_frames(o[0], o[1])
+			g.sprite_frames.set_animation_loop(&"default", true)
+			g.offset = SheetFrames.pivot(o[0], o[1])
+			g.z_index = 1
 			add_child(g)
+			g.play(&"default")
 			_charge_fx = g
 	# full-charge glow pulse (works with or without the glow sheet)
 	sprite.modulate = Color(1.5, 1.6, 2.0) if _charged and fmod(_anim_time, 0.14) < 0.07 else Color.WHITE
@@ -246,6 +250,7 @@ func _start_spin() -> void:
 	if fx:
 		fx.damage = 4
 		fx.knockback = 320.0
+		fx.clang_mask = 32
 		fx.position = Vector2.ZERO
 		add_child(fx)
 	var vfx := get_node_or_null(^"/root/VFX")

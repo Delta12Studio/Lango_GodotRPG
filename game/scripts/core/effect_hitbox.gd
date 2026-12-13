@@ -11,6 +11,7 @@ extends Hitbox
 const ALPHA_CUT := 0.5
 const MIN_AREA := 10.0
 const EPSILON := 1.0
+const STRIP := 16
 
 static var _poly_cache: Dictionary = {}   ## key -> Array (per frame) of Array[PackedVector2Array]
 
@@ -25,6 +26,9 @@ static var _poly_cache: Dictionary = {}   ## key -> Array (per frame) of Array[P
 ## Shift the effect so its solid pixels are centred on the local x axis, so a
 ## rotated slash is symmetric about the facing direction.
 @export var center_on_axis: bool = false
+## Physics layers of solid things the blade clangs off (no damage): one spark
+## per swing where the effect first touches them, e.g. the push block (32).
+@export var clang_mask: int = 0
 
 var sprite: AnimatedSprite2D
 var _frame_shapes: Array = []        ## frame -> Array[CollisionPolygon2D]
@@ -40,7 +44,10 @@ func _ready() -> void:
 	hit_once = true
 	monitorable = true
 	collision_layer = 8          # player_attack
-	collision_mask = 0
+	collision_mask = clang_mask
+	monitoring = clang_mask != 0
+	if monitoring:
+		body_entered.connect(_on_clang)
 	sprite = AnimatedSprite2D.new()
 	sprite.name = "Sprite"
 	sprite.sprite_frames = SheetFrames.get_frames(effect, root)
@@ -79,6 +86,21 @@ func _on_frame() -> void:
 		if on and not _frame_shapes[i].is_empty():
 			any = true
 	active = any
+
+
+var _clanged := false
+
+func _on_clang(body: Node2D) -> void:
+	if _clanged or not active:
+		return
+	_clanged = true
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx == null:
+		return
+	var from := source.global_position if is_instance_valid(source) else global_position
+	var hit_at := from.lerp(body.global_position, 0.6) + Vector2(0, -8)
+	vfx.spawn(&"blunt-hit" if vfx.has_effect(&"blunt-hit") else &"hit-spark", hit_at)
+	vfx.hitstop(0.035)
 
 
 func _on_finished() -> void:
@@ -144,6 +166,12 @@ static func _trace(name: StringName, dir: String) -> Array:
 		var sub := img.get_region(Rect2i(r["x"], r["y"], r["w"], r["h"]))
 		var bm := BitMap.new()
 		bm.create_from_image_alpha(sub, ALPHA_CUT)
+		# Collision polygons can't have holes, so a ring (spin) would become a filled
+		# disc. Cutting the mask into 16 px columns (1 px seams) keeps every piece
+		# hole-free while staying within a pixel of the drawn shape.
+		for x in range(STRIP, int(r["w"]), STRIP):
+			for y in int(r["h"]):
+				bm.set_bit(x, y, false)
 		var polys: Array = []
 		for poly: PackedVector2Array in bm.opaque_to_polygons(Rect2i(0, 0, r["w"], r["h"]), EPSILON):
 			if poly.size() >= 3 and absf(_area(poly)) >= MIN_AREA:
