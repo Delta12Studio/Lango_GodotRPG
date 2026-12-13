@@ -3,12 +3,17 @@ extends StaticBody2D
 ## Treasure chest. Hidden chests appear when reveal() is called (switch target:
 ## open() is an alias). Interact to open; gives `contents`.
 
-enum Contents { SMALL_KEY, HEART_CONTAINER, NOTHING }
+enum Contents { SMALL_KEY, HEART_CONTAINER, NOTHING, ITEM }
 
 @export var contents: Contents = Contents.SMALL_KEY
+## For contents = ITEM: an id from data/items.json and how many (ammo, bombs).
+@export var item_id: StringName = &""
+@export var item_count: int = 1
 @export var hidden_until_revealed: bool = false
 @export var flag: StringName = &""
 @export_multiline var message: String = ""
+
+const STARTER_AMMO := 15
 
 var opened := false
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -60,6 +65,16 @@ func interact(_by: Node) -> void:
 		Contents.HEART_CONTAINER:
 			GameState.add_heart_container()
 			GameState.say(message if message != "" else "A Heart Container! Kiana feels stronger.")
+		Contents.ITEM:
+			GameState.give_item(item_id, item_count)
+			var data := GameState.get_item(item_id)
+			var ammo: String = data.get("ammo", "")
+			if ammo != "" and GameState.item_count(StringName(ammo)) == 0:
+				GameState.give_item(StringName(ammo), STARTER_AMMO)   # a bow comes with arrows
+			var what: String = data.get("name", String(item_id))
+			if item_count > 1:
+				what = "%d %s" % [item_count, what]
+			GameState.say(message if message != "" else "You got %s! %s" % [what, data.get("description", "")])
 		_:
 			if message != "":
 				GameState.say(message)

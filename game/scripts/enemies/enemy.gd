@@ -75,6 +75,12 @@ func _ai(_delta: float) -> void:
 	velocity = Vector2.ZERO
 
 
+## Pushed away without damage (Kiana's shield, explosions' shockwave).
+func knock_back(dir: Vector2, force: float) -> void:
+	_knock = dir.normalized() * force * (1.0 - knockback_resist)
+	_stun = 0.22
+
+
 func _on_hurt(hb: Hitbox) -> void:
 	hp -= hb.damage
 	var away := hb.knock_dir(global_position)

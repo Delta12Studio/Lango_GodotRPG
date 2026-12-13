@@ -1,0 +1,250 @@
+{
+ "frames": [
+  {
+   "filename": "spin-slash-kiana 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "spin-slash-kiana 1",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "spin-slash-kiana 2",
+   "frame": {
+    "x": 280,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "spin-slash-kiana 3",
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "spin-slash-kiana 4",
+   "frame": {
+    "x": 560,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "spin-slash-kiana 5",
+   "frame": {
+    "x": 0,
+    "y": 100,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "spin-slash-kiana 6",
+   "frame": {
+    "x": 140,
+    "y": 100,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "spin-slash-kiana 7",
+   "frame": {
+    "x": 280,
+    "y": 100,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "spin-slash-kiana 8",
+   "frame": {
+    "x": 420,
+    "y": 100,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "spin-slash-kiana 9",
+   "frame": {
+    "x": 560,
+    "y": 100,
+    "w": 140,
+    "h": 100
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 100
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 100
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "tools/make_spin_from_pixelfx.py (from pixelfx melee/spin-slash, MIT)",
+  "image": "sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 700,
+   "h": 200
+  },
+  "scale": "1",
+  "pixelfx": {
+   "id": "melee/spin-slash (kiana fit)",
+   "name": "Spin slash (Kiana)",
+   "fps": 30,
+   "loop": false,
+   "frames": 10,
+   "frameSize": [
+    140,
+    100
+   ],
+   "pivot": [
+    70,
+    62
+   ],
+   "columns": 5
+  }
+ }
+}

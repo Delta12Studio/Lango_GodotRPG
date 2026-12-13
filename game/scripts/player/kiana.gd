@@ -10,7 +10,7 @@ extends CharacterBody2D
 
 signal attacked(kind: StringName)
 
-enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH }
+enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH, SHIELD, BOW }
 
 const DIRS := [&"east", &"south_east", &"south", &"south_west", &"west", &"north_west", &"north", &"north_east"]
 
@@ -67,6 +67,8 @@ func _physics_process(delta: float) -> void:
 		State.DASH: _state_dash(delta)
 		State.HURT: _state_hurt(delta)
 		State.PUSH: _state_push(delta)
+		State.SHIELD: _state_shield(delta)
+		State.BOW: _state_bow(delta)
 		_: velocity = Vector2.ZERO
 	# i-frame flicker
 	sprite.visible = not (hurtbox.is_invulnerable() and state != State.DASH and fmod(_anim_time, 0.1) < 0.05)
@@ -99,6 +101,10 @@ func _state_move(delta: float) -> void:
 		_start_dash(dir)
 	elif Input.is_action_just_pressed(&"interact"):
 		_interact()
+	elif _wants_shield():
+		_start_shield()
+	elif InputMap.has_action(&"use_item") and Input.is_action_just_pressed(&"use_item"):
+		_use_item()
 
 
 # --- sword ---------------------------------------------------------------------
@@ -248,6 +254,8 @@ func _start_spin() -> void:
 	_play_timed(&"spin" if _has_action(&"spin") else &"attack", SPIN_TIME)
 	var fx := _make_fx(FX_SPIN)
 	if fx:
+		if fx.effect == &"kiana-spin":
+			fx.visual = &"spin-slash-kiana"   # pixelfx spin slash fitted to the kiana-spin hit ring
 		fx.damage = 4
 		fx.knockback = 320.0
 		fx.clang_mask = 32
@@ -330,6 +338,9 @@ func _spawn_ghost() -> void:
 
 func _on_hurt(hb: Hitbox) -> void:
 	if state == State.DEAD or state == State.LOCKED:
+		return
+	if state == State.SHIELD and _blocks(hb):
+		_block(hb)
 		return
 	_end_charge()
 	sprite.speed_scale = 1.0
@@ -460,3 +471,138 @@ func _fx(effect: StringName, pos: Vector2, rot: float) -> void:
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		vfx.spawn(effect, pos, rot)
+
+
+# --- shield, bow and items (see STUDIO.md "Items") -------------------------------
+# Shield: hold the `shield` action (needs the "shield" item). Kiana strafes slowly,
+# keeps her facing and blocks every hit that comes from the front half.
+# Items: `use_item` uses GameState.equipped_item (bow, bomb, ...).
+
+const SHIELD_SPEED := 0.45          ## of normal speed while guarding
+const SHIELD_ARC := 0.25            ## dot(facing, to attacker) above this is blocked
+const BOW_TIME := 0.36
+const BOW_RELEASE := 0.2
+const ARROW_SCRIPT := "res://scripts/items/arrow.gd"
+const BOMB_SCRIPT := "res://scripts/items/bomb.gd"
+
+var _shield_push := Vector2.ZERO
+var _bow_fired := false
+
+
+func is_shielding() -> bool:
+	return state == State.SHIELD
+
+
+func _wants_shield() -> bool:
+	return InputMap.has_action(&"shield") and Input.is_action_pressed(&"shield") \
+		and GameState.has_item(&"shield")
+
+
+func _start_shield() -> void:
+	state = State.SHIELD
+	facing = facing4
+	_shield_push = Vector2.ZERO
+	_play(&"shield", true)
+
+
+func _state_shield(delta: float) -> void:
+	if not _wants_shield():
+		state = State.MOVE
+		return
+	var dir := _input_dir()
+	velocity = dir.normalized() * speed * SHIELD_SPEED if dir.length() > 0.1 else Vector2.ZERO
+	velocity += _shield_push
+	_shield_push = _shield_push.move_toward(Vector2.ZERO, 600.0 * delta)
+	move_and_slide()
+	facing = facing4
+	_play(&"shield" if _has_action(&"shield") else &"idle")
+	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
+	if Input.is_action_just_pressed(&"attack"):
+		_start_attack()
+
+
+func _blocks(hb: Hitbox) -> bool:
+	var from := hb.source.global_position if is_instance_valid(hb.source) else hb.global_position
+	var to := from - global_position
+	if to.length() < 0.5:
+		return true
+	return to.normalized().dot(facing4) > SHIELD_ARC
+
+
+func _block(hb: Hitbox) -> void:
+	var front := global_position + CHEST + facing4 * 12.0
+	_fx(&"hit-spark", front, facing4.angle() + PI)
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx:
+		var ring: Node2D = vfx.spawn(&"parry", front, 0.0)
+		if ring:
+			ring.scale *= 0.5
+		if facing4.x != 0.0 and vfx.has_method(&"spawn_dir"):
+			var dome: Node2D = vfx.spawn_dir(&"shield-block", global_position, facing4)
+			if dome:
+				dome.scale *= 0.5
+		if vfx.has_method(&"hitstop"):
+			vfx.hitstop(0.04)
+	var cam := get_viewport().get_camera_2d()
+	if cam and cam.has_method(&"shake"):
+		cam.shake(1.5, 0.12)
+	_shield_push = -facing4 * 110.0
+	var attacker := hb.source if is_instance_valid(hb.source) else hb.get_parent()
+	if attacker and attacker.has_method(&"knock_back"):
+		attacker.knock_back(facing4, 240.0)
+	if hb.has_method(&"blocked"):
+		hb.blocked(self)        # projectiles bounce off / break
+	attacked.emit(&"block")
+
+
+func _use_item() -> void:
+	match GameState.equipped_item:
+		&"bow": _start_bow()
+		&"bomb": _place_bomb()
+
+
+func _toast(text: String) -> void:
+	var hud := get_tree().get_first_node_in_group(&"hud")
+	if hud and hud.has_method(&"toast"):
+		hud.toast(text)
+
+
+func _start_bow() -> void:
+	if GameState.item_count(&"arrows") <= 0:
+		_toast("No arrows")
+		return
+	state = State.BOW
+	_t = 0.0
+	_bow_fired = false
+	facing = facing4
+	velocity = Vector2.ZERO
+	_play_timed(&"bow" if _has_action(&"bow") else &"idle", BOW_TIME)
+
+
+func _state_bow(delta: float) -> void:
+	_t += delta
+	velocity = Vector2.ZERO
+	if not _bow_fired and _t >= BOW_RELEASE:
+		_bow_fired = true
+		if GameState.consume_item(&"arrows"):
+			var a: Node2D = load(ARROW_SCRIPT).new()
+			a.direction = facing4
+			a.shooter = self
+			get_parent().add_child(a)
+			a.global_position = global_position + CHEST + facing4 * 8.0
+			attacked.emit(&"arrow")
+	if _t >= BOW_TIME:
+		sprite.speed_scale = 1.0
+		state = State.MOVE
+
+
+func _place_bomb() -> void:
+	if get_tree().get_nodes_in_group(&"bomb").size() >= 2:
+		return
+	if not GameState.consume_item(&"bomb"):
+		_toast("No bombs")
+		return
+	var b: Node2D = load(BOMB_SCRIPT).new()
+	get_parent().add_child(b)
+	b.global_position = global_position + facing4 * 14.0
+	attacked.emit(&"bomb")

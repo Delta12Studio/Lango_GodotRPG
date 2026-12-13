@@ -29,8 +29,14 @@ static var _poly_cache: Dictionary = {}   ## key -> Array (per frame) of Array[P
 ## Physics layers of solid things the blade clangs off (no damage): one spark
 ## per swing where the effect first touches them, e.g. the push block (32).
 @export var clang_mask: int = 0
+## Optional: draw this sheet instead of `effect`, frame for frame. The damage area,
+## timing and pivot still come from `effect`; the visual is only what you see.
+## Same frame size/pivot convention; extra visual frames are ignored.
+@export var visual: StringName = &""
+@export var visual_root: String = "res://assets/vfx/pixelfx/"
 
 var sprite: AnimatedSprite2D
+var visual_sprite: AnimatedSprite2D
 var _frame_shapes: Array = []        ## frame -> Array[CollisionPolygon2D]
 var _travelled := 0.0
 
@@ -58,6 +64,13 @@ func _ready() -> void:
 	sprite.offset = SheetFrames.pivot(effect, root)
 	sprite.speed_scale = speed
 	add_child(sprite)
+	if visual != &"" and available(visual, visual_root):
+		visual_sprite = AnimatedSprite2D.new()
+		visual_sprite.name = "Visual"
+		visual_sprite.sprite_frames = SheetFrames.get_frames(visual, visual_root)
+		visual_sprite.offset = SheetFrames.pivot(visual, visual_root)
+		add_child(visual_sprite)
+		sprite.self_modulate.a = 0.0   # keeps driving frames and timing, drawn invisible
 	if flip_v:
 		scale.y = -scale.y   # mirror sprite and polygons together around the pivot
 	_build_shapes()
@@ -78,6 +91,8 @@ func _physics_process(delta: float) -> void:
 
 func _on_frame() -> void:
 	var f := sprite.frame
+	if visual_sprite:
+		visual_sprite.frame = mini(f, visual_sprite.sprite_frames.get_frame_count(&"default") - 1)
 	var any := false
 	for i in _frame_shapes.size():
 		var on := i == f

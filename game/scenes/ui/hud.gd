@@ -32,10 +32,13 @@ var _target_glimmers: int = 0
 var _hp: int = 6
 var _max_hp: int = 6
 var _toast: Label
+var _shield_icon: TextureRect
+const SHIELD_ICON := "res://assets/ui/icons/shield.png"
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # the toast must also show from the pause menu
+	add_to_group(&"hud")
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build()
@@ -58,12 +61,17 @@ func _process(delta: float) -> void:
 		_glimmer_label.text = "%03d" % int(round(_shown_glimmers))
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _physics_process(_delta: float) -> void:
+	# Polled (not _unhandled_input) so the touch button's Input.action_press works too.
 	if get_tree().paused:
 		return
-	if InputMap.has_action(&"item_cycle") and event.is_action_pressed(&"item_cycle"):
+	if InputMap.has_action(&"item_cycle") and Input.is_action_just_pressed(&"item_cycle"):
 		GameState.cycle_item(1)
 		_pop(_slot)
+	if _shield_icon and _shield_icon.visible:
+		var p := get_tree().get_first_node_in_group(&"player")
+		var up: bool = p != null and p.has_method(&"is_shielding") and p.is_shielding()
+		_shield_icon.modulate = Color(1.5, 1.5, 1.1) if up else Color(1, 1, 1, 0.85)
 
 
 ## current / max are in health points; hp_per_heart of them make one heart.
@@ -156,6 +164,15 @@ func _build() -> void:
 	_slot.add_child(_item_hint)
 	for c in [_slot, _item_icon, _item_count, _item_hint]:
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Shield badge left of the item slot once Kiana owns the shield.
+	_shield_icon = TextureRect.new()
+	_shield_icon.texture = load(SHIELD_ICON) if ResourceLoader.exists(SHIELD_ICON) else null
+	_shield_icon.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_shield_icon.position = Vector2(-MARGIN.x - 26 - 18, MARGIN.y + 5)
+	_shield_icon.size = Vector2(16, 16)
+	_shield_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	_shield_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_shield_icon)
 
 	_toast = _label("")
 	_toast.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -239,6 +256,13 @@ func _refresh_item() -> void:
 	var count_id: String = data.get("ammo", id if data.get("stackable", false) else "")
 	_item_count.text = str(GameState.item_count(StringName(count_id))) if count_id != "" else ""
 	_slot.modulate.a = 1.0 if id != &"" else 0.6
+	if _shield_icon:
+		_shield_icon.visible = GameState.has_item(&"shield")
+
+
+## The item slot rectangle on screen (touch controls tap it to cycle items).
+func item_slot_rect() -> Rect2:
+	return _slot.get_global_rect()
 
 
 # ------------------------------------------------------------------ juice
