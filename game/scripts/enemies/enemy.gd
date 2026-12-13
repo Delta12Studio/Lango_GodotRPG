@@ -77,11 +77,12 @@ func _ai(_delta: float) -> void:
 
 func _on_hurt(hb: Hitbox) -> void:
 	hp -= hb.damage
-	var away := (global_position - hb.global_position).normalized()
+	var away := hb.knock_dir(global_position)
 	_knock = away * hb.knockback * (1.0 - knockback_resist)
 	_stun = 0.18
 	_flash()
-	_fx(&"hit-spark", global_position + Vector2(0, -8), away.angle() + PI)
+	# spark on the side the blow came from
+	_fx(&"hit-spark", global_position + Vector2(0, -8) - away * 6.0, away.angle() + PI)
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx and vfx.has_method(&"hitstop"):
 		vfx.hitstop(0.09 if hp <= 0 or hb.damage >= 4 else 0.05)

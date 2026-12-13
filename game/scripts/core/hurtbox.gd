@@ -12,6 +12,7 @@ var _recent: Dictionary = {}                 ## hitbox -> time left; one hit per
 func _ready() -> void:
 	monitoring = true
 	monitorable = false
+	add_to_group(&"debug_hurtbox")
 
 func set_invulnerable(t: float) -> void:
 	_invuln = maxf(_invuln, t)
@@ -28,8 +29,11 @@ func _physics_process(delta: float) -> void:
 	if _invuln > 0.0:
 		return
 	for a in get_overlapping_areas():
-		if a is Hitbox and a.active and not _recent.has(a):
-			_recent[a] = 0.35
+		if a is Hitbox and a.can_hit(self) and (a.hit_once or not _recent.has(a)):
+			if a.hit_once:
+				a.register_hit(self)
+			else:
+				_recent[a] = 0.35
 			if invulnerable_time > 0.0:
 				_invuln = invulnerable_time
 			hurt.emit(a)

@@ -35,15 +35,12 @@ var _ghost_t: float = 0.0
 var _anim_time: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
-@onready var sword: Hitbox = $Sword
-@onready var sword_shape: CollisionShape2D = $Sword/Shape
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var interact_probe: Area2D = $InteractProbe
 
 
 func _ready() -> void:
 	add_to_group(&"player")
-	sword.active = false
 	hurtbox.hurt.connect(_on_hurt)
 	GameState.player_died.connect(_on_died)
 	_play(&"idle")
@@ -61,6 +58,7 @@ func lock(locked: bool) -> void:
 
 func _physics_process(delta: float) -> void:
 	_dash_cd = maxf(_dash_cd - delta, 0.0)
+	_grace = maxf(_grace - delta, 0.0)
 	_anim_time += delta
 	match state:
 		State.MOVE: _state_move(delta)
@@ -103,31 +101,104 @@ func _state_move(delta: float) -> void:
 		_interact()
 
 
+# --- sword ---------------------------------------------------------------------
+# Every swing has the same timing, reach and arc in all four directions: the slash
+# effect is drawn facing east and rotated to the facing, and the effect's own
+# opaque pixels are the damage area (EffectHitbox).
+
+const SWING_WINDUP := 0.045      ## wind-up before the effect appears
+const SWING_TIME := 0.24         ## whole swing incl. recovery
+const COMBO_OPEN := 0.09         ## from here a tap queues the next hit
+const COMBO_GRACE := 0.12        ## after the swing, still chains if tapped
+const SPIN_TIME := 0.42
+const CHEST := Vector2(0, -14)
+
+## [effect, folder, scale, speed]; the first available entry is used.
+const FX_SLASH := [[&"kiana-slash", "res://assets/vfx/kiana/", 1.0, 1.0], [&"sword-slash", "res://assets/vfx/pixelfx/", 0.5, 1.7]]
+const FX_SPIN := [[&"kiana-spin", "res://assets/vfx/kiana/", 1.0, 1.0], [&"spin-slash", "res://assets/vfx/pixelfx/", 0.75, 1.3]]
+const FX_WAVE := [[&"sword-wave", "res://assets/vfx/kiana/", 1.0, 1.0], [&"sword-slash", "res://assets/vfx/pixelfx/", 0.4, 0.9]]
+const FX_CHARGE := [[&"charge-glow", "res://assets/vfx/kiana/", 1.0, 1.0]]
+
+var combo := 0                   ## 1..3 during a combo
+var _queued := false
+var _grace := 0.0
+var _swung := false
+var _charge_fx: Node2D
+var _charged := false
+var _wave: Node2D
+
+
 func _start_attack() -> void:
+	if _grace <= 0.0:
+		combo = 0
+	combo = combo % 3 + 1
+	_grace = 0.0
 	state = State.ATTACK
-	_t = attack_time
-	_charge = 0.0
-	velocity = facing4 * 40.0
-	_place_sword(facing4, false)
-	sword.damage = 2
-	sword.active = true
-	_play(&"attack", true)
-	_fx(&"sword-slash", global_position + Vector2(0, -12) + facing4 * 6.0, facing4.angle())
-	attacked.emit(&"slash")
+	_t = 0.0
+	_queued = false
+	_swung = false
+	facing = facing4
+	velocity = facing4 * (55.0 if combo == 3 else 30.0)
+	_play_timed(&"attack", SWING_TIME)
 
 
 func _state_attack(delta: float) -> void:
-	_t -= delta
-	velocity = velocity.move_toward(Vector2.ZERO, 400.0 * delta)
+	_t += delta
+	velocity = velocity.move_toward(Vector2.ZERO, 500.0 * delta)
 	move_and_slide()
-	if _t < attack_time * 0.45:
-		sword.active = false
-	if _t <= 0.0:
-		if Input.is_action_pressed(&"attack"):
-			state = State.CHARGE_SPIN   # keep holding to charge a spin slash
-			_charge = 0.0
+	if not _swung and _t >= SWING_WINDUP:
+		_swung = true
+		_swing()
+	if _t >= COMBO_OPEN and Input.is_action_just_pressed(&"attack") and combo < 3:
+		_queued = true
+	if _t >= SWING_TIME:
+		sprite.speed_scale = 1.0
+		if _queued:
+			_start_attack()
+		elif Input.is_action_pressed(&"attack"):
+			_start_charge()
 		else:
+			_grace = COMBO_GRACE if combo < 3 else 0.0
 			state = State.MOVE
+
+
+func _swing() -> void:
+	var fx := _make_fx(FX_SLASH)
+	if fx == null:
+		return
+	fx.damage = 2
+	fx.knockback = 260.0 if combo == 3 else 170.0
+	fx.flip_v = combo == 2          # backhand on the 2nd hit, same arc and reach
+	fx.center_on_axis = true
+	fx.position = CHEST
+	fx.rotation = facing4.angle()
+	fx.z_index = -1 if facing4.y < 0 else 1
+	add_child(fx)
+	attacked.emit(&"slash")
+	if GameState.health >= GameState.max_health and not is_instance_valid(_wave):
+		_fire_wave()
+
+
+func _fire_wave() -> void:
+	var w := _make_fx(FX_WAVE)
+	if w == null:
+		return
+	w.damage = 2
+	w.knockback = 120.0
+	w.velocity_local = 210.0
+	w.max_distance = 120.0
+	w.loop_until_distance = w.effect == &"sword-wave"
+	w.center_on_axis = true
+	w.rotation = facing4.angle()
+	get_parent().add_child(w)
+	w.global_position = global_position + CHEST + facing4 * 18.0
+	_wave = w
+
+
+func _start_charge() -> void:
+	state = State.CHARGE_SPIN
+	_charge = 0.0
+	_charged = false
 
 
 func _state_charge(delta: float) -> void:
@@ -135,41 +206,77 @@ func _state_charge(delta: float) -> void:
 	var dir := _input_dir()
 	velocity = dir.normalized() * speed * 0.45 if dir.length() > 0.1 else Vector2.ZERO
 	move_and_slide()
-	_play(&"walk" if velocity != Vector2.ZERO else &"idle")
-	# charged glint
-	sprite.modulate = Color(1.6, 1.6, 1.9) if _charge >= spin_charge_time and fmod(_anim_time, 0.16) < 0.08 else Color.WHITE
+	_play(&"charge" if _has_action(&"charge") else (&"walk" if velocity != Vector2.ZERO else &"idle"))
+	if not _charged and _charge >= spin_charge_time:
+		_charged = true
+		_fx(&"collect-burst", global_position + CHEST, 0.0)
+		var g := _make_fx(FX_CHARGE)
+		if g:
+			g.collision_layer = 0
+			g.loop_until_distance = true
+			g.position = Vector2.ZERO
+			add_child(g)
+			_charge_fx = g
+	# full-charge glow pulse (works with or without the glow sheet)
+	sprite.modulate = Color(1.5, 1.6, 2.0) if _charged and fmod(_anim_time, 0.14) < 0.07 else Color.WHITE
 	if not Input.is_action_pressed(&"attack"):
-		sprite.modulate = Color.WHITE
-		if _charge >= spin_charge_time:
+		_end_charge()
+		if _charged:
 			_start_spin()
 		else:
 			state = State.MOVE
 
 
+func _end_charge() -> void:
+	sprite.modulate = Color.WHITE
+	if is_instance_valid(_charge_fx):
+		_charge_fx.queue_free()
+	_charge_fx = null
+
+
 func _start_spin() -> void:
 	state = State.ATTACK
-	_t = attack_time * 1.4
+	combo = 3
+	_t = SWING_TIME - SPIN_TIME     # reuse the swing timer, longer
+	_swung = true
+	_queued = false
 	velocity = Vector2.ZERO
-	_place_sword(Vector2.ZERO, true)
-	sword.damage = 4
-	sword.active = true
-	_play(&"attack", true)
-	_fx(&"spin-slash", global_position + Vector2(0, -8), 0.0)
+	_play_timed(&"spin" if _has_action(&"spin") else &"attack", SPIN_TIME)
+	var fx := _make_fx(FX_SPIN)
+	if fx:
+		fx.damage = 4
+		fx.knockback = 320.0
+		fx.position = Vector2.ZERO
+		add_child(fx)
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx and vfx.has_method(&"hitstop"):
+		vfx.hitstop(0.04)
 	attacked.emit(&"spin")
 
 
-func _place_sword(dir: Vector2, spin: bool) -> void:
-	var shape := sword_shape.shape as RectangleShape2D
-	if spin:
-		shape.size = Vector2(56, 44)
-		sword.position = Vector2(0, -10)
-	elif dir.x != 0.0:
-		shape.size = Vector2(26, 26)
-		sword.position = Vector2(dir.x * 18.0, -12)
-	else:
-		shape.size = Vector2(30, 22)
-		sword.position = Vector2(0, -12 + dir.y * 18.0)
-	sword.knockback = 170.0
+func _make_fx(options: Array) -> EffectHitbox:
+	for o in options:
+		if EffectHitbox.available(o[0], o[1]):
+			var fx := EffectHitbox.new()
+			fx.effect = o[0]
+			fx.root = o[1]
+			fx.scale = Vector2(o[2], o[2])
+			fx.speed = o[3]
+			fx.source = self
+			return fx
+	return null
+
+
+func _play_timed(action: StringName, duration: float) -> void:
+	_play(action, true)
+	var frames := sprite.sprite_frames
+	var n := frames.get_frame_count(sprite.animation)
+	var fps := frames.get_animation_speed(sprite.animation)
+	sprite.speed_scale = (n / fps) / duration if fps > 0.0 and n > 1 else 1.0
+
+
+func _has_action(action: StringName) -> bool:
+	return sprite.sprite_frames.has_animation(StringName(String(action) + "_south"))
 
 
 func _start_dash(dir: Vector2) -> void:
@@ -219,6 +326,8 @@ func _spawn_ghost() -> void:
 func _on_hurt(hb: Hitbox) -> void:
 	if state == State.DEAD or state == State.LOCKED:
 		return
+	_end_charge()
+	sprite.speed_scale = 1.0
 	GameState.damage(hb.damage)
 	if state == State.DEAD:
 		return
@@ -229,7 +338,6 @@ func _on_hurt(hb: Hitbox) -> void:
 		_knock = -facing * hb.knockback
 	state = State.HURT
 	_t = hurt_time
-	sword.active = false
 	sprite.modulate = Color.WHITE
 	_play(&"hurt", true)
 	_fx(&"hit-spark", global_position + Vector2(0, -14), (from - global_position).angle())
@@ -253,7 +361,6 @@ func _state_hurt(delta: float) -> void:
 func _on_died() -> void:
 	state = State.DEAD
 	velocity = Vector2.ZERO
-	sword.active = false
 	_play(&"hurt", true)
 	var tw := create_tween()
 	tw.tween_property(sprite, "rotation", PI * 0.5, 0.4)

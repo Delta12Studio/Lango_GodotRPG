@@ -36,6 +36,19 @@ func _physics_process(_d: float) -> bool:
 		img.save_png("%s/shot_%02d.png" % [out_dir, _shot])
 		_shot += 1
 		return false
+	if s == "hitboxes":
+		HitboxDebug.enabled = true
+		return false
+	if s.begins_with("area:"):
+		get_first_node_in_group(&"main").change_area(s.substr(5), &"start", false)
+		_wait = 30
+		return false
+	if s.begins_with("hold:"):
+		Input.action_press(s.substr(5))
+		return false
+	if s.begins_with("release:"):
+		Input.action_release(s.substr(8))
+		return false
 	if s == "noenemies":
 		for e in get_nodes_in_group(&"enemies"):
 			e.queue_free()

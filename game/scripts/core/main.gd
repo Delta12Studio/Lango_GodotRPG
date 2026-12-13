@@ -18,6 +18,7 @@ var _busy := false
 
 func _ready() -> void:
 	add_to_group(&"main")
+	world.add_sibling(HitboxDebug.new())
 	for p in UI_SCENES:
 		if ResourceLoader.exists(p):
 			$UI.add_child(load(p).instantiate())
