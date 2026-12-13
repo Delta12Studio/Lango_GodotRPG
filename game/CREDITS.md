@@ -5,6 +5,8 @@
   MIT License, Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez. Includes work adapted
   from Hugo Duprez's Sprite Fusion pixel art VFX and from Hollow Crown (rehan-remade), both MIT.
   Full license and notices: `assets/vfx/pixelfx/LICENSE`, `assets/vfx/pixelfx/NOTICE.md`.
+  `spin-slash-kiana` (the charged spin attack) is pixelfx spin-slash remapped onto Kiana's hit ring
+  and recoloured by `tools/make_spin_from_pixelfx.py`; MIT notice applies.
   Sheets used (unmodified, from https://pixelfx.io/effects/): arrow, blunt-hit, brazier, campfire, candle,
   chest-open, coin-spin, collect-burst, crit-hit, dirt-explosion, divine-shield, double-slash, exclamation,
   fireball, heart-lost, heart-pickup, hit-flash, hit-spark, key-glint, leaf-storm, level-up, lightning-strike,
