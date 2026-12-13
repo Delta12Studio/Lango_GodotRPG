@@ -14,6 +14,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameState="*res://scripts/systems/game_state.gd"
+VFX="*res://scripts/vfx/vfx.gd"
 
 [display]
 
