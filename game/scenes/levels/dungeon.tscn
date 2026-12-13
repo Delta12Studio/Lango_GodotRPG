@@ -119,6 +119,10 @@ lit = true
 position = Vector2(784, 76)
 lit = true
 
+[node name="DemoEndSign" parent="Entities" instance=ExtResource("e5")]
+position = Vector2(760, 176)
+text = "You reached the heart of Mossroot Shrine! This is the end of the demo. Thank you for playing The Legend of Kiana."
+
 [node name="HeartContainer" parent="Entities" instance=ExtResource("e12")]
 position = Vector2(712, 104)
 flag = &"shrine_heart_container"

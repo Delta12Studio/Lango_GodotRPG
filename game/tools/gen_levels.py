@@ -497,6 +497,8 @@ def build_dungeon():
     # --- Sanctum (1,0): boss arena; for this milestone the heart container waits on the dais.
     put("SanctumBrazierL", O + "brazier.tscn", 1, 0, 160, 76, {"lit": "true"})
     put("SanctumBrazierR", O + "brazier.tscn", 1, 0, 304, 76, {"lit": "true"})
+    put("DemoEndSign", P + "sign.tscn", 1, 0, DX + 48, 176, {
+        "text": '"You reached the heart of Mossroot Shrine! This is the end of the demo. Thank you for playing The Legend of Kiana."'})
     put("HeartContainer", P + "heart_container.tscn", 1, 0, DX, 104, {"flag": '&"shrine_heart_container"'})
 
     # Guardian statues: solid decoration (block-room ones stay off the block's route).
