@@ -18,12 +18,13 @@ var opened := false
 func _ready() -> void:
 	if flag == &"":
 		flag = StringName("chest_" + str(get_path()).md5_text().left(8))
-	sprite.sprite_frames = SheetFrames.get_frames(&"chest-open")
-	sprite.offset = SheetFrames.pivot(&"chest-open")
+	if sprite.sprite_frames == null:
+		sprite.sprite_frames = SheetFrames.get_frames(&"chest-open")
+		sprite.offset = SheetFrames.pivot(&"chest-open")
 	sprite.frame = 0
 	if GameState.get_flag(flag):
 		opened = true
-		sprite.frame = 40
+		sprite.frame = sprite.sprite_frames.get_frame_count(&"default") - 1
 	elif hidden_until_revealed and not GameState.get_flag(StringName(String(flag) + "_shown")):
 		visible = false
 		shape.disabled = true

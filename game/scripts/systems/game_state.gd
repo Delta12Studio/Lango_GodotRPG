@@ -10,6 +10,11 @@ signal keys_changed(keys: int)
 signal flag_changed(flag: StringName, value: Variant)
 signal player_died
 signal message(text: String)   ## short toast / dialogue line for the UI to show
+# --- UI & systems additions (currency, items, quests) ---
+signal glimmers_changed(amount: int)
+signal items_changed
+signal item_equipped(item_id: StringName)
+signal quest_updated(quest_id: StringName, stage: int, completed: bool)
 
 const ROOM_SIZE := Vector2i(480, 272)   ## one screen = 30 x 17 tiles of 16 px
 const TILE := 16
@@ -20,13 +25,40 @@ var keys: int = 0                      ## small keys, per dungeon in later miles
 var flags: Dictionary = {}             ## persistent world state: chests opened, doors unlocked, ...
 
 ## Where to put the player when an area loads (set by warps / save system).
-var spawn_area: String = "res://scenes/levels/sandbox.tscn"
+const START_AREA := "res://scenes/levels/overworld.tscn"
+var spawn_area: String = START_AREA
 var spawn_point: StringName = &"start"
+
+## Glimmers: the currency. The wallet can grow with upgrades.
+var glimmers: int = 0
+var max_glimmers: int = 99
+## Item ids from data/items.json the player owns, in pickup order.
+var owned_items: Array[StringName] = []
+## Stack counts for ammo / consumables (bombs, arrows, potions).
+var item_counts: Dictionary = {}
+## The item on the item button (shown in the HUD slot).
+var equipped_item: StringName = &""
+## quest_id -> {"stage": int, "completed": bool}; quest text lives in data/quests.json.
+var quests: Dictionary = {}
+## Seconds played (save slot summaries).
+var play_time: float = 0.0
+
+const ITEMS_PATH := "res://data/items.json"
+const QUESTS_PATH := "res://data/quests.json"
+var item_db: Dictionary = {}
+var quest_db: Dictionary = {}
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_input()
+	item_db = _load_json_dict(ITEMS_PATH)
+	quest_db = _load_json_dict(QUESTS_PATH)
+
+
+func _process(delta: float) -> void:
+	if not get_tree().paused:
+		play_time += delta
 
 
 func reset_run() -> void:
@@ -34,8 +66,20 @@ func reset_run() -> void:
 	health = max_health
 	keys = 0
 	flags.clear()
+	spawn_area = START_AREA
+	spawn_point = &"start"
+	glimmers = 0
+	max_glimmers = 99
+	owned_items.clear()
+	item_counts.clear()
+	equipped_item = &""
+	quests.clear()
+	play_time = 0.0
 	health_changed.emit(health, max_health)
 	keys_changed.emit(keys)
+	glimmers_changed.emit(glimmers)
+	items_changed.emit()
+	item_equipped.emit(equipped_item)
 
 
 func damage(amount: int) -> void:
@@ -89,6 +133,10 @@ func to_dict() -> Dictionary:
 	return {
 		"max_health": max_health, "health": health, "keys": keys,
 		"flags": flags, "spawn_area": spawn_area, "spawn_point": String(spawn_point),
+		"glimmers": glimmers, "max_glimmers": max_glimmers,
+		"owned_items": owned_items.map(func(i): return String(i)),
+		"item_counts": item_counts, "equipped_item": String(equipped_item),
+		"quests": quests, "play_time": play_time,
 	}
 
 
@@ -99,8 +147,160 @@ func from_dict(d: Dictionary) -> void:
 	flags = d.get("flags", {})
 	spawn_area = d.get("spawn_area", spawn_area)
 	spawn_point = StringName(d.get("spawn_point", "start"))
+	glimmers = int(d.get("glimmers", 0))
+	max_glimmers = int(d.get("max_glimmers", 99))
+	owned_items.clear()
+	for id in d.get("owned_items", []):
+		owned_items.append(StringName(id))
+	item_counts.clear()
+	for k in d.get("item_counts", {}):
+		item_counts[String(k)] = int(d["item_counts"][k])   # JSON turns ints into floats
+	equipped_item = StringName(d.get("equipped_item", ""))
+	quests.clear()
+	for q in d.get("quests", {}):
+		var e: Dictionary = d["quests"][q]
+		quests[String(q)] = {"stage": int(e.get("stage", 0)), "completed": bool(e.get("completed", false))}
+	play_time = float(d.get("play_time", 0.0))
 	health_changed.emit(health, max_health)
 	keys_changed.emit(keys)
+	glimmers_changed.emit(glimmers)
+	items_changed.emit()
+	item_equipped.emit(equipped_item)
+
+
+# --- Glimmers (currency) ------------------------------------------------------
+
+func add_glimmers(amount: int) -> void:
+	glimmers = clampi(glimmers + amount, 0, max_glimmers)
+	glimmers_changed.emit(glimmers)
+
+
+## Returns false (and changes nothing) when Kiana cannot afford it.
+func spend_glimmers(amount: int) -> bool:
+	if amount > glimmers:
+		return false
+	glimmers -= amount
+	glimmers_changed.emit(glimmers)
+	return true
+
+
+# --- Items ----------------------------------------------------------------------
+# Item data (name, icon, kind, price, stackable, max_count, ...) is in data/items.json,
+# so shops and chests can refer to items by id.
+
+func get_item(item_id: StringName) -> Dictionary:
+	return item_db.get(String(item_id), {})
+
+
+func has_item(item_id: StringName) -> bool:
+	return owned_items.has(item_id)
+
+
+func give_item(item_id: StringName, count: int = 1) -> void:
+	var data := get_item(item_id)
+	if data.is_empty():
+		push_warning("GameState: unknown item '%s'" % item_id)
+	if not owned_items.has(item_id):
+		owned_items.append(item_id)
+	if data.get("stackable", false):
+		item_counts[String(item_id)] = mini(item_count(item_id) + count, int(data.get("max_count", 99)))
+	items_changed.emit()
+	if equipped_item == &"" and data.get("equippable", false):
+		equip_item(item_id)
+
+
+func item_count(item_id: StringName) -> int:
+	return int(item_counts.get(String(item_id), 0))
+
+
+## Uses up `count` of a stackable item. Returns false if there is not enough.
+func consume_item(item_id: StringName, count: int = 1) -> bool:
+	if item_count(item_id) < count:
+		return false
+	item_counts[String(item_id)] = item_count(item_id) - count
+	items_changed.emit()
+	return true
+
+
+func equip_item(item_id: StringName) -> void:
+	if item_id != &"" and not owned_items.has(item_id):
+		return
+	equipped_item = item_id
+	item_equipped.emit(item_id)
+
+
+## Cycles the item button through owned equippable items (step +1 / -1).
+func cycle_item(step: int = 1) -> void:
+	var usable: Array[StringName] = []
+	for id in owned_items:
+		if get_item(id).get("equippable", false):
+			usable.append(id)
+	if not usable.is_empty():
+		equip_item(usable[posmod(usable.find(equipped_item) + step, usable.size())])
+
+
+# --- Quests ---------------------------------------------------------------------
+# data/quests.json: {id: {title, giver, stages: [{text}], rewards: {glimmers, items}}}
+
+func get_quest(quest_id: StringName) -> Dictionary:
+	return quest_db.get(String(quest_id), {})
+
+
+func start_quest(quest_id: StringName) -> void:
+	if quests.has(String(quest_id)):
+		return
+	quests[String(quest_id)] = {"stage": 0, "completed": false}
+	quest_updated.emit(quest_id, 0, false)
+
+
+## Moves to the next stage (or `to_stage`); past the last stage completes the quest.
+func advance_quest(quest_id: StringName, to_stage: int = -1) -> void:
+	start_quest(quest_id)
+	var q: Dictionary = quests[String(quest_id)]
+	if q["completed"]:
+		return
+	q["stage"] = to_stage if to_stage >= 0 else int(q["stage"]) + 1
+	var stage_count: int = get_quest(quest_id).get("stages", []).size()
+	if stage_count > 0 and int(q["stage"]) >= stage_count:
+		complete_quest(quest_id)
+	else:
+		quest_updated.emit(quest_id, int(q["stage"]), false)
+
+
+func complete_quest(quest_id: StringName) -> void:
+	start_quest(quest_id)
+	var q: Dictionary = quests[String(quest_id)]
+	if q["completed"]:
+		return
+	q["completed"] = true
+	var rewards: Dictionary = get_quest(quest_id).get("rewards", {})
+	add_glimmers(int(rewards.get("glimmers", 0)))
+	for item_id in rewards.get("items", []):
+		give_item(StringName(item_id))
+	quest_updated.emit(quest_id, int(q["stage"]), true)
+
+
+## -1 = not started.
+func quest_stage(quest_id: StringName) -> int:
+	return int(quests.get(String(quest_id), {}).get("stage", -1))
+
+
+func is_quest_active(quest_id: StringName) -> bool:
+	return quests.has(String(quest_id)) and not quests[String(quest_id)]["completed"]
+
+
+func is_quest_completed(quest_id: StringName) -> bool:
+	return quests.has(String(quest_id)) and quests[String(quest_id)]["completed"]
+
+
+func _load_json_dict(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if parsed is Dictionary:
+		return parsed
+	push_error("GameState: could not parse %s" % path)
+	return {}
 
 
 # --- Input --------------------------------------------------------------------
@@ -116,6 +316,8 @@ func _setup_input() -> void:
 	_bind(&"dash", [KEY_K, KEY_SHIFT, KEY_X], [JOY_BUTTON_B], [])
 	_bind(&"interact", [KEY_E, KEY_ENTER, KEY_C], [JOY_BUTTON_Y], [])
 	_bind(&"pause", [KEY_ESCAPE, KEY_P], [JOY_BUTTON_START], [])
+	_bind(&"use_item", [KEY_L, KEY_Q], [JOY_BUTTON_X], [])
+	_bind(&"item_cycle", [KEY_TAB], [JOY_BUTTON_RIGHT_SHOULDER], [])
 
 
 func _bind(action: StringName, keys_: Array, buttons: Array, axes: Array) -> void:

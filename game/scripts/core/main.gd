@@ -4,7 +4,8 @@ extends Node
 ##   res://scenes/ui/hud.tscn, res://scenes/ui/touch_controls.tscn, res://scenes/ui/dialogue.tscn
 
 const PLAYER_SCENE := preload("res://scenes/player/kiana.tscn")
-const UI_SCENES := ["res://scenes/ui/hud.tscn", "res://scenes/ui/dialogue.tscn", "res://scenes/ui/touch_controls.tscn"]
+const UI_SCENES := ["res://scenes/ui/hud.tscn", "res://scenes/ui/dialogue.tscn", "res://scenes/ui/touch_controls.tscn",
+		"res://scenes/ui/pause_menu.tscn"]
 
 @onready var world: Node2D = $World
 @onready var camera: RoomCamera = $Camera
@@ -74,7 +75,3 @@ func _reload_keep_flags() -> GameArea:
 	await change_area(GameState.spawn_area, GameState.spawn_point)
 	return area
 
-
-func _unhandled_input(e: InputEvent) -> void:
-	if e.is_action_pressed(&"pause") and OS.has_feature("pc") and OS.has_feature("debug"):
-		get_tree().paused = not get_tree().paused

@@ -19,6 +19,7 @@ var current_room := Vector2i.ZERO
 var player: Node2D
 var camera: RoomCamera
 var _transitioning := false
+var _slide: Tween
 
 
 func entities() -> Node2D:
@@ -67,9 +68,12 @@ func _transition(r: Vector2i) -> void:
 			e.set_room_active(false)
 			e.visible = true
 	var tw := camera.slide_to(r)
+	_slide = tw
 	var target: Vector2 = player.global_position + dir * 18.0
 	tw.parallel().tween_property(player, "global_position", target, 0.55)
 	await tw.finished
+	if not is_inside_tree():
+		return
 	if player.has_method(&"lock"):
 		player.lock(false)
 	_reset_room(old)
@@ -82,6 +86,16 @@ func _reset_room(r: Vector2i) -> void:
 	for e in get_tree().get_nodes_in_group(&"room_entity"):
 		if e.has_method(&"reset_enemy") and _entity_room(e) == r:
 			e.reset_enemy()
+
+
+func is_transitioning() -> bool:
+	return _transitioning
+
+
+func _exit_tree() -> void:
+	# a warp during a room slide must not keep dragging the player into the next area
+	if _slide and _slide.is_valid():
+		_slide.kill()
 
 
 func _entity_room(e: Node2D) -> Vector2i:

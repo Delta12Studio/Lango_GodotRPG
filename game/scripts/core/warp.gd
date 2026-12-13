@@ -18,6 +18,9 @@ func _on_body(b: Node) -> void:
 		return
 	if required_flag != &"" and not GameState.get_flag(required_flag):
 		return
+	var area := get_tree().get_first_node_in_group(&"main")
+	if area and area.area and area.area.is_transitioning():
+		return
 	var main := get_tree().get_first_node_in_group(&"main")
 	if main:
 		main.call_deferred(&"change_area", target_area, target_spawn)

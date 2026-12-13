@@ -17,17 +17,21 @@ func _ready() -> void:
 	add_to_group(&"pushable")
 
 
-func push(dir: Vector2) -> void:
+func push(dir: Vector2) -> bool:
 	if _moving or pushes_left == 0:
-		return
+		return false
 	var motion := dir * step
 	if test_move(global_transform, motion):
-		return
+		return false
 	_moving = true
 	if pushes_left > 0:
 		pushes_left -= 1
-	var tw := create_tween()
-	tw.tween_property(self, "position", position + motion, push_time).set_trans(Tween.TRANS_QUAD)
-	await tw.finished
+	var tw := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tw.tween_property(self, "position", position + motion, push_time)
+	tw.tween_callback(_done)
+	return true
+
+
+func _done() -> void:
 	_moving = false
 	moved.emit(self)

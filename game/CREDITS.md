@@ -11,4 +11,8 @@
   magic-missile, mana-burst, parry, poison-cloud, poof, quest-complete, ripples, shield-block, small-explosion,
   smoke-bomb, spell-charge, spin-slash, splash, stunned, sword-slash, thorns, torch, vine-whip.
 - Weather and particle textures (`assets/vfx/particles/`), flash shader: made for this project.
+- UI font: **Jersey 15** by The Soft Type Project Authors, SIL Open Font License 1.1
+  (`assets/fonts/Jersey15-OFL.txt`), https://github.com/scfried/soft-type-jersey
+- UI art (hearts, Glimmer, keys, panels, item icons, touch buttons): drawn for this project
+  by `tools/make_ui_art.py`.
 - Engine: Godot Engine (MIT), https://godotengine.org/license

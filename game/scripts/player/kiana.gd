@@ -10,7 +10,7 @@ extends CharacterBody2D
 
 signal attacked(kind: StringName)
 
-enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED }
+enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH }
 
 const DIRS := [&"east", &"south_east", &"south", &"south_west", &"west", &"north_west", &"north", &"north_east"]
 
@@ -68,6 +68,7 @@ func _physics_process(delta: float) -> void:
 		State.CHARGE_SPIN: _state_charge(delta)
 		State.DASH: _state_dash(delta)
 		State.HURT: _state_hurt(delta)
+		State.PUSH: _state_push(delta)
 		_: velocity = Vector2.ZERO
 	# i-frame flicker
 	sprite.visible = not (hurtbox.is_invulnerable() and state != State.DASH and fmod(_anim_time, 0.1) < 0.05)
@@ -92,6 +93,7 @@ func _state_move(delta: float) -> void:
 		_play(&"idle")
 	move_and_slide()
 	_try_push(dir, delta)
+	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
 
 	if Input.is_action_just_pressed(&"attack"):
 		_start_attack()
@@ -267,14 +269,29 @@ func _try_push(dir: Vector2, delta: float) -> void:
 			_play(&"push")
 			if _push_t > 0.3:
 				_push_t = 0.0
-				other.push(card)
+				if other.push(card):
+					# walk along with the block so we never overlap it mid-slide
+					state = State.PUSH
+					_t = other.push_time
+					velocity = card * (other.step / other.push_time) * 0.92
 			return
 	_push_t = 0.0
 
 
+func _state_push(delta: float) -> void:
+	_t -= delta
+	_play(&"push")
+	move_and_slide()
+	if _t <= 0.0:
+		velocity = Vector2.ZERO
+		state = State.MOVE
+
+
 func _interact() -> void:
-	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
-	for n in interact_probe.get_overlapping_bodies() + interact_probe.get_overlapping_areas():
+	var found: Array[Node] = []
+	found.append_array(interact_probe.get_overlapping_bodies())
+	found.append_array(interact_probe.get_overlapping_areas())
+	for n in found:
 		var target: Node = n
 		while target and not target.has_method(&"interact"):
 			target = target.get_parent() if target.get_parent() is Node2D else null

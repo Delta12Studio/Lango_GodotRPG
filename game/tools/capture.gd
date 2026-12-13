@@ -36,6 +36,21 @@ func _physics_process(_d: float) -> bool:
 		img.save_png("%s/shot_%02d.png" % [out_dir, _shot])
 		_shot += 1
 		return false
+	if s == "noenemies":
+		for e in get_nodes_in_group(&"enemies"):
+			e.queue_free()
+		return false
+	if s == "log":
+		for n in get_nodes_in_group(&"player") + get_nodes_in_group(&"pushable"):
+			print("LOG ", n.name, " ", n.global_position)
+		var area: Node = get_first_node_in_group(&"main").area
+		for nm in ["Switch", "Chest", "LockedDoor"]:
+			var n = area.get_node_or_null("Entities/" + nm)
+			if n:
+				print("LOG ", nm, " visible=", n.visible, " pressed=", n.get("is_pressed"), " open=", n.get("is_open"), " opened=", n.get("opened"))
+		var gs := root.get_node("GameState")
+		print("LOG keys=", gs.keys, " hp=", gs.health, "/", gs.max_health)
+		return false
 	if s.begins_with("tp:"):
 		var xy := s.substr(3).split(";")
 		var p := get_first_node_in_group(&"player")

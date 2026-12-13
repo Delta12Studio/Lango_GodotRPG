@@ -1,0 +1,13 @@
+{
+	"start": "hello",
+	"nodes": {
+		"hello": {
+			"speaker": "Pip",
+			"lines": ["Welcome, welcome! Pip's Pantry has a bit of everything."],
+			"choices": [
+				{"text": "Let me shop", "actions": [{"open_shop": "forest_shop"}]},
+				{"text": "Just looking"}
+			]
+		}
+	}
+}

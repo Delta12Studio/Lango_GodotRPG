@@ -1,40 +1,98 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_000.png" id="1_0denx"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_001.png" id="2_uju0c"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_002.png" id="3_p63tl"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_003.png" id="4_yewlv"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_004.png" id="5_q1tj3"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_005.png" id="6_46hws"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_006.png" id="7_paggy"]
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_007.png" id="8_fs756"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/death/south/frame_000.png" id="1_0idr0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/death/south/frame_001.png" id="2_6geig"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/death/south/frame_002.png" id="3_22ky7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/death/south/frame_003.png" id="4_lgy8y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/death/south/frame_004.png" id="5_a350s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/death/south/frame_005.png" id="6_s441h"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/hop/south/frame_000.png" id="7_nev6b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/hop/south/frame_001.png" id="8_y4u0m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/hop/south/frame_002.png" id="9_bx0mo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/hop/south/frame_003.png" id="10_kdtoy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/hop/south/frame_004.png" id="11_vnpg0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/animations/hop/south/frame_005.png" id="12_c7x3l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_000.png" id="13_s7c7h"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_001.png" id="14_clrd8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_002.png" id="15_uy4j3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_003.png" id="16_strtl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_004.png" id="17_me4tl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_005.png" id="18_w80h2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_006.png" id="19_dq2ts"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_007.png" id="20_x4lq2"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_0denx")
+"texture": ExtResource("1_0idr0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_uju0c")
+"texture": ExtResource("2_6geig")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_p63tl")
+"texture": ExtResource("3_22ky7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_yewlv")
+"texture": ExtResource("4_lgy8y")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_q1tj3")
+"texture": ExtResource("5_a350s")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_46hws")
+"texture": ExtResource("6_s441h")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_nev6b")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_paggy")
+"texture": ExtResource("8_y4u0m")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_fs756")
+"texture": ExtResource("9_bx0mo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kdtoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vnpg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_c7x3l")
+}],
+"loop": 1,
+"name": &"hop_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_s7c7h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_clrd8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_uy4j3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_strtl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_me4tl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_w80h2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_dq2ts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_x4lq2")
 }],
 "loop": 1,
 "name": &"idle",
