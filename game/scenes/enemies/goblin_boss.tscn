@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/goblin_boss.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/enemies/goblin_boss/goblin_boss_frames.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/core/hitbox.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/core/hurtbox.gd" id="4"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 11.0
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(30, 44)
+
+[sub_resource type="CircleShape2D" id="contact"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="smash"]
+radius = 22.0
+
+[node name="GoblinBoss" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 33
+motion_mode = 1
+script = ExtResource("1")
+max_hp = 60
+contact_damage = 1
+heart_drop_chance = 0.0
+knockback_resist = 1.0
+death_effect = &"small-explosion"
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-18, 0, -13, -4, 0, -6, 13, -4, 18, 0, 13, 4, 0, 6, -13, 4)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -38)
+sprite_frames = ExtResource("2")
+animation = &"idle_south"
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("4")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -24)
+shape = SubResource("hurt")
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -12)
+shape = SubResource("contact")
+
+[node name="SmashBox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3")
+damage = 2
+knockback = 230.0
+hit_once = true
+
+[node name="Shape" type="CollisionShape2D" parent="SmashBox"]
+shape = SubResource("smash")

@@ -169,8 +169,9 @@ func flash(target: CanvasItem, color := Color.WHITE, time := 0.12) -> void:
 	tw.tween_method(func(v: float): mat.set_shader_parameter(&"flash_amount", v), 1.0, 0.0, time)
 	tw.tween_callback(func():
 		if is_instance_valid(target) and target.material == mat:
-			target.material = target.get_meta(&"vfx_prev_material", null)
-			target.remove_meta(&"vfx_prev_material"))
+			target.material = target.get_meta(&"vfx_prev_material") if target.has_meta(&"vfx_prev_material") else null
+			if target.has_meta(&"vfx_prev_material"):
+				target.remove_meta(&"vfx_prev_material"))
 
 
 ## Shakes the active Camera2D. strength in pixels. Uses RoomCamera.shake() when available.
