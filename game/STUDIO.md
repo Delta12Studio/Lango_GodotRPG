@@ -101,6 +101,18 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - Debug: **F3** toggles the hitbox view (red = attack, green = hurtbox). On web, add `?hitboxes` to the URL.
 - Optional Kiana animations the code picks up when present: `charge`, `spin`.
 
+### Bosses
+- `BossArena` (`scripts/objects/boss_arena.gd`) runs a fight in one room: Kiana crosses `trigger_line`,
+  the `gate` (a SHUTTER door) slams shut, the boss drops in and `BossBar` (`scenes/ui/boss_bar.gd`)
+  slides up. On victory: gate opens, `reveal_on_victory` nodes appear, Glimmers + quest stage, autosave.
+  `flag` keeps the boss beaten. If Kiana falls, the area reloads and the fight starts fresh.
+- Mossroot Shrine sanctum: **Gorrak the Goblin Chief** (`scenes/enemies/goblin_boss.tscn`, 60 HP in sword units).
+  Club smash (red circle), charge (red lane; hitting a wall or statue dazes him, +1 damage taken),
+  and from half health a leap slam (shadow hunts Kiana, 8 rocks fly out) plus two bats. Every attack
+  shows a `BossTelegraph` on the floor first. Damage: smash/charge/slam 1 heart, rocks and touch half a heart.
+- Test: `xvfb-run godot --path game --script res://tools/boss_test.gd -- /tmp/boss god [hitboxes]`
+  (a bot plays the fight and saves screenshots; drop `god` to check that losing restarts it).
+
 ### Items: shield, bow, bombs (items thread)
 - **Shield** (`shield` item, not equippable): hold the `shield` action (U / V, LB or left trigger, touch "S").
   Kiana strafes at 45 % speed with her facing locked; hits whose source is in front of her

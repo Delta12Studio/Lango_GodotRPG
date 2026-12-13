@@ -16,6 +16,9 @@
 [ext_resource type="Script" path="res://scripts/objects/brazier_puzzle.gd" id="e14"]
 [ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e15"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="101"]
+[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="b1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/goblin_boss.tscn" id="b2"]
+[ext_resource type="PackedScene" path="res://scenes/props/shutter_door.tscn" id="b3"]
 
 [node name="Dungeon" type="Node2D"]
 script = ExtResource("e1")
@@ -122,11 +125,15 @@ lit = true
 
 [node name="DemoEndSign" parent="Entities" instance=ExtResource("e5")]
 position = Vector2(760, 176)
-text = "You reached the heart of Mossroot Shrine! This is the end of the demo. Thank you for playing The Legend of Kiana."
+text = "The goblin chief is gone and Mossroot Shrine is at peace. This is the end of the demo. Thank you for playing The Legend of Kiana!"
 
 [node name="HeartContainer" parent="Entities" instance=ExtResource("e12")]
 position = Vector2(712, 104)
 flag = &"shrine_heart_container"
+
+[node name="BossGate" parent="Entities" instance=ExtResource("b3")]
+position = Vector2(712, 250)
+flag = &"shrine_boss_gate"
 
 [node name="Statue_BlockRoom_1" parent="Entities" instance=ExtResource("e13")]
 position = Vector2(344, 632)
@@ -180,6 +187,21 @@ position = Vector2(712, 760)
 
 [node name="boss_spot" type="Marker2D" parent="Markers"]
 position = Vector2(712, 150)
+
+[node name="minion_spot_1" type="Marker2D" parent="Markers"]
+position = Vector2(560, 64)
+
+[node name="minion_spot_2" type="Marker2D" parent="Markers"]
+position = Vector2(864, 64)
+
+[node name="BossArena" type="Node2D" parent="."]
+script = ExtResource("b1")
+boss_scene = ExtResource("b2")
+spawn_marker = NodePath("../Markers/boss_spot")
+gate = NodePath("../Entities/BossGate")
+reveal_on_victory = Array[NodePath]([NodePath("../Entities/HeartContainer"), NodePath("../Entities/DemoEndSign")])
+minion_scene = ExtResource("e4")
+minion_spots = Array[NodePath]([NodePath("../Markers/minion_spot_1"), NodePath("../Markers/minion_spot_2")])
 
 [node name="ExitWarp" parent="." instance=ExtResource("e15")]
 position = Vector2(712, 810)
