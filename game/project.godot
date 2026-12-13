@@ -1,0 +1,55 @@
+; Engine configuration file.
+; Godot 4.8 project for "The Legend of Kiana" (working title).
+
+config_version=5
+
+[application]
+
+config/name="The Legend of Kiana"
+config/description="A cozy, vibrant top-down action adventure."
+run/main_scene="res://scenes/core/main.tscn"
+config/features=PackedStringArray("4.8", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/systems/game_state.gd"
+
+[display]
+
+window/size/viewport_width=480
+window/size/viewport_height=270
+window/size/window_width_override=1440
+window/size/window_height_override=810
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+window/handheld/orientation=0
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="player"
+2d_physics/layer_3="enemy"
+2d_physics/layer_4="player_attack"
+2d_physics/layer_5="enemy_attack"
+2d_physics/layer_6="pushable"
+2d_physics/layer_7="trigger"
+
+[physics]
+
+common/physics_ticks_per_second=60
+2d/default_gravity=0.0
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.07, 0.06, 0.1, 1)

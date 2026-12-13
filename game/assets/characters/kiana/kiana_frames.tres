@@ -1,0 +1,77 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/east.png" id="1_l8dg3"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/north.png" id="2_fckw3"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/north-east.png" id="3_r3oru"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/north-west.png" id="4_oh1dn"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/south.png" id="5_sts3i"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/south-east.png" id="6_4nllm"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/south-west.png" id="7_7sc0s"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/west.png" id="8_nllh2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l8dg3")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fckw3")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_r3oru")
+}],
+"loop": 1,
+"name": &"idle_north_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_oh1dn")
+}],
+"loop": 1,
+"name": &"idle_north_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_sts3i")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_4nllm")
+}],
+"loop": 1,
+"name": &"idle_south_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_7sc0s")
+}],
+"loop": 1,
+"name": &"idle_south_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_nllh2")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 1.0
+}]

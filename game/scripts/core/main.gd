@@ -1,0 +1,80 @@
+extends Node
+## Root scene: owns the current area, the player, the camera and the UI layers.
+## UI scenes are optional and plugged in by path (see STUDIO.md):
+##   res://scenes/ui/hud.tscn, res://scenes/ui/touch_controls.tscn, res://scenes/ui/dialogue.tscn
+
+const PLAYER_SCENE := preload("res://scenes/player/kiana.tscn")
+const UI_SCENES := ["res://scenes/ui/hud.tscn", "res://scenes/ui/dialogue.tscn", "res://scenes/ui/touch_controls.tscn"]
+
+@onready var world: Node2D = $World
+@onready var camera: RoomCamera = $Camera
+@onready var fade: ColorRect = $Fade/Rect
+
+var area: GameArea
+var player: Kiana
+var _busy := false
+
+
+func _ready() -> void:
+	add_to_group(&"main")
+	for p in UI_SCENES:
+		if ResourceLoader.exists(p):
+			$UI.add_child(load(p).instantiate())
+	GameState.player_died.connect(_on_player_died)
+	await change_area(GameState.spawn_area, GameState.spawn_point, false)
+
+
+func change_area(path: String, spawn: StringName, with_fade := true) -> void:
+	if _busy:
+		return
+	_busy = true
+	if player:
+		player.lock(true)
+	if with_fade:
+		await _fade_to(1.0)
+	if area:
+		if player and player.get_parent():
+			player.get_parent().remove_child(player)
+		area.queue_free()
+		await get_tree().process_frame
+	area = load(path).instantiate()
+	world.add_child(area)
+	if player == null:
+		player = PLAYER_SCENE.instantiate()
+	area.entities().add_child(player)
+	player.global_position = area.spawn_position(spawn)
+	player.velocity = Vector2.ZERO
+	GameState.spawn_area = path
+	GameState.spawn_point = spawn
+	area.begin(player, camera)
+	await _fade_to(0.0)
+	player.lock(false)
+	_busy = false
+
+
+func _fade_to(a: float) -> void:
+	var tw := create_tween()
+	tw.tween_property(fade, "color:a", a, 0.3)
+	await tw.finished
+
+
+func _on_player_died() -> void:
+	await get_tree().create_timer(1.4).timeout
+	GameState.say("Kiana takes a deep breath and gets back up...")
+	GameState.heal(GameState.max_health)
+	var old := player
+	player = null
+	if old:
+		old.queue_free()
+	_busy = false
+	area = await _reload_keep_flags()
+
+
+func _reload_keep_flags() -> GameArea:
+	await change_area(GameState.spawn_area, GameState.spawn_point)
+	return area
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e.is_action_pressed(&"pause") and OS.has_feature("pc") and OS.has_feature("debug"):
+		get_tree().paused = not get_tree().paused

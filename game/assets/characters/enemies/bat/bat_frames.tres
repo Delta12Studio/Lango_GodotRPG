@@ -1,0 +1,42 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_000.png" id="1_0n646"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_001.png" id="2_8r2xw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_002.png" id="3_ffdde"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_003.png" id="4_x16mi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_004.png" id="5_nncm1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_005.png" id="6_sjcqb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_006.png" id="7_6oard"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/bat/frame_007.png" id="8_gj36f"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0n646")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8r2xw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ffdde")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_x16mi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nncm1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sjcqb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6oard")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gj36f")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]

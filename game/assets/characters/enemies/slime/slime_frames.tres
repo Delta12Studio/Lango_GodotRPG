@@ -1,0 +1,42 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_000.png" id="1_0denx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_001.png" id="2_uju0c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_002.png" id="3_p63tl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_003.png" id="4_yewlv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_004.png" id="5_q1tj3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_005.png" id="6_46hws"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_006.png" id="7_paggy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/slime/frame_007.png" id="8_fs756"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0denx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_uju0c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p63tl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yewlv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_q1tj3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_46hws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_paggy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_fs756")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]

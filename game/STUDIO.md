@@ -1,0 +1,94 @@
+# The Legend of Kiana — studio handbook
+
+Godot **4.8** project (this `game/` folder). The repo root still holds the old Godot 3
+"Lango" base; `game/.gdignore` keeps that old project from importing our files. Open
+`game/project.godot` in Godot 4.8.
+
+## Branches
+- Integration branch: `claude/project-thread-9f9xst` (lead engineer). Branch from it,
+  open PRs **into it**. Keep PRs focused on your area; don't reformat other people's files.
+- Before opening a PR: `godot --headless --path game --import` then
+  `godot --headless --path game --quit-after 300` must print no SCRIPT ERROR.
+
+## Display & scale
+- Viewport **480x270**, stretch mode `viewport`, integer scaling (x4 = 1080p, x8 = 4K).
+- Tiles **16 px**. One room = one screen = **30 x 17 tiles = 480 x 272 px**.
+  Room (x, y) covers pixels `[x*480, (x+1)*480) x [y*272, (y+1)*272)`.
+- Characters ~44 px tall on 48 px canvases, **feet at the node origin** (sprite offset up).
+- Texture filter: nearest (project default). Never scale pixel art by non-integers.
+
+## Folders (all under `game/`)
+| Path | Owner | What |
+|---|---|---|
+| `assets/characters/<name>/` | Art | `rotations/<dir>.png`, `animations/<action>/<dir>/frame_NNN.png` (PixelLab zip layout) |
+| `assets/characters/enemies/<name>/` | Art | same layout, or flat `frame_NNN.png` for 1-direction loops |
+| `assets/tiles/`, `assets/props/` | World / Art | tilesets (PixelLab Wang sets + metadata json), prop sprites |
+| `assets/vfx/pixelfx/<effect>/sheet.png+sheet.json` | VFX | pixelfx sheets, untouched; LICENSE + NOTICE.md alongside |
+| `scenes/core/`, `scripts/core/` | Lead | main scene, room camera, area base, hit/hurtboxes, warps |
+| `scenes/player/`, `scripts/player/` | Lead | Kiana |
+| `scenes/enemies/`, `scripts/enemies/` | Lead (AI) / Art (sprites) | `Enemy` base + slime, bat |
+| `scenes/props/`, `scripts/props/` | Lead | push block, floor switch, doors, chest, pickups, bush, sign, tree |
+| `scenes/levels/` | World | areas (overworld, dungeon). `sandbox.tscn` is the lead's test area |
+| `scenes/ui/`, `scripts/systems/` | UI | HUD, dialogue, save, touch controls, menus |
+| `scenes/vfx/`, `scripts/vfx/` | VFX | `VFX` autoload, loop scene, weather, day/night |
+| `tools/` | anyone | headless dev scripts (sprite frame builder, screenshot capture) |
+
+## Contracts between areas
+
+### Autoloads
+- `GameState` (`scripts/systems/game_state.gd`, lead): health in **half hearts**
+  (`max_health = 6` = 3 hearts), `keys`, `flags` dictionary, `spawn_area/spawn_point`.
+  Signals: `health_changed(health, max)`, `keys_changed(keys)`, `flag_changed`,
+  `player_died`, `message(text)`. Save system: `to_dict()` / `from_dict()`.
+  Input actions are registered in code: `move_up/down/left/right, attack, dash, interact, pause`.
+  Touch controls should call `Input.action_press/release` with these names.
+- `VFX` (`scripts/vfx/vfx.gd`, VFX thread): `VFX.spawn(name, pos, rotation := 0.0, parent := null)`,
+  `VFX.flash(canvas_item)`. Gameplay code calls it via `get_node_or_null("/root/VFX")` so the game runs without it.
+  Effects used by gameplay today: `sword-slash`, `spin-slash`, `hit-spark`, `poof`, `collect-burst`, `chest-open`.
+
+### UI plug-in points
+`scenes/core/main.tscn` instances, **if the file exists**, into its `UI` CanvasLayer (layer 10):
+`res://scenes/ui/hud.tscn`, `res://scenes/ui/dialogue.tscn`, `res://scenes/ui/touch_controls.tscn`.
+Dialogue: listen to `GameState.message`; while a box is open, lock the player with
+`get_tree().get_first_node_in_group("player").lock(true)`.
+
+### Kiana animations
+`assets/characters/kiana/kiana_frames.tres` is built by `tools/build_sprite_frames.gd`
+(`godot --headless --path game --script res://tools/build_sprite_frames.gd`).
+Animation names `<action>_<dir>`; actions used: `idle, walk, attack, dash, hurt, push`;
+dirs `south, south_east, east, north_east, north, north_west, west, south_west`.
+Any missing direction falls back to the nearest one, any missing action to `idle`,
+so 4-direction animations are fine. Frame rates/looping per action are in the tool.
+
+### Enemies
+Extend `Enemy` (`scripts/enemies/enemy.gd`), override `_ai(delta)` and set `velocity`.
+Scene needs `Sprite` (AnimatedSprite2D, anim `idle`), `Hurtbox`, `Contact` (Hitbox), body shape.
+Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is in half hearts.
+
+### Physics layers
+1 world · 2 player · 3 enemy · 4 player_attack · 5 enemy_attack · 6 pushable · 7 trigger.
+TileSet collision for walls/water goes on layer 1.
+
+### Areas (levels)
+Root `Node2D` with `scripts/core/area.gd`; children: tile layers, `Entities` (Node2D,
+**y_sort_enabled**, holds props/enemies; the player is added here), `Spawns` (Marker2D,
+one named `start`). Doors between areas: `scenes/props/warp.tscn` (`target_area`, `target_spawn`).
+Enemies (group `room_entity`) only run while their room is on screen and reset when you leave it.
+Puzzle wiring: `FloorSwitch.targets` -> nodes with `open()/close()` (Door SHUTTER, Chest `reveal`).
+Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` exports).
+
+## PixelLab assets already generated (reuse instead of paying again)
+| Asset | id |
+|---|---|
+| Kiana v2 (blue/cream, red scarf) — **use this** | 2747829d-ba3f-42ad-8429-956ad6e83f3a |
+| Kiana v1 (green; too close to a famous hero, not used) | 4358ee4d-9112-48f2-af1e-3b868d80cb6d |
+| Slime object (+ bounce anim) | f6cf94b8-df4b-4e57-8679-1b78e2c77d3f |
+| Bat object (+ flap anim) | 9c61d1fc-06c5-448e-bbe4-8d2f1b22c29d |
+| Tileset grass/dirt (pro 16px) | 52a99a1e-8b48-453b-92fd-88f5a210a6a2 |
+| Tileset water/grass (pro 16px, chained) | b27c37f0-04f7-4ff7-ac49-f4af6d767ca6 |
+| Tileset dungeon sandstone floor / tall dark wall (pro, 25 tiles) | 4977a845-97eb-4fc0-82a2-c3b1870c2625 |
+| Tileset dungeon (older, weak look) | f169d29e-09a1-41ee-92b8-aa9c1573bb66 |
+| Tree / bush / push block / floor switch / locked door / dungeon entrance | 7703adb5…, 35eb7879…, dd263a6c…, 9738136f…, 27db2e50…, 4a0365dd… |
+
+## Credits
+See `CREDITS.md`.
