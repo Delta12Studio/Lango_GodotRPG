@@ -16,6 +16,7 @@ config/icon="res://icon.svg"
 GameState="*res://scripts/systems/game_state.gd"
 SaveManager="*res://scripts/systems/save_manager.gd"
 DialogueManager="*res://scripts/systems/dialogue_manager.gd"
+VFX="*res://scripts/vfx/vfx.gd"
 
 [display]
 

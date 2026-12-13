@@ -5,6 +5,12 @@
   MIT License, Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez. Includes work adapted
   from Hugo Duprez's Sprite Fusion pixel art VFX and from Hollow Crown (rehan-remade), both MIT.
   Full license and notices: `assets/vfx/pixelfx/LICENSE`, `assets/vfx/pixelfx/NOTICE.md`.
+  Sheets used (unmodified, from https://pixelfx.io/effects/): arrow, blunt-hit, brazier, campfire, candle,
+  chest-open, coin-spin, collect-burst, crit-hit, dirt-explosion, divine-shield, double-slash, exclamation,
+  fireball, heart-lost, heart-pickup, hit-flash, hit-spark, key-glint, leaf-storm, level-up, lightning-strike,
+  magic-missile, mana-burst, parry, poison-cloud, poof, quest-complete, ripples, shield-block, small-explosion,
+  smoke-bomb, spell-charge, spin-slash, splash, stunned, sword-slash, thorns, torch, vine-whip.
+- Weather and particle textures (`assets/vfx/particles/`), flash shader: made for this project.
 - UI font: **Jersey 15** by The Soft Type Project Authors, SIL Open Font License 1.1
   (`assets/fonts/Jersey15-OFL.txt`), https://github.com/scfried/soft-type-jersey
 - UI art (hearts, Glimmer, keys, panels, item icons, touch buttons): drawn for this project
