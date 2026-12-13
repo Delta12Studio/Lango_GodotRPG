@@ -79,7 +79,7 @@ func _build() -> void:
 	_pause_button = Button.new()
 	_pause_button.text = "II"
 	_pause_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_pause_button.position = Vector2(-60, 6)
+	_pause_button.position = Vector2(-74, 6)   # left of the HUD item slot
 	_pause_button.focus_mode = Control.FOCUS_NONE
 	_pause_button.pressed.connect(func(): _pause_menu_call(&"toggle"))
 	add_child(_pause_button)
