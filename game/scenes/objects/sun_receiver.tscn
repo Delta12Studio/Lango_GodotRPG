@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/sun_receiver.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/temple/sun_receiver.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/props/temple/sun_receiver_glow.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="s"]
+size = Vector2(18, 12)
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[node name="SunReceiver" type="StaticBody2D"]
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -18)
+texture = ExtResource("2")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = SubResource("add")
+position = Vector2(0, -18)
+texture = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("s")

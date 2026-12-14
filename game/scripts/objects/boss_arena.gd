@@ -22,8 +22,10 @@ extends Node2D
 ## Phase 2 calls these in (one each, from the marker positions).
 @export var minion_scene: PackedScene
 @export var minion_spots: Array[NodePath] = []
+## Shown when the boss falls ("%d" = Glimmers).
+@export_multiline var victory_text: String = "The goblin chief is beaten! The shrine's heart is safe again. (+%d Glimmers)"
 
-var boss: GoblinBoss
+var boss   ## an Enemy: GoblinBoss, SandScorpion: signals health_changed/phase_changed/defeated, awaken()
 var bar: BossBar
 var _started := false
 var _over := false
@@ -187,7 +189,7 @@ func _on_victory() -> void:
 	await _wait(0.9)
 	Audio.clear_music_stack()
 	Audio.pop_music(1.5)
-	GameState.say("The goblin chief is beaten! The shrine's heart is safe again. (+%d Glimmers)" % glimmer_reward)
+	GameState.say(victory_text % glimmer_reward if victory_text.contains("%d") else victory_text)
 	var sm := get_node_or_null(^"/root/SaveManager")
 	if sm and sm.has_method(&"autosave"):
 		sm.autosave()

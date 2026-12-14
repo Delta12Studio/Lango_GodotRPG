@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/sand_scorpion.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/enemies/sand_scorpion/sand_scorpion_frames.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/core/hitbox.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/core/hurtbox.gd" id="4"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(56, 40)
+
+[sub_resource type="CircleShape2D" id="contact"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="attack"]
+radius = 20.0
+
+[node name="SandScorpion" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 33
+motion_mode = 1
+script = ExtResource("1")
+max_hp = 48
+contact_damage = 1
+heart_drop_chance = 0.0
+knockback_resist = 1.0
+death_effect = &"small-explosion"
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-30, 0, -22, -8, 0, -11, 22, -8, 30, 0, 22, 8, 0, 11, -22, 8)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -14)
+sprite_frames = ExtResource("2")
+animation = &"walk_south_west"
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("4")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -8)
+shape = SubResource("hurt")
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3")
+knockback = 200.0
+
+[node name="Shape" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -4)
+shape = SubResource("contact")
+
+[node name="AttackBox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3")
+damage = 2
+knockback = 230.0
+hit_once = true
+
+[node name="Shape" type="CollisionShape2D" parent="AttackBox"]
+shape = SubResource("attack")

@@ -43,6 +43,13 @@
 		"price": 20,
 		"shop_count": 5
 	},
+	"hook": {
+		"name": "Sunhook",
+		"description": "Press L / Q (X) to fire the chain. It pulls you across to hook posts, drags light things to you and flips armored foes.",
+		"kind": "tool",
+		"icon": "res://assets/ui/icons/hook.png",
+		"equippable": true
+	},
 	"fire_rod": {
 		"name": "Ember Rod",
 		"description": "Casts a fireball. Lights torches. Uses magic.",
@@ -98,6 +105,13 @@
 		"description": "Mira stitched it for you. Holds up to 250 Glimmers.",
 		"kind": "upgrade",
 		"icon": "res://assets/ui/glimmer.png",
+		"equippable": false
+	},
+	"sunscar_big_key": {
+		"name": "Sunscar Big Key",
+		"description": "A heavy golden key shaped like the sun. It opens the great sun lock in the Sunscar Temple.",
+		"kind": "key",
+		"icon": "res://assets/ui/boss_key.png",
 		"equippable": false
 	}
 }

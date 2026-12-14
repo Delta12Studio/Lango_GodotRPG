@@ -10,6 +10,9 @@ const HEART_Q1 := preload("res://assets/ui/heart_q1.png")
 const HEART_Q3 := preload("res://assets/ui/heart_q3.png")
 const GLIMMER := preload("res://assets/ui/glimmer.png")
 const KEY := preload("res://assets/ui/key.png")
+const BIG_KEY := preload("res://assets/ui/boss_key.png")
+## Big Key item -> the flag that retires it (its dungeon's boss beaten).
+const BIG_KEYS := {&"sunscar_big_key": &"sunscar_boss_defeated"}
 const ITEM_SLOT := preload("res://assets/ui/item_slot.png")
 
 const HEARTS_PER_ROW := 10
@@ -23,6 +26,7 @@ var _hearts_box: GridContainer
 var _glimmer_label: Label
 var _key_row: HBoxContainer
 var _key_label: Label
+var _big_key_icon: TextureRect
 var _slot: TextureRect
 var _item_icon: TextureRect
 var _item_count: Label
@@ -45,6 +49,8 @@ func _ready() -> void:
 	GameState.health_changed.connect(set_health)
 	GameState.glimmers_changed.connect(_on_glimmers_changed)
 	GameState.keys_changed.connect(_on_keys_changed)
+	GameState.items_changed.connect(_refresh_keys)
+	GameState.flag_changed.connect(func(_f, _v): _refresh_keys())
 	GameState.item_equipped.connect(func(_i): _refresh_item())
 	GameState.items_changed.connect(_refresh_item)
 	SaveManager.saved.connect(func(_slot): toast("Saved"))
@@ -140,6 +146,9 @@ func _build() -> void:
 	_key_row.add_child(_icon(KEY))
 	_key_label = _label("x0")
 	_key_row.add_child(_key_label)
+	# a dungeon's Big Key shows next to the small keys until its boss is beaten
+	_big_key_icon = _icon(BIG_KEY)
+	_key_row.add_child(_big_key_icon)
 	money.add_child(_spacer(6))
 	money.add_child(_key_row)
 
@@ -244,7 +253,15 @@ func _on_keys_changed(_keys: int) -> void:
 
 
 func _refresh_keys() -> void:
-	_key_row.visible = GameState.keys > 0
+	var big := false
+	for item in BIG_KEYS:
+		if GameState.has_item(item) and not GameState.get_flag(BIG_KEYS[item]):
+			big = true
+	if _big_key_icon:
+		_big_key_icon.visible = big
+	_key_label.visible = GameState.keys > 0
+	_key_row.get_child(0).visible = GameState.keys > 0
+	_key_row.visible = GameState.keys > 0 or big
 	_key_label.text = "x%d" % GameState.keys
 
 

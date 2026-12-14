@@ -7,7 +7,7 @@ Temple foyer from code, the same way gen_levels.py builds the forest.
 Writes:
   assets/tiles/desert_tiles.tres      sand / clay / quicksand / oasis water / mesa cliffs
   scenes/levels/desert.tscn           Sunscar Desert, 3x2 screens
-  scenes/levels/sunscar_temple.tscn   the second dungeon's entrance hall
+(The Sunscar Temple itself is built by gen_temple.py.)
 
 Ground terrain is laid out on a VERTEX grid (one value per tile corner) and every
 cell picks the PixelLab Wang tile whose corners match. Mesa cliffs are a second
@@ -451,93 +451,7 @@ def build_desert(looks, mesa_tiles):
     return V
 
 
-# --------------------------------------------------------------------------- temple foyer
-
-def build_temple():
-    """Sunscar Temple entrance hall: one room in the dungeon tileset, the way on is
-    sealed (the second dungeon's rooms come in a later milestone)."""
-    tiles = load_meta("dungeon_sandstone")
-    W, H = RW, RH
-    F, X = 0, 1
-    V = [[X] * (W + 1) for _ in range(H + 1)]
-    for vy in range(3, 15):
-        for vx in range(2, 29):
-            V[vy][vx] = F
-    for vy in range(14, H + 1):          # south exit
-        V[vy][14] = V[vy][15] = F
-    for vy in range(0, 4):               # sealed north passage
-        V[vy][14] = V[vy][15] = F
-
-    def kind(vx, vy):
-        if V[vy][vx] == F:
-            return "lower"
-        below = V[vy + 1][vx] if vy < H else X
-        return "transition" if below == F else "upper"
-
-    K = [[kind(vx, vy) for vx in range(W + 1)] for vy in range(H + 1)]
-
-    def get(vx, vy):
-        return K[vy][vx] if 0 <= vx <= W and 0 <= vy <= H else "upper"
-
-    PV = {0: "lower", 1: "upper", 2: "transition"}
-
-    def score(t, tx, ty):
-        s = 0
-        for row in range(4):
-            for col in (1, 2):
-                want = t["p"][f"row_{row}"][col]
-                if want == 255:
-                    continue
-                if get(tx + col - 1, ty + row - 1) != PV[want]:
-                    return -1
-                s += 1
-        return s
-
-    cells = {}
-    for ty in range(H):
-        for tx in range(W):
-            best = max(tiles, key=lambda t: score(t, tx, ty))
-            if score(best, tx, ty) < 0:
-                corners = (get(tx, ty), get(tx + 1, ty), get(tx, ty + 1), get(tx + 1, ty + 1))
-                best = [t for t in tiles if t["c"] == corners][0]
-            cells[(tx, ty)] = (0, best["atlas"][0], best["atlas"][1])
-
-    sc = Scene()
-    sc.node("SunscarTemple", "Node2D", parent=None, props={
-        "script": sc.res("Script", "res://scripts/core/area.gd"),
-        "area_name": '"Sunscar Temple"',
-        "ambient": "Color(1, 0.88, 0.75, 1)"})
-    sc.node("Ground", "TileMapLayer", props={
-        "z_index": -10, "tile_map_data": f"PackedByteArray({cells_bytes(cells)})",
-        "tile_set": sc.res("TileSet", "res://assets/tiles/dungeon_tiles.tres")})
-    sc.node("Entities", "Node2D", props={"y_sort_enabled": "true"})
-    DX = 232
-
-    def put(name, scene, x, y, props=None):
-        sc.node(name, parent="Entities", instance=scene, props={"position": v2(x, y), **(props or {})})
-
-    put("BrazierL", O + "brazier.tscn", DX - 56, 76, {"lit": "true"})
-    put("BrazierR", O + "brazier.tscn", DX + 56, 76, {"lit": "true"})
-    put("Statue1", O + "guardian_statue.tscn", 104, 120)
-    put("Statue2", O + "guardian_statue.tscn", 360, 120)
-    put("SealedDoor", P + "shutter_door.tscn", DX, 44, {"flag": '&"sunscar_inner_door"'})
-    put("Sign", P + "sign.tscn", DX + 40, 180, {
-        "text": '"The heart of the Sunscar Temple lies beyond this sealed door. (To be continued in the next update!)"'})
-    for i, (x, y) in enumerate([(70, 200), (400, 200)]):
-        put(f"Pot{i + 1}", DP, x, y, {
-            "texture": sc.res("Texture2D", "res://assets/props/desert/pot.png"),
-            "foot": foot_of("pot"), "shape_size": v2(14, 8)})
-    put("Heart", P + "heart_pickup.tscn", 400, 230)
-    sc.node("Spawns", "Node2D")
-    sc.node("start", "Marker2D", "Spawns", {"position": v2(DX, 230)})
-    sc.node("ExitWarp", parent=".", instance=P + "warp.tscn", props={
-        "position": v2(DX, 266),
-        "target_area": '"res://scenes/levels/desert.tscn"', "target_spawn": '&"from_temple"'})
-    sc.save("scenes/levels/sunscar_temple.tscn")
-
-
 if __name__ == "__main__":
     looks, mesa = build_tileset()
     build_desert(looks, mesa)
-    build_temple()
     print("desert written")
