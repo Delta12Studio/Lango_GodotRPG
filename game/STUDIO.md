@@ -40,7 +40,10 @@ Godot **4.8** project (this `game/` folder). The repo root still holds the old G
   (`max_health = 6` = 3 hearts), `keys`, `flags` dictionary, `spawn_area/spawn_point`.
   Signals: `health_changed(health, max)`, `keys_changed(keys)`, `flag_changed`,
   `player_died`, `message(text)`. Save system: `to_dict()` / `from_dict()`.
-  Input actions are registered in code: `move_up/down/left/right, attack, dash, interact, pause`.
+  Input actions are registered in code: `move_up/down/left/right, attack, dash, run, interact, pause`.
+  `run` (hold Shift, gamepad RT or L3; a tap-to-toggle Run button on touch) moves Kiana at 1.6x walking
+  speed with the `run` animation and `run-dust` puffs; not while guarding or charging. Dash is K/X/B.
+  The title screen's Controls panel lists every binding.
   Touch controls should call `Input.action_press/release` with these names.
 - `VFX` (`scripts/vfx/vfx.gd`, VFX thread): `VFX.spawn(name, pos, rotation := 0.0, parent := null)`,
   `VFX.flash(canvas_item)`. Gameplay code calls it via `get_node_or_null("/root/VFX")` so the game runs without it.
@@ -81,7 +84,7 @@ Dialogue: listen to `GameState.message`; while a box is open, lock the player wi
 ### Kiana animations
 `assets/characters/kiana/kiana_frames.tres` is built by `tools/build_sprite_frames.gd`
 (`godot --headless --path game --script res://tools/build_sprite_frames.gd`).
-Animation names `<action>_<dir>`; actions used: `idle, walk, attack, dash, hurt, push`;
+Animation names `<action>_<dir>`; actions used: `idle, walk, run, attack, dash, hurt, push`;
 dirs `south, south_east, east, north_east, north, north_west, west, south_west`.
 Any missing direction falls back to the nearest one, any missing action to `idle`,
 so 4-direction animations are fine. Frame rates/looping per action are in the tool.
@@ -97,7 +100,9 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   Frames with no solid pixels deal no damage. Every hitbox hits a given hurtbox once.
 - Kiana's effects live in `assets/vfx/kiana/` (`kiana-slash`, `kiana-spin`, `sword-wave`, `charge-glow`).
   The charged spin shows `pixelfx/spin-slash-kiana` and hits with `kiana/spin-hit-kiana`, traced from that
-  visual by `tools/make_spin_from_pixelfx.py` (the whole drawn ring, inner trail to outer edge).
+  visual by `tools/make_spin_from_pixelfx.py`: a filled disc from Kiana out to the ring's outer edge, so enemies
+  hugging her are hit too. Test: `xvfb-run godot --path game --script res://tools/spin_run_test.gd -- /tmp/spinrun`
+  (spin at close/mid/edge range vs slime, bat, boar, wolf; running speed, animation and dust).
   Draw them facing **east** with `meta.pixelfx.pivot` at Kiana's feet; code rotates them per direction.
   Change the art and the hitbox changes with it. No code edit needed.
 - Timing: wind-up 0.08 s (2 of 6 attack frames), swing 0.24 s, 3-hit combo (2nd hit is the backhand, 3rd lunges further).
@@ -232,6 +237,31 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   `mirror_turn`, `sun_hum`, `sand_drain`, `scarab_*`, `scorpion_hiss`, `burrow` in `tools/make_sfx.py`.
 - Test: `xvfb-run godot --path game --script res://tools/temple_test.gd -- /tmp/temple` (prints TEMPLE TEST PASS):
   a bot solves every room in order with the real sword/shield/hook inputs and beats Skarrak.
+
+### Overworld rewards: Pieces of Heart and secrets (rewards thread)
+- **Data**: `data/secrets.json` lists every Piece of Heart (`heart_pieces`) and secret (`secrets`) with its area.
+  Found ones are flags `heart_piece_<id>` / `secret_<id>`; `GameState.heart_pieces` counts pieces (in the save).
+  API: `GameState.collect_heart_piece(id)` (every 4th adds a heart), `find_secret(id)`, `has_heart_piece`,
+  `is_secret_found`, `heart_piece_progress()` (0..3 quarters), `collection_count("secrets")`.
+  Signals `heart_piece_found(total)`, `secret_found(id)`. Pause menu **Collection** page: next heart's quarters,
+  totals and per-area counts.
+- **Props**: `scenes/props/heart_piece.tscn` (`HeartPiece`, `piece_id`; shows `HeartPiecePopup`, autosaves),
+  `scenes/props/secret_entrance.tscn` (`SecretEntrance` extends `Warp`: hidden until its `cover` is cut (a Bush's
+  Hurtbox) or bombed (a CrackedRock's `broken`); once found the cover is gone for good), `SecretMarker`
+  (`scripts/props/secret_marker.gd`: counts a secret when opened by a switch/eye or when `watch` breaks),
+  `ClearRoomTrigger` (`scripts/objects/clear_room_trigger.gd`: open `targets` when all `enemies` die),
+  `scripts/props/secret_well.gd` (a VillageProp you climb down, dialogue `old_well`). Chests: `contents = GLIMMERS` (4),
+  `item_count` = amount.
+- **Where**: Sunleaf Woods: stairs under the bush by the NW oak -> **Mossy Hollow** (push-block puzzle, piece);
+  a stone eye across the NW pond -> hidden chest of 30 Glimmers. Willowbrook: climb down the old well ->
+  **Bottom of the Old Well** (piece; bomb the cracked rock for 40 Glimmers). Sunscar Desert: a sand isle in the
+  middle quicksand pit (piece); bomb the cracked boulder at the Scorched Flats' north cliff -> **Sandstone Grotto**
+  (beat the den, the bars open: piece + 50 Glimmers). Tobi hints at the bush and the well.
+- Caves: `tools/gen_caves.py` (dungeon tiles, one screen each); the overworld spots live in `gen_levels.py`,
+  `gen_village.py` and `gen_desert.py`. Art: `tools/make_secret_art.py` (heart piece, popup hearts, well rope/light);
+  `assets/props/secrets/hidden_stairs.png` (PixelLab object 018fe8f5…) and `cave_mouth.png` (PixelLab map object
+  d5846320…, rim added by hand).
+- Test: `xvfb-run godot --path game --script res://tools/secrets_test.gd -- /tmp/secrets` (prints SECRETS TEST PASS).
 
 ### Audio (sound thread)
 - `Audio` autoload (`scripts/systems/audio.gd`). Gameplay calls `Audio.sfx(&"name")`

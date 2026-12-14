@@ -15,6 +15,9 @@ signal glimmers_changed(amount: int)
 signal items_changed
 signal item_equipped(item_id: StringName)
 signal quest_updated(quest_id: StringName, stage: int, completed: bool)
+# --- Overworld rewards: heart pieces and secrets (data/secrets.json) ---
+signal heart_piece_found(total: int)
+signal secret_found(secret_id: StringName)
 
 const ROOM_SIZE := Vector2i(480, 272)   ## one screen = 30 x 17 tiles of 16 px
 const TILE := 16
@@ -42,11 +45,16 @@ var equipped_item: StringName = &""
 var quests: Dictionary = {}
 ## Seconds played (save slot summaries).
 var play_time: float = 0.0
+## Pieces of Heart found so far (every HEART_PIECES_PER_HEART of them add a heart).
+var heart_pieces: int = 0
+const HEART_PIECES_PER_HEART := 4
 
 const ITEMS_PATH := "res://data/items.json"
 const QUESTS_PATH := "res://data/quests.json"
+const SECRETS_PATH := "res://data/secrets.json"
 var item_db: Dictionary = {}
 var quest_db: Dictionary = {}
+var secret_db: Dictionary = {}
 
 
 func _ready() -> void:
@@ -54,6 +62,7 @@ func _ready() -> void:
 	_setup_input()
 	item_db = _load_json_dict(ITEMS_PATH)
 	quest_db = _load_json_dict(QUESTS_PATH)
+	secret_db = _load_json_dict(SECRETS_PATH)
 
 
 func _process(delta: float) -> void:
@@ -75,6 +84,7 @@ func reset_run() -> void:
 	equipped_item = &""
 	quests.clear()
 	play_time = 0.0
+	heart_pieces = 0
 	health_changed.emit(health, max_health)
 	keys_changed.emit(keys)
 	glimmers_changed.emit(glimmers)
@@ -136,7 +146,7 @@ func to_dict() -> Dictionary:
 		"glimmers": glimmers, "max_glimmers": max_glimmers,
 		"owned_items": owned_items.map(func(i): return String(i)),
 		"item_counts": item_counts, "equipped_item": String(equipped_item),
-		"quests": quests, "play_time": play_time,
+		"quests": quests, "play_time": play_time, "heart_pieces": heart_pieces,
 	}
 
 
@@ -161,6 +171,7 @@ func from_dict(d: Dictionary) -> void:
 		var e: Dictionary = d["quests"][q]
 		quests[String(q)] = {"stage": int(e.get("stage", 0)), "completed": bool(e.get("completed", false))}
 	play_time = float(d.get("play_time", 0.0))
+	heart_pieces = int(d.get("heart_pieces", 0))
 	health_changed.emit(health, max_health)
 	keys_changed.emit(keys)
 	glimmers_changed.emit(glimmers)
@@ -293,6 +304,57 @@ func is_quest_completed(quest_id: StringName) -> bool:
 	return quests.has(String(quest_id)) and quests[String(quest_id)]["completed"]
 
 
+# --- Heart pieces and secrets -------------------------------------------------------
+# data/secrets.json lists every Piece of Heart and secret by area. Found ones are flags
+# ("heart_piece_<id>", "secret_<id>"), so they are in the save like everything else.
+
+## Takes the piece `piece_id` (once). Returns the new total; every 4th piece adds a heart.
+func collect_heart_piece(piece_id: StringName) -> int:
+	var f := StringName("heart_piece_" + String(piece_id))
+	if get_flag(f):
+		return heart_pieces
+	set_flag(f)
+	heart_pieces += 1
+	heart_piece_found.emit(heart_pieces)
+	if heart_pieces % HEART_PIECES_PER_HEART == 0:
+		add_heart_container()
+	return heart_pieces
+
+
+func has_heart_piece(piece_id: StringName) -> bool:
+	return bool(get_flag(StringName("heart_piece_" + String(piece_id))))
+
+
+## Quarters of the next heart already filled (0..3).
+func heart_piece_progress() -> int:
+	return heart_pieces % HEART_PIECES_PER_HEART
+
+
+## Marks a secret as found (once). Returns false if it was already found.
+func find_secret(secret_id: StringName) -> bool:
+	var f := StringName("secret_" + String(secret_id))
+	if secret_id == &"" or get_flag(f):
+		return false
+	set_flag(f)
+	secret_found.emit(secret_id)
+	return true
+
+
+func is_secret_found(secret_id: StringName) -> bool:
+	return bool(get_flag(StringName("secret_" + String(secret_id))))
+
+
+## [found, total] for "heart_pieces" or "secrets" in data/secrets.json.
+func collection_count(kind: String) -> Array:
+	var found := 0
+	var list: Array = secret_db.get(kind, [])
+	for e in list:
+		var id := StringName(e.get("id", ""))
+		if (has_heart_piece(id) if kind == "heart_pieces" else is_secret_found(id)):
+			found += 1
+	return [found, list.size()]
+
+
 func _load_json_dict(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
@@ -313,7 +375,9 @@ func _setup_input() -> void:
 	_bind(&"move_left", [KEY_A, KEY_LEFT], [JOY_BUTTON_DPAD_LEFT], [[JOY_AXIS_LEFT_X, -1.0]])
 	_bind(&"move_right", [KEY_D, KEY_RIGHT], [JOY_BUTTON_DPAD_RIGHT], [[JOY_AXIS_LEFT_X, 1.0]])
 	_bind(&"attack", [KEY_J, KEY_SPACE, KEY_Z], [JOY_BUTTON_A], [])
-	_bind(&"dash", [KEY_K, KEY_SHIFT, KEY_X], [JOY_BUTTON_B], [])
+	_bind(&"dash", [KEY_K, KEY_X], [JOY_BUTTON_B], [])
+	# Hold to run (~1.6x walking speed): Shift, gamepad right trigger or left-stick click.
+	_bind(&"run", [KEY_SHIFT], [JOY_BUTTON_LEFT_STICK], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]])
 	_bind(&"interact", [KEY_E, KEY_ENTER, KEY_C], [JOY_BUTTON_Y], [])
 	_bind(&"pause", [KEY_ESCAPE, KEY_P], [JOY_BUTTON_START], [])
 	_bind(&"debug_hitboxes", [KEY_F3], [], [])

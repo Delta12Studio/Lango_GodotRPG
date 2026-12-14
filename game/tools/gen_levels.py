@@ -372,10 +372,31 @@ def build_overworld():
         "position": v2(958, 423), "rotation": "1.5708",
         "target_area": '"res://scenes/levels/village.tscn"', "target_spawn": '&"from_forest"'})
 
+    # --- Secrets (data/secrets.json). Mossy Hollow: stairs under the bush by the north-west oak.
+    sc.node("HollowBush", parent="Entities", instance=P + "bush.tscn", props={"position": v2(432, 62)})
+    sc.node("HollowBushL", parent="Entities", instance=P + "bush.tscn", props={"position": v2(452, 80)})
+    sc.node("HollowBushR", parent="Entities", instance=P + "bush.tscn", props={"position": v2(414, 90)})
+    sc.node("HollowStairs", parent="Entities", instance="res://scenes/props/secret_entrance.tscn", props={
+        "position": v2(432, 52), "secret_id": '&"mossy_hollow"', "cover": 'NodePath("../HollowBush")',
+        "texture": sc.res("Texture2D", "res://assets/props/secrets/hidden_stairs.png"),
+        "reveal_message": '"Stairs under the bush! A secret passage!"',
+        "target_area": '"res://scenes/levels/mossy_hollow.tscn"', "target_spawn": '&"start"'})
+    # Archer's cache: a stone eye on the far bank of the north-west pond reveals a chest of Glimmers.
+    sc.node("ArcherEye", parent="Entities", instance=P + "eye_target.tscn", props={
+        "position": v2(124, 50), "flag": '&"eye_archer_cache"',
+        "targets": paths(["../ArcherChest", "../ArcherSecret"])})
+    sc.node("ArcherChest", parent="Entities", instance=P + "chest.tscn", props={
+        "position": v2(50, 74), "contents": 4, "item_count": 30, "hidden_until_revealed": "true",
+        "flag": '&"chest_archer_cache"', "message": '"An archer\'s cache: 30 Glimmers!"'})
+    sc.node("ArcherSecret", "Node2D", parent="Entities", props={
+        "script": sc.res("Script", "res://scripts/props/secret_marker.gd"),
+        "position": v2(50, 74), "secret_id": '&"archer_cache"'})
+
     sc.node("Spawns", "Node2D")
     sc.node("start", "Marker2D", "Spawns", {"position": v2(120, 420)})
     sc.node("from_dungeon", "Marker2D", "Spawns", {"position": v2(720, 128)})
     sc.node("from_dunegate", "Marker2D", "Spawns", {"position": v2(918, 423)})
+    sc.node("from_hollow", "Marker2D", "Spawns", {"position": v2(432, 84)})
     sc.node("DayNight", parent=".", instance="res://scenes/vfx/day_night.tscn")
     sc.node("Weather", parent=".", instance="res://scenes/vfx/weather.tscn", props={
         "mode": 3, "auto_fireflies": "true"})

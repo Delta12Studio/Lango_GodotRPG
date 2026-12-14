@@ -1,294 +1,326 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_000.png" id="1_rkm04"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_001.png" id="2_dn7ha"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_002.png" id="3_lnl8w"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_003.png" id="4_jux3m"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_004.png" id="5_n78ql"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_005.png" id="6_31a24"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_000.png" id="7_hcbqr"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_001.png" id="8_ttr6m"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_002.png" id="9_06jvm"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_003.png" id="10_4es6d"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_004.png" id="11_4pixg"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_005.png" id="12_e5pfc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_000.png" id="13_0khh1"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_001.png" id="14_ewsft"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_002.png" id="15_ehtkq"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_003.png" id="16_uw71m"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_004.png" id="17_aua50"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_005.png" id="18_5fbjk"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_000.png" id="19_u6dv6"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_001.png" id="20_jfnl5"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_002.png" id="21_36fbc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_003.png" id="22_bew0v"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_004.png" id="23_5xqam"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_005.png" id="24_7jiom"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_000.png" id="25_p055j"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_001.png" id="26_6w2g7"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_002.png" id="27_dnsuf"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_003.png" id="28_8o8u5"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_004.png" id="29_jvbtr"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_005.png" id="30_vymom"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_000.png" id="31_wlspt"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_001.png" id="32_xg8vr"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_002.png" id="33_vclvh"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_003.png" id="34_th12v"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_004.png" id="35_lfm4v"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_005.png" id="36_t6nkn"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_000.png" id="37_ir1co"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_001.png" id="38_hpcdi"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_002.png" id="39_x5n8v"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_003.png" id="40_gigfd"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_004.png" id="41_mc13k"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_005.png" id="42_f584a"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_000.png" id="43_d5e3c"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_001.png" id="44_ycer5"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_002.png" id="45_c1g28"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_003.png" id="46_3jqva"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_004.png" id="47_cv7s8"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_005.png" id="48_gj233"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/east/frame_000.png" id="49_s6yps"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/east/frame_001.png" id="50_60ijb"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/east/frame_002.png" id="51_fahbv"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/east/frame_003.png" id="52_rasyv"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/north/frame_000.png" id="53_uyjsc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/north/frame_001.png" id="54_b0k2f"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/north/frame_002.png" id="55_ul4xt"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/north/frame_003.png" id="56_mw5op"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/south/frame_000.png" id="57_ji02s"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/south/frame_001.png" id="58_wnv5f"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/south/frame_002.png" id="59_qaxrk"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/south/frame_003.png" id="60_gdgrl"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/west/frame_000.png" id="61_bwqp3"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/west/frame_001.png" id="62_i0bf6"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/west/frame_002.png" id="63_yxk5d"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/west/frame_003.png" id="64_3hh2f"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/east/frame_000.png" id="65_du5x6"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/east/frame_001.png" id="66_4igvi"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/east/frame_002.png" id="67_qrxy2"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/east/frame_003.png" id="68_b2k76"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/north/frame_000.png" id="69_q3b3p"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/north/frame_001.png" id="70_rbs5e"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/north/frame_002.png" id="71_ta2e0"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/north/frame_003.png" id="72_vb5yg"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/south/frame_000.png" id="73_c76et"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/south/frame_001.png" id="74_118li"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/south/frame_002.png" id="75_jg2v2"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/south/frame_003.png" id="76_6bbyg"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/west/frame_000.png" id="77_aerr6"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/west/frame_001.png" id="78_p7roy"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/west/frame_002.png" id="79_4b5v5"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/west/frame_003.png" id="80_vs2me"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/east/frame_000.png" id="81_whaqp"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/east/frame_001.png" id="82_s7u20"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/east/frame_002.png" id="83_kjaes"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/east/frame_003.png" id="84_fba23"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/north/frame_000.png" id="85_ykc1o"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/north/frame_001.png" id="86_jedpo"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/north/frame_002.png" id="87_rm18n"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/north/frame_003.png" id="88_e4j6n"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/south/frame_000.png" id="89_cy102"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/south/frame_001.png" id="90_6qyy4"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/south/frame_002.png" id="91_hk66f"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/south/frame_003.png" id="92_ore31"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/west/frame_000.png" id="93_skde2"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/west/frame_001.png" id="94_nmy0n"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/west/frame_002.png" id="95_6ma70"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/west/frame_003.png" id="96_edcot"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/east/frame_000.png" id="97_tdxco"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/east/frame_001.png" id="98_ixd8i"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/east/frame_002.png" id="99_v2e41"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/east/frame_003.png" id="100_7iub0"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/north/frame_000.png" id="101_fi3r8"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/north/frame_001.png" id="102_p4pfl"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/north/frame_002.png" id="103_qnvsf"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/north/frame_003.png" id="104_k3upy"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/south/frame_000.png" id="105_gevnj"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/south/frame_001.png" id="106_o7wk3"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/south/frame_002.png" id="107_0k71m"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/south/frame_003.png" id="108_8td2n"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/west/frame_000.png" id="109_4x7fv"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/west/frame_001.png" id="110_h1gvw"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/west/frame_002.png" id="111_f7ghv"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/west/frame_003.png" id="112_e5p3u"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/east/frame_000.png" id="113_f4dw8"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/east/frame_001.png" id="114_tiiw7"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/east/frame_002.png" id="115_3vj0w"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/east/frame_003.png" id="116_aurpa"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/north/frame_000.png" id="117_spmbm"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/north/frame_001.png" id="118_3i08q"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/north/frame_002.png" id="119_2t2sw"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/north/frame_003.png" id="120_cddd8"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/north-east.png" id="121_7nshn"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/north-west.png" id="122_u77ey"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/south/frame_000.png" id="123_5l5bb"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/south/frame_001.png" id="124_4b7md"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/south/frame_002.png" id="125_vnwst"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/south/frame_003.png" id="126_mfe1c"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/south-east.png" id="127_gyby1"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/south-west.png" id="128_irf6l"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/west/frame_000.png" id="129_wymms"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/west/frame_001.png" id="130_if4vk"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/west/frame_002.png" id="131_f6s5m"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/west/frame_003.png" id="132_qa4to"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_000.png" id="133_aqw4x"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_001.png" id="134_lbagi"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_002.png" id="135_bwr34"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_003.png" id="136_5lsu7"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_004.png" id="137_jnw74"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_005.png" id="138_127la"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_000.png" id="139_2lhxo"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_001.png" id="140_vforh"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_002.png" id="141_81lje"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_003.png" id="142_2el43"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_004.png" id="143_dx4nd"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_005.png" id="144_7w2q7"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_000.png" id="145_h0u73"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_001.png" id="146_vwh3j"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_002.png" id="147_n0tv7"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_003.png" id="148_dr64y"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_004.png" id="149_ujujc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_005.png" id="150_u17rq"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_000.png" id="151_sv8fb"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_001.png" id="152_llhna"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_002.png" id="153_i7uk4"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_003.png" id="154_a7k31"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_004.png" id="155_51k33"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_005.png" id="156_fj3pw"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/east/frame_000.png" id="157_p18wk"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/east/frame_001.png" id="158_5svig"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/east/frame_002.png" id="159_3byc0"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/east/frame_003.png" id="160_dk2u0"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/north/frame_000.png" id="161_ly8cu"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/north/frame_001.png" id="162_fujv2"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/north/frame_002.png" id="163_4xk85"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/north/frame_003.png" id="164_bgncs"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/south/frame_000.png" id="165_xjtmc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/south/frame_001.png" id="166_esh8c"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/south/frame_002.png" id="167_4jeoc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/south/frame_003.png" id="168_5ygj4"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_000.png" id="169_pfkfo"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_001.png" id="170_g02te"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_002.png" id="171_y21hk"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_003.png" id="172_fnha4"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_004.png" id="173_xg32l"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_005.png" id="174_ril7w"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_006.png" id="175_0xddm"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_007.png" id="176_r73kd"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_000.png" id="177_mw6lg"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_001.png" id="178_efeij"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_002.png" id="179_h4xuv"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_003.png" id="180_egepr"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_004.png" id="181_8pggw"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_005.png" id="182_g2hs0"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_006.png" id="183_r4wub"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_007.png" id="184_3yxpp"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_000.png" id="185_05l08"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_001.png" id="186_xhfql"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_002.png" id="187_1f1wn"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_003.png" id="188_fxq1d"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_004.png" id="189_i4hve"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_005.png" id="190_i8cxh"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_006.png" id="191_cdyyc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_007.png" id="192_u7m11"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_000.png" id="193_0wfcu"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_001.png" id="194_t3mbv"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_002.png" id="195_04l4c"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_003.png" id="196_jplkc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_004.png" id="197_8yepk"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_005.png" id="198_a8g6c"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_006.png" id="199_xc0be"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_007.png" id="200_7br4x"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/west/frame_000.png" id="201_3f0bm"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/west/frame_001.png" id="202_wiy86"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/west/frame_002.png" id="203_6lnyu"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/west/frame_003.png" id="204_wt1my"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_000.png" id="205_qnxm5"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_001.png" id="206_75od5"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_002.png" id="207_g2b78"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_003.png" id="208_nko7k"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_004.png" id="209_qqq0s"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_005.png" id="210_ewrq2"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_006.png" id="211_h7b43"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_007.png" id="212_qtdqw"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_000.png" id="213_5kubt"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_001.png" id="214_ri8rs"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_002.png" id="215_gtcae"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_003.png" id="216_k6wrq"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_004.png" id="217_cv5dp"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_005.png" id="218_srevb"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_006.png" id="219_5hnxo"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_007.png" id="220_usqbi"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_000.png" id="221_a6sff"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_001.png" id="222_6udwk"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_002.png" id="223_ywxtc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_003.png" id="224_6ndhe"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_004.png" id="225_hbfqg"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_005.png" id="226_v7nx3"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_006.png" id="227_yrd4w"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_007.png" id="228_uagcx"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_000.png" id="229_orxo2"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_001.png" id="230_o12w7"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_002.png" id="231_w272r"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_003.png" id="232_8ap8p"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_004.png" id="233_oqpgj"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_005.png" id="234_t6g0s"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_006.png" id="235_amjp6"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_007.png" id="236_6yyyu"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_000.png" id="237_xgtvp"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_001.png" id="238_w62ac"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_002.png" id="239_y2dy8"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_003.png" id="240_d4aja"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_004.png" id="241_6toep"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_005.png" id="242_14ufo"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_006.png" id="243_higom"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_007.png" id="244_8uxa1"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_000.png" id="245_jpw1f"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_001.png" id="246_hawbp"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_002.png" id="247_n0oft"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_003.png" id="248_wodsq"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_004.png" id="249_l771e"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_005.png" id="250_772ig"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_006.png" id="251_ubxiy"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_007.png" id="252_4rjyl"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_000.png" id="253_2cxo0"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_001.png" id="254_6yada"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_002.png" id="255_5w3ba"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_003.png" id="256_ulpla"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_004.png" id="257_u7hdn"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_005.png" id="258_y21ah"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_006.png" id="259_er4fy"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_007.png" id="260_xilac"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_000.png" id="261_wlrna"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_001.png" id="262_2q0gq"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_002.png" id="263_uy14p"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_003.png" id="264_ellk4"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_004.png" id="265_fy8bc"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_005.png" id="266_ojdlg"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_006.png" id="267_bkf88"]
-[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_007.png" id="268_dbivm"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_000.png" id="1_vclvh"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_001.png" id="2_th12v"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_002.png" id="3_lfm4v"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_003.png" id="4_t6nkn"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_004.png" id="5_ir1co"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_005.png" id="6_hpcdi"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_000.png" id="7_x5n8v"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_001.png" id="8_gigfd"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_002.png" id="9_mc13k"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_003.png" id="10_f584a"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_004.png" id="11_d5e3c"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_005.png" id="12_ycer5"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_000.png" id="13_c1g28"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_001.png" id="14_3jqva"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_002.png" id="15_cv7s8"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_003.png" id="16_gj233"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_004.png" id="17_s6yps"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_005.png" id="18_60ijb"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_000.png" id="19_fahbv"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_001.png" id="20_rasyv"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_002.png" id="21_uyjsc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_003.png" id="22_b0k2f"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_004.png" id="23_ul4xt"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_005.png" id="24_mw5op"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_000.png" id="25_ji02s"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_001.png" id="26_wnv5f"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_002.png" id="27_qaxrk"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_003.png" id="28_gdgrl"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_004.png" id="29_bwqp3"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_005.png" id="30_i0bf6"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_000.png" id="31_yxk5d"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_001.png" id="32_3hh2f"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_002.png" id="33_du5x6"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_003.png" id="34_4igvi"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_004.png" id="35_qrxy2"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/north/frame_005.png" id="36_b2k76"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_000.png" id="37_q3b3p"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_001.png" id="38_rbs5e"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_002.png" id="39_ta2e0"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_003.png" id="40_vb5yg"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_004.png" id="41_c76et"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/south/frame_005.png" id="42_118li"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_000.png" id="43_jg2v2"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_001.png" id="44_6bbyg"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_002.png" id="45_aerr6"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_003.png" id="46_p7roy"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_004.png" id="47_4b5v5"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_005.png" id="48_vs2me"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/east/frame_000.png" id="49_whaqp"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/east/frame_001.png" id="50_s7u20"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/east/frame_002.png" id="51_kjaes"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/east/frame_003.png" id="52_fba23"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/north/frame_000.png" id="53_ykc1o"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/north/frame_001.png" id="54_jedpo"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/north/frame_002.png" id="55_rm18n"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/north/frame_003.png" id="56_e4j6n"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/south/frame_000.png" id="57_cy102"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/south/frame_001.png" id="58_6qyy4"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/south/frame_002.png" id="59_hk66f"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/south/frame_003.png" id="60_ore31"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/west/frame_000.png" id="61_skde2"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/west/frame_001.png" id="62_nmy0n"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/west/frame_002.png" id="63_6ma70"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/charge/west/frame_003.png" id="64_edcot"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/east/frame_000.png" id="65_tdxco"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/east/frame_001.png" id="66_ixd8i"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/east/frame_002.png" id="67_v2e41"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/east/frame_003.png" id="68_7iub0"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/north/frame_000.png" id="69_fi3r8"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/north/frame_001.png" id="70_p4pfl"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/north/frame_002.png" id="71_qnvsf"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/north/frame_003.png" id="72_k3upy"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/south/frame_000.png" id="73_gevnj"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/south/frame_001.png" id="74_o7wk3"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/south/frame_002.png" id="75_0k71m"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/south/frame_003.png" id="76_8td2n"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/west/frame_000.png" id="77_4x7fv"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/west/frame_001.png" id="78_h1gvw"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/west/frame_002.png" id="79_f7ghv"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/dash/west/frame_003.png" id="80_e5p3u"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/east/frame_000.png" id="81_f4dw8"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/east/frame_001.png" id="82_tiiw7"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/east/frame_002.png" id="83_3vj0w"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/east/frame_003.png" id="84_aurpa"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/north/frame_000.png" id="85_spmbm"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/north/frame_001.png" id="86_3i08q"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/north/frame_002.png" id="87_2t2sw"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/north/frame_003.png" id="88_cddd8"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/south/frame_000.png" id="89_7nshn"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/south/frame_001.png" id="90_u77ey"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/south/frame_002.png" id="91_5l5bb"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/south/frame_003.png" id="92_4b7md"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/west/frame_000.png" id="93_vnwst"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/west/frame_001.png" id="94_mfe1c"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/west/frame_002.png" id="95_gyby1"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hook/west/frame_003.png" id="96_irf6l"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/east/frame_000.png" id="97_wymms"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/east/frame_001.png" id="98_if4vk"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/east/frame_002.png" id="99_f6s5m"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/east/frame_003.png" id="100_qa4to"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/north/frame_000.png" id="101_aqw4x"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/north/frame_001.png" id="102_lbagi"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/north/frame_002.png" id="103_bwr34"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/north/frame_003.png" id="104_5lsu7"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/south/frame_000.png" id="105_jnw74"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/south/frame_001.png" id="106_127la"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/south/frame_002.png" id="107_2lhxo"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/south/frame_003.png" id="108_vforh"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/west/frame_000.png" id="109_81lje"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/west/frame_001.png" id="110_2el43"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/west/frame_002.png" id="111_dx4nd"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/hurt/west/frame_003.png" id="112_7w2q7"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/east/frame_000.png" id="113_h0u73"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/east/frame_001.png" id="114_vwh3j"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/east/frame_002.png" id="115_n0tv7"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/east/frame_003.png" id="116_dr64y"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/north/frame_000.png" id="117_ujujc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/north/frame_001.png" id="118_u17rq"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/north/frame_002.png" id="119_sv8fb"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/north/frame_003.png" id="120_llhna"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/north-east.png" id="121_i7uk4"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/north-west.png" id="122_a7k31"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/south/frame_000.png" id="123_51k33"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/south/frame_001.png" id="124_fj3pw"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/south/frame_002.png" id="125_p18wk"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/south/frame_003.png" id="126_5svig"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/south-east.png" id="127_3byc0"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/rotations/south-west.png" id="128_dk2u0"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/west/frame_000.png" id="129_ly8cu"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/west/frame_001.png" id="130_fujv2"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/west/frame_002.png" id="131_4xk85"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/west/frame_003.png" id="132_bgncs"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_000.png" id="133_xjtmc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_001.png" id="134_esh8c"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_002.png" id="135_4jeoc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_003.png" id="136_5ygj4"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_004.png" id="137_pfkfo"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/east/frame_005.png" id="138_g02te"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_000.png" id="139_y21hk"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_001.png" id="140_fnha4"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_002.png" id="141_xg32l"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_003.png" id="142_ril7w"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_004.png" id="143_0xddm"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/north/frame_005.png" id="144_r73kd"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_000.png" id="145_mw6lg"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_001.png" id="146_efeij"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_002.png" id="147_h4xuv"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_003.png" id="148_egepr"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_004.png" id="149_8pggw"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/south/frame_005.png" id="150_g2hs0"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_000.png" id="151_r4wub"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_001.png" id="152_3yxpp"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_002.png" id="153_05l08"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_003.png" id="154_xhfql"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_004.png" id="155_1f1wn"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/push/west/frame_005.png" id="156_fxq1d"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/east/frame_000.png" id="157_i4hve"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/east/frame_001.png" id="158_i8cxh"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/east/frame_002.png" id="159_cdyyc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/east/frame_003.png" id="160_u7m11"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/east/frame_004.png" id="161_0wfcu"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/east/frame_005.png" id="162_t3mbv"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/east/frame_006.png" id="163_04l4c"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/east/frame_007.png" id="164_jplkc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/north/frame_000.png" id="165_8yepk"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/north/frame_001.png" id="166_a8g6c"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/north/frame_002.png" id="167_xc0be"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/north/frame_003.png" id="168_7br4x"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/north/frame_004.png" id="169_3f0bm"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/north/frame_005.png" id="170_wiy86"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/north/frame_006.png" id="171_6lnyu"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/north/frame_007.png" id="172_wt1my"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/south/frame_000.png" id="173_qnxm5"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/south/frame_001.png" id="174_75od5"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/south/frame_002.png" id="175_g2b78"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/south/frame_003.png" id="176_nko7k"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/south/frame_004.png" id="177_qqq0s"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/south/frame_005.png" id="178_ewrq2"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/south/frame_006.png" id="179_h7b43"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/south/frame_007.png" id="180_qtdqw"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/west/frame_000.png" id="181_5kubt"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/west/frame_001.png" id="182_ri8rs"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/west/frame_002.png" id="183_gtcae"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/west/frame_003.png" id="184_k6wrq"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/west/frame_004.png" id="185_cv5dp"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/west/frame_005.png" id="186_srevb"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/west/frame_006.png" id="187_5hnxo"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/run/west/frame_007.png" id="188_usqbi"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/east/frame_000.png" id="189_a6sff"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/east/frame_001.png" id="190_6udwk"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/east/frame_002.png" id="191_ywxtc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/east/frame_003.png" id="192_6ndhe"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/north/frame_000.png" id="193_hbfqg"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/north/frame_001.png" id="194_v7nx3"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/north/frame_002.png" id="195_yrd4w"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/north/frame_003.png" id="196_uagcx"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/south/frame_000.png" id="197_orxo2"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/south/frame_001.png" id="198_o12w7"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/south/frame_002.png" id="199_w272r"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/south/frame_003.png" id="200_8ap8p"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_000.png" id="201_oqpgj"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_001.png" id="202_t6g0s"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_002.png" id="203_amjp6"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_003.png" id="204_6yyyu"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_004.png" id="205_xgtvp"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_005.png" id="206_w62ac"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_006.png" id="207_y2dy8"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/east/frame_007.png" id="208_d4aja"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_000.png" id="209_6toep"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_001.png" id="210_14ufo"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_002.png" id="211_higom"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_003.png" id="212_8uxa1"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_004.png" id="213_jpw1f"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_005.png" id="214_hawbp"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_006.png" id="215_n0oft"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/north/frame_007.png" id="216_wodsq"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_000.png" id="217_l771e"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_001.png" id="218_772ig"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_002.png" id="219_ubxiy"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_003.png" id="220_4rjyl"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_004.png" id="221_2cxo0"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_005.png" id="222_6yada"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_006.png" id="223_5w3ba"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/south/frame_007.png" id="224_ulpla"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_000.png" id="225_u7hdn"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_001.png" id="226_y21ah"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_002.png" id="227_er4fy"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_003.png" id="228_xilac"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_004.png" id="229_wlrna"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_005.png" id="230_2q0gq"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_006.png" id="231_uy14p"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield_walk/west/frame_007.png" id="232_ellk4"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/west/frame_000.png" id="233_fy8bc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/west/frame_001.png" id="234_ojdlg"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/west/frame_002.png" id="235_bkf88"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/shield/west/frame_003.png" id="236_dbivm"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_000.png" id="237_bybs5"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_001.png" id="238_xhfhg"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_002.png" id="239_yp8b0"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_003.png" id="240_pmdok"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_004.png" id="241_jxhgc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_005.png" id="242_sg2au"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_006.png" id="243_t3b5k"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_007.png" id="244_qjw5b"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_000.png" id="245_idilw"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_001.png" id="246_0o8i4"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_002.png" id="247_tx7jv"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_003.png" id="248_tasic"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_004.png" id="249_psbt7"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_005.png" id="250_wmqqb"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_006.png" id="251_vlc10"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_007.png" id="252_onbtc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_000.png" id="253_0adso"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_001.png" id="254_prtwp"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_002.png" id="255_5usn7"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_003.png" id="256_l8c18"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_004.png" id="257_0xsg3"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_005.png" id="258_1qun8"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_006.png" id="259_erixk"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_007.png" id="260_xyrlf"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_000.png" id="261_l0r83"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_001.png" id="262_wpn3h"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_002.png" id="263_otvkr"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_003.png" id="264_ilgj5"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_004.png" id="265_4y5rl"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_005.png" id="266_pha7q"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_006.png" id="267_maq27"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_007.png" id="268_ppa0v"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_000.png" id="269_2tq75"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_001.png" id="270_wqi7j"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_002.png" id="271_jy6ma"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_003.png" id="272_rj0vk"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_004.png" id="273_k23aw"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_005.png" id="274_spjvq"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_006.png" id="275_j8prc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/east/frame_007.png" id="276_gpok8"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_000.png" id="277_kauiv"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_001.png" id="278_vtn3o"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_002.png" id="279_1uoa0"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_003.png" id="280_ar7bt"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_004.png" id="281_fo8g3"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_005.png" id="282_voire"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_006.png" id="283_guy8n"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/north/frame_007.png" id="284_p8kw2"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_000.png" id="285_mcpsc"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_001.png" id="286_7rrid"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_002.png" id="287_wtsx8"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_003.png" id="288_ga2pr"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_004.png" id="289_d5i1a"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_005.png" id="290_a4x6s"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_006.png" id="291_ehj4s"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/south/frame_007.png" id="292_teoku"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_000.png" id="293_166xs"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_001.png" id="294_521ii"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_002.png" id="295_dsbcv"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_003.png" id="296_fdf8u"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_004.png" id="297_itl5t"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_005.png" id="298_xps5m"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_006.png" id="299_46jiw"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/walk/west/frame_007.png" id="300_nuhon"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_rkm04")
+"texture": ExtResource("1_vclvh")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_dn7ha")
+"texture": ExtResource("2_th12v")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_lnl8w")
+"texture": ExtResource("3_lfm4v")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_jux3m")
+"texture": ExtResource("4_t6nkn")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_n78ql")
+"texture": ExtResource("5_ir1co")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_31a24")
+"texture": ExtResource("6_hpcdi")
 }],
 "loop": 0,
 "name": &"attack_east",
@@ -296,22 +328,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_hcbqr")
+"texture": ExtResource("7_x5n8v")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_ttr6m")
+"texture": ExtResource("8_gigfd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_06jvm")
+"texture": ExtResource("9_mc13k")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_4es6d")
+"texture": ExtResource("10_f584a")
 }, {
 "duration": 1.0,
-"texture": ExtResource("11_4pixg")
+"texture": ExtResource("11_d5e3c")
 }, {
 "duration": 1.0,
-"texture": ExtResource("12_e5pfc")
+"texture": ExtResource("12_ycer5")
 }],
 "loop": 0,
 "name": &"attack_north",
@@ -319,22 +351,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("13_0khh1")
+"texture": ExtResource("13_c1g28")
 }, {
 "duration": 1.0,
-"texture": ExtResource("14_ewsft")
+"texture": ExtResource("14_3jqva")
 }, {
 "duration": 1.0,
-"texture": ExtResource("15_ehtkq")
+"texture": ExtResource("15_cv7s8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("16_uw71m")
+"texture": ExtResource("16_gj233")
 }, {
 "duration": 1.0,
-"texture": ExtResource("17_aua50")
+"texture": ExtResource("17_s6yps")
 }, {
 "duration": 1.0,
-"texture": ExtResource("18_5fbjk")
+"texture": ExtResource("18_60ijb")
 }],
 "loop": 0,
 "name": &"attack_south",
@@ -342,22 +374,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("19_u6dv6")
+"texture": ExtResource("19_fahbv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("20_jfnl5")
+"texture": ExtResource("20_rasyv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("21_36fbc")
+"texture": ExtResource("21_uyjsc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("22_bew0v")
+"texture": ExtResource("22_b0k2f")
 }, {
 "duration": 1.0,
-"texture": ExtResource("23_5xqam")
+"texture": ExtResource("23_ul4xt")
 }, {
 "duration": 1.0,
-"texture": ExtResource("24_7jiom")
+"texture": ExtResource("24_mw5op")
 }],
 "loop": 0,
 "name": &"attack_west",
@@ -365,22 +397,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("25_p055j")
+"texture": ExtResource("25_ji02s")
 }, {
 "duration": 1.0,
-"texture": ExtResource("26_6w2g7")
+"texture": ExtResource("26_wnv5f")
 }, {
 "duration": 1.0,
-"texture": ExtResource("27_dnsuf")
+"texture": ExtResource("27_qaxrk")
 }, {
 "duration": 1.0,
-"texture": ExtResource("28_8o8u5")
+"texture": ExtResource("28_gdgrl")
 }, {
 "duration": 1.0,
-"texture": ExtResource("29_jvbtr")
+"texture": ExtResource("29_bwqp3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("30_vymom")
+"texture": ExtResource("30_i0bf6")
 }],
 "loop": 0,
 "name": &"bow_east",
@@ -388,22 +420,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("31_wlspt")
+"texture": ExtResource("31_yxk5d")
 }, {
 "duration": 1.0,
-"texture": ExtResource("32_xg8vr")
+"texture": ExtResource("32_3hh2f")
 }, {
 "duration": 1.0,
-"texture": ExtResource("33_vclvh")
+"texture": ExtResource("33_du5x6")
 }, {
 "duration": 1.0,
-"texture": ExtResource("34_th12v")
+"texture": ExtResource("34_4igvi")
 }, {
 "duration": 1.0,
-"texture": ExtResource("35_lfm4v")
+"texture": ExtResource("35_qrxy2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("36_t6nkn")
+"texture": ExtResource("36_b2k76")
 }],
 "loop": 0,
 "name": &"bow_north",
@@ -411,22 +443,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("37_ir1co")
+"texture": ExtResource("37_q3b3p")
 }, {
 "duration": 1.0,
-"texture": ExtResource("38_hpcdi")
+"texture": ExtResource("38_rbs5e")
 }, {
 "duration": 1.0,
-"texture": ExtResource("39_x5n8v")
+"texture": ExtResource("39_ta2e0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("40_gigfd")
+"texture": ExtResource("40_vb5yg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("41_mc13k")
+"texture": ExtResource("41_c76et")
 }, {
 "duration": 1.0,
-"texture": ExtResource("42_f584a")
+"texture": ExtResource("42_118li")
 }],
 "loop": 0,
 "name": &"bow_south",
@@ -434,22 +466,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("43_d5e3c")
+"texture": ExtResource("43_jg2v2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("44_ycer5")
+"texture": ExtResource("44_6bbyg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("45_c1g28")
+"texture": ExtResource("45_aerr6")
 }, {
 "duration": 1.0,
-"texture": ExtResource("46_3jqva")
+"texture": ExtResource("46_p7roy")
 }, {
 "duration": 1.0,
-"texture": ExtResource("47_cv7s8")
+"texture": ExtResource("47_4b5v5")
 }, {
 "duration": 1.0,
-"texture": ExtResource("48_gj233")
+"texture": ExtResource("48_vs2me")
 }],
 "loop": 0,
 "name": &"bow_west",
@@ -457,16 +489,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("49_s6yps")
+"texture": ExtResource("49_whaqp")
 }, {
 "duration": 1.0,
-"texture": ExtResource("50_60ijb")
+"texture": ExtResource("50_s7u20")
 }, {
 "duration": 1.0,
-"texture": ExtResource("51_fahbv")
+"texture": ExtResource("51_kjaes")
 }, {
 "duration": 1.0,
-"texture": ExtResource("52_rasyv")
+"texture": ExtResource("52_fba23")
 }],
 "loop": 1,
 "name": &"charge_east",
@@ -474,16 +506,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("53_uyjsc")
+"texture": ExtResource("53_ykc1o")
 }, {
 "duration": 1.0,
-"texture": ExtResource("54_b0k2f")
+"texture": ExtResource("54_jedpo")
 }, {
 "duration": 1.0,
-"texture": ExtResource("55_ul4xt")
+"texture": ExtResource("55_rm18n")
 }, {
 "duration": 1.0,
-"texture": ExtResource("56_mw5op")
+"texture": ExtResource("56_e4j6n")
 }],
 "loop": 1,
 "name": &"charge_north",
@@ -491,16 +523,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("57_ji02s")
+"texture": ExtResource("57_cy102")
 }, {
 "duration": 1.0,
-"texture": ExtResource("58_wnv5f")
+"texture": ExtResource("58_6qyy4")
 }, {
 "duration": 1.0,
-"texture": ExtResource("59_qaxrk")
+"texture": ExtResource("59_hk66f")
 }, {
 "duration": 1.0,
-"texture": ExtResource("60_gdgrl")
+"texture": ExtResource("60_ore31")
 }],
 "loop": 1,
 "name": &"charge_south",
@@ -508,16 +540,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("61_bwqp3")
+"texture": ExtResource("61_skde2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("62_i0bf6")
+"texture": ExtResource("62_nmy0n")
 }, {
 "duration": 1.0,
-"texture": ExtResource("63_yxk5d")
+"texture": ExtResource("63_6ma70")
 }, {
 "duration": 1.0,
-"texture": ExtResource("64_3hh2f")
+"texture": ExtResource("64_edcot")
 }],
 "loop": 1,
 "name": &"charge_west",
@@ -525,16 +557,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("65_du5x6")
+"texture": ExtResource("65_tdxco")
 }, {
 "duration": 1.0,
-"texture": ExtResource("66_4igvi")
+"texture": ExtResource("66_ixd8i")
 }, {
 "duration": 1.0,
-"texture": ExtResource("67_qrxy2")
+"texture": ExtResource("67_v2e41")
 }, {
 "duration": 1.0,
-"texture": ExtResource("68_b2k76")
+"texture": ExtResource("68_7iub0")
 }],
 "loop": 0,
 "name": &"dash_east",
@@ -542,16 +574,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("69_q3b3p")
+"texture": ExtResource("69_fi3r8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("70_rbs5e")
+"texture": ExtResource("70_p4pfl")
 }, {
 "duration": 1.0,
-"texture": ExtResource("71_ta2e0")
+"texture": ExtResource("71_qnvsf")
 }, {
 "duration": 1.0,
-"texture": ExtResource("72_vb5yg")
+"texture": ExtResource("72_k3upy")
 }],
 "loop": 0,
 "name": &"dash_north",
@@ -559,16 +591,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("73_c76et")
+"texture": ExtResource("73_gevnj")
 }, {
 "duration": 1.0,
-"texture": ExtResource("74_118li")
+"texture": ExtResource("74_o7wk3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("75_jg2v2")
+"texture": ExtResource("75_0k71m")
 }, {
 "duration": 1.0,
-"texture": ExtResource("76_6bbyg")
+"texture": ExtResource("76_8td2n")
 }],
 "loop": 0,
 "name": &"dash_south",
@@ -576,16 +608,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("77_aerr6")
+"texture": ExtResource("77_4x7fv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("78_p7roy")
+"texture": ExtResource("78_h1gvw")
 }, {
 "duration": 1.0,
-"texture": ExtResource("79_4b5v5")
+"texture": ExtResource("79_f7ghv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("80_vs2me")
+"texture": ExtResource("80_e5p3u")
 }],
 "loop": 0,
 "name": &"dash_west",
@@ -593,16 +625,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("81_whaqp")
+"texture": ExtResource("81_f4dw8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("82_s7u20")
+"texture": ExtResource("82_tiiw7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("83_kjaes")
+"texture": ExtResource("83_3vj0w")
 }, {
 "duration": 1.0,
-"texture": ExtResource("84_fba23")
+"texture": ExtResource("84_aurpa")
 }],
 "loop": 0,
 "name": &"hook_east",
@@ -610,16 +642,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("85_ykc1o")
+"texture": ExtResource("85_spmbm")
 }, {
 "duration": 1.0,
-"texture": ExtResource("86_jedpo")
+"texture": ExtResource("86_3i08q")
 }, {
 "duration": 1.0,
-"texture": ExtResource("87_rm18n")
+"texture": ExtResource("87_2t2sw")
 }, {
 "duration": 1.0,
-"texture": ExtResource("88_e4j6n")
+"texture": ExtResource("88_cddd8")
 }],
 "loop": 0,
 "name": &"hook_north",
@@ -627,16 +659,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("89_cy102")
+"texture": ExtResource("89_7nshn")
 }, {
 "duration": 1.0,
-"texture": ExtResource("90_6qyy4")
+"texture": ExtResource("90_u77ey")
 }, {
 "duration": 1.0,
-"texture": ExtResource("91_hk66f")
+"texture": ExtResource("91_5l5bb")
 }, {
 "duration": 1.0,
-"texture": ExtResource("92_ore31")
+"texture": ExtResource("92_4b7md")
 }],
 "loop": 0,
 "name": &"hook_south",
@@ -644,16 +676,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("93_skde2")
+"texture": ExtResource("93_vnwst")
 }, {
 "duration": 1.0,
-"texture": ExtResource("94_nmy0n")
+"texture": ExtResource("94_mfe1c")
 }, {
 "duration": 1.0,
-"texture": ExtResource("95_6ma70")
+"texture": ExtResource("95_gyby1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("96_edcot")
+"texture": ExtResource("96_irf6l")
 }],
 "loop": 0,
 "name": &"hook_west",
@@ -661,16 +693,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("97_tdxco")
+"texture": ExtResource("97_wymms")
 }, {
 "duration": 1.0,
-"texture": ExtResource("98_ixd8i")
+"texture": ExtResource("98_if4vk")
 }, {
 "duration": 1.0,
-"texture": ExtResource("99_v2e41")
+"texture": ExtResource("99_f6s5m")
 }, {
 "duration": 1.0,
-"texture": ExtResource("100_7iub0")
+"texture": ExtResource("100_qa4to")
 }],
 "loop": 0,
 "name": &"hurt_east",
@@ -678,16 +710,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("101_fi3r8")
+"texture": ExtResource("101_aqw4x")
 }, {
 "duration": 1.0,
-"texture": ExtResource("102_p4pfl")
+"texture": ExtResource("102_lbagi")
 }, {
 "duration": 1.0,
-"texture": ExtResource("103_qnvsf")
+"texture": ExtResource("103_bwr34")
 }, {
 "duration": 1.0,
-"texture": ExtResource("104_k3upy")
+"texture": ExtResource("104_5lsu7")
 }],
 "loop": 0,
 "name": &"hurt_north",
@@ -695,16 +727,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("105_gevnj")
+"texture": ExtResource("105_jnw74")
 }, {
 "duration": 1.0,
-"texture": ExtResource("106_o7wk3")
+"texture": ExtResource("106_127la")
 }, {
 "duration": 1.0,
-"texture": ExtResource("107_0k71m")
+"texture": ExtResource("107_2lhxo")
 }, {
 "duration": 1.0,
-"texture": ExtResource("108_8td2n")
+"texture": ExtResource("108_vforh")
 }],
 "loop": 0,
 "name": &"hurt_south",
@@ -712,16 +744,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("109_4x7fv")
+"texture": ExtResource("109_81lje")
 }, {
 "duration": 1.0,
-"texture": ExtResource("110_h1gvw")
+"texture": ExtResource("110_2el43")
 }, {
 "duration": 1.0,
-"texture": ExtResource("111_f7ghv")
+"texture": ExtResource("111_dx4nd")
 }, {
 "duration": 1.0,
-"texture": ExtResource("112_e5p3u")
+"texture": ExtResource("112_7w2q7")
 }],
 "loop": 0,
 "name": &"hurt_west",
@@ -729,16 +761,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("113_f4dw8")
+"texture": ExtResource("113_h0u73")
 }, {
 "duration": 1.0,
-"texture": ExtResource("114_tiiw7")
+"texture": ExtResource("114_vwh3j")
 }, {
 "duration": 1.0,
-"texture": ExtResource("115_3vj0w")
+"texture": ExtResource("115_n0tv7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("116_aurpa")
+"texture": ExtResource("116_dr64y")
 }],
 "loop": 1,
 "name": &"idle_east",
@@ -746,16 +778,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("117_spmbm")
+"texture": ExtResource("117_ujujc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("118_3i08q")
+"texture": ExtResource("118_u17rq")
 }, {
 "duration": 1.0,
-"texture": ExtResource("119_2t2sw")
+"texture": ExtResource("119_sv8fb")
 }, {
 "duration": 1.0,
-"texture": ExtResource("120_cddd8")
+"texture": ExtResource("120_llhna")
 }],
 "loop": 1,
 "name": &"idle_north",
@@ -763,7 +795,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("121_7nshn")
+"texture": ExtResource("121_i7uk4")
 }],
 "loop": 1,
 "name": &"idle_north_east",
@@ -771,7 +803,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("122_u77ey")
+"texture": ExtResource("122_a7k31")
 }],
 "loop": 1,
 "name": &"idle_north_west",
@@ -779,16 +811,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("123_5l5bb")
+"texture": ExtResource("123_51k33")
 }, {
 "duration": 1.0,
-"texture": ExtResource("124_4b7md")
+"texture": ExtResource("124_fj3pw")
 }, {
 "duration": 1.0,
-"texture": ExtResource("125_vnwst")
+"texture": ExtResource("125_p18wk")
 }, {
 "duration": 1.0,
-"texture": ExtResource("126_mfe1c")
+"texture": ExtResource("126_5svig")
 }],
 "loop": 1,
 "name": &"idle_south",
@@ -796,7 +828,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("127_gyby1")
+"texture": ExtResource("127_3byc0")
 }],
 "loop": 1,
 "name": &"idle_south_east",
@@ -804,7 +836,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("128_irf6l")
+"texture": ExtResource("128_dk2u0")
 }],
 "loop": 1,
 "name": &"idle_south_west",
@@ -812,16 +844,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("129_wymms")
+"texture": ExtResource("129_ly8cu")
 }, {
 "duration": 1.0,
-"texture": ExtResource("130_if4vk")
+"texture": ExtResource("130_fujv2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("131_f6s5m")
+"texture": ExtResource("131_4xk85")
 }, {
 "duration": 1.0,
-"texture": ExtResource("132_qa4to")
+"texture": ExtResource("132_bgncs")
 }],
 "loop": 1,
 "name": &"idle_west",
@@ -829,22 +861,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("133_aqw4x")
+"texture": ExtResource("133_xjtmc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("134_lbagi")
+"texture": ExtResource("134_esh8c")
 }, {
 "duration": 1.0,
-"texture": ExtResource("135_bwr34")
+"texture": ExtResource("135_4jeoc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("136_5lsu7")
+"texture": ExtResource("136_5ygj4")
 }, {
 "duration": 1.0,
-"texture": ExtResource("137_jnw74")
+"texture": ExtResource("137_pfkfo")
 }, {
 "duration": 1.0,
-"texture": ExtResource("138_127la")
+"texture": ExtResource("138_g02te")
 }],
 "loop": 1,
 "name": &"push_east",
@@ -852,22 +884,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("139_2lhxo")
+"texture": ExtResource("139_y21hk")
 }, {
 "duration": 1.0,
-"texture": ExtResource("140_vforh")
+"texture": ExtResource("140_fnha4")
 }, {
 "duration": 1.0,
-"texture": ExtResource("141_81lje")
+"texture": ExtResource("141_xg32l")
 }, {
 "duration": 1.0,
-"texture": ExtResource("142_2el43")
+"texture": ExtResource("142_ril7w")
 }, {
 "duration": 1.0,
-"texture": ExtResource("143_dx4nd")
+"texture": ExtResource("143_0xddm")
 }, {
 "duration": 1.0,
-"texture": ExtResource("144_7w2q7")
+"texture": ExtResource("144_r73kd")
 }],
 "loop": 1,
 "name": &"push_north",
@@ -875,22 +907,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("145_h0u73")
+"texture": ExtResource("145_mw6lg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("146_vwh3j")
+"texture": ExtResource("146_efeij")
 }, {
 "duration": 1.0,
-"texture": ExtResource("147_n0tv7")
+"texture": ExtResource("147_h4xuv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("148_dr64y")
+"texture": ExtResource("148_egepr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("149_ujujc")
+"texture": ExtResource("149_8pggw")
 }, {
 "duration": 1.0,
-"texture": ExtResource("150_u17rq")
+"texture": ExtResource("150_g2hs0")
 }],
 "loop": 1,
 "name": &"push_south",
@@ -898,22 +930,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("151_sv8fb")
+"texture": ExtResource("151_r4wub")
 }, {
 "duration": 1.0,
-"texture": ExtResource("152_llhna")
+"texture": ExtResource("152_3yxpp")
 }, {
 "duration": 1.0,
-"texture": ExtResource("153_i7uk4")
+"texture": ExtResource("153_05l08")
 }, {
 "duration": 1.0,
-"texture": ExtResource("154_a7k31")
+"texture": ExtResource("154_xhfql")
 }, {
 "duration": 1.0,
-"texture": ExtResource("155_51k33")
+"texture": ExtResource("155_1f1wn")
 }, {
 "duration": 1.0,
-"texture": ExtResource("156_fj3pw")
+"texture": ExtResource("156_fxq1d")
 }],
 "loop": 1,
 "name": &"push_west",
@@ -921,16 +953,132 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("157_p18wk")
+"texture": ExtResource("157_i4hve")
 }, {
 "duration": 1.0,
-"texture": ExtResource("158_5svig")
+"texture": ExtResource("158_i8cxh")
 }, {
 "duration": 1.0,
-"texture": ExtResource("159_3byc0")
+"texture": ExtResource("159_cdyyc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("160_dk2u0")
+"texture": ExtResource("160_u7m11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_0wfcu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_t3mbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_04l4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_jplkc")
+}],
+"loop": 1,
+"name": &"run_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("165_8yepk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_a8g6c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_xc0be")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_7br4x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_3f0bm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("170_wiy86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_6lnyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_wt1my")
+}],
+"loop": 1,
+"name": &"run_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("173_qnxm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_75od5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("175_g2b78")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_nko7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_qqq0s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_ewrq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_h7b43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("180_qtdqw")
+}],
+"loop": 1,
+"name": &"run_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("181_5kubt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_ri8rs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_gtcae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_k6wrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("185_cv5dp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("186_srevb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("187_5hnxo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("188_usqbi")
+}],
+"loop": 1,
+"name": &"run_west",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("189_a6sff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("190_6udwk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("191_ywxtc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("192_6ndhe")
 }],
 "loop": 0,
 "name": &"shield_east",
@@ -938,16 +1086,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("161_ly8cu")
+"texture": ExtResource("193_hbfqg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("162_fujv2")
+"texture": ExtResource("194_v7nx3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("163_4xk85")
+"texture": ExtResource("195_yrd4w")
 }, {
 "duration": 1.0,
-"texture": ExtResource("164_bgncs")
+"texture": ExtResource("196_uagcx")
 }],
 "loop": 0,
 "name": &"shield_north",
@@ -955,16 +1103,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("165_xjtmc")
+"texture": ExtResource("197_orxo2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("166_esh8c")
+"texture": ExtResource("198_o12w7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("167_4jeoc")
+"texture": ExtResource("199_w272r")
 }, {
 "duration": 1.0,
-"texture": ExtResource("168_5ygj4")
+"texture": ExtResource("200_8ap8p")
 }],
 "loop": 0,
 "name": &"shield_south",
@@ -972,28 +1120,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("169_pfkfo")
+"texture": ExtResource("201_oqpgj")
 }, {
 "duration": 1.0,
-"texture": ExtResource("170_g02te")
+"texture": ExtResource("202_t6g0s")
 }, {
 "duration": 1.0,
-"texture": ExtResource("171_y21hk")
+"texture": ExtResource("203_amjp6")
 }, {
 "duration": 1.0,
-"texture": ExtResource("172_fnha4")
+"texture": ExtResource("204_6yyyu")
 }, {
 "duration": 1.0,
-"texture": ExtResource("173_xg32l")
+"texture": ExtResource("205_xgtvp")
 }, {
 "duration": 1.0,
-"texture": ExtResource("174_ril7w")
+"texture": ExtResource("206_w62ac")
 }, {
 "duration": 1.0,
-"texture": ExtResource("175_0xddm")
+"texture": ExtResource("207_y2dy8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("176_r73kd")
+"texture": ExtResource("208_d4aja")
 }],
 "loop": 1,
 "name": &"shield_walk_east",
@@ -1001,28 +1149,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("177_mw6lg")
+"texture": ExtResource("209_6toep")
 }, {
 "duration": 1.0,
-"texture": ExtResource("178_efeij")
+"texture": ExtResource("210_14ufo")
 }, {
 "duration": 1.0,
-"texture": ExtResource("179_h4xuv")
+"texture": ExtResource("211_higom")
 }, {
 "duration": 1.0,
-"texture": ExtResource("180_egepr")
+"texture": ExtResource("212_8uxa1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("181_8pggw")
+"texture": ExtResource("213_jpw1f")
 }, {
 "duration": 1.0,
-"texture": ExtResource("182_g2hs0")
+"texture": ExtResource("214_hawbp")
 }, {
 "duration": 1.0,
-"texture": ExtResource("183_r4wub")
+"texture": ExtResource("215_n0oft")
 }, {
 "duration": 1.0,
-"texture": ExtResource("184_3yxpp")
+"texture": ExtResource("216_wodsq")
 }],
 "loop": 1,
 "name": &"shield_walk_north",
@@ -1030,28 +1178,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("185_05l08")
+"texture": ExtResource("217_l771e")
 }, {
 "duration": 1.0,
-"texture": ExtResource("186_xhfql")
+"texture": ExtResource("218_772ig")
 }, {
 "duration": 1.0,
-"texture": ExtResource("187_1f1wn")
+"texture": ExtResource("219_ubxiy")
 }, {
 "duration": 1.0,
-"texture": ExtResource("188_fxq1d")
+"texture": ExtResource("220_4rjyl")
 }, {
 "duration": 1.0,
-"texture": ExtResource("189_i4hve")
+"texture": ExtResource("221_2cxo0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("190_i8cxh")
+"texture": ExtResource("222_6yada")
 }, {
 "duration": 1.0,
-"texture": ExtResource("191_cdyyc")
+"texture": ExtResource("223_5w3ba")
 }, {
 "duration": 1.0,
-"texture": ExtResource("192_u7m11")
+"texture": ExtResource("224_ulpla")
 }],
 "loop": 1,
 "name": &"shield_walk_south",
@@ -1059,28 +1207,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("193_0wfcu")
+"texture": ExtResource("225_u7hdn")
 }, {
 "duration": 1.0,
-"texture": ExtResource("194_t3mbv")
+"texture": ExtResource("226_y21ah")
 }, {
 "duration": 1.0,
-"texture": ExtResource("195_04l4c")
+"texture": ExtResource("227_er4fy")
 }, {
 "duration": 1.0,
-"texture": ExtResource("196_jplkc")
+"texture": ExtResource("228_xilac")
 }, {
 "duration": 1.0,
-"texture": ExtResource("197_8yepk")
+"texture": ExtResource("229_wlrna")
 }, {
 "duration": 1.0,
-"texture": ExtResource("198_a8g6c")
+"texture": ExtResource("230_2q0gq")
 }, {
 "duration": 1.0,
-"texture": ExtResource("199_xc0be")
+"texture": ExtResource("231_uy14p")
 }, {
 "duration": 1.0,
-"texture": ExtResource("200_7br4x")
+"texture": ExtResource("232_ellk4")
 }],
 "loop": 1,
 "name": &"shield_walk_west",
@@ -1088,16 +1236,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("201_3f0bm")
+"texture": ExtResource("233_fy8bc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("202_wiy86")
+"texture": ExtResource("234_ojdlg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("203_6lnyu")
+"texture": ExtResource("235_bkf88")
 }, {
 "duration": 1.0,
-"texture": ExtResource("204_wt1my")
+"texture": ExtResource("236_dbivm")
 }],
 "loop": 0,
 "name": &"shield_west",
@@ -1105,28 +1253,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("205_qnxm5")
+"texture": ExtResource("237_bybs5")
 }, {
 "duration": 1.0,
-"texture": ExtResource("206_75od5")
+"texture": ExtResource("238_xhfhg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("207_g2b78")
+"texture": ExtResource("239_yp8b0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("208_nko7k")
+"texture": ExtResource("240_pmdok")
 }, {
 "duration": 1.0,
-"texture": ExtResource("209_qqq0s")
+"texture": ExtResource("241_jxhgc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("210_ewrq2")
+"texture": ExtResource("242_sg2au")
 }, {
 "duration": 1.0,
-"texture": ExtResource("211_h7b43")
+"texture": ExtResource("243_t3b5k")
 }, {
 "duration": 1.0,
-"texture": ExtResource("212_qtdqw")
+"texture": ExtResource("244_qjw5b")
 }],
 "loop": 0,
 "name": &"spin_east",
@@ -1134,28 +1282,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("213_5kubt")
+"texture": ExtResource("245_idilw")
 }, {
 "duration": 1.0,
-"texture": ExtResource("214_ri8rs")
+"texture": ExtResource("246_0o8i4")
 }, {
 "duration": 1.0,
-"texture": ExtResource("215_gtcae")
+"texture": ExtResource("247_tx7jv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("216_k6wrq")
+"texture": ExtResource("248_tasic")
 }, {
 "duration": 1.0,
-"texture": ExtResource("217_cv5dp")
+"texture": ExtResource("249_psbt7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("218_srevb")
+"texture": ExtResource("250_wmqqb")
 }, {
 "duration": 1.0,
-"texture": ExtResource("219_5hnxo")
+"texture": ExtResource("251_vlc10")
 }, {
 "duration": 1.0,
-"texture": ExtResource("220_usqbi")
+"texture": ExtResource("252_onbtc")
 }],
 "loop": 0,
 "name": &"spin_north",
@@ -1163,28 +1311,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("221_a6sff")
+"texture": ExtResource("253_0adso")
 }, {
 "duration": 1.0,
-"texture": ExtResource("222_6udwk")
+"texture": ExtResource("254_prtwp")
 }, {
 "duration": 1.0,
-"texture": ExtResource("223_ywxtc")
+"texture": ExtResource("255_5usn7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("224_6ndhe")
+"texture": ExtResource("256_l8c18")
 }, {
 "duration": 1.0,
-"texture": ExtResource("225_hbfqg")
+"texture": ExtResource("257_0xsg3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("226_v7nx3")
+"texture": ExtResource("258_1qun8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("227_yrd4w")
+"texture": ExtResource("259_erixk")
 }, {
 "duration": 1.0,
-"texture": ExtResource("228_uagcx")
+"texture": ExtResource("260_xyrlf")
 }],
 "loop": 0,
 "name": &"spin_south",
@@ -1192,28 +1340,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("229_orxo2")
+"texture": ExtResource("261_l0r83")
 }, {
 "duration": 1.0,
-"texture": ExtResource("230_o12w7")
+"texture": ExtResource("262_wpn3h")
 }, {
 "duration": 1.0,
-"texture": ExtResource("231_w272r")
+"texture": ExtResource("263_otvkr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("232_8ap8p")
+"texture": ExtResource("264_ilgj5")
 }, {
 "duration": 1.0,
-"texture": ExtResource("233_oqpgj")
+"texture": ExtResource("265_4y5rl")
 }, {
 "duration": 1.0,
-"texture": ExtResource("234_t6g0s")
+"texture": ExtResource("266_pha7q")
 }, {
 "duration": 1.0,
-"texture": ExtResource("235_amjp6")
+"texture": ExtResource("267_maq27")
 }, {
 "duration": 1.0,
-"texture": ExtResource("236_6yyyu")
+"texture": ExtResource("268_ppa0v")
 }],
 "loop": 0,
 "name": &"spin_west",
@@ -1221,28 +1369,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("237_xgtvp")
+"texture": ExtResource("269_2tq75")
 }, {
 "duration": 1.0,
-"texture": ExtResource("238_w62ac")
+"texture": ExtResource("270_wqi7j")
 }, {
 "duration": 1.0,
-"texture": ExtResource("239_y2dy8")
+"texture": ExtResource("271_jy6ma")
 }, {
 "duration": 1.0,
-"texture": ExtResource("240_d4aja")
+"texture": ExtResource("272_rj0vk")
 }, {
 "duration": 1.0,
-"texture": ExtResource("241_6toep")
+"texture": ExtResource("273_k23aw")
 }, {
 "duration": 1.0,
-"texture": ExtResource("242_14ufo")
+"texture": ExtResource("274_spjvq")
 }, {
 "duration": 1.0,
-"texture": ExtResource("243_higom")
+"texture": ExtResource("275_j8prc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("244_8uxa1")
+"texture": ExtResource("276_gpok8")
 }],
 "loop": 1,
 "name": &"walk_east",
@@ -1250,28 +1398,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("245_jpw1f")
+"texture": ExtResource("277_kauiv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("246_hawbp")
+"texture": ExtResource("278_vtn3o")
 }, {
 "duration": 1.0,
-"texture": ExtResource("247_n0oft")
+"texture": ExtResource("279_1uoa0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("248_wodsq")
+"texture": ExtResource("280_ar7bt")
 }, {
 "duration": 1.0,
-"texture": ExtResource("249_l771e")
+"texture": ExtResource("281_fo8g3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("250_772ig")
+"texture": ExtResource("282_voire")
 }, {
 "duration": 1.0,
-"texture": ExtResource("251_ubxiy")
+"texture": ExtResource("283_guy8n")
 }, {
 "duration": 1.0,
-"texture": ExtResource("252_4rjyl")
+"texture": ExtResource("284_p8kw2")
 }],
 "loop": 1,
 "name": &"walk_north",
@@ -1279,28 +1427,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("253_2cxo0")
+"texture": ExtResource("285_mcpsc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("254_6yada")
+"texture": ExtResource("286_7rrid")
 }, {
 "duration": 1.0,
-"texture": ExtResource("255_5w3ba")
+"texture": ExtResource("287_wtsx8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("256_ulpla")
+"texture": ExtResource("288_ga2pr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("257_u7hdn")
+"texture": ExtResource("289_d5i1a")
 }, {
 "duration": 1.0,
-"texture": ExtResource("258_y21ah")
+"texture": ExtResource("290_a4x6s")
 }, {
 "duration": 1.0,
-"texture": ExtResource("259_er4fy")
+"texture": ExtResource("291_ehj4s")
 }, {
 "duration": 1.0,
-"texture": ExtResource("260_xilac")
+"texture": ExtResource("292_teoku")
 }],
 "loop": 1,
 "name": &"walk_south",
@@ -1308,28 +1456,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("261_wlrna")
+"texture": ExtResource("293_166xs")
 }, {
 "duration": 1.0,
-"texture": ExtResource("262_2q0gq")
+"texture": ExtResource("294_521ii")
 }, {
 "duration": 1.0,
-"texture": ExtResource("263_uy14p")
+"texture": ExtResource("295_dsbcv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("264_ellk4")
+"texture": ExtResource("296_fdf8u")
 }, {
 "duration": 1.0,
-"texture": ExtResource("265_fy8bc")
+"texture": ExtResource("297_itl5t")
 }, {
 "duration": 1.0,
-"texture": ExtResource("266_ojdlg")
+"texture": ExtResource("298_xps5m")
 }, {
 "duration": 1.0,
-"texture": ExtResource("267_bkf88")
+"texture": ExtResource("299_46jiw")
 }, {
 "duration": 1.0,
-"texture": ExtResource("268_dbivm")
+"texture": ExtResource("300_nuhon")
 }],
 "loop": 1,
 "name": &"walk_west",

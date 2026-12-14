@@ -26,12 +26,13 @@
 [ext_resource type="Texture2D" path="res://assets/props/village/carrots.png" id="e24"]
 [ext_resource type="Texture2D" path="res://assets/props/village/pumpkin.png" id="e25"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slime.tscn" id="e26"]
-[ext_resource type="Script" path="res://scripts/quests/quest_pickup.gd" id="e27"]
-[ext_resource type="PackedScene" path="res://scenes/npcs/villager.tscn" id="e28"]
-[ext_resource type="Script" path="res://scripts/quests/quest_kill_group.gd" id="e29"]
-[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e30"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e31"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e32"]
+[ext_resource type="Script" path="res://scripts/props/secret_well.gd" id="e27"]
+[ext_resource type="Script" path="res://scripts/quests/quest_pickup.gd" id="e28"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/villager.tscn" id="e29"]
+[ext_resource type="Script" path="res://scripts/quests/quest_kill_group.gd" id="e30"]
+[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e31"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e32"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e33"]
 
 [sub_resource type="RectangleShape2D" id="s1"]
 size = Vector2(960, 30)
@@ -744,6 +745,7 @@ position = Vector2(240, 170)
 position = Vector2(370, 150)
 
 [node name="OldWell165" parent="Entities" instance=ExtResource("e6")]
+script = ExtResource("e27")
 position = Vector2(810, 110)
 texture = ExtResource("e20")
 footprint = Vector2(34, 16)
@@ -785,47 +787,47 @@ position = Vector2(530, 130)
 
 [node name="Satchel" type="Area2D" parent="Entities"]
 position = Vector2(852, 96)
-script = ExtResource("e27")
+script = ExtResource("e28")
 quest_id = &"lost_satchel"
 stage = 0
 item_id = &"satchel"
 flag = &"found_satchel"
 message = "You found Mira's Satchel! A white star is stitched on the flap. Better take it back to her."
 
-[node name="Pip" parent="Entities" instance=ExtResource("e28")]
+[node name="Pip" parent="Entities" instance=ExtResource("e29")]
 position = Vector2(646, 384)
 character = "pip"
 dialogue_id = "pip_shop"
 facing = "south"
 
-[node name="Mira" parent="Entities" instance=ExtResource("e28")]
+[node name="Mira" parent="Entities" instance=ExtResource("e29")]
 position = Vector2(600, 410)
 character = "mira"
 dialogue_id = "mira"
 facing = "south"
 marker_if = "!quest_active:lost_satchel and !quest_done:lost_satchel or quest:lost_satchel=1"
 
-[node name="Elder" parent="Entities" instance=ExtResource("e28")]
+[node name="Elder" parent="Entities" instance=ExtResource("e29")]
 position = Vector2(300, 400)
 character = "elder"
 dialogue_id = "elder"
 facing = "south"
 marker_if = "!quest_active:goblin_king and !quest_done:goblin_king"
 
-[node name="Bram" parent="Entities" instance=ExtResource("e28")]
+[node name="Bram" parent="Entities" instance=ExtResource("e29")]
 position = Vector2(236, 372)
 character = "bram"
 dialogue_id = "bram"
 facing = "south"
 marker_if = "!quest_active:cabbage_slimes and !quest_done:cabbage_slimes or quest:cabbage_slimes=1"
 
-[node name="Tobi" parent="Entities" instance=ExtResource("e28")]
+[node name="Tobi" parent="Entities" instance=ExtResource("e29")]
 position = Vector2(520, 450)
 character = "tobi"
 dialogue_id = "tobi"
 facing = "south"
 
-[node name="Hilda" parent="Entities" instance=ExtResource("e28")]
+[node name="Hilda" parent="Entities" instance=ExtResource("e29")]
 position = Vector2(916, 450)
 character = "hilda"
 dialogue_id = "hilda"
@@ -833,20 +835,20 @@ facing = "west"
 marker_if = "!flag:met_hilda"
 
 [node name="CabbageSlimes" type="Node" parent="."]
-script = ExtResource("e29")
+script = ExtResource("e30")
 quest_id = &"cabbage_slimes"
 stage = 0
 flag = &"cabbage_field_cleared"
 enemies = Array[NodePath]([NodePath("../Entities/FieldSlime1"), NodePath("../Entities/FieldSlime2"), NodePath("../Entities/FieldSlime3"), NodePath("../Entities/FieldSlime4")])
 message = "The cabbage field is quiet again. Bram will be glad to hear it!"
 
-[node name="ToForest" parent="." instance=ExtResource("e30")]
+[node name="ToForest" parent="." instance=ExtResource("e31")]
 position = Vector2(2, 422)
 rotation = 1.5708
 target_area = "res://scenes/levels/overworld.tscn"
 target_spawn = &"from_dunegate"
 
-[node name="ToDunegate" parent="." instance=ExtResource("e30")]
+[node name="ToDunegate" parent="." instance=ExtResource("e31")]
 position = Vector2(958, 422)
 rotation = 1.5708
 target_area = "res://scenes/levels/desert_pass.tscn"
@@ -863,8 +865,11 @@ position = Vector2(40, 422)
 [node name="from_dunegate" type="Marker2D" parent="Spawns"]
 position = Vector2(918, 422)
 
-[node name="DayNight" parent="." instance=ExtResource("e31")]
+[node name="from_well" type="Marker2D" parent="Spawns"]
+position = Vector2(810, 134)
 
-[node name="Weather" parent="." instance=ExtResource("e32")]
+[node name="DayNight" parent="." instance=ExtResource("e32")]
+
+[node name="Weather" parent="." instance=ExtResource("e33")]
 mode = 3
 auto_fireflies = true

@@ -11,6 +11,7 @@ signal closed()
 var _dim: Panel
 var _pages: Dictionary = {}
 var _current_page: String = ""
+var _collection_box: VBoxContainer
 var _quest_list: VBoxContainer
 var _settings_box: VBoxContainer
 var _status: Label
@@ -86,6 +87,7 @@ func _build() -> void:
 	var main := _page("main", "Paused", center)
 	_menu_button(main, "Resume", close)
 	_menu_button(main, "Quests", func(): _show_page("quests"))
+	_menu_button(main, "Collection", func(): _show_page("collection"))
 	_menu_button(main, "Settings", func(): _show_page("settings"))
 	_menu_button(main, "Save", _on_save)
 	_menu_button(main, "Title Screen", _on_title)
@@ -102,6 +104,13 @@ func _build() -> void:
 	_quest_list.add_theme_constant_override("separation", 4)
 	quests.add_child(_quest_list)
 	_menu_button(quests, "Back", func(): _show_page("main"))
+
+	var collection := _page("collection", "Collection", center)
+	_collection_box = VBoxContainer.new()
+	_collection_box.custom_minimum_size = Vector2(280, 0)
+	_collection_box.add_theme_constant_override("separation", 1)
+	collection.add_child(_collection_box)
+	_menu_button(collection, "Back", func(): _show_page("main"))
 
 	var settings := _page("settings", "Settings", center)
 	_settings_box = VBoxContainer.new()
@@ -142,6 +151,8 @@ func _show_page(id: String) -> void:
 		_fill_quests()
 	elif id == "settings":
 		_fill_settings()
+	elif id == "collection":
+		_fill_collection()
 	var first := _first_button(_pages[id])
 	if first:
 		first.grab_focus()
@@ -182,6 +193,49 @@ func _fill_quests() -> void:
 					l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 					l.custom_minimum_size.x = 260
 					_quest_list.add_child(l)
+
+
+# ------------------------------------------------------------------ collection page
+# Pieces of Heart and secrets (data/secrets.json): the next heart's quarters, totals, and per area.
+func _fill_collection() -> void:
+	for c in _collection_box.get_children():
+		c.queue_free()
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 8)
+	top.alignment = BoxContainer.ALIGNMENT_CENTER
+	_collection_box.add_child(top)
+	var heart := TextureRect.new()
+	heart.texture = load("res://assets/ui/secrets/heart_frame_%d.png" % GameState.heart_piece_progress())
+	heart.custom_minimum_size = heart.texture.get_size() * 2
+	heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	top.add_child(heart)
+	var hp: Array = GameState.collection_count("heart_pieces")
+	var sc: Array = GameState.collection_count("secrets")
+	var counts := VBoxContainer.new()
+	counts.alignment = BoxContainer.ALIGNMENT_CENTER
+	counts.add_child(_small_label("Pieces of Heart: %d of %d" % hp, Color(1, 0.96, 0.77)))
+	counts.add_child(_small_label("Secrets: %d of %d" % sc, Color(0.31, 0.94, 0.82)))
+	top.add_child(counts)
+	var areas: Array[String] = []
+	for kind in ["heart_pieces", "secrets"]:
+		for e in GameState.secret_db.get(kind, []):
+			if not areas.has(String(e.get("area", ""))):
+				areas.append(String(e.get("area", "")))
+	for area in areas:
+		var h := [0, 0]
+		var k := [0, 0]
+		for e in GameState.secret_db.get("heart_pieces", []):
+			if String(e.get("area", "")) == area:
+				h[1] += 1
+				h[0] += int(GameState.has_heart_piece(StringName(e.get("id", ""))))
+		for e in GameState.secret_db.get("secrets", []):
+			if String(e.get("area", "")) == area:
+				k[1] += 1
+				k[0] += int(GameState.is_secret_found(StringName(e.get("id", ""))))
+		var done: bool = h[0] == h[1] and k[0] == k[1]
+		_collection_box.add_child(_small_label("%s:  hearts %d/%d,  secrets %d/%d%s" % [area, h[0], h[1], k[0], k[1], "  (all found!)" if done else ""],
+				Color(1, 0.84, 0.36) if done else Color(0.86, 0.84, 1)))
 
 
 func _small_label(text: String, color: Color) -> Label:

@@ -15,6 +15,8 @@ enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH, SHIELD, 
 const DIRS := [&"east", &"south_east", &"south", &"south_west", &"west", &"north_west", &"north", &"north_east"]
 
 @export var speed: float = 92.0
+## Holding `run` (Shift / RT / L3 / the touch run toggle) multiplies walking speed by this.
+@export var run_multiplier: float = 1.6
 @export var dash_speed: float = 270.0
 @export var dash_time: float = 0.17
 @export var dash_cooldown: float = 0.35
@@ -33,6 +35,8 @@ var _push_t: float = 0.0
 var _knock: Vector2 = Vector2.ZERO
 var _ghost_t: float = 0.0
 var _anim_time: float = 0.0
+var running := false                      ## true while Kiana is actually running (moving + run held)
+var _dust_t: float = 0.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -87,12 +91,24 @@ func _state_move(delta: float) -> void:
 			facing4 = Vector2(signf(dir.x), 0)
 		elif absf(dir.y) > 0.0:
 			facing4 = Vector2(0, signf(dir.y))
-		velocity = dir.normalized() * speed * minf(dir.length() * 1.2, 1.0)
-		_play(&"walk")
+		running = InputMap.has_action(&"run") and Input.is_action_pressed(&"run") and dir.length() > 0.5
+		var mult := run_multiplier if running else 1.0
+		velocity = dir.normalized() * speed * mult * minf(dir.length() * 1.2, 1.0)
+		if running:
+			_play(&"run" if _has_action(&"run") else &"walk")
+			sprite.speed_scale = 1.0 if _has_action(&"run") else run_multiplier
+			_run_dust(delta)
+		else:
+			sprite.speed_scale = 1.0
+			_play(&"walk")
 	else:
+		running = false
+		sprite.speed_scale = 1.0
 		velocity = Vector2.ZERO
 		_play(&"idle")
 	move_and_slide()
+	if state != State.MOVE or get_real_velocity().length() < 10.0:
+		running = false
 	_try_push(dir, delta)
 	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
 
@@ -106,6 +122,16 @@ func _state_move(delta: float) -> void:
 		_start_shield()
 	elif InputMap.has_action(&"use_item") and Input.is_action_just_pressed(&"use_item"):
 		_use_item()
+
+
+## Small dust puffs behind her feet, one per step while running.
+func _run_dust(delta: float) -> void:
+	_dust_t -= delta
+	if _dust_t > 0.0:
+		return
+	_dust_t = 0.16
+	var side := Vector2(-velocity.y, velocity.x).normalized() * (3.0 if fmod(_anim_time, 0.32) < 0.16 else -3.0)
+	_fx(&"run-dust", global_position - velocity.normalized() * 4.0 + side, 0.0)
 
 
 # --- sword ---------------------------------------------------------------------

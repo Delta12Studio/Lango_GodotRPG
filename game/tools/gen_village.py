@@ -192,7 +192,12 @@ def build_village():
         put(E + "slime.tscn", x, y, "FieldSlime", name=f"FieldSlime{i + 1}")
 
     # =================================================== (1,0) the old well and the pond
-    prop("well", 810, 110, (34, 16), "OldWell", text="The old well. Someone carved \"M + T\" into the stones.")
+    # The old well: interact to climb down the rope into the Bottom of the Old Well (a secret cave).
+    n[0] += 1
+    sc.node(f"OldWell{n[0]}", parent="Entities", instance=PROP, props={
+        "script": sc.res("Script", "res://scripts/props/secret_well.gd"),
+        "position": v2(810, 110), "texture": sc.res("Texture2D", VP + "well.png"), "footprint": v2(34, 16),
+        "text": '"The old well. Someone carved \\"M + T\\" into the stones."'})
     prop("flower_pot", 860, 140, (12, 6)); prop("barrel", 760, 92, (18, 10))
     for x, y in [(540, 200), (560, 60), (900, 210), (880, 70), (700, 220), (640, 210)]:
         put(P + "bush.tscn", x, y, "Bush")
@@ -238,6 +243,7 @@ def build_village():
     sc.node("start", "Marker2D", "Spawns", {"position": v2(40, ROAD_Y + 2)})
     sc.node("from_forest", "Marker2D", "Spawns", {"position": v2(40, ROAD_Y + 2)})
     sc.node("from_dunegate", "Marker2D", "Spawns", {"position": v2(918, ROAD_Y + 2)})
+    sc.node("from_well", "Marker2D", "Spawns", {"position": v2(810, 134)})
     sc.node("DayNight", parent=".", instance="res://scenes/vfx/day_night.tscn")
     sc.node("Weather", parent=".", instance="res://scenes/vfx/weather.tscn", props={
         "mode": 3, "auto_fireflies": "true"})
