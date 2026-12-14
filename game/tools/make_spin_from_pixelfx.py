@@ -8,8 +8,9 @@
 The ring keeps the size of the old kiana-spin hit ring (mid-line ~58x36 px around her, 10 frames
 at 30 fps). The canvas is big enough that no part of the ring or its sparks is cut off.
 The damage sheet is traced from the visual itself: for every 3 degree slice of a hit frame
-(frames 0-5) it covers the whole band the drawn slash covers there, inner trail to outer edge,
-so anything the visible ring touches gets hit. Stray sparks outside the band don't count.
+(frames 0-5) it covers everything from Kiana (the ring's centre) out to the outer edge of the drawn
+slash there, so the swept area is a filled disc: enemies hugging her get hit as well as anything the
+visible ring touches. Stray sparks outside the band don't count.
 The pixelfx ring is fitted like this:
   * every output pixel is copied from one source pixel (no blur, no runtime fractional scaling),
     mapping the pixelfx ring's mid-line onto the hit ring's mid-line;
@@ -102,8 +103,9 @@ def ring_coords(x, y):
 
 
 def hit_mask(vis):
-    """Solid band covering the drawn ring: per angular slice, from the inner to the outer
-    edge of the slash's solid pixels (5th..90th percentile, so lone sparks don't stretch it)."""
+    """Filled sector under the drawn ring: per angular slice the slash has reached, from the
+    centre (Kiana) out to the outer edge of its solid pixels (90th percentile, so lone sparks
+    don't stretch it). Once the ring is complete this is a full filled disc."""
     nb = 360 // BIN_DEG
     rs = [[] for _ in range(nb)]
     for y in range(H):
@@ -128,7 +130,7 @@ def hit_mask(vis):
         for x in range(W):
             r, a = ring_coords(x, y)
             bb = sm[int(a // BIN_DEG) % nb]
-            if bb and bb[0] <= r <= bb[1]:
+            if bb and r <= bb[1]:
                 out.putpixel((x, y), (255, 80, 80, 255))
     return out
 

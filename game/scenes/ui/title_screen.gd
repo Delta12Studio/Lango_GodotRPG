@@ -1,5 +1,5 @@
 extends Control
-## Title screen: Continue / New Game / Load Game / Settings / Quit, with a 3-slot picker.
+## Title screen: Continue / New Game / Load Game / Controls / Quit, with a 3-slot picker.
 ## After a slot is chosen it changes to `game_scene`; the world reads SaveManager.checkpoint
 ## (empty on a new game) to pick the starting room and spawn point.
 
@@ -20,6 +20,20 @@ var _stars: Array = []
 var _time: float = 0.0
 var _title: Label
 var _subtitle: Label
+var _controls_panel: PanelContainer
+
+## Shown by the Controls button: action, keyboard, gamepad.
+const CONTROLS := [
+	["Move", "WASD / Arrows", "Left stick / D-pad"],
+	["Run (hold)", "Shift", "RT / L3"],
+	["Sword (hold: spin)", "J / Space / Z", "A"],
+	["Dash", "K / X", "B"],
+	["Talk / open", "E / Enter / C", "Y"],
+	["Shield (hold)", "U / V", "LB / LT"],
+	["Use item", "L / Q", "X"],
+	["Switch item", "Tab", "RB"],
+	["Pause", "Esc / P", "Start"],
+]
 
 
 func _ready() -> void:
@@ -132,10 +146,58 @@ func _build() -> void:
 	_slots_box = VBoxContainer.new()
 	_slots_box.add_theme_constant_override("separation", 0)
 	v.add_child(_slots_box)
+	_build_controls()
+
+
+func _build_controls() -> void:
+	_controls_panel = PanelContainer.new()
+	_controls_panel.position = Vector2(70, 18)
+	_controls_panel.custom_minimum_size = Vector2(340, 0)
+	_controls_panel.visible = false
+	add_child(_controls_panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	_controls_panel.add_child(v)
+	var head := Label.new()
+	head.text = "Controls"
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.add_theme_color_override("font_color", Color(1, 0.84, 0.36))
+	v.add_child(head)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", -3)
+	v.add_child(grid)
+	for row in [["", "Keyboard", "Gamepad"]] + CONTROLS:
+		for i in 3:
+			var l := Label.new()
+			l.text = row[i]
+			if row[0] == "" or i == 0:
+				l.add_theme_color_override("font_color", Color(0.86, 0.84, 1) if row[0] != "" else Color(1, 0.84, 0.36))
+			grid.add_child(l)
+	var touch := Label.new()
+	touch.text = "Touch: stick on the left, buttons on the right. Tap Run to run, tap again to walk."
+	touch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	touch.custom_minimum_size = Vector2(330, 0)
+	touch.add_theme_color_override("font_color", Color(0.86, 0.84, 1))
+	v.add_child(touch)
+	var back := _button(v, "Back", _show_menu)
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+
+func _open_controls() -> void:
+	_menu.visible = false
+	_title.visible = false
+	_subtitle.visible = false
+	_controls_panel.visible = true
+	(_controls_panel.get_child(0).get_child(-1) as Button).grab_focus()
 
 
 func _show_menu() -> void:
 	_slots_panel.visible = false
+	_controls_panel.visible = false
+	_title.visible = true
+	_subtitle.visible = true
 	_menu.visible = true
 	for c in _menu.get_children():
 		_menu.remove_child(c)
@@ -146,6 +208,7 @@ func _show_menu() -> void:
 	_button(_menu, "New Game", func(): _open_slots(PickMode.NEW))
 	if SaveManager.has_any_save():
 		_button(_menu, "Load Game", func(): _open_slots(PickMode.LOAD))
+	_button(_menu, "Controls", _open_controls)
 	if not OS.has_feature("web") and not OS.has_feature("mobile"):
 		_button(_menu, "Quit", func(): get_tree().quit())
 	(_menu.get_child(0) as Button).grab_focus()
@@ -223,7 +286,7 @@ func _go_to_game() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _slots_panel.visible and event.is_action_pressed(&"ui_cancel"):
+	if (_slots_panel.visible or _controls_panel.visible) and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_show_menu()
 
