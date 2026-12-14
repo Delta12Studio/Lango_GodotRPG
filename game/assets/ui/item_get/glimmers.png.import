@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dn0kycurfw11n"
-path="res://.godot/imported/frame_003.png-b681dd3da9733803eabe420dd807a6eb.ctex"
+uid="uid://dabhm7yxrbp85"
+path="res://.godot/imported/glimmers.png-c65223af56b514659e9d9c3ad75b2576.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/npcs/bram/animations/idle/south/frame_003.png"
-dest_files=["res://.godot/imported/frame_003.png-b681dd3da9733803eabe420dd807a6eb.ctex"]
+source_file="res://assets/ui/item_get/glimmers.png"
+dest_files=["res://.godot/imported/glimmers.png-c65223af56b514659e9d9c3ad75b2576.ctex"]
 
 [params]
 

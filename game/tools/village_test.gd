@@ -81,6 +81,13 @@ func _talk(npc_name: String, picks: Array = [], shot := "") -> void:
 		else:
 			dm.advance()
 		await _frames(2)
+	# a reward ("item_get" action) has Kiana hold it up after the box closes: close that box too
+	for i in 200:
+		if not (get_first_node_in_group(&"item_get") != null):
+			break
+		if dm.is_active():
+			dm.advance()
+		await _frames(2)
 	await create_timer(0.3, true).timeout
 
 

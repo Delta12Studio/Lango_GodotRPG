@@ -43,15 +43,11 @@
 				"My grandpa dug this up while ploughing, years ago. It glows when brave folk are near. I reckon it's meant for you."
 			],
 			"actions": [
+				{"item_get": {"icon": "res://assets/ui/item_get/heart_container.png", "text": "You got a [color=#ff6b7a]Heart Container[/color]! Your life grew by one heart. Bram also gave you [color=#4ef0d0]40 Glimmers[/color].", "jingle": "heart_container"}},
 				{"add_heart_container": true},
 				{"complete_quest": "cabbage_slimes"},
 				{"save_game": true}
-			],
-			"next": "reward"
-		},
-		"reward": {
-			"speaker": "",
-			"lines": ["You got a [color=#ff6b7a]Heart Container[/color]! Your life grew by one heart. Bram also gave you [color=#4ef0d0]40 Glimmers[/color]."]
+			]
 		},
 		"thanks": {
 			"speaker": "Bram",

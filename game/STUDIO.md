@@ -281,6 +281,29 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - Make or change sounds: `python3 tools/make_sfx.py [names]`, `python3 tools/make_music.py [tracks]`
   (numpy, scipy, ffmpeg). Everything is generated (CC0). Headless runs skip music.
 
+### Item get (polish pass)
+- `ItemGet` (`scripts/systems/item_get.gd`): `ItemGet.play(from, icon, text, {jingle, step_from, popup})` pauses the world,
+  Kiana turns to the camera and plays `item_get_south` (both hands over her head; frames from `tools/make_item_get_frames.py`,
+  48x80, drawn 16 px higher: `Kiana.ITEM_GET_OFFSET`), the icon floats above her hands on a soft halo, the jingle plays,
+  then a text box (or `popup`, e.g. the Piece of Heart card) names it. Closing it lowers the item and unlocks her.
+  `await ig.finished`. `ItemGet.is_active()`; group `item_get` for tools. While it runs `Kiana.lock(false)` is ignored.
+- Used by: every chest (`Chest`: the lid opens over 5 frames `assets/props/chest_lid/`, `ChestLight` rays + sparkle, then
+  the item; Kiana steps back 14 px from the chest when there is room), small keys and Heart Containers on the floor
+  (`Pickup`), Pieces of Heart (`HeartPiece`, the card is the text box), and dialogue rewards via the action
+  `{"item_get": {"icon", "text", "jingle"}}` (Bram's Heart Container, Mira's Big Wallet), played after the box closes.
+  Glimmers, arrows, bombs and recovery hearts on the ground skip it.
+- Held icons: `ItemGet.icon_for(item_id)` (items.json icon; Big Keys use `assets/ui/item_get/big_key.png`), plus
+  `assets/ui/item_get/` (small key, Heart Container, Glimmers, Piece of Heart: HUD art at 2x; Big Wallet).
+  Key and Heart Container cues are muted at the moment of pickup (`Audio.quiet_for`) so the jingle plays while she holds it.
+- Test: `xvfb-run godot --path game --script res://tools/item_get_test.gd -- /tmp/itemget` (prints ITEM GET TEST PASS).
+
+### Villager proportions
+- The six villagers were redrawn to Kiana's proportions (PixelLab pro with `style_character_id` = Kiana v2; Tobi v3 at
+  36 px so he stands about 3/4 of her height). `tools/make_npc_art.py <downloads>` puts them on the 48x48 canvas with the
+  feet on the bottom row (Tobi padded, never scaled) and keeps only the idle frames that don't drift.
+  Dialogue portraits are the `rotations/south.png` sprites, so they update with them.
+- Lineup and portraits, old vs new: `xvfb-run godot --path game --script res://tools/npc_capture.gd -- /tmp/npcs`.
+
 ### Physics layers
 1 world · 2 player · 3 enemy · 4 player_attack · 5 enemy_attack · 6 pushable · 7 trigger.
 TileSet collision for walls/water goes on layer 1.
@@ -309,7 +332,10 @@ Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` expo
 | Desert tiles: sand/clay, quicksand, mesa cliffs, oasis water (pro 16px, chained on sand base 566c0db6…) | 3b3dff43…, 91e6d69e…, 91800f62…, 7167154b… |
 | Desert props (tag `kiana-desert`), palm, temple entrance | 284af920… and 13 more, 50613a92…, c52d8cf8… |
 | Items: cracked rock, eye open/shut, bomb, arrows, shield (tag `kiana-items`) | 71adc30e…, d64708cc…, 892f2e5d…, f2853633…, 23948fa1…, 15c68455… |
-| Villagers (v3 48px + south idle): Pip, Mira, Elder Rowan, Bram, Tobi, Hilda | b62c3422…, 6537fb65…, 0262cde2…, bba0bba7…, 1682b53a…, d8dff2ac… |
+| Villagers (v3 48px + south idle): Pip, Mira, Elder Rowan, Bram, Tobi, Hilda (old chibi look, not used) | b62c3422…, 6537fb65…, 0262cde2…, bba0bba7…, 1682b53a…, d8dff2ac… |
+| Villagers on Kiana's proportions (pro + Kiana style; Tobi v3 36px) — **use these**: Pip, Mira, Elder Rowan, Bram, Tobi, Hilda | 25688313…, 9067f0c5…, d6c90ae9…, 52998595…, 868503f2…, 18805411… |
+| Kiana `item_get_v4` (south, hands raised; the source of `item_get`) | group cfff3965… |
+| Chest lid opening (animate_image between the closed and open chest) | job a4ce8268… |
 | Village buildings: cottage, shop stall, elder house, farmhouse | 01a9198f…, 003ca3fa…, 657279e8…, 9d09f578… |
 | Sunscar Temple: quicksand tiles (pro, on shrine floor 4cf1a4a5…) | b0cb39e0-e61a-4cb7-ab84-53dff98e5519 |
 | Temple: sand scarab (+ walk), scorpion boss (+ walk, sting), flipped scorpion, mirror disc, sun crystal, hook post, big key door | 2e145d16…, 5adc9156…, 9e4a6cbe…, b8052ef6…, 0d255475…, f7dfe6ea…, 69e5dedd… |

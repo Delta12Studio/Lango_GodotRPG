@@ -57,27 +57,56 @@ func interact(_by: Node) -> void:
 		return
 	opened = true
 	GameState.set_flag(flag)
+	# The world stops while the lid opens and Kiana shows off the treasure.
+	var was_paused := get_tree().paused
+	get_tree().paused = true
+	var player := get_tree().get_first_node_in_group(&"player")
+	if player and player.has_method(&"lock"):
+		player.lock(true)
+	sprite.process_mode = Node.PROCESS_MODE_ALWAYS
 	sprite.play(&"default")
 	Audio.sfx(&"chest_open")
-	await get_tree().create_timer(0.9).timeout
+	await _wait(LID_TIME)
+	_light_burst()
+	await _wait(0.45)
 	sprite.pause()
+	sprite.process_mode = Node.PROCESS_MODE_INHERIT
+	get_tree().paused = was_paused
+	var got := _take_contents()
+	if got.is_empty():
+		if player and player.has_method(&"lock"):
+			player.lock(false)
+		if message != "":
+			GameState.say(message)
+		return
+	var ig := ItemGet.play(self, got["icon"], got["text"], {"jingle": got.get("jingle", &"item_fanfare"), "step_from": global_position})
+	await ig.finished
+
+
+const LID_TIME := 0.5
+
+
+## Gives the chest's contents and returns what to hold up: {icon, text, jingle}.
+func _take_contents() -> Dictionary:
 	match contents:
 		Contents.SMALL_KEY:
+			Audio.quiet_for(0.05)   # its jingle plays while Kiana holds it up
 			GameState.add_key()
-			GameState.say(message if message != "" else "You found a small key!")
+			return {"icon": KEY_ICON, "text": message if message != "" else "You found a small key! It opens a locked door in this dungeon.",
+				"jingle": &"key_get"}
 		Contents.HEART_CONTAINER:
+			Audio.quiet_for(0.05)
 			GameState.add_heart_container()
-			GameState.say(message if message != "" else "A Heart Container! Kiana feels stronger.")
+			return {"icon": HEART_ICON, "text": message if message != "" else "A Heart Container! Kiana feels stronger.",
+				"jingle": &"heart_container"}
 		Contents.GLIMMERS:
-			Audio.jingle(&"item_fanfare")
 			var room := GameState.max_glimmers - GameState.glimmers
 			GameState.add_glimmers(item_count)
 			var text := message if message != "" else "You found %d Glimmers!" % item_count
 			if room < item_count:
 				text += " Your wallet is full, though..."
-			GameState.say(text)
+			return {"icon": GLIMMER_ICON, "text": text}
 		Contents.ITEM:
-			Audio.jingle(&"item_fanfare")
 			GameState.give_item(item_id, item_count)
 			var data := GameState.get_item(item_id)
 			var ammo: String = data.get("ammo", "")
@@ -86,7 +115,27 @@ func interact(_by: Node) -> void:
 			var what: String = data.get("name", String(item_id))
 			if item_count > 1:
 				what = "%d %s" % [item_count, what]
-			GameState.say(message if message != "" else "You got %s! %s" % [what, data.get("description", "")])
-		_:
-			if message != "":
-				GameState.say(message)
+			return {"icon": ItemGet.icon_for(item_id),
+				"text": message if message != "" else "You got %s! %s" % [what, data.get("description", "")]}
+	return {}
+
+
+const KEY_ICON := preload("res://assets/ui/item_get/small_key.png")
+const HEART_ICON := preload("res://assets/ui/item_get/heart_container.png")
+const GLIMMER_ICON := preload("res://assets/ui/item_get/glimmers.png")
+
+
+## Rays of light fanning up out of the open chest, plus a sparkle.
+func _light_burst() -> void:
+	var burst := ChestLight.new()
+	burst.position = Vector2(0, -12)
+	add_child(burst)
+	var vfx := get_node_or_null(^"/root/VFX")
+	if vfx:
+		var fx: Node = vfx.spawn(&"collect-burst", global_position + Vector2(0, -14), 0.0)
+		if fx:
+			fx.process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _wait(t: float) -> void:
+	await get_tree().create_timer(t, true, false, true).timeout

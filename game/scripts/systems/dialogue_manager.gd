@@ -45,6 +45,7 @@ var _cache: Dictionary = {}
 var _was_paused: bool = false
 var _ended_this_frame: bool = false
 var _queue: Array = []   # GameState.message lines that arrived while a dialogue was open
+var _item_gets: Array = []   # {"item_get": {...}} actions: Kiana holds the item up once the box closes
 
 
 func _ready() -> void:
@@ -130,6 +131,9 @@ func end() -> void:
 	if not _queue.is_empty():
 		var next: Array = _queue.pop_front()
 		say(next[0], next[1])
+		return
+	if not _item_gets.is_empty():
+		_play_item_gets()
 		return
 	# Keep Kiana still a moment so the button that closed the box doesn't re-open it.
 	await get_tree().create_timer(0.15).timeout
@@ -293,6 +297,8 @@ func check_condition(cond: String) -> bool:
 ##   {"start_quest": "id"} {"advance_quest": "id"} {"complete_quest": "id"}
 ##   {"heal": 99} {"open_shop": "shop_id"} {"save_game": true} {"event": "name", ...args}
 ##   {"set_max_glimmers": 250} (wallet upgrade) {"add_heart_container": true} {"take_item": "satchel"}
+##   {"item_get": {"icon": "res://...png", "text": "You got ...!", "jingle": "item_fanfare"}}
+##     (after the box closes Kiana holds the item up and `text` names it; see ItemGet)
 func _run_actions(actions: Array) -> void:
 	for a in actions:
 		if not a is Dictionary:
@@ -327,7 +333,11 @@ func _run_actions(actions: Array) -> void:
 			GameState.max_glimmers = maxi(GameState.max_glimmers, int(a["set_max_glimmers"]))
 			GameState.glimmers_changed.emit(GameState.glimmers)
 		if a.has("add_heart_container"):
+			if not _item_gets.is_empty():
+				Audio.quiet_for(0.05)   # the item-get moment plays the jingle
 			GameState.add_heart_container()
+		if a.has("item_get"):
+			_item_gets.append(a["item_get"])
 		if a.has("take_item"):   # hand a quest item over (removes it from the bag)
 			GameState.owned_items.erase(StringName(a["take_item"]))
 			GameState.items_changed.emit()
@@ -340,3 +350,14 @@ func _run_actions(actions: Array) -> void:
 		if a.has("open_shop"):
 			end()
 			shop_requested.emit(String(a["open_shop"]))
+
+
+## Runs the item-get moments queued by "item_get" actions, one after another.
+func _play_item_gets() -> void:
+	while not _item_gets.is_empty():
+		var g: Dictionary = _item_gets.pop_front()
+		var path: String = g.get("icon", "")
+		var icon: Texture2D = load(path) if path != "" and ResourceLoader.exists(path) else null
+		var ig := ItemGet.play(self, icon, String(g.get("text", "")), {"jingle": StringName(g.get("jingle", "item_fanfare"))})
+		await ig.finished
+	_ended_this_frame = false

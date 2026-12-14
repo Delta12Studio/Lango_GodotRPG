@@ -5,6 +5,7 @@ extends Area2D
 ## `piece_id` is an id from data/secrets.json ("heart_pieces"); once taken it stays gone.
 
 const TEXTURE := preload("res://assets/ui/secrets/heart_piece.png")
+const HOLD_TEXTURE := preload("res://assets/ui/item_get/heart_piece.png")
 
 @export var piece_id: StringName = &""
 
@@ -63,9 +64,10 @@ func _on_body(b: Node) -> void:
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		vfx.spawn(&"collect-burst", global_position + Vector2(0, -8), 0.0)
-	Audio.jingle(&"item_fanfare")
 	var total := GameState.collect_heart_piece(piece_id)
-	HeartPiecePopup.show_for(self, total)
+	# Kiana holds the piece up; the Piece of Heart card is the text box of that moment.
+	var popup := func() -> Node: return HeartPiecePopup.show_for(b, total)
+	ItemGet.play(b, HOLD_TEXTURE, "", {"popup": popup})
 	var sm := get_node_or_null(^"/root/SaveManager")
 	if sm and sm.has_method(&"autosave"):
 		sm.autosave()

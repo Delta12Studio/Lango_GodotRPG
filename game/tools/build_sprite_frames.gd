@@ -19,7 +19,7 @@ const ACTIONS := {
 	"fly": [12.0, true], "cast": [12.0, false],
 	"charge": [6.0, true], "spin": [20.0, false],
 	"shield": [16.0, false], "shield_walk": [7.0, true], "bow": [16.0, false],
-	"hook": [18.0, false], "sting": [12.0, false], "flipped": [10.0, true],
+	"hook": [18.0, false], "item_get": [10.0, false], "sting": [12.0, false], "flipped": [10.0, true],
 }
 
 
