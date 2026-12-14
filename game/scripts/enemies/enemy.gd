@@ -14,6 +14,7 @@ signal died(enemy: Enemy)
 @export var heart_drop_chance: float = 0.3
 @export var knockback_resist: float = 0.0  ## 0 = full knockback, 1 = none
 @export var death_effect: StringName = &"poof"
+@export var auto_flip: bool = true       ## mirror the sprite when moving left (off for 4/8-direction art)
 
 var hp: int
 var home: Vector2
@@ -67,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_ai(delta)
 	move_and_slide()
-	if absf(velocity.x) > 1.0:
+	if auto_flip and absf(velocity.x) > 1.0:
 		sprite.flip_h = velocity.x < 0.0
 
 

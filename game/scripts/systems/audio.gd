@@ -22,7 +22,7 @@ const FADE := 0.8
 ## Music per area scene file name (substring match). An area's own `music` export wins.
 const AREA_MUSIC := {
 	"overworld": &"forest", "forest": &"forest", "sandbox": &"forest",
-	"dungeon": &"shrine", "shrine": &"shrine",
+	"dungeon": &"shrine", "shrine": &"shrine", "temple": &"shrine",
 	"village": &"village", "town": &"village",
 	"desert": &"desert", "dune": &"desert",
 }
@@ -65,6 +65,7 @@ const MIX := {
 	&"warp": {db = -7.0},
 	&"stairs": {db = -6.0},
 	&"splash": {db = -7.0, pitch = 0.1},
+	&"sand_sink": {db = -12.0, pitch = 0.1, gap = 0.2},
 	&"slime_hop": {db = -16.0, pitch = 0.15, gap = 0.12},
 	&"slime_squish": {db = -8.0, pitch = 0.1},
 	&"bat_screech": {db = -14.0, pitch = 0.1, gap = 0.4},

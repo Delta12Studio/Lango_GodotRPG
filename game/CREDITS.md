@@ -1,7 +1,8 @@
 # Credits
 
 - Character, enemy, tile and prop art: generated with PixelLab (pixellab.ai) for this project
-  (including Kiana's shield/bow animations and the item art in `assets/items/`, the cracked rock and stone eye).
+  (including Kiana's shield/bow animations and the item art in `assets/items/`, the cracked rock and stone eye,
+  and the Sunscar Desert tiles and props in `assets/props/desert/`).
 - Visual effects: **pixelfx** by Patch, https://pixelfx.io / https://github.com/patch-gg/pixelfx —
   MIT License, Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez. Includes work adapted
   from Hugo Duprez's Sprite Fusion pixel art VFX and from Hollow Crown (rehan-remade), both MIT.
@@ -24,5 +25,5 @@
   recordings. Released as **CC0 1.0** (public domain dedication),
   https://creativecommons.org/publicdomain/zero/1.0/
   Tracks (`assets/audio/music/`): title, forest (Whisperwood), shrine (Mossroot Shrine), village,
-  desert (Dunegate Pass), boss (Gorrak the Goblin Chief). 68 sound effects in `assets/audio/sfx/`.
+  desert (Dunegate Pass), boss (Gorrak the Goblin Chief). 69 sound effects in `assets/audio/sfx/`.
 - Engine: Godot Engine (MIT), https://godotengine.org/license

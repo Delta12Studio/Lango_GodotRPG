@@ -402,6 +402,12 @@ def stairs():
     return out
 
 
+def sand_sink():
+    n = seconds(0.35)
+    x = sweep_lowpass(RNG.uniform(-1, 1, n), 2500, 700) * env_adsr(n, 0.06, 0.1, 0.6, 0.12, gate=seconds(0.22))
+    return fade(mix((x, 0, 0.8), (tone("sine", 120, 70, 0.2, 0.08), 0, 0.3)))
+
+
 def splash():
     n = seconds(0.4)
     x = bandpass(RNG.uniform(-1, 1, n), 800, 5000) * env_exp(n, 0.08, 0.005)

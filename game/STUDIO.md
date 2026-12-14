@@ -141,6 +141,31 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - Kiana animations `shield_<dir>` and `bow_<dir>` (PixelLab v3 on Kiana v2; bow west is east mirrored).
 - Test: `xvfb-run godot --path game --script res://tools/items_test.gd -- /tmp/items` (prints ITEMS TEST PASS).
 
+### Sunscar Desert (desert thread)
+- `scenes/levels/desert.tscn`, 3x2 screens east of Dunegate Pass (its east gap, spawn `from_pass`;
+  Dunegate Pass gets `from_desert`). Built by `tools/gen_desert.py` (also writes
+  `assets/tiles/desert_tiles.tres` and `scenes/levels/sunscar_temple.tscn`); re-running overwrites hand edits.
+  Screens: (0,1) Dune Gate (wolves), (0,0) Boar Flats (bomb nook), (1,0) Oasis (palms, sun eye 1),
+  (1,1) Quicksand Sea (wolves), (2,0) Scorched Flats (heat, boars, sun eye 2), (2,1) Temple Court.
+- Tiles: sand/clay, quicksand/sand, oasis water/sand (water blocks, arrows fly over it), sand/mesa cliffs
+  (second `Cliffs` TileMapLayer, picked by pattern_4x4 like the dungeon walls). All chained on one sand tile.
+- **Boar** (`scenes/enemies/boar.tscn`, 8 HP): wanders; when Kiana is in its row/column within 170 px it paws
+  (0.5 s) and charges at 185 px/s. A charge ending in a wall, rock or Kiana's shield dazes it (1.4 s, +2 damage taken).
+- **Wolf** (`scenes/enemies/wolf.tscn`, 4 HP): circles Kiana at ~64 px, one wolf of a pack lunges at a time, then backs off.
+  Both extend `Beast` (`scripts/enemies/beast.gd`: 4/8-direction animations, `face()`, `blocked_ahead()`).
+  `Enemy.auto_flip` (new, default true) turns off the left/right sprite mirroring for directional art.
+- **Quicksand** (`scripts/objects/quicksand.gd`, one Area2D with a shape per run of pit cells): slows anything
+  with `speed`/`walk_speed`/`run_speed`/`charge_speed` to 42 %; Kiana sinks over 2.4 s (dashing does not sink),
+  then loses 1 heart and is put back on firm ground. **Heat** (`scripts/objects/heat_zone.gd`): the eastern screens;
+  a sun gauge under the Glimmers fills in 7 s of sun (half a heart), Area2Ds in group `shade` cool it
+  (`DesertProp.shade_radius`: palms, pillar stumps).
+- `scenes/props/desert_prop.tscn` (`DesertProp`): texture + `foot` + optional collision and shade, for all desert decor
+  (`assets/props/desert/`). `scenes/objects/temple_entrance.tscn`: temple door with a stone slab (`Door` SHUTTER)
+  and a `SealLock` (`scripts/objects/seal_lock.gd`, needs N `open()` calls, sets `sunscar_temple_open`).
+  The two sun eyes call it; the warp needs that flag. `sunscar_temple.tscn` is the second dungeon's entrance hall
+  (its inner door is sealed until the dungeon is built).
+- Test: `xvfb-run godot --path game --script res://tools/desert_test.gd -- /tmp/desert` (prints DESERT TEST PASS).
+
 ### Audio (sound thread)
 - `Audio` autoload (`scripts/systems/audio.gd`). Gameplay calls `Audio.sfx(&"name")`
   (file `assets/audio/sfx/<name>.wav`; optional pitch, extra dB). Per-sound volume, random pitch and
@@ -184,6 +209,8 @@ Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` expo
 | Tileset dungeon (older, weak look) | f169d29e-09a1-41ee-92b8-aa9c1573bb66 |
 | Tree / bush / push block / floor switch / locked door / dungeon entrance | 7703adb5…, 35eb7879…, dd263a6c…, 9738136f…, 27db2e50…, 4a0365dd… |
 | Kiana anims `shield` / `bow` (+ `bow_south`, `bow_north` retries) | groups 42e41c08…, e9c0add5…, 1a6e705a…, 84257e83… |
+| Desert tiles: sand/clay, quicksand, mesa cliffs, oasis water (pro 16px, chained on sand base 566c0db6…) | 3b3dff43…, 91e6d69e…, 91800f62…, 7167154b… |
+| Desert props (tag `kiana-desert`), palm, temple entrance | 284af920… and 13 more, 50613a92…, c52d8cf8… |
 | Items: cracked rock, eye open/shut, bomb, arrows, shield (tag `kiana-items`) | 71adc30e…, d64708cc…, 892f2e5d…, f2853633…, 23948fa1…, 15c68455… |
 
 ## Credits
