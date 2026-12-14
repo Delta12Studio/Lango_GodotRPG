@@ -202,6 +202,7 @@ func _begin_swing(to_p: Vector2) -> void:
 	if _smashes_left == 1 and phase >= 2:
 		windup = 0.42   # the follow-up swing comes quicker
 	_play(&"attack", true)
+	Audio.sfx(&"boss_grunt", 0.9)
 	sprite.speed_scale = 6.0 / (windup * 20.0)   # frames 0-5 are the wind-up (20 fps sheet)
 	telegraph.show_circle(_impact_point(), smash_radius, windup)
 	_t = 99.0
@@ -223,6 +224,7 @@ func _smash_impact() -> void:
 	var at := _impact_point()
 	_pulse_hitbox(at - global_position, smash_radius, smash_damage, 230.0)
 	_fx(&"dirt-explosion", at + Vector2(0, 4), 0.0)
+	Audio.sfx(&"boss_smash")
 	_shake(4.0, 0.22)
 	_smashes_left -= 1
 	_t = 0.55 if _smashes_left <= 0 else 0.2
@@ -265,6 +267,7 @@ func _start_charge_windup(to_p: Vector2) -> void:
 	sprite.speed_scale = 2.4   # stamping his feet
 	telegraph.show_line(global_position + Vector2(0, -6), _lane, 200.0, 26.0, _t)
 	_fx(&"exclamation", global_position + Vector2(0, -66), 0.0)
+	Audio.sfx(&"alert")
 
 
 func _state_charge_windup() -> void:
@@ -285,10 +288,12 @@ func _state_charge_windup() -> void:
 		contact.knockback = 260.0
 		sprite.speed_scale = 2.0
 		_fx(&"dirt-explosion", global_position, 0.0)
+		Audio.sfx(&"boss_grunt", 1.15)
 
 
 func _state_charge() -> void:
 	velocity = _lane * charge_speed * (1.0 if phase == 1 else 1.15)
+	Audio.sfx(&"boss_step")
 	if fmod(_t, 0.06) < 0.017:
 		var vfx := get_node_or_null(^"/root/VFX")
 		if vfx and vfx.has_method(&"afterimage"):
@@ -309,6 +314,7 @@ func _crash() -> void:
 	sprite.speed_scale = 1.0
 	_fx(&"dirt-explosion", global_position + _lane * 14.0, 0.0)
 	_fx(&"blunt-hit", global_position + _lane * 14.0 + Vector2(0, -20), _lane.angle())
+	Audio.sfx(&"boss_crash")
 	_shake(6.0, 0.35)
 	# bounce back a little and sit there dazed
 	position -= _lane * 4.0
@@ -339,6 +345,7 @@ func _start_leap() -> void:
 	sprite.pause()
 	sprite.frame = 1
 	_fx(&"exclamation", global_position + Vector2(0, -66), 0.0)
+	Audio.sfx(&"alert")
 
 
 func _state_leap_up() -> void:
@@ -350,6 +357,7 @@ func _state_leap_up() -> void:
 	_t = 1.25
 	contact.active = false
 	_fx(&"dirt-explosion", global_position, 0.0)
+	Audio.sfx(&"boss_leap")
 	var tw := create_tween()
 	tw.tween_property(self, "_air_height", 230.0, 0.3).set_ease(Tween.EASE_IN)
 	telegraph.show_circle(global_position, 30.0, 1.25)
@@ -383,6 +391,7 @@ func _state_leap_down() -> void:
 	contact.active = true
 	_pulse_hitbox(Vector2(0, -4), 30.0, slam_damage, 260.0)
 	_fx(&"dirt-explosion", global_position + Vector2(0, 4), 0.0)
+	Audio.sfx(&"boss_smash", 0.85)
 	_shake(7.0, 0.4)
 	_throw_rocks()
 	sprite.play()
@@ -423,6 +432,9 @@ func _on_hurt(hb: Hitbox) -> void:
 	health_changed.emit(hp, max_hp)
 	var away := hb.knock_dir(global_position)
 	_flash()
+	Audio.sfx(&"hit_heavy" if hb.damage >= 4 else &"hit")
+	if hp > 0 and randf() < 0.35:
+		Audio.sfx(&"boss_grunt", 1.1)
 	_fx(&"hit-spark", global_position + Vector2(0, -22) - away * 10.0, away.angle() + PI)
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx and vfx.has_method(&"hitstop"):
@@ -445,6 +457,7 @@ func _enter_phase_two() -> void:
 	_play(&"attack", true)
 	sprite.speed_scale = 0.5
 	_fx(&"exclamation", global_position + Vector2(0, -66), 0.0)
+	Audio.sfx(&"boss_roar", 0.92)
 	_shake(5.0, 0.8)
 	var tw := create_tween()
 	tw.tween_property(sprite, "self_modulate", Color(1.35, 0.72, 0.66), 0.5)
@@ -463,6 +476,7 @@ func _start_dying() -> void:
 	_face(Vector2.DOWN)
 	_play(&"idle")
 	sprite.pause()
+	Audio.sfx(&"boss_defeat")
 	var vfx := get_node_or_null(^"/root/VFX")
 	for i in 9:
 		await get_tree().create_timer(0.17, false).timeout
@@ -472,9 +486,11 @@ func _start_dying() -> void:
 		if vfx:
 			vfx.flash(sprite, Color(1, 0.9, 0.7), 0.1)
 		_fx(&"small-explosion", global_position + Vector2(randf_range(-18, 18), randf_range(-40, 0)), 0.0)
+		Audio.sfx(&"explosion_small")
 		_shake(3.0, 0.15)
 	_fx(&"small-explosion", global_position + Vector2(0, -16), 0.0)
 	_fx(&"dirt-explosion", global_position, 0.0)
+	Audio.sfx(&"explosion")
 	_shake(8.0, 0.5)
 	var tw := create_tween()
 	tw.tween_property(sprite, "modulate:a", 0.0, 0.35)

@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/dungeon_entrance.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/desert/temple_entrance.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/props/door.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/objects/seal_lock.gd" id="5"]
+
+[sub_resource type="RectangleShape2D" id="back"]
+size = Vector2(72, 44)
+
+[sub_resource type="RectangleShape2D" id="pillar"]
+size = Vector2(16, 14)
+
+[sub_resource type="RectangleShape2D" id="slab"]
+size = Vector2(26, 10)
+
+[node name="TempleEntrance" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1")
+target_spawn = &"start"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -33)
+texture = ExtResource("2")
+
+[node name="Back" type="CollisionShape2D" parent="."]
+position = Vector2(0, -36)
+shape = SubResource("back")
+
+[node name="PillarL" type="CollisionShape2D" parent="."]
+position = Vector2(-26, -7)
+shape = SubResource("pillar")
+
+[node name="PillarR" type="CollisionShape2D" parent="."]
+position = Vector2(28, -7)
+shape = SubResource("pillar")
+
+[node name="Warp" parent="." instance=ExtResource("3")]
+position = Vector2(1, -12)
+required_flag = &"sunscar_temple_open"
+
+[node name="Slab" type="StaticBody2D" parent="."]
+position = Vector2(1, -4)
+script = ExtResource("4")
+kind = 1
+flag = &"sunscar_temple_slab"
+
+[node name="Sprite" type="Node2D" parent="Slab"]
+
+[node name="Stone" type="Polygon2D" parent="Slab/Sprite"]
+color = Color(0.55, 0.36, 0.22, 1)
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 4, -13, 4)
+
+[node name="Face" type="Polygon2D" parent="Slab/Sprite"]
+color = Color(0.82, 0.6, 0.36, 1)
+polygon = PackedVector2Array(-11, -28, 11, -28, 11, 2, -11, 2)
+
+[node name="Sun" type="Polygon2D" parent="Slab/Sprite"]
+color = Color(0.98, 0.78, 0.3, 1)
+polygon = PackedVector2Array(0, -21, 4, -17, 4, -11, 0, -7, -4, -11, -4, -17)
+
+[node name="Crack" type="Line2D" parent="Slab/Sprite"]
+points = PackedVector2Array(-11, -4, -4, -6, 2, -3, 11, -5)
+width = 1.0
+default_color = Color(0.45, 0.28, 0.16, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="Slab"]
+shape = SubResource("slab")
+
+[node name="Seal" type="Node2D" parent="."]
+position = Vector2(0, -58)
+z_index = 1
+script = ExtResource("5")
+needed = 2
+targets = Array[NodePath]([NodePath("../Slab")])
+flag = &"sunscar_temple_open"
+open_message = "With a deep rumble, the stone slab sinks into the sand. The Sunscar Temple is open!"
+gem_spacing = 44.0

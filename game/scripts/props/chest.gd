@@ -45,6 +45,7 @@ func reveal() -> void:
 	visible = true
 	shape.set_deferred(&"disabled", false)
 	GameState.set_flag(StringName(String(flag) + "_shown"))
+	Audio.sfx(&"warp")
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		vfx.spawn(&"poof", global_position, 0.0)
@@ -56,6 +57,7 @@ func interact(_by: Node) -> void:
 	opened = true
 	GameState.set_flag(flag)
 	sprite.play(&"default")
+	Audio.sfx(&"chest_open")
 	await get_tree().create_timer(0.9).timeout
 	sprite.pause()
 	match contents:
@@ -66,6 +68,7 @@ func interact(_by: Node) -> void:
 			GameState.add_heart_container()
 			GameState.say(message if message != "" else "A Heart Container! Kiana feels stronger.")
 		Contents.ITEM:
+			Audio.jingle(&"item_fanfare")
 			GameState.give_item(item_id, item_count)
 			var data := GameState.get_item(item_id)
 			var ammo: String = data.get("ammo", "")

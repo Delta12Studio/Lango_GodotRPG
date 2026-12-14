@@ -29,6 +29,7 @@ func _check(silent: bool) -> void:
 			return
 	_done = true
 	if not silent:
+		Audio.jingle(&"secret")
 		GameState.say("Somewhere above, heavy stone grinds open...")
 	for p in targets:
 		var t := get_node_or_null(p)

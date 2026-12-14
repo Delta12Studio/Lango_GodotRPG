@@ -419,7 +419,8 @@ def build_desert_pass():
         "tile_map_data": f"PackedByteArray({cells_bytes(cells)})",
         "tile_set": sc.res("TileSet", "res://assets/tiles/overworld_tiles.tres")})
     add_bounds(sc, [
-        (0, 0, 480, 34), (0, 248, 480, 272), (0, 0, 14, 132), (0, 172, 14, 272), (462, 0, 480, 272),
+        (0, 0, 480, 34), (0, 248, 480, 272), (0, 0, 14, 132), (0, 172, 14, 272),
+        (462, 0, 480, 132), (462, 176, 480, 272),   # east: gap at y 152 to the Sunscar Desert
         # walled nook in the north-east, closed by a shutter the eye opens
         (370, 34, 386, 118), (370, 112, 404, 128), (436, 112, 462, 128),
     ])
@@ -439,7 +440,8 @@ def build_desert_pass():
     for y in range(196, 250, 34):
         put(P + "tree.tscn", 8, y, "Tree")
     for y in range(50, 250, 22):                      # rock wall to the east (the dunes)
-        put(O + "boulder.tscn", 470, y, "Boulder")
+        if not 130 <= y <= 170:                       # the way into the desert
+            put(O + "boulder.tscn", 470, y, "Boulder")
     for y in range(44, 120, 18):                      # the nook's walls
         put(O + "boulder.tscn", 378, y, "Boulder")
     for x in (386, 450):
@@ -453,7 +455,7 @@ def build_desert_pass():
     put(P + "eye_target.tscn", 250, 42, "Eye", {
         "targets": paths(["../NookShutter"]), "flag": '&"eye_dunegate"'})
     put(P + "sign.tscn", 420, 180, "Sign", {
-        "text": '"Dunegate Pass. Beyond the dunes lies the Sunscar Desert. The old road is still buried in sand, for now."'})
+        "text": '"Dunegate Pass. Beyond the dunes lies the Sunscar Desert. East: the Sunscar Desert. Mind the quicksand!"'})
     put(P + "sign.tscn", 60, 128, "Sign", {
         "text": '"An eye of stone watches the pass. They say it blinks for good archers."'})
     for x, y in [(200, 130), (320, 160)]:
@@ -463,9 +465,13 @@ def build_desert_pass():
     sc.node("ToForest", parent=".", instance=P + "warp.tscn", props={
         "position": v2(2, 152), "rotation": "1.5708",
         "target_area": '"res://scenes/levels/village.tscn"', "target_spawn": '&"from_dunegate"'})
+    sc.node("ToDesert", parent=".", instance=P + "warp.tscn", props={
+        "position": v2(478, 152), "rotation": "1.5708",
+        "target_area": '"res://scenes/levels/desert.tscn"', "target_spawn": '&"from_pass"'})
     sc.node("Spawns", "Node2D")
     sc.node("start", "Marker2D", "Spawns", {"position": v2(34, 152)})
     sc.node("from_forest", "Marker2D", "Spawns", {"position": v2(34, 152)})
+    sc.node("from_desert", "Marker2D", "Spawns", {"position": v2(440, 152)})
     sc.node("DayNight", parent=".", instance="res://scenes/vfx/day_night.tscn")
     sc.save("scenes/levels/desert_pass.tscn")
 

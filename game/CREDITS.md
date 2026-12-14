@@ -2,7 +2,8 @@
 
 - Character, enemy, tile and prop art: generated with PixelLab (pixellab.ai) for this project
   (including Kiana's shield/bow animations and the item art in `assets/items/`, the cracked rock and stone eye,
-  the Willowbrook villagers in `assets/characters/npcs/` and the village buildings and props in `assets/props/village/`).
+  the Willowbrook villagers in `assets/characters/npcs/`, the village buildings and props in `assets/props/village/`
+  and the Sunscar Desert tiles and props in `assets/props/desert/`).
 - Visual effects: **pixelfx** by Patch, https://pixelfx.io / https://github.com/patch-gg/pixelfx —
   MIT License, Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez. Includes work adapted
   from Hugo Duprez's Sprite Fusion pixel art VFX and from Hollow Crown (rehan-remade), both MIT.
@@ -20,4 +21,10 @@
   (`assets/fonts/Jersey15-OFL.txt`), https://github.com/scfried/soft-type-jersey
 - UI art (hearts, Glimmer, keys, panels, item icons, touch buttons): drawn for this project
   by `tools/make_ui_art.py`.
+- Music and sound effects: composed and synthesised for this project in code
+  (`tools/make_music.py`, `tools/make_sfx.py`, `tools/audio_synth.py`); no samples or third-party
+  recordings. Released as **CC0 1.0** (public domain dedication),
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Tracks (`assets/audio/music/`): title, forest (Whisperwood), shrine (Mossroot Shrine), village,
+  desert (Dunegate Pass), boss (Gorrak the Goblin Chief). 69 sound effects in `assets/audio/sfx/`.
 - Engine: Godot Engine (MIT), https://godotengine.org/license

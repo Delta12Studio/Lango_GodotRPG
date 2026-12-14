@@ -49,6 +49,7 @@ func change_area(path: String, spawn: StringName, with_fade := true) -> void:
 	GameState.spawn_area = path
 	GameState.spawn_point = spawn
 	area.begin(player, camera)
+	Audio.enter_area(area)
 	await _fade_to(0.0)
 	player.lock(false)
 	_busy = false

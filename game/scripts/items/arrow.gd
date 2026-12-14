@@ -97,6 +97,8 @@ func _stop(spark: bool, fizzle := false) -> void:
 	_done = true
 	set_deferred(&"active", false)
 	set_deferred(&"monitoring", false)
+	if not fizzle:
+		Audio.sfx(&"arrow_hit")
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		if spark:

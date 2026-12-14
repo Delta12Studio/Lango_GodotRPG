@@ -14,6 +14,7 @@ func _ready() -> void:
 
 
 func _cut() -> void:
+	Audio.sfx(&"bush_cut")
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		vfx.spawn(&"grass-cut", global_position + Vector2(0, -6), 0.0)

@@ -26,7 +26,10 @@ size = Vector2(14, 132)
 size = Vector2(14, 100)
 
 [sub_resource type="RectangleShape2D" id="s5"]
-size = Vector2(18, 272)
+size = Vector2(18, 132)
+
+[sub_resource type="RectangleShape2D" id="s9"]
+size = Vector2(18, 96)
 
 [sub_resource type="RectangleShape2D" id="s6"]
 size = Vector2(16, 84)
@@ -67,8 +70,12 @@ position = Vector2(7, 222)
 shape = SubResource("s4")
 
 [node name="R4" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(471, 136)
+position = Vector2(471, 66)
 shape = SubResource("s5")
+
+[node name="R4b" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(471, 224)
+shape = SubResource("s9")
 
 [node name="R5" type="CollisionShape2D" parent="Bounds"]
 position = Vector2(378, 76)
@@ -196,12 +203,6 @@ position = Vector2(470, 94)
 [node name="Boulder37" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(470, 116)
 
-[node name="Boulder38" parent="Entities" instance=ExtResource("e4")]
-position = Vector2(470, 138)
-
-[node name="Boulder39" parent="Entities" instance=ExtResource("e4")]
-position = Vector2(470, 160)
-
 [node name="Boulder40" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(470, 182)
 
@@ -263,7 +264,7 @@ flag = &"eye_dunegate"
 
 [node name="Sign56" parent="Entities" instance=ExtResource("e8")]
 position = Vector2(420, 180)
-text = "Dunegate Pass. Beyond the dunes lies the Sunscar Desert. The old road is still buried in sand, for now."
+text = "Dunegate Pass. Beyond the dunes lies the Sunscar Desert. East: the Sunscar Desert. Mind the quicksand!"
 
 [node name="Sign57" parent="Entities" instance=ExtResource("e8")]
 position = Vector2(60, 128)
@@ -286,6 +287,12 @@ rotation = 1.5708
 target_area = "res://scenes/levels/village.tscn"
 target_spawn = &"from_dunegate"
 
+[node name="ToDesert" parent="." instance=ExtResource("e11")]
+position = Vector2(478, 152)
+rotation = 1.5708
+target_area = "res://scenes/levels/desert.tscn"
+target_spawn = &"from_pass"
+
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="start" type="Marker2D" parent="Spawns"]
@@ -293,5 +300,8 @@ position = Vector2(34, 152)
 
 [node name="from_forest" type="Marker2D" parent="Spawns"]
 position = Vector2(34, 152)
+
+[node name="from_desert" type="Marker2D" parent="Spawns"]
+position = Vector2(440, 152)
 
 [node name="DayNight" parent="." instance=ExtResource("e12")]
