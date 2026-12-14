@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/scarab/animations/flipped/south/frame_000.png" id="1_1j7fs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/scarab/animations/flipped/south/frame_001.png" id="2_72pgf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/scarab/animations/walk/south/frame_000.png" id="3_pmwds"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/scarab/animations/walk/south/frame_001.png" id="4_s6mqj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/scarab/animations/walk/south/frame_002.png" id="5_kv5ea"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/scarab/animations/walk/south/frame_003.png" id="6_goy26"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/scarab/animations/walk/south/frame_004.png" id="7_fd58v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/scarab/animations/walk/south/frame_005.png" id="8_emi1n"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1j7fs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_72pgf")
+}],
+"loop": 1,
+"name": &"flipped_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_pmwds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s6mqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_kv5ea")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_goy26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fd58v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_emi1n")
+}],
+"loop": 1,
+"name": &"walk_south",
+"speed": 10.0
+}]

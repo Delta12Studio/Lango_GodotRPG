@@ -1,0 +1,88 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/flipped/south_west/frame_000.png" id="1_feuwu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/flipped/south_west/frame_001.png" id="2_0culc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/sting/south_west/frame_000.png" id="3_7s6ct"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/sting/south_west/frame_001.png" id="4_28ljc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/sting/south_west/frame_002.png" id="5_mpdh1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/sting/south_west/frame_003.png" id="6_kcx7d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/sting/south_west/frame_004.png" id="7_kqtjq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/sting/south_west/frame_005.png" id="8_d55ft"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/sting/south_west/frame_006.png" id="9_r07lv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/sting/south_west/frame_007.png" id="10_ol6wi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/sting/south_west/frame_008.png" id="11_s1wca"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/walk/south_west/frame_000.png" id="12_6acy8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/walk/south_west/frame_001.png" id="13_25eam"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/walk/south_west/frame_002.png" id="14_o3wq4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/walk/south_west/frame_003.png" id="15_qpvsf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/walk/south_west/frame_004.png" id="16_8ifsx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/sand_scorpion/animations/walk/south_west/frame_005.png" id="17_qfxnu"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_feuwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0culc")
+}],
+"loop": 1,
+"name": &"flipped_south_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_7s6ct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_28ljc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_mpdh1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_kcx7d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kqtjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_d55ft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_r07lv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ol6wi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_s1wca")
+}],
+"loop": 0,
+"name": &"sting_south_west",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_6acy8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_25eam")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_o3wq4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_qpvsf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_8ifsx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qfxnu")
+}],
+"loop": 1,
+"name": &"walk_south_west",
+"speed": 10.0
+}]

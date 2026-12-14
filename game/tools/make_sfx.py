@@ -600,6 +600,74 @@ def start_game():
     return reverb(seq(notes, 0.05, "pulse", 0.25, vel=0.6, r=0.3), 0.6, 0.35)
 
 
+# ----------------------------------------------------------------------------- Sunscar Temple
+
+def hook_fire():
+    """Sunhook launch: a spring thunk and the chain rattling out."""
+    thunk = tone("sine", 220, 90, 0.08, 0.03)
+    n = seconds(0.32)
+    t = np.arange(n) / SR
+    rattle = bandpass(RNG.uniform(-1, 1, n), 2500, 7000) * (np.sin(2 * np.pi * 34 * t) > 0.2) * env_exp(n, 0.2, 0.005)
+    return mix((thunk, 0, 0.8), (rattle, 0.01, 0.45), (metal(1800, 0.12, 0.04) * 0.3, 0, 1.0))
+
+
+def hook_clank():
+    return mix((metal(1400, 0.25, 0.07), 0, 0.6), (noise_burst(0.04, 5000, 1500, 0.01), 0, 0.5))
+
+
+def hook_latch():
+    """The hook bites into a post: a bright clack and a taut chain."""
+    return mix((metal(2100, 0.3, 0.06), 0, 0.55), (tone("sine", 300, 120, 0.08, 0.03), 0, 0.7),
+               (tone("tri", 900, 1300, 0.18, 0.08), 0.03, 0.2))
+
+
+def land():
+    return mix((tone("sine", 140, 60, 0.1, 0.04), 0, 0.8), (noise_burst(0.08, 1800, 400, 0.03), 0, 0.35))
+
+
+def mirror_turn():
+    """A stone mirror grinds a quarter turn and rings."""
+    n = seconds(0.22)
+    grind = bandpass(RNG.uniform(-1, 1, n), 300, 1600) * env_adsr(n, 0.02, 0.05, 0.7, 0.08)
+    return mix((grind, 0, 0.6), (metal(1250, 0.5, 0.15) * 0.35, 0.15, 1.0))
+
+
+def sun_hum():
+    """A sun crystal wakes up: a warm rising chord."""
+    return reverb(mix((tone("sine", 440, 660, 0.5, 0.3), 0, 0.3), (tone("sine", 660, 990, 0.5, 0.3), 0.04, 0.25),
+                      (metal(2640, 0.6, 0.2) * 0.25, 0.1, 1.0)), 0.5, 0.3)
+
+
+def sand_drain():
+    """A quicksand pool pours away through the floor."""
+    n = seconds(1.2)
+    x = sweep_lowpass(RNG.uniform(-1, 1, n), 3000, 300) * env_adsr(n, 0.1, 0.2, 0.8, 0.5)
+    rumble = tone("sine", 70, 40, 1.0, 0.6)
+    return fade(mix((x, 0, 0.7), (rumble, 0, 0.5)))
+
+
+def scarab_click():
+    return mix((noise_burst(0.02, 6000, 2500, 0.005), 0, 0.6), (noise_burst(0.02, 5000, 2200, 0.005), 0.05, 0.5))
+
+
+def scarab_flip():
+    return mix((metal(900, 0.2, 0.05) * 0.6, 0, 1.0), (tone("sine", 250, 500, 0.12, 0.06), 0.02, 0.5),
+               (noise_burst(0.05, 4000, 1000, 0.02), 0, 0.4))
+
+
+def scorpion_hiss():
+    n = seconds(0.9)
+    hiss = bandpass(RNG.uniform(-1, 1, n), 2000, 7000) * env_adsr(n, 0.05, 0.2, 0.7, 0.4)
+    growl = tone("saw", 90, 70, 0.8, 0.5, vib=0.1, vib_rate=25)
+    return fade(mix((hiss, 0, 0.6), (lowpass(growl, 900), 0, 0.6)))
+
+
+def burrow():
+    n = seconds(0.7)
+    x = sweep_lowpass(RNG.uniform(-1, 1, n), 1800, 250) * env_adsr(n, 0.05, 0.1, 0.8, 0.3)
+    return fade(mix((x, 0, 0.8), (tone("sine", 90, 45, 0.6, 0.4), 0, 0.6)))
+
+
 SOUNDS = {name: fn for name, fn in globals().items()
           if callable(fn) and fn.__module__ == __name__ and not name.startswith("_")
           and name not in {"sweep", "tone", "noise_burst", "note", "seq", "pluck", "metal", "mix", "main"}}

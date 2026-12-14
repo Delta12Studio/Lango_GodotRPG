@@ -10,7 +10,7 @@ extends CharacterBody2D
 
 signal attacked(kind: StringName)
 
-enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH, SHIELD, BOW }
+enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH, SHIELD, BOW, HOOK }
 
 const DIRS := [&"east", &"south_east", &"south", &"south_west", &"west", &"north_west", &"north", &"north_east"]
 
@@ -73,6 +73,7 @@ func _physics_process(delta: float) -> void:
 		State.PUSH: _state_push(delta)
 		State.SHIELD: _state_shield(delta)
 		State.BOW: _state_bow(delta)
+		State.HOOK: _state_hook(delta)
 		_: velocity = Vector2.ZERO
 	# i-frame flicker
 	sprite.visible = not (hurtbox.is_invulnerable() and state != State.DASH and fmod(_anim_time, 0.1) < 0.05)
@@ -369,12 +370,13 @@ func _spawn_ghost() -> void:
 
 
 func _on_hurt(hb: Hitbox) -> void:
-	if state == State.DEAD or state == State.LOCKED:
+	if state == State.DEAD or state == State.LOCKED or pulled:
 		return
 	if state == State.SHIELD and _blocks(hb):
 		_block(hb)
 		return
 	_end_charge()
+	cancel_hook()
 	sprite.speed_scale = 1.0
 	GameState.damage(hb.damage)
 	if state == State.DEAD:
@@ -601,6 +603,7 @@ func _use_item() -> void:
 	match GameState.equipped_item:
 		&"bow": _start_bow()
 		&"bomb": _place_bomb()
+		&"hook": _start_hook()
 
 
 func _toast(text: String) -> void:
@@ -653,3 +656,50 @@ func _place_bomb() -> void:
 	b.global_position = global_position + facing4 * 16.0
 	Audio.sfx(&"bomb_place")
 	attacked.emit(&"bomb")
+
+
+# --- Sunhook (Sunscar Temple's item, scripts/items/sun_hook.gd) --------------------
+
+const HOOK_SCRIPT := "res://scripts/items/sun_hook.gd"
+
+var pulled := false            ## true while the Sunhook reels her across to a post
+var _hook: Node2D
+
+
+func _start_hook() -> void:
+	if is_instance_valid(_hook):
+		return
+	state = State.HOOK
+	_t = 0.0
+	facing = facing4
+	velocity = Vector2.ZERO
+	_play(&"hook" if _has_action(&"hook") else &"idle", true)
+	var h: Node2D = load(HOOK_SCRIPT).new()
+	h.direction = facing4
+	h.shooter = self
+	get_parent().add_child(h)
+	h.global_position = global_position + CHEST + facing4 * 10.0
+	h.finished.connect(_on_hook_done)
+	_hook = h
+	attacked.emit(&"hook")
+
+
+func _state_hook(delta: float) -> void:
+	_t += delta
+	velocity = Vector2.ZERO
+	if _has_action(&"hook") and sprite.animation.begins_with("hook") and not sprite.is_playing():
+		pass   # hold the last (arms out) frame while the chain is out
+	if not is_instance_valid(_hook) and _t > 0.1:
+		state = State.MOVE
+
+
+func _on_hook_done() -> void:
+	_hook = null
+	if state == State.HOOK:
+		state = State.MOVE
+		_play(&"idle")
+
+
+func cancel_hook() -> void:
+	if is_instance_valid(_hook) and _hook.has_method(&"cancel"):
+		_hook.cancel()

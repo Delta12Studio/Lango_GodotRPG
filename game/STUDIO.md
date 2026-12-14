@@ -185,7 +185,7 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 ### Sunscar Desert (desert thread)
 - `scenes/levels/desert.tscn`, 3x2 screens east of Dunegate Pass (its east gap, spawn `from_pass`;
   Dunegate Pass gets `from_desert`). Built by `tools/gen_desert.py` (also writes
-  `assets/tiles/desert_tiles.tres` and `scenes/levels/sunscar_temple.tscn`); re-running overwrites hand edits.
+  `assets/tiles/desert_tiles.tres`; the temple inside is `gen_temple.py`); re-running overwrites hand edits.
   Screens: (0,1) Dune Gate (wolves), (0,0) Boar Flats (bomb nook), (1,0) Oasis (palms, sun eye 1),
   (1,1) Quicksand Sea (wolves), (2,0) Scorched Flats (heat, boars, sun eye 2), (2,1) Temple Court.
 - Tiles: sand/clay, quicksand/sand, oasis water/sand (water blocks, arrows fly over it), sand/mesa cliffs
@@ -203,9 +203,40 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - `scenes/props/desert_prop.tscn` (`DesertProp`): texture + `foot` + optional collision and shade, for all desert decor
   (`assets/props/desert/`). `scenes/objects/temple_entrance.tscn`: temple door with a stone slab (`Door` SHUTTER)
   and a `SealLock` (`scripts/objects/seal_lock.gd`, needs N `open()` calls, sets `sunscar_temple_open`).
-  The two sun eyes call it; the warp needs that flag. `sunscar_temple.tscn` is the second dungeon's entrance hall
-  (its inner door is sealed until the dungeon is built).
+  The two sun eyes call it; the warp needs that flag. `sunscar_temple.tscn` is the second dungeon (see below)
 - Test: `xvfb-run godot --path game --script res://tools/desert_test.gd -- /tmp/desert` (prints DESERT TEST PASS).
+
+### Sunscar Temple (second dungeon)
+- `scenes/levels/sunscar_temple.tscn`, 3x4 screens, built by `tools/gen_temple.py` (re-running overwrites hand edits;
+  `gen_desert.py` no longer writes it). Tiles: `assets/tiles/temple_tiles.tres` = the shrine's sandstone walls (source 0)
+  + deep quicksand on the same floor (source 1, PixelLab pro set chained on the shrine floor tile).
+- Rooms: (1,3) Foyer (turn the mirror, the crystal opens the inner shutter, flag `sunscar_inner_door`), (1,2) Sun Court hub
+  (wolves, Big Key door north), (0,2) Sand Hall (push the block onto the sluice switch: the pool drains, small key 1),
+  (2,2) Scarab Hall (locked door), (2,1) Mirror Gallery (two mirrors -> Sunhook chest; hook posts over the trench -> small key 2),
+  (0,1) Sun Well (hook the stranded mirror two tiles into the beam -> Big Key), (1,1) Antechamber, (1,0) Sanctum (boss).
+- **Sunhook** (`hook` item, `scripts/items/sun_hook.gd`): `use_item` fires a chain 170 px straight ahead (330 px/s). It sweeps
+  rays each frame (chest height, feet height for sideways shots) and asks what it hit: `hook_hit(hook)` returns `SunHook.LATCH`
+  (HookPost: Kiana is reeled to it, collision off, i-frames, quicksand ignores her via `Kiana.pulled`), `DRAG` (SunMirror moves a tile
+  toward her), `STUN` (scarab flips, boss) or `CLANK`. Other enemies are stunned 1.6 s; pickups ride back on the head; walls clank.
+  Kiana state `HOOK` holds her `hook_<dir>` pose (her push frames, from `tools/make_temple_art.py`) until the hook is done.
+- **Light**: `SunBeam` (`scripts/objects/sun_beam.gd`, a Node2D at the floor under a roof slot) traces a ray through layers
+  world + pushable; `SunMirror` (`scenes/objects/sun_mirror.tscn`, a PushBlock) turns it 90 degrees (`slash` "/" or "\"), a sword hit
+  turns the mirror (`rotatable`), the hook drags it (`hookable`); `SunReceiver` (`sun_receiver.tscn`) wakes after 0.5 s of light,
+  calls `open()` on `targets`, keeps `flag`. Drawn additive with drifting motes.
+- **Sand**: `Quicksand.dash_safe = false` + `sink_time 0.45` = deep temple sand (only the hook crosses it). `SandDrain`
+  (`scripts/objects/sand_drain.gd`) empties a pool on `open()`: frees its Quicksand area, swaps the sand tiles in `rect` for floor.
+- **Doors**: `Door.Kind.BIG_KEY` (`scenes/props/big_key_door.tscn`) opens once Kiana owns `big_key` (item `sunscar_big_key`);
+  the HUD shows the Big Key next to the small keys until that dungeon's boss flag is set (`hud.gd` `BIG_KEYS`).
+- **Sand Scarab** (`scenes/enemies/scarab.tscn`, 4 HP): top-down art turned in 90 degree steps. Shell clangs swords and arrows;
+  rushes when Kiana lines up. Flip it (shield block during the rush, Sunhook, spin or bomb) and hit the belly for 3 s.
+- **Skarrak, the Sunscar Stinger** (`scenes/enemies/sand_scorpion.tscn`, 48 HP): armour turns everything until it is flipped.
+  Claw snap (close, red circle), tail strike (red circle in front, then the stinger is stuck 1.7 s: hook it -> on its back 2.6 s),
+  phase 2 at half: burrows, a dust mound hunts Kiana, erupts with a ring of sand clods; BossArena sends 2 scarabs.
+  `BossArena` now takes any boss with the same signals and has `victory_text`; reward Heart Container + 60 Glimmers.
+- Art: `tools/make_temple_art.py` builds frames/props from the PixelLab downloads in the `src/` folders. Sounds: `hook_*`, `land`,
+  `mirror_turn`, `sun_hum`, `sand_drain`, `scarab_*`, `scorpion_hiss`, `burrow` in `tools/make_sfx.py`.
+- Test: `xvfb-run godot --path game --script res://tools/temple_test.gd -- /tmp/temple` (prints TEMPLE TEST PASS):
+  a bot solves every room in order with the real sword/shield/hook inputs and beats Skarrak.
 
 ### Overworld rewards: Pieces of Heart and secrets (rewards thread)
 - **Data**: `data/secrets.json` lists every Piece of Heart (`heart_pieces`) and secret (`secrets`) with its area.
@@ -280,6 +311,8 @@ Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` expo
 | Items: cracked rock, eye open/shut, bomb, arrows, shield (tag `kiana-items`) | 71adc30e…, d64708cc…, 892f2e5d…, f2853633…, 23948fa1…, 15c68455… |
 | Villagers (v3 48px + south idle): Pip, Mira, Elder Rowan, Bram, Tobi, Hilda | b62c3422…, 6537fb65…, 0262cde2…, bba0bba7…, 1682b53a…, d8dff2ac… |
 | Village buildings: cottage, shop stall, elder house, farmhouse | 01a9198f…, 003ca3fa…, 657279e8…, 9d09f578… |
+| Sunscar Temple: quicksand tiles (pro, on shrine floor 4cf1a4a5…) | b0cb39e0-e61a-4cb7-ab84-53dff98e5519 |
+| Temple: sand scarab (+ walk), scorpion boss (+ walk, sting), flipped scorpion, mirror disc, sun crystal, hook post, big key door | 2e145d16…, 5adc9156…, 9e4a6cbe…, b8052ef6…, 0d255475…, f7dfe6ea…, 69e5dedd… |
 | Village props (well, fence, barrel, crates, cabbage, satchel, hay, pots, lamp, bench, crops, cart, hen, pumpkin, scarecrow) | 9911ff3a… … 49cd4c26… (16 objects) |
 
 ## Credits
