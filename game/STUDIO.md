@@ -141,6 +141,27 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - Kiana animations `shield_<dir>` and `bow_<dir>` (PixelLab v3 on Kiana v2; bow west is east mirrored).
 - Test: `xvfb-run godot --path game --script res://tools/items_test.gd -- /tmp/items` (prints ITEMS TEST PASS).
 
+### Willowbrook (first village)
+- `scenes/levels/village.tscn`, built by `tools/gen_village.py` (re-running overwrites hand edits). 2x2 screens
+  between Sunleaf Woods (west road, spawn `from_forest`) and Dunegate Pass (east road, spawn `from_dunegate`).
+  Forest `ToDunegate` -> village `from_forest`; Dunegate `ToForest` -> village `from_dunegate`.
+- Villagers: `scenes/npcs/villager.tscn` (`Villager`, extends `DialogueNPC`): `character` = folder in
+  `assets/characters/npcs/` (rotations + optional `animations/idle/south` loop), `dialogue_id`, `facing`,
+  `marker_if` (a dialogue condition that shows a gold "!" over the head). They turn to Kiana while talking.
+  Pip (shop), Mira, Elder Rowan, Farmer Bram, Tobi, Guard Hilda; dialogue in `data/dialogue/<id>.json`.
+- Decorations: `scenes/props/village_prop.tscn` (`VillageProp`: `texture`, solid `footprint` at the base, optional
+  `text` on interact). Art in `assets/props/village/`.
+- **Shop**: `scenes/ui/shop.tscn` opens on `DialogueManager.shop_requested` (dialogue action `{"open_shop": id}`),
+  stock from `data/shops.json`. Pip's Pantry: Recovery Hearts 10 (3 hearts), Arrows x10 15 (needs the bow), Bombs x5 30.
+  Pauses the game; Esc / dash / pause closes it.
+- **Glimmers** now drop from enemies (`Enemy.glimmer_drop_chance`, 1 or 5) and bushes (`Bush.glimmer_chance`):
+  `GlimmerPickup.drop(parent, pos, value)`.
+- **Side quests**: `lost_satchel` (Mira; `QuestPickup` by the old well; reward Big Wallet = 250 max Glimmers + 30) and
+  `cabbage_slimes` (Bram; `QuestKillGroup` brings 4 slimes into his field while the quest is on; reward Heart
+  Container + 40). Elder Rowan gives / pays out `goblin_king` (50 Glimmers once `shrine_boss_defeated`).
+  New dialogue actions: `set_max_glimmers`, `add_heart_container`, `take_item`.
+- Test: `xvfb-run godot --path game --script res://tools/village_test.gd -- /tmp/village` (prints VILLAGE TEST PASS).
+
 ### Physics layers
 1 world · 2 player · 3 enemy · 4 player_attack · 5 enemy_attack · 6 pushable · 7 trigger.
 TileSet collision for walls/water goes on layer 1.
@@ -167,6 +188,9 @@ Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` expo
 | Tree / bush / push block / floor switch / locked door / dungeon entrance | 7703adb5…, 35eb7879…, dd263a6c…, 9738136f…, 27db2e50…, 4a0365dd… |
 | Kiana anims `shield` / `bow` (+ `bow_south`, `bow_north` retries) | groups 42e41c08…, e9c0add5…, 1a6e705a…, 84257e83… |
 | Items: cracked rock, eye open/shut, bomb, arrows, shield (tag `kiana-items`) | 71adc30e…, d64708cc…, 892f2e5d…, f2853633…, 23948fa1…, 15c68455… |
+| Villagers (v3 48px + south idle): Pip, Mira, Elder Rowan, Bram, Tobi, Hilda | b62c3422…, 6537fb65…, 0262cde2…, bba0bba7…, 1682b53a…, d8dff2ac… |
+| Village buildings: cottage, shop stall, elder house, farmhouse | 01a9198f…, 003ca3fa…, 657279e8…, 9d09f578… |
+| Village props (well, fence, barrel, crates, cabbage, satchel, hay, pots, lamp, bench, crops, cart, hen, pumpkin, scarecrow) | 9911ff3a… … 49cd4c26… (16 objects) |
 
 ## Credits
 See `CREDITS.md`.

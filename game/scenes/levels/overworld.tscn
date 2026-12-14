@@ -599,7 +599,7 @@ message = "You got 5 Bombs! Press L or Q (X) to set one down. Cracked rocks will
 
 [node name="Sign149" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(892, 448)
-text = "East: Dunegate Pass and the Sunscar Desert. (Rockslide! Road closed.)"
+text = "East: Willowbrook village, then Dunegate Pass. (Rockslide! Road closed.)"
 
 [node name="EastRock150" parent="Entities" instance=ExtResource("e12")]
 position = Vector2(944, 432)
@@ -609,7 +609,7 @@ broken_message = "The way east is open!"
 [node name="ToDunegate" parent="." instance=ExtResource("e13")]
 position = Vector2(958, 423)
 rotation = 1.5708
-target_area = "res://scenes/levels/desert_pass.tscn"
+target_area = "res://scenes/levels/village.tscn"
 target_spawn = &"from_forest"
 
 [node name="Spawns" type="Node2D" parent="."]

@@ -1,0 +1,62 @@
+{
+	"start": [
+		{"if": "quest_done:cabbage_slimes", "node": "thanks"},
+		{"if": "quest:cabbage_slimes=1", "node": "done"},
+		{"if": "quest_active:cabbage_slimes", "node": "reminder"},
+		{"node": "hello"}
+	],
+	"nodes": {
+		"hello": {
+			"speaker": "Bram",
+			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
+			"lines": [
+				"Ho there, traveller. Name's Bram. I'd shake your hand, but mine are covered in slime.",
+				"A whole family of slimes moved into my [color=#4ef0d0]cabbage field[/color], up north past the farmhouse. They're eating everything!",
+				"You've got a sword. Would you chase them out for me?"
+			],
+			"choices": [
+				{"text": "Leave it to me!", "next": "accept"},
+				{"text": "Not right now.", "next": "decline"}
+			]
+		},
+		"accept": {
+			"speaker": "Bram",
+			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
+			"actions": [{"start_quest": "cabbage_slimes"}],
+			"lines": ["Bless you! The field is through the gap by the scarecrow. There's a fine reward in it for you."]
+		},
+		"decline": {
+			"speaker": "Bram",
+			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
+			"lines": ["Ah well. Those slimes aren't going anywhere. Unfortunately."]
+		},
+		"reminder": {
+			"speaker": "Bram",
+			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
+			"lines": ["I can still hear them squelching about! The field is north of the farmhouse, through the gap by the scarecrow."]
+		},
+		"done": {
+			"speaker": "Bram",
+			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
+			"lines": [
+				"The field is quiet! Not a squelch to be heard. You've saved the harvest, {player}!",
+				"My grandpa dug this up while ploughing, years ago. It glows when brave folk are near. I reckon it's meant for you."
+			],
+			"actions": [
+				{"add_heart_container": true},
+				{"complete_quest": "cabbage_slimes"},
+				{"save_game": true}
+			],
+			"next": "reward"
+		},
+		"reward": {
+			"speaker": "",
+			"lines": ["You got a [color=#ff6b7a]Heart Container[/color]! Your life grew by one heart. Bram also gave you [color=#4ef0d0]40 Glimmers[/color]."]
+		},
+		"thanks": {
+			"speaker": "Bram",
+			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
+			"lines": ["Cabbage soup tonight! Come by any time, {player}."]
+		}
+	}
+}

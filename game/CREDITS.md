@@ -1,7 +1,8 @@
 # Credits
 
 - Character, enemy, tile and prop art: generated with PixelLab (pixellab.ai) for this project
-  (including Kiana's shield/bow animations and the item art in `assets/items/`, the cracked rock and stone eye).
+  (including Kiana's shield/bow animations and the item art in `assets/items/`, the cracked rock and stone eye,
+  the Willowbrook villagers in `assets/characters/npcs/` and the village buildings and props in `assets/props/village/`).
 - Visual effects: **pixelfx** by Patch, https://pixelfx.io / https://github.com/patch-gg/pixelfx —
   MIT License, Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez. Includes work adapted
   from Hugo Duprez's Sprite Fusion pixel art VFX and from Hollow Crown (rehan-remade), both MIT.

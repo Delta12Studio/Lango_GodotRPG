@@ -1,0 +1,54 @@
+{
+	"start": [
+		{"if": "quest_done:goblin_king", "node": "after"},
+		{"if": "flag:shrine_boss_defeated", "node": "victory"},
+		{"if": "quest_active:goblin_king", "node": "reminder"},
+		{"node": "hello"}
+	],
+	"nodes": {
+		"hello": {
+			"speaker": "Elder Rowan",
+			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
+			"lines": [
+				"Welcome to Willowbrook, young one. I am Rowan, elder of this little village.",
+				"Dark days... A goblin chief has made the [color=#4ef0d0]Mossroot Shrine[/color] his den, north of Sunleaf Woods.",
+				"While he sits on the shrine's heart, the forest grows restless. If you are as brave as they say, drive him out."
+			],
+			"actions": [{"start_quest": "goblin_king"}],
+			"next": "east"
+		},
+		"east": {
+			"speaker": "Elder Rowan",
+			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
+			"lines": ["And when that's done, the road east leads through Dunegate Pass to the Sunscar Desert. Hilda at the east gate knows more."]
+		},
+		"reminder": {
+			"speaker": "Elder Rowan",
+			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
+			"lines": ["The Mossroot Shrine lies north of Sunleaf Woods, past the pond. Light its old braziers and the way will open."]
+		},
+		"victory": {
+			"speaker": "Elder Rowan",
+			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
+			"lines": [
+				"I felt it the moment it happened. The shrine breathes again! You beat the goblin chief!",
+				"Willowbrook owes you a great debt. Please, take this."
+			],
+			"actions": [
+				{"start_quest": "goblin_king"},
+				{"complete_quest": "goblin_king"},
+				{"save_game": true}
+			],
+			"next": "reward"
+		},
+		"reward": {
+			"speaker": "",
+			"lines": ["You got [color=#4ef0d0]50 Glimmers[/color]!"]
+		},
+		"after": {
+			"speaker": "Elder Rowan",
+			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
+			"lines": ["The forest is calm thanks to you. May the wind be at your back on the desert road, {player}."]
+		}
+	}
+}

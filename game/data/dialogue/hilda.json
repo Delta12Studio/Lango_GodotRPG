@@ -1,0 +1,49 @@
+{
+	"start": [
+		{"if": "flag:met_hilda", "node": "again"},
+		{"node": "hello"}
+	],
+	"nodes": {
+		"hello": {
+			"speaker": "Hilda",
+			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
+			"actions": [{"set_flag": "met_hilda"}],
+			"lines": [
+				"Halt! ...Ah, you're the one who blasted through the rockslide. I'm Hilda. I keep the east gate.",
+				"Past this gate is [color=#4ef0d0]Dunegate Pass[/color], and past that the Sunscar Desert. Boars, wolves, sand that pulls you under..."
+			],
+			"next": "advice"
+		},
+		"again": {
+			"speaker": "Hilda",
+			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
+			"lines": ["Heading out, {player}?"],
+			"next": "advice"
+		},
+		"advice": {
+			"speaker": "Hilda",
+			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
+			"lines": ["What do you want to know?"],
+			"choices": [
+				{"text": "The desert?", "next": "desert"},
+				{"text": "Supplies?", "next": "supplies"},
+				{"text": "Nothing, thanks."}
+			]
+		},
+		"desert": {
+			"speaker": "Hilda",
+			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
+			"lines": [
+				"The heat wears you down and the dunes all look the same. Keep moving and don't stand still on loose sand.",
+				"Old stories say a second shrine lies buried out there. Nobody who went looking has come back with proof."
+			],
+			"next": "advice"
+		},
+		"supplies": {
+			"speaker": "Hilda",
+			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
+			"lines": ["Pip's stall in the square sells hearts, arrows and bombs. Don't go east with an empty bag."],
+			"next": "advice"
+		}
+	}
+}
