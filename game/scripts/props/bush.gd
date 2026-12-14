@@ -13,7 +13,13 @@ func _ready() -> void:
 		hb.hurt.connect(func(_h): _cut())
 
 
+var _is_cut := false
+
+
 func _cut() -> void:
+	if _is_cut:
+		return
+	_is_cut = true
 	Audio.sfx(&"bush_cut")
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
@@ -27,6 +33,7 @@ func _cut() -> void:
 		_drop_ammo()
 	elif roll < drop_chance + 0.2 + glimmer_chance:
 		GlimmerPickup.drop(get_parent(), position, 1)
+	queue_free()
 
 
 ## Once Kiana owns the bow / bombs, bushes sometimes hide ammo for them.
@@ -45,4 +52,3 @@ func _drop_ammo() -> void:
 	p.lifetime = 12.0
 	p.position = position
 	get_parent().call_deferred(&"add_child", p)
-	queue_free()

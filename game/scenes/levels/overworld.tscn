@@ -13,8 +13,11 @@
 [ext_resource type="PackedScene" path="res://scenes/props/eye_target.tscn" id="e11"]
 [ext_resource type="PackedScene" path="res://scenes/props/cracked_rock.tscn" id="e12"]
 [ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e13"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e14"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e15"]
+[ext_resource type="Texture2D" path="res://assets/props/secrets/hidden_stairs.png" id="e14"]
+[ext_resource type="PackedScene" path="res://scenes/props/secret_entrance.tscn" id="e15"]
+[ext_resource type="Script" path="res://scripts/props/secret_marker.gd" id="e16"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e17"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e18"]
 
 [sub_resource type="RectangleShape2D" id="s1"]
 size = Vector2(664, 30)
@@ -612,6 +615,42 @@ rotation = 1.5708
 target_area = "res://scenes/levels/village.tscn"
 target_spawn = &"from_forest"
 
+[node name="HollowBush" parent="Entities" instance=ExtResource("e4")]
+position = Vector2(432, 62)
+
+[node name="HollowBushL" parent="Entities" instance=ExtResource("e4")]
+position = Vector2(452, 80)
+
+[node name="HollowBushR" parent="Entities" instance=ExtResource("e4")]
+position = Vector2(414, 90)
+
+[node name="HollowStairs" parent="Entities" instance=ExtResource("e15")]
+position = Vector2(432, 52)
+secret_id = &"mossy_hollow"
+cover = NodePath("../HollowBush")
+texture = ExtResource("e14")
+reveal_message = "Stairs under the bush! A secret passage!"
+target_area = "res://scenes/levels/mossy_hollow.tscn"
+target_spawn = &"start"
+
+[node name="ArcherEye" parent="Entities" instance=ExtResource("e11")]
+position = Vector2(124, 50)
+flag = &"eye_archer_cache"
+targets = Array[NodePath]([NodePath("../ArcherChest"), NodePath("../ArcherSecret")])
+
+[node name="ArcherChest" parent="Entities" instance=ExtResource("e10")]
+position = Vector2(50, 74)
+contents = 4
+item_count = 30
+hidden_until_revealed = true
+flag = &"chest_archer_cache"
+message = "An archer's cache: 30 Glimmers!"
+
+[node name="ArcherSecret" type="Node2D" parent="Entities"]
+script = ExtResource("e16")
+position = Vector2(50, 74)
+secret_id = &"archer_cache"
+
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="start" type="Marker2D" parent="Spawns"]
@@ -623,8 +662,11 @@ position = Vector2(720, 128)
 [node name="from_dunegate" type="Marker2D" parent="Spawns"]
 position = Vector2(918, 423)
 
-[node name="DayNight" parent="." instance=ExtResource("e14")]
+[node name="from_hollow" type="Marker2D" parent="Spawns"]
+position = Vector2(432, 84)
 
-[node name="Weather" parent="." instance=ExtResource("e15")]
+[node name="DayNight" parent="." instance=ExtResource("e17")]
+
+[node name="Weather" parent="." instance=ExtResource("e18")]
 mode = 3
 auto_fireflies = true
