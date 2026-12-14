@@ -20,6 +20,7 @@ var buttons_layout: Array = [
 	{"action": &"shield", "label": "S", "pos": Vector2(-34, -82), "scale": 1.0},
 	{"action": &"interact", "label": "!", "pos": Vector2(-108, -40), "scale": 1.0},
 	{"action": &"item_cycle", "label": "<>", "pos": Vector2(-108, -78), "scale": 0.8},
+	{"action": &"run", "label": "Run", "pos": Vector2(-146, -34), "scale": 0.9, "toggle": true},
 ]
 const STICK_RADIUS := 24.0
 const DEADZONE := 0.2
@@ -31,6 +32,9 @@ var _stick_knob: TextureRect
 var _buttons: Array = []           # {action, node, radius}
 var _button_touches: Dictionary = {}  # touch index -> action
 var _pause_button: Button
+## Run is a toggle on touch (tap to run, tap again to walk), so one thumb stays on the stick
+## and the other is free for the sword. While it is on, the run action is held.
+var _run_on := false
 
 
 func _ready() -> void:
@@ -76,7 +80,7 @@ func _build() -> void:
 		l.position = Vector2(0, -1)
 		t.add_child(l)
 		add_child(t)
-		_buttons.append({"action": b["action"], "node": t, "radius": radius + 4})
+		_buttons.append({"action": b["action"], "node": t, "radius": radius + 4, "toggle": b.get("toggle", false)})
 	_pause_button = Button.new()
 	_pause_button.text = "II"
 	_pause_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -102,6 +106,7 @@ func _process(_delta: float) -> void:
 	_pause_button.visible = in_game and not DialogueManager.is_active()
 	if hide_buttons and (_stick_touch != -1 or not _button_touches.is_empty()):
 		_release_all()
+	_sync_run(not hide_buttons and visible)
 	if _stick_touch == -1:
 		_set_stick_visible(false)
 
@@ -135,7 +140,7 @@ func _input(event: InputEvent) -> void:
 		elif _button_touches.has(event.index):
 			# Sliding a thumb onto another button switches to it.
 			var action: Variant = _button_at(event.position)
-			if action != null and action != _button_touches[event.index]:
+			if action != null and action != _button_touches[event.index] and not _is_toggle(action):
 				_release_action(_button_touches[event.index])
 				_press_action(event.index, action)
 
@@ -180,7 +185,35 @@ func _button_at(pos: Vector2) -> Variant:
 	return null
 
 
+func _sync_run(active: bool) -> void:
+	## Keeps the run action held while the toggle is on (and the game is playable).
+	if not InputMap.has_action(&"run"):
+		return
+	var want := _run_on and active
+	if want and not Input.is_action_pressed(&"run"):
+		Input.action_press(&"run")
+	elif not want and _run_on_pressed:
+		Input.action_release(&"run")
+	_run_on_pressed = want
+	for b in _buttons:
+		if b["action"] == &"run":
+			b["node"].texture = BUTTON_PRESSED_TEX if _run_on else BUTTON_TEX
+
+var _run_on_pressed := false
+
+
+func _is_toggle(action: StringName) -> bool:
+	for b in _buttons:
+		if b["action"] == action:
+			return b["toggle"]
+	return false
+
+
 func _press_action(index: int, action: StringName) -> void:
+	if _is_toggle(action):
+		_run_on = not _run_on
+		_sync_run(true)
+		return
 	_button_touches[index] = action
 	Input.action_press(action)
 	for b in _buttons:
@@ -189,6 +222,8 @@ func _press_action(index: int, action: StringName) -> void:
 
 
 func _release_action(action: StringName) -> void:
+	if _is_toggle(action):
+		return
 	Input.action_release(action)
 	for b in _buttons:
 		if b["action"] == action:

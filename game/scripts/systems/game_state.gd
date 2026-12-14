@@ -313,7 +313,9 @@ func _setup_input() -> void:
 	_bind(&"move_left", [KEY_A, KEY_LEFT], [JOY_BUTTON_DPAD_LEFT], [[JOY_AXIS_LEFT_X, -1.0]])
 	_bind(&"move_right", [KEY_D, KEY_RIGHT], [JOY_BUTTON_DPAD_RIGHT], [[JOY_AXIS_LEFT_X, 1.0]])
 	_bind(&"attack", [KEY_J, KEY_SPACE, KEY_Z], [JOY_BUTTON_A], [])
-	_bind(&"dash", [KEY_K, KEY_SHIFT, KEY_X], [JOY_BUTTON_B], [])
+	_bind(&"dash", [KEY_K, KEY_X], [JOY_BUTTON_B], [])
+	# Hold to run (~1.6x walking speed): Shift, gamepad right trigger or left-stick click.
+	_bind(&"run", [KEY_SHIFT], [JOY_BUTTON_LEFT_STICK], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]])
 	_bind(&"interact", [KEY_E, KEY_ENTER, KEY_C], [JOY_BUTTON_Y], [])
 	_bind(&"pause", [KEY_ESCAPE, KEY_P], [JOY_BUTTON_START], [])
 	_bind(&"debug_hitboxes", [KEY_F3], [], [])
