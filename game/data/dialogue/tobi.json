@@ -1,0 +1,55 @@
+{
+	"start": [
+		{"if": "quest_active:cabbage_slimes and quest:cabbage_slimes=0", "node": "slimes"},
+		{"if": "quest_active:lost_satchel and quest:lost_satchel=0", "node": "satchel"},
+		{"if": "!flag:met_tobi", "node": "hello"},
+		{"node": "again"}
+	],
+	"nodes": {
+		"hello": {
+			"speaker": "Tobi",
+			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
+			"actions": [{"set_flag": "met_tobi"}],
+			"lines": [
+				"Whoa! A real sword! Are you an adventurer? I'm gonna be an adventurer too!",
+				"I already have a sword. It's made of wood. Mom says it's a [i]stick[/i]."
+			],
+			"choices": [
+				{"text": "Nice sword!", "next": "nice"},
+				{"text": "Any tips for me?", "next": "tips"}
+			]
+		},
+		"again": {
+			"speaker": "Tobi",
+			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
+			"lines": ["Hi again, {player}! Wanna hear a secret?"],
+			"choices": [
+				{"text": "Sure!", "next": "tips"},
+				{"text": "Later, Tobi."}
+			]
+		},
+		"nice": {
+			"speaker": "Tobi",
+			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
+			"lines": ["Hehe! When I grow up I'll fight the desert worms with Hilda!"]
+		},
+		"tips": {
+			"speaker": "Tobi",
+			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
+			"lines": [
+				"Cut the bushes! Sometimes there are [color=#4ef0d0]Glimmers[/color] inside. I found three once!",
+				"And Pip sells hearts. Hearts! In a jar! How do they fit?"
+			]
+		},
+		"slimes": {
+			"speaker": "Tobi",
+			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
+			"lines": ["You're fighting Bram's slimes? Hold the sword button for a big spin! That's how I'd do it."]
+		},
+		"satchel": {
+			"speaker": "Tobi",
+			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
+			"lines": ["Mira's satchel? I saw something blue by the old well! Up the path past the square, by the pond."]
+		}
+	}
+}

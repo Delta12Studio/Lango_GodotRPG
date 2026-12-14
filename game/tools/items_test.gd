@@ -195,7 +195,11 @@ func _run() -> void:
 		await physics_frame
 	Input.action_release(&"move_right")
 	await _frames(90)
-	_check(main.area.area_name == "Dunegate Pass", "walking east enters Dunegate Pass (%s)" % main.area.area_name)
+	_check(main.area.area_name == "Willowbrook", "walking east enters Willowbrook (%s)" % main.area.area_name)
+	# the village's east road leads on to the pass (tools/village_test.gd walks it)
+	await main.change_area("res://scenes/levels/desert_pass.tscn", &"from_forest")
+	await _frames(30)
+	_check(main.area.area_name == "Dunegate Pass", "Dunegate Pass loads (%s)" % main.area.area_name)
 	await _shot_png("dunegate")
 	# ---- eye in the pass opens the nook shutter
 	p = _player()

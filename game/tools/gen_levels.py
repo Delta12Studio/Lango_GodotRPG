@@ -365,12 +365,12 @@ def build_overworld():
         "hidden_until_revealed": "true", "flag": '&"chest_bombs"',
         "message": '"You got 5 Bombs! Press L or Q (X) to set one down. Cracked rocks will not stand a chance."'})
     put(P + "sign.tscn", 892, 448, "Sign", {
-        "text": '"East: Dunegate Pass and the Sunscar Desert. (Rockslide! Road closed.)"'})
+        "text": '"East: Willowbrook village, then Dunegate Pass. (Rockslide! Road closed.)"'})
     put(P + "cracked_rock.tscn", 944, 432, "EastRock", {
         "flag": '&"rock_east_pass"', "broken_message": '"The way east is open!"'})
     sc.node("ToDunegate", parent=".", instance=P + "warp.tscn", props={
         "position": v2(958, 423), "rotation": "1.5708",
-        "target_area": '"res://scenes/levels/desert_pass.tscn"', "target_spawn": '&"from_forest"'})
+        "target_area": '"res://scenes/levels/village.tscn"', "target_spawn": '&"from_forest"'})
 
     sc.node("Spawns", "Node2D")
     sc.node("start", "Marker2D", "Spawns", {"position": v2(120, 420)})
@@ -464,7 +464,7 @@ def build_desert_pass():
 
     sc.node("ToForest", parent=".", instance=P + "warp.tscn", props={
         "position": v2(2, 152), "rotation": "1.5708",
-        "target_area": '"res://scenes/levels/overworld.tscn"', "target_spawn": '&"from_dunegate"'})
+        "target_area": '"res://scenes/levels/village.tscn"', "target_spawn": '&"from_dunegate"'})
     sc.node("ToDesert", parent=".", instance=P + "warp.tscn", props={
         "position": v2(478, 152), "rotation": "1.5708",
         "target_area": '"res://scenes/levels/desert.tscn"', "target_spawn": '&"from_pass"'})

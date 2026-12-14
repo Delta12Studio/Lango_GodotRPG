@@ -3,19 +3,28 @@
 		"title": "The Lost Satchel",
 		"giver": "mira",
 		"stages": [
-			{"text": "Mira lost her satchel near the old well. Find it."},
-			{"text": "Bring the satchel back to Mira."}
+			{"text": "Mira lost her satchel by the old well, in the north-east corner of Willowbrook. Find it."},
+			{"text": "Bring the satchel back to Mira in the village square."}
 		],
 		"rewards": {"glimmers": 30}
 	},
+	"cabbage_slimes": {
+		"title": "Slimes in the Cabbages",
+		"giver": "bram",
+		"stages": [
+			{"text": "Slimes are eating Farmer Bram's cabbages. Clear his field in the north-west of Willowbrook."},
+			{"text": "Tell Bram his field is safe."}
+		],
+		"rewards": {"glimmers": 40}
+	},
 	"goblin_king": {
-		"title": "Trouble in the Hollow",
+		"title": "Trouble in the Shrine",
 		"giver": "elder",
 		"stages": [
-			{"text": "A big goblin has taken over the Mossy Hollow. Find the dungeon in the east woods."},
+			{"text": "A goblin chief has taken over the Mossroot Shrine, north of Sunleaf Woods. Find its sanctum."},
 			{"text": "Defeat the goblin chief."},
-			{"text": "Return to the Elder."}
+			{"text": "Return to Elder Rowan in Willowbrook."}
 		],
-		"rewards": {"glimmers": 100, "items": ["potion"]}
+		"rewards": {"glimmers": 50}
 	}
 }

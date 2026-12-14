@@ -77,5 +77,27 @@
 		"icon": "res://assets/ui/heart_q1.png",
 		"stackable": true,
 		"max_count": 99
+	},
+	"hearts": {
+		"name": "Recovery Hearts",
+		"description": "A jar of three hearts. Refills 3 hearts right away.",
+		"kind": "refill",
+		"icon": "res://assets/ui/heart_full.png",
+		"heal": 6,
+		"price": 10
+	},
+	"satchel": {
+		"name": "Mira's Satchel",
+		"description": "A little blue satchel with a white star stitched on it. Mira will want it back.",
+		"kind": "quest",
+		"icon": "res://assets/items/satchel.png",
+		"equippable": false
+	},
+	"big_wallet": {
+		"name": "Big Wallet",
+		"description": "Mira stitched it for you. Holds up to 250 Glimmers.",
+		"kind": "upgrade",
+		"icon": "res://assets/ui/glimmer.png",
+		"equippable": false
 	}
 }

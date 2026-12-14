@@ -12,6 +12,8 @@ signal died(enemy: Enemy)
 @export var max_hp: int = 2                ## in sword damage units (tap = 2, spin = 4)
 @export var contact_damage: int = 1        ## half hearts
 @export var heart_drop_chance: float = 0.3
+## Chance to drop a Glimmer (1, sometimes 5) when no heart dropped.
+@export var glimmer_drop_chance: float = 0.6
 @export var knockback_resist: float = 0.0  ## 0 = full knockback, 1 = none
 @export var death_effect: StringName = &"poof"
 @export var auto_flip: bool = true       ## mirror the sprite when moving left (off for 4/8-direction art)
@@ -114,6 +116,8 @@ func _die() -> void:
 		var h: Node2D = load(HEART_SCENE).instantiate()
 		h.position = position
 		get_parent().call_deferred(&"add_child", h)
+	elif randf() < glimmer_drop_chance:
+		GlimmerPickup.drop(get_parent(), position, 5 if randf() < 0.2 else 1)
 	died.emit(self)
 	queue_free()
 

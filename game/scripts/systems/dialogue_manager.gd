@@ -292,6 +292,7 @@ func check_condition(cond: String) -> bool:
 ##   {"give_item": "bow"} {"give_item": {"id": "bomb", "count": 5}} {"give_key": 1}
 ##   {"start_quest": "id"} {"advance_quest": "id"} {"complete_quest": "id"}
 ##   {"heal": 99} {"open_shop": "shop_id"} {"save_game": true} {"event": "name", ...args}
+##   {"set_max_glimmers": 250} (wallet upgrade) {"add_heart_container": true} {"take_item": "satchel"}
 func _run_actions(actions: Array) -> void:
 	for a in actions:
 		if not a is Dictionary:
@@ -322,6 +323,14 @@ func _run_actions(actions: Array) -> void:
 			GameState.complete_quest(StringName(a["complete_quest"]))
 		if a.has("heal"):
 			GameState.heal(int(a["heal"]))
+		if a.has("set_max_glimmers"):
+			GameState.max_glimmers = maxi(GameState.max_glimmers, int(a["set_max_glimmers"]))
+			GameState.glimmers_changed.emit(GameState.glimmers)
+		if a.has("add_heart_container"):
+			GameState.add_heart_container()
+		if a.has("take_item"):   # hand a quest item over (removes it from the bag)
+			GameState.owned_items.erase(StringName(a["take_item"]))
+			GameState.items_changed.emit()
 		if a.has("save_game"):
 			SaveManager.save_game()
 		if a.has("event"):

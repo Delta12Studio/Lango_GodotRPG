@@ -284,7 +284,7 @@ count = 5
 [node name="ToForest" parent="." instance=ExtResource("e11")]
 position = Vector2(2, 152)
 rotation = 1.5708
-target_area = "res://scenes/levels/overworld.tscn"
+target_area = "res://scenes/levels/village.tscn"
 target_spawn = &"from_dunegate"
 
 [node name="ToDesert" parent="." instance=ExtResource("e11")]

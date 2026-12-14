@@ -19,9 +19,10 @@ Code: `start_quest`, `advance_quest` (past the last stage it completes and pays 
 `complete_quest`, `quest_stage` (-1 = not started), `is_quest_active`, `is_quest_completed`.
 The pause menu's Quests page lists them with the current stage text.
 
-## shops.json (for the shop UI, coming later)
+## shops.json (shop screen: `scenes/ui/shop.tscn`)
 `id -> { name, keeper, greeting, stock: [{item, price?, requires?, once?}] }`
-`requires` is a dialogue condition (e.g. `"item:bow"`). A dialogue opens a shop with the
+`requires` is a dialogue condition (e.g. `"item:bow"`). Items of kind `refill` (Recovery Hearts) heal
+`heal` half hearts on the spot instead of going into the bag. A dialogue opens a shop with the
 action `{"open_shop": "forest_shop"}`, which emits `DialogueManager.shop_requested`.
 
 ## dialogue/<id>.json
@@ -50,7 +51,8 @@ action `{"open_shop": "forest_shop"}`, which emits `DialogueManager.shop_request
 
 **Actions**: `set_flag` (+ optional `value`), `clear_flag`, `give_glimmers`, `take_glimmers`,
 `give_item` (id or `{id, count}`), `give_key`, `heal`, `start_quest`, `advance_quest`,
-`complete_quest`, `save_game`, `open_shop`, `event` (emits `DialogueManager.dialogue_event(name, args)`).
+`complete_quest`, `save_game`, `open_shop`, `set_max_glimmers` (wallet upgrade), `add_heart_container`,
+`take_item` (hand over a quest item), `event` (emits `DialogueManager.dialogue_event(name, args)`).
 Any action can carry its own `if`.
 
 Put an NPC in a level with `scripts/systems/dialogue_npc.gd` (set `dialogue_id`), or call

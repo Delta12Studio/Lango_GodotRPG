@@ -3,6 +3,7 @@ extends StaticBody2D
 ## Cuttable bush: one sword hit removes it (may drop a heart). Grows back on area reload.
 
 @export var drop_chance: float = 0.15
+@export var glimmer_chance: float = 0.3
 
 
 func _ready() -> void:
@@ -24,6 +25,8 @@ func _cut() -> void:
 		get_parent().call_deferred(&"add_child", h)
 	elif roll < drop_chance + 0.2:
 		_drop_ammo()
+	elif roll < drop_chance + 0.2 + glimmer_chance:
+		GlimmerPickup.drop(get_parent(), position, 1)
 
 
 ## Once Kiana owns the bow / bombs, bushes sometimes hide ammo for them.

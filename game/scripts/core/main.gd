@@ -5,7 +5,7 @@ extends Node
 
 const PLAYER_SCENE := preload("res://scenes/player/kiana.tscn")
 const UI_SCENES := ["res://scenes/ui/hud.tscn", "res://scenes/ui/dialogue.tscn", "res://scenes/ui/touch_controls.tscn",
-		"res://scenes/ui/pause_menu.tscn"]
+		"res://scenes/ui/pause_menu.tscn", "res://scenes/ui/shop.tscn"]
 
 @onready var world: Node2D = $World
 @onready var camera: RoomCamera = $Camera
