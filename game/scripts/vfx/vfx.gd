@@ -36,6 +36,7 @@ const TUNING := {
 	&"poof": {speed = 1.3},
 	# explosions are authored huge: half size, a bit faster
 	&"small-explosion": {scale = 0.5, speed = 1.6},
+	&"bomb-explosion": {speed = 1.6},   # small-explosion at 0.75, pre-scaled by tools/make_bomb_art.py
 	&"dirt-explosion": {scale = 0.5, speed = 1.4},
 	&"smoke-bomb": {scale = 0.5, speed = 1.4},
 	&"lightning-strike": {speed = 1.2},

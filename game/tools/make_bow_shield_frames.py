@@ -11,6 +11,8 @@ every side and the shield is the same 14 px Leaf Shield everywhere:
 
 Run from the repo root (needs Pillow), then rebuild kiana_frames.tres:
   python3 game/tools/make_bow_shield_frames.py
+
+It also writes shield_walk/<dir> (8 frames): the raised shield pose with walking legs.
   godot --headless --path game --script res://tools/build_sprite_frames.gd
 
 Inputs it reads: idle/<dir> frames, and shield/east|west frame_003 for the arm pose
@@ -198,6 +200,22 @@ def make_shield():
         save(f, "shield", "north", i)
 
 
+# --- shield walk ------------------------------------------------------------
+LEG_CUT = 46  # rows from here down come from the walk cycle (legs and boots)
+
+
+def make_shield_walk():
+    """Walking while blocking: the raised-shield pose (shield frame 3, so the shield
+    has exactly the idle block size and placement) on top, the walk cycle's legs below."""
+    for d in ("south", "east", "north", "west"):
+        top = load(ROOT / f"shield/{d}/frame_003.png")
+        for i in range(8):
+            legs = load(ROOT / f"walk/{d}/frame_{i:03d}.png")
+            f = top.copy()
+            f.paste(legs.crop((0, LEG_CUT, legs.width, legs.height)), (0, LEG_CUT))
+            save(f, "shield_walk", d, i)
+
+
 # --- bow ----------------------------------------------------------------------
 def draw_bow_h(img, cx, tip_y, half, depth, string_y, bulge_down=True, string_behind=None):
     """A bow seen from above: limbs as a 2 px arc, tips at tip_y, grip `depth` px
@@ -312,5 +330,6 @@ def make_bow():
 
 if __name__ == "__main__":
     make_shield()
+    make_shield_walk()
     make_bow()
     print("wrote bow north/south and shield frames under", ROOT)

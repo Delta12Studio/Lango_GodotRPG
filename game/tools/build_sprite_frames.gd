@@ -18,7 +18,7 @@ const ACTIONS := {
 	"push": [8.0, true], "death": [10.0, false], "hop": [10.0, true],
 	"fly": [12.0, true], "cast": [12.0, false],
 	"charge": [6.0, true], "spin": [20.0, false],
-	"shield": [16.0, false], "bow": [16.0, false],
+	"shield": [16.0, false], "shield_walk": [7.0, true], "bow": [16.0, false],
 }
 
 

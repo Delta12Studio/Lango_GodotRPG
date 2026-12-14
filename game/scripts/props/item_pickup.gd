@@ -9,8 +9,8 @@ extends Area2D
 @export var lifetime: float = 0.0   ## > 0: drops vanish after this many seconds
 
 const TEXTURES := {
-	&"arrows": "res://assets/items/arrows.png",
-	&"bomb": "res://assets/items/bomb.png",
+	&"arrows": "res://assets/ui/icons/arrows.png",   # same bundle as the shop and HUD
+	&"bomb": "res://assets/ui/icons/bomb.png",       # same bomb as the HUD and the placed bomb
 }
 
 

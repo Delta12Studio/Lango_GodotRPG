@@ -26,7 +26,7 @@
 		"name": "Arrows",
 		"description": "Ammo for the bow.",
 		"kind": "ammo",
-		"icon": "res://assets/items/arrows.png",
+		"icon": "res://assets/ui/icons/arrows.png",
 		"stackable": true,
 		"max_count": 30,
 		"price": 10,

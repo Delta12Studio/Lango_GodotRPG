@@ -5,108 +5,108 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   },
   {
    "filename": "spin-slash-kiana 1",
    "frame": {
-    "x": 140,
+    "x": 192,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   },
   {
    "filename": "spin-slash-kiana 2",
    "frame": {
-    "x": 280,
+    "x": 384,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   },
   {
    "filename": "spin-slash-kiana 3",
    "frame": {
-    "x": 420,
+    "x": 576,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   },
   {
    "filename": "spin-slash-kiana 4",
    "frame": {
-    "x": 560,
+    "x": 768,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   },
@@ -114,109 +114,109 @@
    "filename": "spin-slash-kiana 5",
    "frame": {
     "x": 0,
-    "y": 100,
-    "w": 140,
-    "h": 100
+    "y": 128,
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   },
   {
    "filename": "spin-slash-kiana 6",
    "frame": {
-    "x": 140,
-    "y": 100,
-    "w": 140,
-    "h": 100
+    "x": 192,
+    "y": 128,
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   },
   {
    "filename": "spin-slash-kiana 7",
    "frame": {
-    "x": 280,
-    "y": 100,
-    "w": 140,
-    "h": 100
+    "x": 384,
+    "y": 128,
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   },
   {
    "filename": "spin-slash-kiana 8",
    "frame": {
-    "x": 420,
-    "y": 100,
-    "w": 140,
-    "h": 100
+    "x": 576,
+    "y": 128,
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   },
   {
    "filename": "spin-slash-kiana 9",
    "frame": {
-    "x": 560,
-    "y": 100,
-    "w": 140,
-    "h": 100
+    "x": 768,
+    "y": 128,
+    "w": 192,
+    "h": 128
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "sourceSize": {
-    "w": 140,
-    "h": 100
+    "w": 192,
+    "h": 128
    },
    "duration": 33
   }
@@ -226,8 +226,8 @@
   "image": "sheet.png",
   "format": "RGBA8888",
   "size": {
-   "w": 700,
-   "h": 200
+   "w": 960,
+   "h": 256
   },
   "scale": "1",
   "pixelfx": {
@@ -237,12 +237,12 @@
    "loop": false,
    "frames": 10,
    "frameSize": [
-    140,
-    100
+    192,
+    128
    ],
    "pivot": [
-    70,
-    62
+    96,
+    76
    ],
    "columns": 5
   }
