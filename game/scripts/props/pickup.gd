@@ -23,15 +23,28 @@ func _ready() -> void:
 		spr.play(&"default")
 
 
+const KEY_ICON := preload("res://assets/ui/item_get/small_key.png")
+const HEART_ICON := preload("res://assets/ui/item_get/heart_container.png")
+
+var _taken := false
+
+
 func _on_body(b: Node) -> void:
-	if not b.is_in_group(&"player"):
+	if _taken or not b.is_in_group(&"player"):
 		return
+	_taken = true
+	set_deferred(&"monitoring", false)
 	match kind:
 		Kind.HEART: GameState.heal(2)
 		Kind.SMALL_KEY:
+			Audio.quiet_for(0.05)   # the jingle plays while Kiana holds it up
 			GameState.add_key()
-			GameState.say("Got a small key!")
-		Kind.HEART_CONTAINER: GameState.add_heart_container()
+			# keys and Heart Containers get the item-get moment (see ItemGet)
+			ItemGet.play(b, KEY_ICON, "You got a small key! It opens a locked door in this dungeon.", {"jingle": &"key_get"})
+		Kind.HEART_CONTAINER:
+			Audio.quiet_for(0.05)
+			GameState.add_heart_container()
+			ItemGet.play(b, HEART_ICON, "A Heart Container! Kiana's life grew by one heart.", {"jingle": &"heart_container"})
 	if flag != &"":
 		GameState.set_flag(flag)
 	var vfx := get_node_or_null(^"/root/VFX")

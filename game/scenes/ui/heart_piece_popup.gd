@@ -39,7 +39,7 @@ func _ready() -> void:
 	_was_paused = get_tree().paused
 	get_tree().paused = true
 	var p := get_tree().get_first_node_in_group(&"player")
-	if p and p.has_method(&"lock"):
+	if p and p.has_method(&"lock") and not ItemGet.is_active():
 		p.lock(true)
 	_animate()
 

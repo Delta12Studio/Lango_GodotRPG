@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7s7w713skyir"
-path="res://.godot/imported/frame_000.png-7937c24a0520a967c7b0c47f70fec648.ctex"
+uid="uid://ntgkxx0iv6bx"
+path="res://.godot/imported/big_wallet.png-8fad1665fdf8d23fe6f6cf86a561f15d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/npcs/tobi/animations/idle/south/frame_000.png"
-dest_files=["res://.godot/imported/frame_000.png-7937c24a0520a967c7b0c47f70fec648.ctex"]
+source_file="res://assets/ui/item_get/big_wallet.png"
+dest_files=["res://.godot/imported/big_wallet.png-8fad1665fdf8d23fe6f6cf86a561f15d.ctex"]
 
 [params]
 

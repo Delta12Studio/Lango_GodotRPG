@@ -54,6 +54,8 @@ func lock(locked: bool) -> void:
 	## Cutscenes, room transitions and dialogue lock the player.
 	if state == State.DEAD:
 		return
+	if not locked and ItemGet.is_active():
+		return   # ItemGet unlocks her itself once she has lowered the item
 	state = State.LOCKED if locked else State.MOVE
 	velocity = Vector2.ZERO
 	if not locked:
@@ -462,6 +464,43 @@ func _interact() -> void:
 		if target:
 			target.interact(self)
 			return
+
+
+# --- item get (see ItemGet) -----------------------------------------------------
+## Frames of `item_get_south` are taller than the 48 px canvas (raised arms); this
+## lifts them so her feet stay on the same spot.
+const ITEM_GET_OFFSET := Vector2(0, -16)
+
+
+## Driven by ItemGet while the game is paused: "turn" (face the camera), "raise"
+## (both hands up over her head, held on the last frame), "lower", "done" (unlock).
+func item_get_pose(stage: StringName) -> void:
+	sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+	sprite.visible = true
+	sprite.speed_scale = 1.0
+	match stage:
+		&"turn":
+			cancel_hook()
+			state = State.LOCKED
+			velocity = Vector2.ZERO
+			running = false
+			facing = Vector2.DOWN
+			facing4 = Vector2.DOWN
+			sprite.offset = Vector2.ZERO
+			_play(&"idle", true)
+		&"raise":
+			if sprite.sprite_frames.has_animation(&"item_get_south"):
+				sprite.offset = ITEM_GET_OFFSET
+				sprite.play(&"item_get_south")
+		&"lower":
+			if sprite.animation == &"item_get_south":
+				sprite.play_backwards(&"item_get_south")
+				sprite.speed_scale = 2.0
+		&"done":
+			sprite.offset = Vector2.ZERO
+			sprite.speed_scale = 1.0
+			sprite.process_mode = Node.PROCESS_MODE_INHERIT
+			lock(false)
 
 
 # --- animation ----------------------------------------------------------------

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdbe2i36wklau"
-path="res://.godot/imported/frame_003.png-b5da6dccee9aca040d7f46d7ec6c3134.ctex"
+uid="uid://cg1i5gckwp4km"
+path="res://.godot/imported/heart_piece.png-918381da49495561fdc8e01ed3a251a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/npcs/elder/animations/idle/south/frame_003.png"
-dest_files=["res://.godot/imported/frame_003.png-b5da6dccee9aca040d7f46d7ec6c3134.ctex"]
+source_file="res://assets/ui/item_get/heart_piece.png"
+dest_files=["res://.godot/imported/heart_piece.png-918381da49495561fdc8e01ed3a251a1.ctex"]
 
 [params]
 

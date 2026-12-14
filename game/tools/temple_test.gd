@@ -98,7 +98,8 @@ func _process(_d: float) -> bool:
 
 func _physics_process(_d: float) -> bool:
 	_f += 1
-	_t += 1
+	if not (paused or (get_first_node_in_group(&"item_get") != null)):   # chests and keys stop the world for the item-get moment
+		_t += 1
 	for a in _hold:
 		Input.action_release(a)
 	_hold.clear()

@@ -57,16 +57,12 @@
 			],
 			"actions": [
 				{"take_item": "satchel"},
+				{"item_get": {"icon": "res://assets/ui/item_get/big_wallet.png", "text": "You got the [color=#ffd65c]Big Wallet[/color]! It holds up to 250 Glimmers. Mira also gave you [color=#4ef0d0]30 Glimmers[/color].", "jingle": "item_fanfare"}},
 				{"give_item": "big_wallet"},
 				{"set_max_glimmers": 250},
 				{"complete_quest": "lost_satchel"},
 				{"save_game": true}
-			],
-			"next": "reward"
-		},
-		"reward": {
-			"speaker": "",
-			"lines": ["You got the [color=#ffd65c]Big Wallet[/color]! It holds up to 250 Glimmers. Mira also gave you [color=#4ef0d0]30 Glimmers[/color]."]
+			]
 		},
 		"thanks_again": {
 			"speaker": "Mira",

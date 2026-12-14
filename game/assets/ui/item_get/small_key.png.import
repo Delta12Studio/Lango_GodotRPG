@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdptl2iu13fvd"
-path="res://.godot/imported/frame_001.png-472d707c2f257c84485dea9448ac90b7.ctex"
+uid="uid://bb1ph0iniv3x5"
+path="res://.godot/imported/small_key.png-daa1fa8305aae1a3131e62357236fa30.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/npcs/tobi/animations/idle/south/frame_001.png"
-dest_files=["res://.godot/imported/frame_001.png-472d707c2f257c84485dea9448ac90b7.ctex"]
+source_file="res://assets/ui/item_get/small_key.png"
+dest_files=["res://.godot/imported/small_key.png-daa1fa8305aae1a3131e62357236fa30.ctex"]
 
 [params]
 

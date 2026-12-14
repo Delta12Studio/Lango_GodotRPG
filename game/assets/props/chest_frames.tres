@@ -1,6 +1,9 @@
-[gd_resource type="SpriteFrames" load_steps=3 format=3]
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/props/chest_closed.png" id="1_closed"]
+[ext_resource type="Texture2D" path="res://assets/props/chest_lid/lid_1.png" id="3_lid1"]
+[ext_resource type="Texture2D" path="res://assets/props/chest_lid/lid_2.png" id="4_lid2"]
+[ext_resource type="Texture2D" path="res://assets/props/chest_lid/lid_3.png" id="5_lid3"]
 [ext_resource type="Texture2D" path="res://assets/props/chest_open.png" id="2_open"]
 
 [resource]
@@ -10,9 +13,18 @@ animations = [{
 "texture": ExtResource("1_closed")
 }, {
 "duration": 1.0,
+"texture": ExtResource("3_lid1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lid2")
+}, {
+"duration": 1.5,
+"texture": ExtResource("5_lid3")
+}, {
+"duration": 1.0,
 "texture": ExtResource("2_open")
 }],
 "loop": false,
 "name": &"default",
-"speed": 6.0
+"speed": 10.0
 }]
