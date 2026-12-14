@@ -35,6 +35,7 @@ func _ai(delta: float) -> void:
 			dir = (p.global_position - global_position).normalized().rotated(randf_range(-0.4, 0.4))
 		velocity = dir * hop_speed
 		_hopping = true
+		Audio.sfx(&"slime_hop")
 		_timer = hop_time
 		var tw := create_tween()
 		tw.tween_property(sprite, "position:y", sprite.position.y - 5.0, hop_time * 0.5).set_trans(Tween.TRANS_SINE)

@@ -56,6 +56,9 @@ func _apply_state(on: bool, silent: bool) -> void:
 		elif not on and not silent and n.has_method(&"close"):
 			n.close()
 	if on and not silent:
+		Audio.sfx(&"switch_press")
+		if resets_after <= 0.0:
+			Audio.jingle(&"secret")
 		var vfx := get_node_or_null(^"/root/VFX")
 		if vfx:
 			vfx.spawn(&"collect-burst", global_position + Vector2(0, -10), 0.0)

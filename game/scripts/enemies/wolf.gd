@@ -41,6 +41,7 @@ func _ai(delta: float) -> void:
 			if d.length() < notice_radius:
 				state = S.PROWL
 				_t = randf_range(1.2, 2.4)
+				Audio.sfx(&"wolf_howl")   # the pack's first wolf howls; the gap keeps the rest quiet
 		S.PROWL:
 			# Orbit Kiana: tangent + a pull towards the ring.
 			var radial := d.normalized()
@@ -55,6 +56,7 @@ func _ai(delta: float) -> void:
 			if _t <= 0.0 and d.length() < prowl_radius * 1.6 and _may_lunge():
 				state = S.LUNGE_WINDUP
 				_t = 0.35
+				Audio.sfx(&"wolf_snarl")
 				face(d)
 		S.LUNGE_WINDUP:
 			velocity = -d.normalized() * 20.0   # crouch back

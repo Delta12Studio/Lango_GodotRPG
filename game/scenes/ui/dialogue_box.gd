@@ -110,6 +110,8 @@ func _process(delta: float) -> void:
 		return
 	if _typing:
 		_type_progress += CHARS_PER_SECOND * delta
+		if int(_type_progress) / 2 != _text.visible_characters / 2:
+			Audio.sfx(&"text_blip")
 		_text.visible_characters = int(_type_progress)
 		if _text.visible_characters >= _text.get_total_character_count():
 			_finish_typing()
@@ -142,6 +144,7 @@ func _confirm() -> void:
 	if _typing:
 		_finish_typing()
 	elif not _has_choices:
+		Audio.sfx(&"dialogue_next")
 		DialogueManager.advance()
 	else:
 		var focused := get_viewport().gui_get_focus_owner()

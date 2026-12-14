@@ -44,6 +44,7 @@ func _on_body(b: Node) -> void:
 	if not b.is_in_group(&"player"):
 		return
 	GameState.give_item(item_id, count)
+	Audio.sfx(&"pickup_item")
 	if flag != &"":
 		GameState.set_flag(flag)
 	var hud := get_tree().get_first_node_in_group(&"hud")

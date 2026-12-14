@@ -84,6 +84,7 @@ func _physics_process(delta: float) -> void:
 	_bubble_t -= delta
 	if _bubble_t <= 0.0:
 		_bubble_t = 0.35
+		Audio.sfx(&"sand_sink")
 		var vfx := get_node_or_null(^"/root/VFX")
 		if vfx:
 			vfx.spawn(&"dirt-explosion", _player.global_position + Vector2(randf_range(-6, 6), 0), 0.0)

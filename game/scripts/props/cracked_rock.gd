@@ -27,6 +27,7 @@ func bomb_blast(_by: Node) -> void:
 	if GameState.get_flag(flag):
 		return
 	GameState.set_flag(flag)
+	Audio.sfx(&"rock_break")
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		vfx.spawn(&"dirt-explosion", global_position, 0.0)

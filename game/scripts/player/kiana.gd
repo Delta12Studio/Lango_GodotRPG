@@ -181,6 +181,7 @@ func _swing() -> void:
 	fx.rotation = facing4.angle()
 	fx.z_index = -1 if facing4.y < 0 else 1
 	add_child(fx)
+	Audio.sfx(&"sword_swing_heavy" if combo == 3 else &"sword_swing", 1.0 + 0.07 * (combo - 1))
 	attacked.emit(&"slash")
 	if GameState.health >= GameState.max_health and not is_instance_valid(_wave):
 		_fire_wave()
@@ -200,12 +201,14 @@ func _fire_wave() -> void:
 	get_parent().add_child(w)
 	w.global_position = global_position + CHEST + facing4 * 18.0
 	_wave = w
+	Audio.sfx(&"sword_wave")
 
 
 func _start_charge() -> void:
 	state = State.CHARGE_SPIN
 	_charge = 0.0
 	_charged = false
+	Audio.sfx(&"sword_charge")
 
 
 func _state_charge(delta: float) -> void:
@@ -217,6 +220,7 @@ func _state_charge(delta: float) -> void:
 	if not _charged and _charge >= spin_charge_time:
 		_charged = true
 		_fx(&"collect-burst", global_position + CHEST, 0.0)
+		Audio.sfx(&"charge_ready")
 		var o: Array = FX_CHARGE[0]
 		if EffectHitbox.available(o[0], o[1]):
 			var g := AnimatedSprite2D.new()   # visual only, never hits
@@ -264,6 +268,7 @@ func _start_spin() -> void:
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx and vfx.has_method(&"hitstop"):
 		vfx.hitstop(0.04)
+	Audio.sfx(&"spin_attack")
 	attacked.emit(&"spin")
 
 
@@ -303,6 +308,7 @@ func _start_dash(dir: Vector2) -> void:
 	_ghost_t = 0.0
 	_play(&"dash", true)
 	_fx(&"dust", global_position, 0.0)
+	Audio.sfx(&"dash")
 	attacked.emit(&"dash")
 
 
@@ -356,6 +362,7 @@ func _on_hurt(hb: Hitbox) -> void:
 	_t = hurt_time
 	sprite.modulate = Color.WHITE
 	_play(&"hurt", true)
+	Audio.sfx(&"kiana_hurt")
 	_fx(&"hit-spark", global_position + Vector2(0, -14), (from - global_position).angle())
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx and vfx.has_method(&"flash"):
@@ -398,6 +405,7 @@ func _try_push(dir: Vector2, delta: float) -> void:
 			if _push_t > 0.3:
 				_push_t = 0.0
 				if other.push(card):
+					Audio.sfx(&"push_block")
 					# walk along with the block so we never overlap it mid-slide
 					state = State.PUSH
 					_t = other.push_time
@@ -503,6 +511,7 @@ func _start_shield() -> void:
 	facing = facing4
 	_shield_push = Vector2.ZERO
 	_play(&"shield", true)
+	Audio.sfx(&"shield_up")
 
 
 func _state_shield(delta: float) -> void:
@@ -532,6 +541,7 @@ func _blocks(hb: Hitbox) -> bool:
 func _block(hb: Hitbox) -> void:
 	var front := global_position + CHEST + facing4 * 12.0
 	_fx(&"hit-spark", front, facing4.angle() + PI)
+	Audio.sfx(&"shield_block")
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		var ring: Node2D = vfx.spawn(&"parry", front, 0.0)
@@ -570,6 +580,7 @@ func _toast(text: String) -> void:
 func _start_bow() -> void:
 	if GameState.item_count(&"arrows") <= 0:
 		_toast("No arrows")
+		Audio.sfx(&"ui_error")
 		return
 	state = State.BOW
 	_t = 0.0
@@ -577,6 +588,7 @@ func _start_bow() -> void:
 	facing = facing4
 	velocity = Vector2.ZERO
 	_play_timed(&"bow" if _has_action(&"bow") else &"idle", BOW_TIME)
+	Audio.sfx(&"bow_draw")
 
 
 func _state_bow(delta: float) -> void:
@@ -590,6 +602,7 @@ func _state_bow(delta: float) -> void:
 			a.shooter = self
 			get_parent().add_child(a)
 			a.global_position = global_position + CHEST + facing4 * 8.0
+			Audio.sfx(&"arrow_shoot")
 			attacked.emit(&"arrow")
 	if _t >= BOW_TIME:
 		sprite.speed_scale = 1.0
@@ -601,8 +614,10 @@ func _place_bomb() -> void:
 		return
 	if not GameState.consume_item(&"bomb"):
 		_toast("No bombs")
+		Audio.sfx(&"ui_error")
 		return
 	var b: Node2D = load(BOMB_SCRIPT).new()
 	get_parent().add_child(b)
 	b.global_position = global_position + facing4 * 14.0
+	Audio.sfx(&"bomb_place")
 	attacked.emit(&"bomb")

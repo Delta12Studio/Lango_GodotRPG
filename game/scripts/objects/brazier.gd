@@ -37,6 +37,7 @@ func light() -> void:
 	if lit:
 		return
 	lit = true
+	Audio.sfx(&"brazier_light")
 	if flag != &"":
 		GameState.set_flag(flag)
 	var vfx := get_node_or_null(^"/root/VFX")

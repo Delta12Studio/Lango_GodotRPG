@@ -44,6 +44,7 @@ func open(silent := false) -> void:
 		if sprite:
 			sprite.visible = false
 		return
+	Audio.sfx(&"door_open")
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		vfx.spawn(&"poof", global_position, 0.0)
@@ -59,6 +60,7 @@ func close() -> void:
 		return
 	is_open = false
 	GameState.set_flag(flag, false)
+	Audio.sfx(&"door_slam")
 	shape.set_deferred(&"disabled", false)
 	if sprite:
 		sprite.visible = true

@@ -88,6 +88,7 @@ func _on_hurt(hb: Hitbox) -> void:
 	_knock = away * hb.knockback * (1.0 - knockback_resist)
 	_stun = 0.18
 	_flash()
+	Audio.sfx(&"hit_heavy" if hb.damage >= 4 or hp <= 0 else &"hit")
 	# spark on the side the blow came from
 	_fx(&"hit-spark", global_position + Vector2(0, -8) - away * 6.0, away.angle() + PI)
 	var vfx := get_node_or_null(^"/root/VFX")
@@ -108,6 +109,7 @@ func _flash() -> void:
 
 func _die() -> void:
 	_fx(death_effect, global_position + Vector2(0, -6), 0.0)
+	Audio.sfx(&"enemy_die")
 	if randf() < heart_drop_chance and ResourceLoader.exists(HEART_SCENE):
 		var h: Node2D = load(HEART_SCENE).instantiate()
 		h.position = position

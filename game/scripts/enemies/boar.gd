@@ -103,12 +103,14 @@ func _look_for_kiana() -> void:
 	face(axis)
 	state = S.WINDUP
 	_t = windup_time
+	Audio.sfx(&"boar_grunt")
 
 
 func _crash() -> void:
 	state = S.DAZED
 	_t = daze_time
 	velocity = Vector2.ZERO
+	Audio.sfx(&"rock_land", 0.8)
 	_fx(&"hit-spark", global_position + Vector2(0, -10) + _dir * 12.0, _dir.angle())
 	var cam := get_viewport().get_camera_2d()
 	if cam and cam.has_method(&"shake"):

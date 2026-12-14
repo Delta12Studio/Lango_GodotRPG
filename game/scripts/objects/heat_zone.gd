@@ -52,6 +52,7 @@ func _physics_process(delta: float) -> void:
 		if heat >= 1.0:
 			heat = 0.55
 			GameState.damage(damage)
+			Audio.sfx(&"kiana_hurt", 0.9)
 			var vfx := get_node_or_null(^"/root/VFX")
 			if vfx:
 				vfx.spawn(&"heart-lost", _player.global_position + Vector2(0, -24), 0.0)

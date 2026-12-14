@@ -23,4 +23,5 @@ func _on_body(b: Node) -> void:
 		return
 	var main := get_tree().get_first_node_in_group(&"main")
 	if main:
+		Audio.sfx(&"stairs")
 		main.call_deferred(&"change_area", target_area, target_spawn)

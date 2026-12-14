@@ -166,6 +166,24 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   (its inner door is sealed until the dungeon is built).
 - Test: `xvfb-run godot --path game --script res://tools/desert_test.gd -- /tmp/desert` (prints DESERT TEST PASS).
 
+### Audio (sound thread)
+- `Audio` autoload (`scripts/systems/audio.gd`). Gameplay calls `Audio.sfx(&"name")`
+  (file `assets/audio/sfx/<name>.wav`; optional pitch, extra dB). Per-sound volume, random pitch and
+  anti-stacking gap live in `Audio.MIX`. `Audio.jingle(&"name")` ducks the music while it plays.
+- Music: `Audio.music(&"track")` cross-fades (`assets/audio/music/<track>.ogg`, looped).
+  Areas: `main.gd` calls `Audio.enter_area(area)`. Track = the area's `music` export, else
+  `Audio.AREA_MUSIC` by scene file name (overworld -> forest, dungeon -> shrine, village -> village,
+  desert -> desert). `room_music` on an area (`{Vector2i(x, y): &"village"}`) switches per room.
+  Fights: `Audio.push_music(&"boss")` / `Audio.pop_music()`.
+- Automatic cues: every Button ticks on focus and clicks on press (meta `silent` opts out);
+  GameState signals play the heart, key, Glimmer (and `buy` when Glimmers are spent), quest,
+  heart container and fall sounds; a soft beep repeats on the last heart.
+- Buses `Music` and `SFX` (`default_bus_layout.tres`), driven by the pause menu's volume sliders.
+- Ready for the village and desert: `village`/`desert` tracks, `buy`, `ui_error`, `boar_grunt`,
+  `wolf_howl`, `wolf_snarl`, `splash`, `bat_screech`, `slime_squish`, `warp`.
+- Make or change sounds: `python3 tools/make_sfx.py [names]`, `python3 tools/make_music.py [tracks]`
+  (numpy, scipy, ffmpeg). Everything is generated (CC0). Headless runs skip music.
+
 ### Physics layers
 1 world · 2 player · 3 enemy · 4 player_attack · 5 enemy_attack · 6 pushable · 7 trigger.
 TileSet collision for walls/water goes on layer 1.

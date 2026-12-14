@@ -37,6 +37,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _explode() -> void:
+	Audio.sfx(&"explosion")
 	set_physics_process(false)
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:

@@ -52,6 +52,7 @@ func _set_pressed(on: bool, silent := false) -> void:
 		if flag != &"" and latch:
 			GameState.set_flag(flag)
 		if not silent:
+			Audio.sfx(&"switch_press")
 			var vfx := get_node_or_null(^"/root/VFX")
 			if vfx:
 				vfx.spawn(&"collect-burst", global_position, 0.0)

@@ -39,6 +39,7 @@ func open() -> void:
 	_was_paused = get_tree().paused
 	get_tree().paused = true
 	visible = true
+	Audio.sfx(&"pause_open")
 	_status.text = ""
 	_show_page("main")
 	opened.emit()
@@ -48,6 +49,7 @@ func close() -> void:
 	if not visible:
 		return
 	visible = false
+	Audio.sfx(&"pause_close")
 	get_tree().paused = _was_paused
 	closed.emit()
 
@@ -260,7 +262,9 @@ func _volume_row(text: String, key: String, bus: String) -> void:
 func _on_save() -> void:
 	if SaveManager.current_slot < 0:
 		SaveManager.current_slot = 0
-	_status.text = "Saved!" if SaveManager.save_game() else "Could not save."
+	var ok: bool = SaveManager.save_game()
+	_status.text = "Saved!" if ok else "Could not save."
+	Audio.sfx(&"save_chime" if ok else &"ui_error")
 
 
 func _on_title() -> void:
