@@ -308,14 +308,50 @@ foot = 4
 solid = false
 
 [node name="NookRock" parent="Entities" instance=ExtResource("e19")]
-position = Vector2(36, 120)
+position = Vector2(52, 102)
 flag = &"desert_nook_rock"
 hint = "A cracked sandstone boulder. A bomb would crack it open."
 
 [node name="Sprite" parent="Entities/NookRock"]
 texture = ExtResource("e20")
 
-[node name="NookChest24" parent="Entities" instance=ExtResource("e21")]
+[node name="Boulder24" parent="Entities" instance=ExtResource("e7")]
+position = Vector2(84, 44)
+texture = ExtResource("e17")
+foot = 3
+shape_size = Vector2(24, 12)
+
+[node name="Boulder25" parent="Entities" instance=ExtResource("e7")]
+position = Vector2(84, 60)
+texture = ExtResource("e17")
+foot = 3
+shape_size = Vector2(24, 12)
+
+[node name="Boulder26" parent="Entities" instance=ExtResource("e7")]
+position = Vector2(84, 76)
+texture = ExtResource("e17")
+foot = 3
+shape_size = Vector2(24, 12)
+
+[node name="Boulder27" parent="Entities" instance=ExtResource("e7")]
+position = Vector2(84, 92)
+texture = ExtResource("e17")
+foot = 3
+shape_size = Vector2(24, 12)
+
+[node name="Boulder28" parent="Entities" instance=ExtResource("e7")]
+position = Vector2(22, 100)
+texture = ExtResource("e17")
+foot = 3
+shape_size = Vector2(24, 12)
+
+[node name="Boulder29" parent="Entities" instance=ExtResource("e7")]
+position = Vector2(82, 100)
+texture = ExtResource("e17")
+foot = 3
+shape_size = Vector2(24, 12)
+
+[node name="NookChest30" parent="Entities" instance=ExtResource("e21")]
 position = Vector2(40, 60)
 contents = 3
 item_id = &"bomb"
@@ -323,76 +359,76 @@ item_count = 5
 flag = &"chest_desert_bombs"
 message = "You found 5 Bombs hidden behind the boulder!"
 
-[node name="Palm25" parent="Entities" instance=ExtResource("e7")]
+[node name="Palm31" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(590, 70)
 texture = ExtResource("e22")
 foot = 4
 shape_size = Vector2(12, 8)
 shade_radius = 30
 
-[node name="Palm26" parent="Entities" instance=ExtResource("e7")]
+[node name="Palm32" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(620, 210)
 texture = ExtResource("e22")
 foot = 4
 shape_size = Vector2(12, 8)
 shade_radius = 30
 
-[node name="Palm27" parent="Entities" instance=ExtResource("e7")]
+[node name="Palm33" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(870, 60)
 texture = ExtResource("e22")
 foot = 4
 shape_size = Vector2(12, 8)
 shade_radius = 30
 
-[node name="Palm28" parent="Entities" instance=ExtResource("e7")]
+[node name="Palm34" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(890, 200)
 texture = ExtResource("e22")
 foot = 4
 shape_size = Vector2(12, 8)
 shade_radius = 30
 
-[node name="Palm29" parent="Entities" instance=ExtResource("e7")]
+[node name="Palm35" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(730, 230)
 texture = ExtResource("e22")
 foot = 4
 shape_size = Vector2(12, 8)
 shade_radius = 30
 
-[node name="Palm30" parent="Entities" instance=ExtResource("e7")]
+[node name="Palm36" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(540, 150)
 texture = ExtResource("e22")
 foot = 4
 shape_size = Vector2(12, 8)
 shade_radius = 30
 
-[node name="Agave31" parent="Entities" instance=ExtResource("e7")]
+[node name="Agave37" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(660, 60)
 texture = ExtResource("e13")
 foot = 3
 solid = false
 
-[node name="DryGrass32" parent="Entities" instance=ExtResource("e7")]
+[node name="DryGrass38" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(810, 230)
 texture = ExtResource("e18")
 foot = 3
 solid = false
 
-[node name="Pot33" parent="Entities" instance=ExtResource("e7")]
+[node name="Pot39" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(570, 110)
 texture = ExtResource("e23")
 foot = 4
 shape_size = Vector2(14, 8)
 
-[node name="Pot34" parent="Entities" instance=ExtResource("e7")]
+[node name="Pot40" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(584, 118)
 texture = ExtResource("e23")
 foot = 4
 shape_size = Vector2(14, 8)
 
-[node name="Heart35" parent="Entities" instance=ExtResource("e24")]
+[node name="Heart41" parent="Entities" instance=ExtResource("e24")]
 position = Vector2(780, 220)
 
-[node name="Heart36" parent="Entities" instance=ExtResource("e24")]
+[node name="Heart42" parent="Entities" instance=ExtResource("e24")]
 position = Vector2(680, 220)
 
 [node name="SunEyeOasis" parent="Entities" instance=ExtResource("e25")]
@@ -400,110 +436,110 @@ position = Vector2(730, 74)
 targets = Array[NodePath]([NodePath("../TempleEntrance/Seal")])
 flag = &"eye_sunscar_oasis"
 
-[node name="Sign38" parent="Entities" instance=ExtResource("e5")]
+[node name="Sign44" parent="Entities" instance=ExtResource("e5")]
 position = Vector2(660, 180)
 text = "Two stone eyes guard the sun seal of the temple. One watches over the oasis, the other the burning flats."
 
-[node name="Arrows39" parent="Entities" instance=ExtResource("e26")]
+[node name="Arrows45" parent="Entities" instance=ExtResource("e26")]
 position = Vector2(900, 130)
 item_id = &"arrows"
 count = 10
 flag = &"desert_arrows_1"
 
-[node name="Skull40" parent="Entities" instance=ExtResource("e7")]
+[node name="Skull46" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(680, 342)
 texture = ExtResource("e10")
 foot = 4
 solid = false
 
-[node name="Bones41" parent="Entities" instance=ExtResource("e7")]
+[node name="Bones47" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(860, 482)
 texture = ExtResource("e14")
 foot = 4
 solid = false
 
-[node name="Tumbleweed42" parent="Entities" instance=ExtResource("e7")]
+[node name="Tumbleweed48" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(540, 492)
 texture = ExtResource("e11")
 foot = 4
 solid = false
 
-[node name="PillarStump43" parent="Entities" instance=ExtResource("e7")]
+[node name="PillarStump49" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(670, 502)
 texture = ExtResource("e27")
 foot = 1
 shape_size = Vector2(20, 10)
 shade_radius = 18
 
-[node name="PillarStump44" parent="Entities" instance=ExtResource("e7")]
+[node name="PillarStump50" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(800, 332)
 texture = ExtResource("e27")
 foot = 1
 shape_size = Vector2(20, 10)
 shade_radius = 18
 
-[node name="Wolf45" parent="Entities" instance=ExtResource("e15")]
+[node name="Wolf51" parent="Entities" instance=ExtResource("e15")]
 position = Vector2(660, 442)
 
-[node name="Wolf46" parent="Entities" instance=ExtResource("e15")]
+[node name="Wolf52" parent="Entities" instance=ExtResource("e15")]
 position = Vector2(820, 382)
 
-[node name="Heart47" parent="Entities" instance=ExtResource("e24")]
+[node name="Heart53" parent="Entities" instance=ExtResource("e24")]
 position = Vector2(920, 452)
 
-[node name="Boar48" parent="Entities" instance=ExtResource("e16")]
+[node name="Boar54" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(1080, 200)
 
-[node name="Boar49" parent="Entities" instance=ExtResource("e16")]
+[node name="Boar55" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(1290, 120)
 
-[node name="PillarStump50" parent="Entities" instance=ExtResource("e7")]
+[node name="PillarStump56" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1030, 120)
 texture = ExtResource("e27")
 foot = 1
 shape_size = Vector2(20, 10)
 shade_radius = 18
 
-[node name="PillarStump51" parent="Entities" instance=ExtResource("e7")]
+[node name="PillarStump57" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1220, 80)
 texture = ExtResource("e27")
 foot = 1
 shape_size = Vector2(20, 10)
 shade_radius = 18
 
-[node name="Palm52" parent="Entities" instance=ExtResource("e7")]
+[node name="Palm58" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1390, 230)
 texture = ExtResource("e22")
 foot = 4
 shape_size = Vector2(12, 8)
 shade_radius = 30
 
-[node name="RedRocks53" parent="Entities" instance=ExtResource("e7")]
+[node name="RedRocks59" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1160, 140)
 texture = ExtResource("e12")
 foot = 2
 shape_size = Vector2(24, 10)
 
-[node name="Skull54" parent="Entities" instance=ExtResource("e7")]
+[node name="Skull60" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1260, 230)
 texture = ExtResource("e10")
 foot = 4
 solid = false
 
-[node name="Saguaro55" parent="Entities" instance=ExtResource("e7")]
+[node name="Saguaro61" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1380, 70)
 texture = ExtResource("e6")
 foot = 2
 shape_size = Vector2(10, 8)
 
-[node name="Bones56" parent="Entities" instance=ExtResource("e7")]
+[node name="Bones62" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1060, 60)
 texture = ExtResource("e14")
 foot = 4
 solid = false
 
 [node name="SunEyeFlats" parent="Entities" instance=ExtResource("e25")]
-position = Vector2(1320, 154)
+position = Vector2(1312, 204)
 targets = Array[NodePath]([NodePath("../TempleEntrance/Seal")])
 flag = &"eye_sunscar_flats"
 
@@ -512,51 +548,51 @@ position = Vector2(1260, 392)
 target_area = "res://scenes/levels/sunscar_temple.tscn"
 target_spawn = &"start"
 
-[node name="Sign59" parent="Entities" instance=ExtResource("e5")]
+[node name="Sign65" parent="Entities" instance=ExtResource("e5")]
 position = Vector2(1210, 422)
 text = "Sunscar Temple. The door opens when both stone eyes have seen the light of an arrow."
 
-[node name="Palm60" parent="Entities" instance=ExtResource("e7")]
+[node name="Palm66" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1050, 342)
 texture = ExtResource("e22")
 foot = 4
 shape_size = Vector2(12, 8)
 shade_radius = 30
 
-[node name="Palm61" parent="Entities" instance=ExtResource("e7")]
+[node name="Palm67" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1020, 492)
 texture = ExtResource("e22")
 foot = 4
 shape_size = Vector2(12, 8)
 shade_radius = 30
 
-[node name="PillarStump62" parent="Entities" instance=ExtResource("e7")]
+[node name="PillarStump68" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1180, 342)
 texture = ExtResource("e27")
 foot = 1
 shape_size = Vector2(20, 10)
 shade_radius = 18
 
-[node name="PillarStump63" parent="Entities" instance=ExtResource("e7")]
+[node name="PillarStump69" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1180, 502)
 texture = ExtResource("e27")
 foot = 1
 shape_size = Vector2(20, 10)
 shade_radius = 18
 
-[node name="Agave64" parent="Entities" instance=ExtResource("e7")]
+[node name="Agave70" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1080, 412)
 texture = ExtResource("e13")
 foot = 3
 solid = false
 
-[node name="Wolf65" parent="Entities" instance=ExtResource("e15")]
+[node name="Wolf71" parent="Entities" instance=ExtResource("e15")]
 position = Vector2(1120, 382)
 
-[node name="Wolf66" parent="Entities" instance=ExtResource("e15")]
+[node name="Wolf72" parent="Entities" instance=ExtResource("e15")]
 position = Vector2(1160, 462)
 
-[node name="Wolf67" parent="Entities" instance=ExtResource("e15")]
+[node name="Wolf73" parent="Entities" instance=ExtResource("e15")]
 position = Vector2(1090, 502)
 
 [node name="ToDunegate" parent="." instance=ExtResource("e29")]

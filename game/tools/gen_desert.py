@@ -383,10 +383,13 @@ def build_desert(looks, mesa_tiles):
                       ("dry_grass", (60, 90)), ("tumbleweed", (260, 120)), ("agave", (440, 230))]:
         prop(k, *R(0, 0, x, y))
     # Bombable boulder sealing a nook in the north-west corner: bombs + hearts behind it.
-    put(P + "cracked_rock.tscn", *R(0, 0, 36, 120), "NookRock", {
+    put(P + "cracked_rock.tscn", *R(0, 0, 52, 102), "NookRock", {
         "flag": '&"desert_nook_rock"', "hint": '"A cracked sandstone boulder. A bomb would crack it open."'}, name="NookRock")
     sc.node("Sprite", parent="Entities/NookRock", props={
         "texture": sc.res("Texture2D", "res://assets/props/desert/cracked_boulder.png")})
+    # the nook: a ring of rocks in the corner, the cracked boulder is the only way in
+    for x, y in [(84, 44), (84, 60), (84, 76), (84, 92), (22, 100), (82, 100)]:
+        prop("boulder", *R(0, 0, x, y), check=False)
     put(P + "chest.tscn", *R(0, 0, 40, 60), "NookChest", {
         "contents": 3, "item_id": '&"bomb"', "item_count": 5, "flag": '&"chest_desert_bombs"',
         "message": '"You found 5 Bombs hidden behind the boulder!"'})
@@ -419,7 +422,7 @@ def build_desert(looks, mesa_tiles):
                       ("red_rocks", (200, 140)), ("skull", (300, 230)), ("saguaro", (420, 70)),
                       ("bones", (100, 60)), ("barrel_cactus", (360, 200))]:
         prop(k, *R(2, 0, x, y))
-    put(P + "eye_target.tscn", *R(2, 0, 360, 154), "SunEyeFlats", {
+    put(P + "eye_target.tscn", *R(2, 0, 352, 204), "SunEyeFlats", {
         "targets": paths(["../TempleEntrance/Seal"]), "flag": '&"eye_sunscar_flats"'}, name="SunEyeFlats")
 
     # --- (2,1) Temple Court: the Sunscar Temple, wolves on guard.

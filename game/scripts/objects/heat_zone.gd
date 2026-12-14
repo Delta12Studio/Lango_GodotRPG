@@ -67,7 +67,7 @@ class HeatGauge extends Control:
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		position = Vector2(8, 26)
+		position = Vector2(8, 36)
 		size = Vector2(64, 10)
 
 	func _process(delta: float) -> void:

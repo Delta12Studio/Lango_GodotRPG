@@ -69,11 +69,11 @@ default_color = Color(0.45, 0.28, 0.16, 1)
 shape = SubResource("slab")
 
 [node name="Seal" type="Node2D" parent="."]
-position = Vector2(0, -56)
+position = Vector2(0, -58)
 z_index = 1
 script = ExtResource("5")
 needed = 2
 targets = Array[NodePath]([NodePath("../Slab")])
 flag = &"sunscar_temple_open"
 open_message = "With a deep rumble, the stone slab sinks into the sand. The Sunscar Temple is open!"
-gem_spacing = 54.0
+gem_spacing = 44.0
