@@ -202,6 +202,31 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   (its inner door is sealed until the dungeon is built).
 - Test: `xvfb-run godot --path game --script res://tools/desert_test.gd -- /tmp/desert` (prints DESERT TEST PASS).
 
+### Overworld rewards: Pieces of Heart and secrets (rewards thread)
+- **Data**: `data/secrets.json` lists every Piece of Heart (`heart_pieces`) and secret (`secrets`) with its area.
+  Found ones are flags `heart_piece_<id>` / `secret_<id>`; `GameState.heart_pieces` counts pieces (in the save).
+  API: `GameState.collect_heart_piece(id)` (every 4th adds a heart), `find_secret(id)`, `has_heart_piece`,
+  `is_secret_found`, `heart_piece_progress()` (0..3 quarters), `collection_count("secrets")`.
+  Signals `heart_piece_found(total)`, `secret_found(id)`. Pause menu **Collection** page: next heart's quarters,
+  totals and per-area counts.
+- **Props**: `scenes/props/heart_piece.tscn` (`HeartPiece`, `piece_id`; shows `HeartPiecePopup`, autosaves),
+  `scenes/props/secret_entrance.tscn` (`SecretEntrance` extends `Warp`: hidden until its `cover` is cut (a Bush's
+  Hurtbox) or bombed (a CrackedRock's `broken`); once found the cover is gone for good), `SecretMarker`
+  (`scripts/props/secret_marker.gd`: counts a secret when opened by a switch/eye or when `watch` breaks),
+  `ClearRoomTrigger` (`scripts/objects/clear_room_trigger.gd`: open `targets` when all `enemies` die),
+  `scripts/props/secret_well.gd` (a VillageProp you climb down, dialogue `old_well`). Chests: `contents = GLIMMERS` (4),
+  `item_count` = amount.
+- **Where**: Sunleaf Woods: stairs under the bush by the NW oak -> **Mossy Hollow** (push-block puzzle, piece);
+  a stone eye across the NW pond -> hidden chest of 30 Glimmers. Willowbrook: climb down the old well ->
+  **Bottom of the Old Well** (piece; bomb the cracked rock for 40 Glimmers). Sunscar Desert: a sand isle in the
+  middle quicksand pit (piece); bomb the cracked boulder at the Scorched Flats' north cliff -> **Sandstone Grotto**
+  (beat the den, the bars open: piece + 50 Glimmers). Tobi hints at the bush and the well.
+- Caves: `tools/gen_caves.py` (dungeon tiles, one screen each); the overworld spots live in `gen_levels.py`,
+  `gen_village.py` and `gen_desert.py`. Art: `tools/make_secret_art.py` (heart piece, popup hearts, well rope/light);
+  `assets/props/secrets/hidden_stairs.png` (PixelLab object 018fe8f5…) and `cave_mouth.png` (PixelLab map object
+  d5846320…, rim added by hand).
+- Test: `xvfb-run godot --path game --script res://tools/secrets_test.gd -- /tmp/secrets` (prints SECRETS TEST PASS).
+
 ### Audio (sound thread)
 - `Audio` autoload (`scripts/systems/audio.gd`). Gameplay calls `Audio.sfx(&"name")`
   (file `assets/audio/sfx/<name>.wav`; optional pitch, extra dB). Per-sound volume, random pitch and

@@ -3,10 +3,11 @@ extends StaticBody2D
 ## Treasure chest. Hidden chests appear when reveal() is called (switch target:
 ## open() is an alias). Interact to open; gives `contents`.
 
-enum Contents { SMALL_KEY, HEART_CONTAINER, NOTHING, ITEM }
+enum Contents { SMALL_KEY, HEART_CONTAINER, NOTHING, ITEM, GLIMMERS }
 
 @export var contents: Contents = Contents.SMALL_KEY
 ## For contents = ITEM: an id from data/items.json and how many (ammo, bombs).
+## For contents = GLIMMERS: item_count is the number of Glimmers.
 @export var item_id: StringName = &""
 @export var item_count: int = 1
 @export var hidden_until_revealed: bool = false
@@ -67,6 +68,14 @@ func interact(_by: Node) -> void:
 		Contents.HEART_CONTAINER:
 			GameState.add_heart_container()
 			GameState.say(message if message != "" else "A Heart Container! Kiana feels stronger.")
+		Contents.GLIMMERS:
+			Audio.jingle(&"item_fanfare")
+			var room := GameState.max_glimmers - GameState.glimmers
+			GameState.add_glimmers(item_count)
+			var text := message if message != "" else "You found %d Glimmers!" % item_count
+			if room < item_count:
+				text += " Your wallet is full, though..."
+			GameState.say(text)
 		Contents.ITEM:
 			Audio.jingle(&"item_fanfare")
 			GameState.give_item(item_id, item_count)

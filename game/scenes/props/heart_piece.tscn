@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/heart_piece.gd" id="1"]
+
+[node name="HeartPiece" type="Area2D"]
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1")

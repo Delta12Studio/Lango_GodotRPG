@@ -38,7 +38,9 @@
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
 			"lines": [
 				"Cut the bushes! Sometimes there are [color=#4ef0d0]Glimmers[/color] inside. I found three once!",
-				"And Pip sells hearts. Hearts! In a jar! How do they fit?"
+				"And Pip sells hearts. Hearts! In a jar! How do they fit?",
+				"Oh, and a secret! In the woods, by the big oak north-west of the start, there's a bush that whistles. Bushes don't whistle!",
+				"And don't tell Mira, but the old well by the pond is our secret hideout. Shhh!"
 			]
 		},
 		"slimes": {

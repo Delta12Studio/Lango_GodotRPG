@@ -190,6 +190,8 @@ def build_desert(looks, mesa_tiles):
     for cx, cy, rx, ry in pits:
         blob(cx, cy, rx, ry, QS, 0.3)
     # (0,0) and (2,1) small pits
+    # Quicksand Isle: a patch of firm sand in the middle pit (a Piece of Heart waits there)
+    blob(RPX + 262, RPY + 168, 18, 12, SAND)
     blob(250, 200, 34, 22, QS, 0.2)
     blob(2 * RPX + 170, RPY + 190, 46, 30, QS, 0.25)
     # (2,0) scorched flats: clay
@@ -437,6 +439,21 @@ def build_desert(looks, mesa_tiles):
     for x, y in [(160, 110), (200, 190), (130, 230)]:
         put(E + "wolf.tscn", *R(2, 1, x, y), "Wolf")
 
+    # ---- Secrets (data/secrets.json)
+    sc.node("QuicksandHeartPiece", parent="Entities", instance=P + "heart_piece.tscn", props={
+        "position": v2(*R(1, 1, 262, 172)), "piece_id": '&"quicksand_isle"'})
+    # Sandstone Grotto: a cave in the north cliff of the Scorched Flats, behind a cracked boulder
+    sc.node("GrottoRock", parent="Entities", instance=P + "cracked_rock.tscn", props={
+        "position": v2(*R(2, 0, 330, 58)), "flag": '&"desert_grotto_rock"',
+        "hint": '"A cracked boulder leans against the cliff. Cool air seeps out from behind it..."'})
+    sc.node("Sprite", parent="Entities/GrottoRock", props={
+        "texture": sc.res("Texture2D", "res://assets/props/desert/cracked_boulder.png")})
+    sc.node("GrottoMouth", parent="Entities", instance="res://scenes/props/secret_entrance.tscn", props={
+        "position": v2(*R(2, 0, 330, 46)), "secret_id": '&"sunscar_grotto"', "cover": 'NodePath("../GrottoRock")',
+        "texture": sc.res("Texture2D", "res://assets/props/secrets/cave_mouth.png"),
+        "sprite_offset": v2(0, -17), "reveal_message": '"A hidden cave in the cliffs!"',
+        "target_area": '"res://scenes/levels/sunscar_grotto.tscn"', "target_spawn": '&"start"'})
+
     # ---- Exits and spawns
     sc.node("ToDunegate", parent=".", instance=P + "warp.tscn", props={
         "position": v2(2, RPY + 152), "rotation": "1.5708",
@@ -445,6 +462,7 @@ def build_desert(looks, mesa_tiles):
     sc.node("start", "Marker2D", "Spawns", {"position": v2(36, RPY + 152)})
     sc.node("from_pass", "Marker2D", "Spawns", {"position": v2(36, RPY + 152)})
     sc.node("from_temple", "Marker2D", "Spawns", {"position": v2(*R(2, 1, 301, 140))})
+    sc.node("from_grotto", "Marker2D", "Spawns", {"position": v2(*R(2, 0, 330, 76))})
     sc.node("DayNight", parent=".", instance="res://scenes/vfx/day_night.tscn")
     sc.node("Weather", parent=".", instance="res://scenes/vfx/weather.tscn", props={"mode": 6, "wind": 0.5, "density": 0.5})
     sc.save("scenes/levels/desert.tscn")

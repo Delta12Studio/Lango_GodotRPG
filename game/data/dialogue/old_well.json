@@ -1,0 +1,25 @@
+{
+	"start": [
+		{"if": "flag:secret_old_well", "node": "again"},
+		{"node": "first"}
+	],
+	"nodes": {
+		"first": {
+			"lines": [
+				"The old well. Someone carved \"M + T\" into the stones.",
+				"A thick rope is tied to the crank and hangs all the way down into the dark. A cool draft rises from below..."
+			],
+			"choices": [
+				{"text": "Climb down the rope", "actions": [{"event": "climb_well"}]},
+				{"text": "Leave it"}
+			]
+		},
+		"again": {
+			"lines": ["The rope down the old well. Tobi and Mira's hiding place is at the bottom."],
+			"choices": [
+				{"text": "Climb down", "actions": [{"event": "climb_well"}]},
+				{"text": "Leave it"}
+			]
+		}
+	}
+}
