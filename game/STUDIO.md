@@ -72,6 +72,11 @@ Dialogue: listen to `GameState.message`; while a box is open, lock the player wi
 - UI look: `scenes/ui/theme/kiana_theme.tres` (Jersey 15 font at 16 px, gold-trim navy panels),
   art in `assets/ui/` from `tools/make_ui_art.py`. Screens test: `tools/ui_capture.gd`.
 - Web export: preset "Web" in `export_presets.cfg` (no threads, so it runs on any static host).
+  Deploy with `tools/deploy_web.sh <gh-pages checkout>`: no PWA service worker (keep it off),
+  the .pck gets a per-commit name, and `tools/web/index.service.worker.js` must stay on gh-pages
+  for good, since it retires the caching worker one Dec 2026 deploy installed.
+- Kiana's bow (north/south) and Leaf Shield frames come from `tools/make_bow_shield_frames.py`
+  (one 14 px shield in every direction); check them in game with `tools/bow_shield_capture.gd`.
 
 ### Kiana animations
 `assets/characters/kiana/kiana_frames.tres` is built by `tools/build_sprite_frames.gd`
