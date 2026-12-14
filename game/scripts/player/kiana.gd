@@ -121,7 +121,7 @@ const CHEST := Vector2(0, -14)
 
 ## [effect, folder, scale, speed]; the first available entry is used.
 const FX_SLASH := [[&"kiana-slash", "res://assets/vfx/kiana/", 1.0, 1.0], [&"sword-slash", "res://assets/vfx/pixelfx/", 0.5, 1.7]]
-const FX_SPIN := [[&"kiana-spin", "res://assets/vfx/kiana/", 1.0, 1.0], [&"spin-slash", "res://assets/vfx/pixelfx/", 0.75, 1.3]]
+const FX_SPIN := [[&"spin-hit-kiana", "res://assets/vfx/kiana/", 1.0, 1.0], [&"kiana-spin", "res://assets/vfx/kiana/", 1.0, 1.0], [&"spin-slash", "res://assets/vfx/pixelfx/", 0.75, 1.3]]
 const FX_WAVE := [[&"sword-wave", "res://assets/vfx/kiana/", 1.0, 1.0], [&"sword-slash", "res://assets/vfx/pixelfx/", 0.4, 0.9]]
 const FX_CHARGE := [[&"charge-glow", "res://assets/vfx/kiana/", 1.0, 1.0]]
 
@@ -258,8 +258,8 @@ func _start_spin() -> void:
 	_play_timed(&"spin" if _has_action(&"spin") else &"attack", SPIN_TIME)
 	var fx := _make_fx(FX_SPIN)
 	if fx:
-		if fx.effect == &"kiana-spin":
-			fx.visual = &"spin-slash-kiana"   # pixelfx spin slash fitted to the kiana-spin hit ring
+		if fx.effect == &"spin-hit-kiana" or fx.effect == &"kiana-spin":
+			fx.visual = &"spin-slash-kiana"   # pixelfx spin slash; spin-hit-kiana is traced from it
 		fx.damage = 4
 		fx.knockback = 320.0
 		fx.clang_mask = 32
@@ -524,7 +524,13 @@ func _state_shield(delta: float) -> void:
 	_shield_push = _shield_push.move_toward(Vector2.ZERO, 600.0 * delta)
 	move_and_slide()
 	facing = facing4
-	_play(&"shield" if _has_action(&"shield") else &"idle")
+	if dir.length() > 0.1 and _has_action(&"shield_walk"):
+		_play(&"shield_walk")      # shield stays raised, legs walk
+	elif sprite.animation.begins_with("shield_walk"):
+		_play(&"shield", true)
+		sprite.frame = sprite.sprite_frames.get_frame_count(sprite.animation) - 1   # already raised
+	else:
+		_play(&"shield" if _has_action(&"shield") else &"idle")
 	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
 	if Input.is_action_just_pressed(&"attack"):
 		_start_attack()
@@ -618,6 +624,6 @@ func _place_bomb() -> void:
 		return
 	var b: Node2D = load(BOMB_SCRIPT).new()
 	get_parent().add_child(b)
-	b.global_position = global_position + facing4 * 14.0
+	b.global_position = global_position + facing4 * 16.0
 	Audio.sfx(&"bomb_place")
 	attacked.emit(&"bomb")

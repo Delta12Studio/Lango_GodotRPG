@@ -1,0 +1,2670 @@
+{
+ "frames": [
+  {
+   "filename": "bomb-explosion 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 1",
+   "frame": {
+    "x": 225,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 2",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 3",
+   "frame": {
+    "x": 675,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 4",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 5",
+   "frame": {
+    "x": 1125,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 6",
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 7",
+   "frame": {
+    "x": 1575,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 8",
+   "frame": {
+    "x": 1800,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 9",
+   "frame": {
+    "x": 2025,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 10",
+   "frame": {
+    "x": 2250,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 11",
+   "frame": {
+    "x": 2475,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 12",
+   "frame": {
+    "x": 0,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 13",
+   "frame": {
+    "x": 225,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 14",
+   "frame": {
+    "x": 450,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 15",
+   "frame": {
+    "x": 675,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 16",
+   "frame": {
+    "x": 900,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 17",
+   "frame": {
+    "x": 1125,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 18",
+   "frame": {
+    "x": 1350,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 19",
+   "frame": {
+    "x": 1575,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 20",
+   "frame": {
+    "x": 1800,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 21",
+   "frame": {
+    "x": 2025,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 22",
+   "frame": {
+    "x": 2250,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 23",
+   "frame": {
+    "x": 2475,
+    "y": 180,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 24",
+   "frame": {
+    "x": 0,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 25",
+   "frame": {
+    "x": 225,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 26",
+   "frame": {
+    "x": 450,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 27",
+   "frame": {
+    "x": 675,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 28",
+   "frame": {
+    "x": 900,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 29",
+   "frame": {
+    "x": 1125,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 30",
+   "frame": {
+    "x": 1350,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 31",
+   "frame": {
+    "x": 1575,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 32",
+   "frame": {
+    "x": 1800,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 33",
+   "frame": {
+    "x": 2025,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 34",
+   "frame": {
+    "x": 2250,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 35",
+   "frame": {
+    "x": 2475,
+    "y": 360,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 36",
+   "frame": {
+    "x": 0,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 37",
+   "frame": {
+    "x": 225,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 38",
+   "frame": {
+    "x": 450,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 39",
+   "frame": {
+    "x": 675,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 40",
+   "frame": {
+    "x": 900,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 41",
+   "frame": {
+    "x": 1125,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 42",
+   "frame": {
+    "x": 1350,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 43",
+   "frame": {
+    "x": 1575,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 44",
+   "frame": {
+    "x": 1800,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 45",
+   "frame": {
+    "x": 2025,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 46",
+   "frame": {
+    "x": 2250,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 47",
+   "frame": {
+    "x": 2475,
+    "y": 540,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 48",
+   "frame": {
+    "x": 0,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 49",
+   "frame": {
+    "x": 225,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 50",
+   "frame": {
+    "x": 450,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 51",
+   "frame": {
+    "x": 675,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 52",
+   "frame": {
+    "x": 900,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 53",
+   "frame": {
+    "x": 1125,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 54",
+   "frame": {
+    "x": 1350,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 55",
+   "frame": {
+    "x": 1575,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 56",
+   "frame": {
+    "x": 1800,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 57",
+   "frame": {
+    "x": 2025,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 58",
+   "frame": {
+    "x": 2250,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 59",
+   "frame": {
+    "x": 2475,
+    "y": 720,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 60",
+   "frame": {
+    "x": 0,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 61",
+   "frame": {
+    "x": 225,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 62",
+   "frame": {
+    "x": 450,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 63",
+   "frame": {
+    "x": 675,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 64",
+   "frame": {
+    "x": 900,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 65",
+   "frame": {
+    "x": 1125,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 66",
+   "frame": {
+    "x": 1350,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 67",
+   "frame": {
+    "x": 1575,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 68",
+   "frame": {
+    "x": 1800,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 69",
+   "frame": {
+    "x": 2025,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 70",
+   "frame": {
+    "x": 2250,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 71",
+   "frame": {
+    "x": 2475,
+    "y": 900,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 72",
+   "frame": {
+    "x": 0,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 73",
+   "frame": {
+    "x": 225,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 74",
+   "frame": {
+    "x": 450,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 75",
+   "frame": {
+    "x": 675,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 76",
+   "frame": {
+    "x": 900,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 77",
+   "frame": {
+    "x": 1125,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 78",
+   "frame": {
+    "x": 1350,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 79",
+   "frame": {
+    "x": 1575,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 80",
+   "frame": {
+    "x": 1800,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 81",
+   "frame": {
+    "x": 2025,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 82",
+   "frame": {
+    "x": 2250,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 83",
+   "frame": {
+    "x": 2475,
+    "y": 1080,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 84",
+   "frame": {
+    "x": 0,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 85",
+   "frame": {
+    "x": 225,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 86",
+   "frame": {
+    "x": 450,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 87",
+   "frame": {
+    "x": 675,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 88",
+   "frame": {
+    "x": 900,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 89",
+   "frame": {
+    "x": 1125,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 90",
+   "frame": {
+    "x": 1350,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 91",
+   "frame": {
+    "x": 1575,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 92",
+   "frame": {
+    "x": 1800,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 93",
+   "frame": {
+    "x": 2025,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 94",
+   "frame": {
+    "x": 2250,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 95",
+   "frame": {
+    "x": 2475,
+    "y": 1260,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 96",
+   "frame": {
+    "x": 0,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 97",
+   "frame": {
+    "x": 225,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 98",
+   "frame": {
+    "x": 450,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 99",
+   "frame": {
+    "x": 675,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 100",
+   "frame": {
+    "x": 900,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 101",
+   "frame": {
+    "x": 1125,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 102",
+   "frame": {
+    "x": 1350,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 103",
+   "frame": {
+    "x": 1575,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 104",
+   "frame": {
+    "x": 1800,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 105",
+   "frame": {
+    "x": 2025,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 106",
+   "frame": {
+    "x": 2250,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 107",
+   "frame": {
+    "x": 2475,
+    "y": 1440,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 108",
+   "frame": {
+    "x": 0,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 109",
+   "frame": {
+    "x": 225,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 110",
+   "frame": {
+    "x": 450,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 111",
+   "frame": {
+    "x": 675,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 112",
+   "frame": {
+    "x": 900,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 113",
+   "frame": {
+    "x": 1125,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 114",
+   "frame": {
+    "x": 1350,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 115",
+   "frame": {
+    "x": 1575,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 116",
+   "frame": {
+    "x": 1800,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 117",
+   "frame": {
+    "x": 2025,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 118",
+   "frame": {
+    "x": 2250,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  },
+  {
+   "filename": "bomb-explosion 119",
+   "frame": {
+    "x": 2475,
+    "y": 1620,
+    "w": 225,
+    "h": 180
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 180
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "tools/make_bomb_art.py (pixelfx explosions/small-explosion at 0.75, MIT)",
+  "image": "sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2700,
+   "h": 1800
+  },
+  "scale": "1",
+  "pixelfx": {
+   "id": "explosions/small-explosion (bomb, 0.75)",
+   "name": "Bomb explosion",
+   "fps": 30,
+   "loop": false,
+   "frames": 120,
+   "frameSize": [
+    225,
+    180
+   ],
+   "pivot": [
+    112,
+    147
+   ],
+   "columns": 12
+  }
+ }
+}

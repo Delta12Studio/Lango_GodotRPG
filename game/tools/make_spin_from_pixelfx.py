@@ -2,11 +2,15 @@
 """Builds the charged spin attack visual from pixelfx "spin-slash" (MIT, see assets/vfx/pixelfx/LICENSE).
 
     python3 game/tools/make_spin_from_pixelfx.py
-    -> game/assets/vfx/pixelfx/spin-slash-kiana/sheet.png + sheet.json
+    -> game/assets/vfx/pixelfx/spin-slash-kiana/sheet.png + sheet.json   (what you see)
+    -> game/assets/vfx/kiana/spin-hit-kiana/sheet.png + sheet.json      (what hits)
 
-The spin's damage area stays the kiana-spin sheet (ring 64x40 px around her, 10 frames at 30 fps,
-frames 0-5 active). This tool fits the pixelfx ring onto that same ellipse so what you see lines up
-with what hits:
+The ring keeps the size of the old kiana-spin hit ring (mid-line ~58x36 px around her, 10 frames
+at 30 fps). The canvas is big enough that no part of the ring or its sparks is cut off.
+The damage sheet is traced from the visual itself: for every 3 degree slice of a hit frame
+(frames 0-5) it covers the whole band the drawn slash covers there, inner trail to outer edge,
+so anything the visible ring touches gets hit. Stray sparks outside the band don't count.
+The pixelfx ring is fitted like this:
   * every output pixel is copied from one source pixel (no blur, no runtime fractional scaling),
     mapping the pixelfx ring's mid-line onto the hit ring's mid-line;
   * mirrored vertically so it sweeps clockwise from east like the hitbox;
@@ -20,6 +24,9 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "assets", "vfx", "pixelfx", "spin-slash")
 DST = os.path.join(HERE, "..", "assets", "vfx", "pixelfx", "spin-slash-kiana")
+HIT_DST = os.path.join(HERE, "..", "assets", "vfx", "kiana", "spin-hit-kiana")
+HIT_FRAMES = 6        # frames 0-5 deal damage, 6-9 are the fade
+BIN_DEG = 3
 
 import math
 # Source ring (pixelfx spin-slash, fitted on the bright pixels of its full-ring frames 6-7):
@@ -27,10 +34,10 @@ import math
 SRC_CENTER = (107.33, 68.47)
 SRC_TILT = math.radians(174.16 - 180.0)   # major axis ~6 deg off horizontal
 SRC_MID = (44.2, 13.2)
-# Target = kiana-spin: frame 140x100, pivot at Kiana's feet (70, 62), ring centred 12 px above the feet,
-# outer radii 64x40, band 20% thick -> mid-line at ~0.9 of the outer radii.
-W, H = 140, 100
-PIVOT = (70, 62)
+# Target: pivot at Kiana's feet, ring centred 12 px above the feet, mid-line at 0.9 of 64x40
+# (the old kiana-spin ring). Canvas 192x128 so nothing is clipped.
+W, H = 192, 128
+PIVOT = (96, 76)
 CENTER = (PIVOT[0], PIVOT[1] - 12)
 DST_MID = (64 * 0.9, 40 * 0.9)
 # hit frame i (kiana-spin) shows source frame PICK[i]
@@ -81,6 +88,52 @@ def main():
                     if a > GLOW_CUT:
                         out.putpixel((x, y), recolor(r, g, b) + (a,))
         frames.append(out)
+    save_sheet(frames, DST, "spin-slash-kiana", "tools/make_spin_from_pixelfx.py (from pixelfx melee/spin-slash, MIT)",
+               "melee/spin-slash (kiana fit)", "Spin slash (Kiana)")
+    hits = [hit_mask(f) if k < HIT_FRAMES else Image.new("RGBA", (W, H), (0, 0, 0, 0)) for k, f in enumerate(frames)]
+    save_sheet(hits, HIT_DST, "spin-hit-kiana", "tools/make_spin_from_pixelfx.py (traced from spin-slash-kiana)",
+               "kiana/spin-hit-kiana", "Spin hit area (Kiana)")
+
+
+def ring_coords(x, y):
+    nu = (x + 0.5 - CENTER[0]) / DST_MID[0]
+    nv = (y + 0.5 - CENTER[1]) / DST_MID[1]
+    return math.hypot(nu, nv), math.degrees(math.atan2(nv, nu)) % 360.0
+
+
+def hit_mask(vis):
+    """Solid band covering the drawn ring: per angular slice, from the inner to the outer
+    edge of the slash's solid pixels (5th..90th percentile, so lone sparks don't stretch it)."""
+    nb = 360 // BIN_DEG
+    rs = [[] for _ in range(nb)]
+    for y in range(H):
+        for x in range(W):
+            if vis.getpixel((x, y))[3] >= 128:
+                r, a = ring_coords(x, y)
+                rs[int(a // BIN_DEG) % nb].append(r)
+    band = [None] * nb
+    for b, lst in enumerate(rs):
+        if len(lst) >= 4:
+            lst.sort()
+            band[b] = (lst[int(len(lst) * 0.05)], lst[min(len(lst) - 1, int(len(lst) * 0.90))])
+    # smooth: each slice takes the median edges of itself and its neighbours (an even band)
+    sm = [None] * nb
+    for b in range(nb):
+        if band[b] is None:
+            continue
+        near = [band[(b + k) % nb] for k in range(-3, 4) if band[(b + k) % nb] is not None]
+        sm[b] = (sorted(n[0] for n in near)[len(near) // 2], sorted(n[1] for n in near)[len(near) // 2])
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for y in range(H):
+        for x in range(W):
+            r, a = ring_coords(x, y)
+            bb = sm[int(a // BIN_DEG) % nb]
+            if bb and bb[0] <= r <= bb[1]:
+                out.putpixel((x, y), (255, 80, 80, 255))
+    return out
+
+
+def save_sheet(frames, dst, name, app, fx_id, title):
     cols = 5
     rows = (len(frames) + cols - 1) // cols
     big = Image.new("RGBA", (W * cols, H * rows), (0, 0, 0, 0))
@@ -88,18 +141,18 @@ def main():
     for k, f in enumerate(frames):
         x, y = (k % cols) * W, (k // cols) * H
         big.paste(f, (x, y))
-        mf.append({"filename": f"spin-slash-kiana {k}", "frame": {"x": x, "y": y, "w": W, "h": H},
+        mf.append({"filename": f"{name} {k}", "frame": {"x": x, "y": y, "w": W, "h": H},
                    "rotated": False, "trimmed": False, "spriteSourceSize": {"x": 0, "y": 0, "w": W, "h": H},
                    "sourceSize": {"w": W, "h": H}, "duration": 33})
-    os.makedirs(DST, exist_ok=True)
-    big.save(os.path.join(DST, "sheet.png"))
+    os.makedirs(dst, exist_ok=True)
+    big.save(os.path.join(dst, "sheet.png"))
     json.dump({"frames": mf, "meta": {
-        "app": "tools/make_spin_from_pixelfx.py (from pixelfx melee/spin-slash, MIT)", "image": "sheet.png",
+        "app": app, "image": "sheet.png",
         "format": "RGBA8888", "size": {"w": big.width, "h": big.height}, "scale": "1",
-        "pixelfx": {"id": "melee/spin-slash (kiana fit)", "name": "Spin slash (Kiana)", "fps": 30, "loop": False,
+        "pixelfx": {"id": fx_id, "name": title, "fps": 30, "loop": False,
                     "frames": len(frames), "frameSize": [W, H], "pivot": list(PIVOT), "columns": cols}}},
-        open(os.path.join(DST, "sheet.json"), "w"), indent=1)
-    print("wrote", DST, len(frames), "frames")
+        open(os.path.join(dst, "sheet.json"), "w"), indent=1)
+    print("wrote", dst, len(frames), "frames")
 
 
 if __name__ == "__main__":

@@ -14,6 +14,8 @@ signal died(enemy: Enemy)
 @export var heart_drop_chance: float = 0.3
 ## Chance to drop a Glimmer (1, sometimes 5) when no heart dropped.
 @export var glimmer_drop_chance: float = 0.6
+## Chance to drop a bundle of 5 arrows (only once Kiana has the bow) when no heart dropped.
+@export var arrow_drop_chance: float = 0.15
 @export var knockback_resist: float = 0.0  ## 0 = full knockback, 1 = none
 @export var death_effect: StringName = &"poof"
 @export var auto_flip: bool = true       ## mirror the sprite when moving left (off for 4/8-direction art)
@@ -116,6 +118,13 @@ func _die() -> void:
 		var h: Node2D = load(HEART_SCENE).instantiate()
 		h.position = position
 		get_parent().call_deferred(&"add_child", h)
+	elif randf() < arrow_drop_chance and GameState.has_item(&"bow"):
+		var p := ItemPickup.new()
+		p.item_id = &"arrows"
+		p.count = 5
+		p.lifetime = 12.0
+		p.position = position
+		get_parent().call_deferred(&"add_child", p)
 	elif randf() < glimmer_drop_chance:
 		GlimmerPickup.drop(get_parent(), position, 5 if randf() < 0.2 else 1)
 	died.emit(self)

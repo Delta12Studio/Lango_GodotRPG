@@ -252,6 +252,34 @@ d.line([(8, 1), (10, 0)], fill=BROWN_HI)
 d.point([(11, 0), (12, 1), (12, 0)], fill=P["y"])
 save(outline(img), "icons/bomb.png")
 
+# arrow bundle (ammo icon: shop, HUD slot and the arrows dropped by enemies and bushes):
+# three arrows fanned out from a leather strap, steel heads, pink fletching
+def arrow_bundle():
+    img = icon_canvas(); d = ImageDraw.Draw(img)
+    PINK, PINK_LO = (255, 92, 120, 255), (196, 48, 86, 255)
+    tail = (2, 12)
+    heads = [(6, 2), (12, 2), (12, 8)]            # steep, diagonal, shallow
+    for hx, hy in heads:
+        d.line([tail, (hx, hy)], fill=BROWN_HI)
+    # fletching: vanes on both sides of the tails
+    d.point([(1, 11), (2, 10), (3, 11), (1, 13), (0, 12), (3, 13), (2, 13), (4, 12)], fill=PINK)
+    d.point([(1, 12), (2, 11), (3, 12), (0, 13)], fill=PINK_LO)
+    # heads: a steel point with a white glint, shaped by the shaft's direction
+    for hx, hy in heads:
+        if (hx, hy) == (6, 2):
+            pts, tip = [(5, 2), (7, 2), (6, 1)], (6, 0)
+        elif (hx, hy) == (12, 2):
+            pts, tip = [(11, 2), (12, 3), (12, 1), (11, 1)], (13, 1)
+        else:
+            pts, tip = [(12, 7), (12, 9), (13, 8)], (13, 8)
+        d.point(pts, fill=STEEL)
+        d.point([tip], fill=P["w"])
+    # strap tying them together
+    d.point([(3, 9), (4, 10), (5, 11), (4, 9)], fill=BROWN_LO)
+    d.point([(5, 10)], fill=P["g"])
+    return outline(img)
+save(arrow_bundle(), "icons/arrows.png")
+
 # fire rod (magic)
 img = icon_canvas(); d = ImageDraw.Draw(img)
 d.line([(1, 13), (8, 6)], fill=BROWN)

@@ -96,6 +96,8 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   opaque pixels (alpha >= 0.5) into collision polygons. The drawn effect IS the damage area, frame by frame.
   Frames with no solid pixels deal no damage. Every hitbox hits a given hurtbox once.
 - Kiana's effects live in `assets/vfx/kiana/` (`kiana-slash`, `kiana-spin`, `sword-wave`, `charge-glow`).
+  The charged spin shows `pixelfx/spin-slash-kiana` and hits with `kiana/spin-hit-kiana`, traced from that
+  visual by `tools/make_spin_from_pixelfx.py` (the whole drawn ring, inner trail to outer edge).
   Draw them facing **east** with `meta.pixelfx.pivot` at Kiana's feet; code rotates them per direction.
   Change the art and the hitbox changes with it. No code edit needed.
 - Timing: wind-up 0.08 s (2 of 6 attack frames), swing 0.24 s, 3-hit combo (2nd hit is the backhand, 3rd lunges further).
@@ -120,7 +122,8 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 
 ### Items: shield, bow, bombs (items thread)
 - **Shield** (`shield` item, not equippable): hold the `shield` action (U / V, LB or left trigger, touch "S").
-  Kiana strafes at 45 % speed with her facing locked; hits whose source is in front of her
+  Kiana strafes at 45 % speed with her facing locked, playing `shield_walk_<dir>` (the raised shield
+  pose on top, walking legs below; same shield size and spot as the idle block); hits whose source is in front of her
   (dot > 0.25) are blocked: no damage, `parry` + `hit-spark` (+ `shield-block` dome east/west),
   she slides back a little and the attacker gets `knock_back(dir, force)` (added to `Enemy`).
   A hitbox with a `blocked(by)` method is told (arrows use it; enemy projectiles can too).
@@ -130,8 +133,13 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - **Arrow** (`scripts/items/arrow.gd`, a `Hitbox` built in code): damage 2, 260 px/s, 230 px range,
   layer player_attack. Flies over water tiles, stops on trees/rocks/walls, calls `arrow_hit(arrow)` on
   whatever it stops on (or an Area2D on the trigger layer). Group `arrow` (braziers ignore it).
-- **Bomb** (`scripts/items/bomb.gd`): 1.7 s fuse, damage 4 in 30 px, calls `bomb_blast(bomb)` on
-  group `bombable` within 40 px. Visual: pixelfx `small-explosion`.
+- **Bomb** (`scripts/items/bomb.gd`): 20 x 22 lit bomb with a sparking fuse, 1.7 s fuse; the last 0.6 s it
+  flashes, swells and shows its blast ellipse on the ground. Damage 4 in a 45 x 34 px ellipse, calls
+  `bomb_blast(bomb)` on group `bombable` within 56 px. Visual: `bomb-explosion` (pixelfx small-explosion
+  pre-scaled to 0.75; its shock ring matches the damage ellipse). Art: `tools/make_bomb_art.py`.
+- **Ammo art**: arrows (shop, HUD, drops) are one bundle icon, `assets/ui/icons/arrows.png` from
+  `tools/make_ui_art.py`; ground bombs use the HUD bomb icon. Enemies drop 5 arrows
+  (`Enemy.arrow_drop_chance`, 15 %) once Kiana has the bow.
 - **Props**: `scenes/props/eye_target.tscn` (`EyeTarget`: arrow-only switch, `targets` -> open(), `flag`,
   optional `resets_after`), `cracked_rock.tscn` (`CrackedRock`: bombable, swords clang, `flag`),
   `item_pickup.tscn` (`ItemPickup`: `item_id`, `count`, `flag`, `lifetime`). Bushes drop arrows/bombs
@@ -145,6 +153,8 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   Touch: "S" (shield) and "B" (use) appear once there is something to use, "<>" cycles items.
 - Kiana animations `shield_<dir>` and `bow_<dir>` (PixelLab v3 on Kiana v2; bow west is east mirrored).
 - Test: `xvfb-run godot --path game --script res://tools/items_test.gd -- /tmp/items` (prints ITEMS TEST PASS).
+  Shield walk, spin ring and bomb blast vs slime/bat/boar/wolf, with screenshots:
+  `xvfb-run godot --path game --script res://tools/polish_capture.gd -- /tmp/polish` (prints POLISH TEST PASS).
 
 ### Willowbrook (first village)
 - `scenes/levels/village.tscn`, built by `tools/gen_village.py` (re-running overwrites hand edits). 2x2 screens
