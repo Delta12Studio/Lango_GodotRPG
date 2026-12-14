@@ -40,7 +40,10 @@ Godot **4.8** project (this `game/` folder). The repo root still holds the old G
   (`max_health = 6` = 3 hearts), `keys`, `flags` dictionary, `spawn_area/spawn_point`.
   Signals: `health_changed(health, max)`, `keys_changed(keys)`, `flag_changed`,
   `player_died`, `message(text)`. Save system: `to_dict()` / `from_dict()`.
-  Input actions are registered in code: `move_up/down/left/right, attack, dash, interact, pause`.
+  Input actions are registered in code: `move_up/down/left/right, attack, dash, run, interact, pause`.
+  `run` (hold Shift, gamepad RT or L3; a tap-to-toggle Run button on touch) moves Kiana at 1.6x walking
+  speed with the `run` animation and `run-dust` puffs; not while guarding or charging. Dash is K/X/B.
+  The title screen's Controls panel lists every binding.
   Touch controls should call `Input.action_press/release` with these names.
 - `VFX` (`scripts/vfx/vfx.gd`, VFX thread): `VFX.spawn(name, pos, rotation := 0.0, parent := null)`,
   `VFX.flash(canvas_item)`. Gameplay code calls it via `get_node_or_null("/root/VFX")` so the game runs without it.
@@ -81,7 +84,7 @@ Dialogue: listen to `GameState.message`; while a box is open, lock the player wi
 ### Kiana animations
 `assets/characters/kiana/kiana_frames.tres` is built by `tools/build_sprite_frames.gd`
 (`godot --headless --path game --script res://tools/build_sprite_frames.gd`).
-Animation names `<action>_<dir>`; actions used: `idle, walk, attack, dash, hurt, push`;
+Animation names `<action>_<dir>`; actions used: `idle, walk, run, attack, dash, hurt, push`;
 dirs `south, south_east, east, north_east, north, north_west, west, south_west`.
 Any missing direction falls back to the nearest one, any missing action to `idle`,
 so 4-direction animations are fine. Frame rates/looping per action are in the tool.
@@ -97,7 +100,9 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   Frames with no solid pixels deal no damage. Every hitbox hits a given hurtbox once.
 - Kiana's effects live in `assets/vfx/kiana/` (`kiana-slash`, `kiana-spin`, `sword-wave`, `charge-glow`).
   The charged spin shows `pixelfx/spin-slash-kiana` and hits with `kiana/spin-hit-kiana`, traced from that
-  visual by `tools/make_spin_from_pixelfx.py` (the whole drawn ring, inner trail to outer edge).
+  visual by `tools/make_spin_from_pixelfx.py`: a filled disc from Kiana out to the ring's outer edge, so enemies
+  hugging her are hit too. Test: `xvfb-run godot --path game --script res://tools/spin_run_test.gd -- /tmp/spinrun`
+  (spin at close/mid/edge range vs slime, bat, boar, wolf; running speed, animation and dust).
   Draw them facing **east** with `meta.pixelfx.pivot` at Kiana's feet; code rotates them per direction.
   Change the art and the hitbox changes with it. No code edit needed.
 - Timing: wind-up 0.08 s (2 of 6 attack frames), swing 0.24 s, 3-hit combo (2nd hit is the backhand, 3rd lunges further).

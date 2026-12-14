@@ -11,6 +11,10 @@ const PRESETS := {
 	&"dust": {tex = "puff", amount = 7, life = 0.45, one_shot = true, explosive = 0.9,
 		vel = Vector2(14, 30), spread = 180.0, dir = Vector2.UP, gravity = Vector2(0, -12), damping = 50.0,
 		scale = Vector2(1, 1), colors = [Color(0.95, 0.9, 0.8, 0.9), Color(0.85, 0.8, 0.7, 0.0)], z = 1},
+	# little puffs kicked up behind Kiana's feet while she runs
+	&"run-dust": {tex = "puff", amount = 3, life = 0.32, one_shot = true, explosive = 1.0,
+		vel = Vector2(6, 16), spread = 70.0, dir = Vector2.UP, gravity = Vector2(0, -10), damping = 40.0,
+		rect = Vector2(3, 1), scale = Vector2(1, 1), colors = [Color(0.95, 0.9, 0.8, 0.75), Color(0.85, 0.8, 0.7, 0.0)], z = -1},
 	# small metallic sparks: sword on stone, shield blocks
 	&"sparks": {tex = "dot2", amount = 10, life = 0.3, one_shot = true, explosive = 1.0,
 		vel = Vector2(60, 120), spread = 180.0, gravity = Vector2(0, 260), damping = 60.0,
