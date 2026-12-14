@@ -31,6 +31,7 @@ func _ready() -> void:
 		_stars.append([Vector2(rng.randf_range(0, 480), rng.randf_range(0, 150)), rng.randf_range(0, TAU), rng.randf_range(0.5, 2.0)])
 	_build()
 	_show_menu()
+	Audio.music(&"title", 1.2)
 
 
 func _process(delta: float) -> void:
@@ -207,6 +208,8 @@ func _start_from_slot(slot: int) -> void:
 
 
 func _go_to_game() -> void:
+	Audio.sfx(&"start_game")
+	Audio.stop_music(0.4)
 	_menu.visible = false
 	_slots_panel.visible = false
 	var fade := ColorRect.new()

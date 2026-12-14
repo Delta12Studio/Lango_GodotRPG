@@ -57,6 +57,7 @@ func _break() -> void:
 	var vfx := get_node_or_null(^"/root/VFX")
 	if vfx:
 		vfx.spawn(&"poof", global_position, 0.0)
+	Audio.sfx(&"rock_land")
 	queue_free()
 
 

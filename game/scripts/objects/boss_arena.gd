@@ -66,6 +66,7 @@ func _start_fight(p: Node2D) -> void:
 	var vfx := get_node_or_null(^"/root/VFX")
 	# the gate slams down behind her
 	var g := _gate()
+	Audio.push_music(&"", 0.5)   # silence while the gate falls; the fight track starts with the roar
 	if g:
 		g.close()
 		var spr := g.get_node_or_null(^"Sprite") as Node2D
@@ -93,6 +94,7 @@ func _start_fight(p: Node2D) -> void:
 	drop.parallel().tween_method(func(_v): boss._apply_air(), 0.0, 1.0, 0.45)
 	await drop.finished
 	boss._apply_air()
+	Audio.sfx(&"boss_smash")
 	if vfx:
 		vfx.spawn(&"dirt-explosion", boss.global_position + Vector2(0, 4), 0.0)
 		vfx.shake(6.0, 0.4)
@@ -105,6 +107,8 @@ func _start_fight(p: Node2D) -> void:
 		vfx.spawn(&"exclamation", boss.global_position + Vector2(0, -66), 0.0)
 	boss._play(&"attack", true)
 	boss.sprite.speed_scale = 0.6
+	Audio.sfx(&"boss_roar")
+	Audio.push_music(&"boss", 0.2)
 	await _wait(1.0)
 	if not is_instance_valid(boss):
 		return
@@ -136,6 +140,7 @@ func _on_phase(_phase: int) -> void:
 		e.position = m.global_position
 		e.add_to_group(&"boss_minion")
 		(get_parent() as GameArea).entities().add_child(e)
+		Audio.sfx(&"bat_screech")
 		if vfx:
 			vfx.spawn(&"poof", m.global_position, 0.0)
 
@@ -145,6 +150,7 @@ func _on_phase(_phase: int) -> void:
 func _on_victory() -> void:
 	_over = true
 	GameState.set_flag(flag)
+	Audio.push_music(&"", 0.3)
 	if bar:
 		bar.hide_bar()
 	var vfx := get_node_or_null(^"/root/VFX")
@@ -154,6 +160,7 @@ func _on_victory() -> void:
 				vfx.spawn(&"poof", e.global_position, 0.0)
 			e.queue_free()
 	await _wait(0.6)
+	Audio.jingle(&"victory")
 	var g := _gate()
 	if g:
 		g.open()
@@ -178,6 +185,8 @@ func _on_victory() -> void:
 	if quest_id != &"" and GameState.is_quest_active(quest_id) and GameState.quest_stage(quest_id) < quest_stage_after:
 		GameState.advance_quest(quest_id, quest_stage_after)
 	await _wait(0.9)
+	Audio.clear_music_stack()
+	Audio.pop_music(1.5)
 	GameState.say("The goblin chief is beaten! The shrine's heart is safe again. (+%d Glimmers)" % glimmer_reward)
 	var sm := get_node_or_null(^"/root/SaveManager")
 	if sm and sm.has_method(&"autosave"):

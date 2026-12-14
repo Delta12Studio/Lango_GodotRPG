@@ -14,6 +14,10 @@ signal room_changed(room: Vector2i)
 
 @export var area_name: String = "Area"
 @export var ambient: Color = Color.WHITE   ## tint (day/night/dungeon); VFX/weather may override
+## Music track (file name in assets/audio/music). Empty: Audio picks one from the scene's file name.
+@export var music: StringName = &""
+## Per-room music, {Vector2i(room): &"track"}: e.g. a village inside the overworld.
+@export var room_music: Dictionary = {}
 
 var current_room := Vector2i.ZERO
 var player: Node2D
