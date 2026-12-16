@@ -206,7 +206,7 @@ func _show_menu() -> void:
 	if latest >= 0:
 		_button(_menu, "Continue", func(): _start_from_slot(latest))
 	_button(_menu, "New Game", func(): _open_slots(PickMode.NEW))
-	if SaveManager.has_any_save():
+	if latest >= 0:
 		_button(_menu, "Load Game", func(): _open_slots(PickMode.LOAD))
 	_button(_menu, "Controls", _open_controls)
 	if not OS.has_feature("web") and not OS.has_feature("mobile"):
@@ -230,16 +230,23 @@ func _fill_slots() -> void:
 	var first: Button = null
 	for i in SaveManager.SLOT_COUNT:
 		var info := SaveManager.slot_summary(i)
+		var protected_slot := SaveManager.is_slot_protected(i)
 		var text := "File %d   " % (i + 1)
-		if info["exists"]:
+		if protected_slot:
+			text += "- newer version -"
+		elif info["exists"]:
 			text += "%s   %s Glimmers" % [_format_time(info["play_time"]), info["glimmers"]]
+			if info.get("recovered", false):
+				text += " (backup)"
+		elif SaveManager.has_slot_data(i):
+			text += "- unreadable -"
 		else:
 			text += "- empty -"
 		if _confirm_slot == i:
 			text = "Overwrite File %d?  Press again" % (i + 1)
 		var b := _button(_slots_box, text, _on_slot_pressed.bind(i))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		if _pick_mode == PickMode.LOAD and not info["exists"]:
+		if protected_slot or (_pick_mode == PickMode.LOAD and not info["exists"]):
 			b.disabled = true
 		if info["exists"]:
 			b.icon = GLIMMER
@@ -247,20 +254,25 @@ func _fill_slots() -> void:
 			first = b
 		if _confirm_slot == i:
 			first = b
-	_button(_slots_box, "Back", _show_menu)
+	var back := _button(_slots_box, "Back", _show_menu)
 	if first:
 		first.grab_focus()
+	else:
+		back.grab_focus()
 
 
 func _on_slot_pressed(slot: int) -> void:
+	if SaveManager.is_slot_protected(slot):
+		_slots_title.text = "File %d needs a newer game" % (slot + 1)
+		return
 	if _pick_mode == PickMode.LOAD:
 		_start_from_slot(slot)
 		return
-	if SaveManager.has_save(slot) and _confirm_slot != slot:
+	if SaveManager.has_slot_data(slot) and _confirm_slot != slot:
 		_confirm_slot = slot
 		_fill_slots()
 		return
-	SaveManager.delete_save(slot)
+	# Keep the old checkpoint until the replacement has been written successfully.
 	SaveManager.new_game(slot)
 	_go_to_game()
 
@@ -268,6 +280,10 @@ func _on_slot_pressed(slot: int) -> void:
 func _start_from_slot(slot: int) -> void:
 	if SaveManager.load_game(slot):
 		_go_to_game()
+	else:
+		_open_slots(PickMode.LOAD)
+		_slots_title.text = "Could not load File %d" % (slot + 1)
+		Audio.sfx(&"ui_error")
 
 
 func _go_to_game() -> void:

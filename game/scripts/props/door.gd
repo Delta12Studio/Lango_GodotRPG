@@ -14,7 +14,9 @@ enum Kind { LOCKED, SHUTTER, BIG_KEY }
 
 var is_open := false
 var _told := false
-@onready var sprite: CanvasItem = get_node_or_null(^"Sprite")
+var _opening: Tween
+@onready var sprite: Node2D = get_node_or_null(^"Sprite")
+@onready var _closed_y: float = sprite.position.y if sprite else 0.0
 @onready var shape: CollisionShape2D = $Shape
 @onready var bump: Area2D = get_node_or_null(^"Bump")
 
@@ -64,10 +66,10 @@ func open(silent := false) -> void:
 	if vfx:
 		vfx.spawn(&"poof", global_position, 0.0)
 	if sprite:
-		var tw := create_tween()
-		tw.tween_property(sprite, "modulate:a", 0.0, 0.35)
-		tw.parallel().tween_property(sprite, "position:y", sprite.position.y - 10.0, 0.35)
-		tw.tween_callback(func(): sprite.visible = false)
+		_opening = create_tween()
+		_opening.tween_property(sprite, "modulate:a", 0.0, 0.35)
+		_opening.parallel().tween_property(sprite, "position:y", _closed_y - 10.0, 0.35)
+		_opening.tween_callback(func(): sprite.visible = false)
 
 
 func close() -> void:
@@ -77,7 +79,9 @@ func close() -> void:
 	GameState.set_flag(flag, false)
 	Audio.sfx(&"door_slam")
 	shape.set_deferred(&"disabled", false)
+	if _opening:
+		_opening.kill()
 	if sprite:
 		sprite.visible = true
-		sprite.position.y = 0 if not (sprite is Node2D) else sprite.position.y
+		sprite.position.y = _closed_y
 		sprite.modulate.a = 1.0

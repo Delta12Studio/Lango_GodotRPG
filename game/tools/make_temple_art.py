@@ -4,8 +4,9 @@
 
     python3 game/tools/make_temple_art.py
 
+Kiana's Sunhook poses are authored separately. Keep them intact on rebuild.
+
 Writes:
-  assets/characters/kiana/animations/hook/<dir>/    Kiana firing the Sunhook (her push pose, arms out)
   assets/characters/enemies/scarab/animations/      walk_south, flipped_south (belly recoloured from the shell)
   assets/characters/enemies/sand_scorpion/animations/  walk / sting / flipped, facing south_west
   assets/props/temple/sun_mirror.png                bronze mirror turned "/" (flip_h gives "\\")
@@ -36,15 +37,6 @@ def save_frames(frames, folder):
     fresh(folder)
     for i, im in enumerate(frames):
         im.save(os.path.join(folder, f"frame_{i:03d}.png"))
-
-
-# ------------------------------------------------------------------ Kiana: Sunhook pose
-
-def kiana_hook():
-    base = p("assets/characters/kiana/animations")
-    for d in ("south", "east", "north", "west"):
-        src = sorted(glob.glob(os.path.join(base, "push", d, "frame_*.png")))[:4]
-        save_frames([Image.open(f).convert("RGBA") for f in src], os.path.join(base, "hook", d))
 
 
 # ------------------------------------------------------------------ scarab
@@ -224,7 +216,6 @@ def hook_art():
 
 
 if __name__ == "__main__":
-    kiana_hook()
     scarab()
     scorpion()
     mirror()

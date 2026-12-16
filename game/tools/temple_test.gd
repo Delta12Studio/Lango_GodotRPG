@@ -394,7 +394,6 @@ func _fight() -> void:
 	if _t > 60 * 200:
 		check(false, "boss fight timeout hp=%d" % _boss.hp)
 		_finish()
-		quit()
 
 
 func _steer(v: Vector2) -> void:
@@ -409,3 +408,4 @@ func _finish() -> void:
 		print("TEMPLE TEST PASS")
 	else:
 		print("TEMPLE TEST FAIL: ", _fails)
+	quit(0 if _fails.is_empty() else 1)

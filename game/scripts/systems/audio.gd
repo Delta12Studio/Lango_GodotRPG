@@ -147,15 +147,29 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	# let go of every stream so nothing is reported leaked at exit
 	if _music_tween:
 		_music_tween.kill()
 	if _duck_tween:
 		_duck_tween.kill()
+	var had_audio := false
 	for p in _voices + _music:
+		had_audio = had_audio or p.stream != null
 		p.stop()
 		p.stream = null
 	_cache.clear()
+	if had_audio:
+		# stop() is consumed by the mixer, not synchronously. Let it retire
+		# effects and both sides of a crossfade before AudioServer shuts down.
+		# Bound the wait in case the audio device was disconnected.
+		var deadline := Time.get_ticks_msec() + 100
+		var last_mix := AudioServer.get_time_since_last_mix()
+		var mixes := 0
+		while mixes < 2 and Time.get_ticks_msec() < deadline:
+			OS.delay_msec(1)
+			var age := AudioServer.get_time_since_last_mix()
+			if age < last_mix:
+				mixes += 1
+			last_mix = age
 
 
 # ------------------------------------------------------------------ sound effects
@@ -267,8 +281,9 @@ func _play_track(track: StringName, fade: float) -> void:
 	_music_tween = create_tween().set_parallel(true)
 	_music_tween.tween_interval(fade)   # never empty, even when nothing is fading
 	var stream := _load(MUSIC_DIR, track, "ogg") if track != &"" else null
-	# headless runs (tests, CI) skip music: the dummy driver never frees a playing Ogg at exit
-	if stream == null or DisplayServer.get_name() == "headless":
+	# The dummy mixer can retain a looping Ogg on exit, even with a real display
+	# during screenshot tests. Only start playback on an actual audio driver.
+	if stream == null or AudioServer.get_driver_name() == "Dummy":
 		new.stop()
 	else:
 		if stream is AudioStreamOggVorbis:

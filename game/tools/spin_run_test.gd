@@ -205,4 +205,4 @@ func _run() -> void:
 	await _frames(30)
 
 	print("SPINRUN TEST PASS" if _fail == 0 else "SPINRUN TEST FAIL (%d)" % _fail)
-	quit()
+	quit(0 if _fail == 0 else 1)

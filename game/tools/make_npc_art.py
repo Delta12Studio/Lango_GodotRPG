@@ -8,6 +8,8 @@
 assets/characters/npcs/<npc>/rotations/{south,east,north,west}.png and
 animations/idle/south/frame_NNN.png on a 48x48 canvas with the feet on the bottom row,
 like Kiana's frames. Smaller sprites (Tobi, 36 px) are padded, never scaled.
+Existing east/west profiles for Pip and Hilda are hand-finished. Remove a
+profile first if you intend to replace it from the download.
 PixelLab ids are listed in STUDIO.md.
 """
 import os
@@ -24,12 +26,14 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "assets", "characters", "np
 
 
 def place(im, ref_box):
-    """Put `im` on a 48x48 canvas. ref_box: the south rotation's bbox in its own canvas,
-    used to line every frame up the same way (feet on row 47, centred)."""
+    """Keep the south pose's horizontal centre and ground each idle or turn separately."""
     out = Image.new("RGBA", (CANVAS, CANVAS))
-    x0, y0, x1, y1 = ref_box
+    x0, _, x1, _ = ref_box
     dx = (CANVAS - (x1 + x0)) // 2
-    dy = CANVAS - y1
+    bounds = im.getchannel("A").getbbox()
+    if bounds is None:
+        raise ValueError("Empty villager frame")
+    dy = CANVAS - bounds[3]
     out.alpha_composite(im, (dx, dy)) if dx >= 0 and dy >= 0 else out.paste(im, (dx, dy), im)
     return out
 
@@ -61,8 +65,11 @@ def main(src):
         out = os.path.join(ROOT, npc)
         os.makedirs(os.path.join(out, "rotations"), exist_ok=True)
         for d in DIRS:
+            target = os.path.join(out, "rotations", d + ".png")
+            if npc in ("pip", "hilda") and d in ("east", "west") and os.path.isfile(target):
+                continue
             im = Image.open(os.path.join(base, "rotations", d + ".png")).convert("RGBA")
-            place(im, ref).save(os.path.join(out, "rotations", d + ".png"))
+            place(im, ref).save(target)
         idle = os.path.join(base, "animations", "idle", "south")
         dst = os.path.join(out, "animations", "idle", "south")
         if os.path.isdir(idle):

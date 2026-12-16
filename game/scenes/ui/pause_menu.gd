@@ -314,9 +314,18 @@ func _volume_row(text: String, key: String, bus: String) -> void:
 
 # ------------------------------------------------------------------ actions
 func _on_save() -> void:
-	if SaveManager.current_slot < 0:
-		SaveManager.current_slot = 0
-	var ok: bool = SaveManager.save_game()
+	var slot := SaveManager.current_slot
+	if slot < 0:
+		# Direct scene launches have no selected file. Never overwrite an existing run.
+		for i in SaveManager.SLOT_COUNT:
+			if not SaveManager.has_slot_data(i):
+				slot = i
+				break
+		if slot < 0:
+			_status.text = "No empty save file."
+			Audio.sfx(&"ui_error")
+			return
+	var ok: bool = SaveManager.save_game(slot)
 	_status.text = "Saved!" if ok else "Could not save."
 	Audio.sfx(&"save_chime" if ok else &"ui_error")
 

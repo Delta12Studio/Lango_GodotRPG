@@ -26,7 +26,8 @@ func _physics_process(delta: float) -> void:
 		_recent[k] -= delta
 		if _recent[k] <= 0.0 or not is_instance_valid(k):
 			_recent.erase(k)
-	if _invuln > 0.0:
+	# Burrowing enemies suspend detection while contact cooldowns keep ticking.
+	if not monitoring or _invuln > 0.0:
 		return
 	for a in get_overlapping_areas():
 		if a is Hitbox and a.can_hit(self) and (a.hit_once or not _recent.has(a)):

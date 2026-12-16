@@ -54,6 +54,7 @@ func _ready() -> void:
 	GameState.item_equipped.connect(func(_i): _refresh_item())
 	GameState.items_changed.connect(_refresh_item)
 	SaveManager.saved.connect(func(_slot): toast("Saved"))
+	SaveManager.save_failed.connect(func(_slot, _reason): toast("Could not save. Try again from Pause."))
 	_refresh_all()
 	_hp = GameState.health
 	set_health(GameState.health, GameState.max_health)

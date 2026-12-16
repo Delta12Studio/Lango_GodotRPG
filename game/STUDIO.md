@@ -1,16 +1,18 @@
-# The Legend of Kiana — studio handbook
+# Strive | The Legend of Kiana studio handbook
 
 Godot **4.8** project (this `game/` folder). The repo root still holds the old Godot 3
 "Lango" base; `game/.gdignore` keeps that old project from importing our files. Open
 `game/project.godot` in Godot 4.8.
 
 ## Branches
-- Integration branch: `claude/project-thread-9f9xst` (lead engineer). Branch from it,
-  open PRs **into it**. Keep PRs focused on your area; don't reformat other people's files.
+- Use `main` as the baseline for new work. Follow the [studio charter](../AGENTS.md)
+  and [production board](../PRODUCTION.md). Keep PRs focused on your area.
 - Before opening a PR: `godot --headless --path game --import` then
   `godot --headless --path game --quit-after 300` must print no SCRIPT ERROR.
 
 ## Display & scale
+
+The [Art Lead](ART.md) handles PixelLab and checks all incoming art against Kiana v2.
 - Viewport **480x270**, stretch mode `viewport`, integer scaling (x4 = 1080p, x8 = 4K).
 - Tiles **16 px**. One room = one screen = **30 x 17 tiles = 480 x 272 px**.
   Room (x, y) covers pixels `[x*480, (x+1)*480) x [y*272, (y+1)*272)`.
@@ -218,7 +220,8 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   rays each frame (chest height, feet height for sideways shots) and asks what it hit: `hook_hit(hook)` returns `SunHook.LATCH`
   (HookPost: Kiana is reeled to it, collision off, i-frames, quicksand ignores her via `Kiana.pulled`), `DRAG` (SunMirror moves a tile
   toward her), `STUN` (scarab flips, boss) or `CLANK`. Other enemies are stunned 1.6 s; pickups ride back on the head; walls clank.
-  Kiana state `HOOK` holds her `hook_<dir>` pose (her push frames, from `tools/make_temple_art.py`) until the hook is done.
+  Kiana state `HOOK` holds her dedicated `hook_<dir>` pose until the hook is done.
+  Keep the corrected Sunhook frames independent of the push animation.
 - **Light**: `SunBeam` (`scripts/objects/sun_beam.gd`, a Node2D at the floor under a roof slot) traces a ray through layers
   world + pushable; `SunMirror` (`scenes/objects/sun_mirror.tscn`, a PushBlock) turns it 90 degrees (`slash` "/" or "\"), a sword hit
   turns the mirror (`rotatable`), the hook drags it (`hookable`); `SunReceiver` (`sun_receiver.tscn`) wakes after 0.5 s of light,

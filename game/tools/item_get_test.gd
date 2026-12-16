@@ -152,8 +152,8 @@ func _physics_process(_d: float) -> bool:
 					print("ITEM GET TEST PASS")
 				else:
 					print("ITEM GET TEST FAIL: ", _fails)
-				quit()
+				quit(0 if _fails.is_empty() else 1)
 	if _f > 3000:
 		print("ITEM GET TEST FAIL: timeout at step ", _step)
-		quit()
+		quit(1)
 	return false

@@ -222,4 +222,4 @@ func _run() -> void:
 		print("ITEMS TEST PASS")
 	else:
 		print("ITEMS TEST FAIL: ", ", ".join(_fails))
-	quit()
+	quit(0 if _fails.is_empty() else 1)

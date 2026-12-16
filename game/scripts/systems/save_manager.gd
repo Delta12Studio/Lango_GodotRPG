@@ -41,11 +41,12 @@ var _providers: Dictionary = {}       # key -> {"save": Callable, "load": Callab
 var _loaded_providers: Dictionary = {}
 var _loaded_nodes: Dictionary = {}
 var _last_autosave_ms: int = -100000
+var _save_dir := SAVE_DIR
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	DirAccess.make_dir_recursive_absolute(_save_dir)
 	settings = SETTINGS_DEFAULTS.duplicate()
 	settings.merge(_read_settings(), true)
 	apply_settings.call_deferred()
@@ -71,8 +72,8 @@ func autosave() -> void:
 	var now := Time.get_ticks_msec()
 	if now - _last_autosave_ms < AUTOSAVE_MIN_INTERVAL_MS:
 		return
-	_last_autosave_ms = now
-	save_game()
+	if save_game():
+		_last_autosave_ms = now
 
 
 # ------------------------------------------------------------------ providers
@@ -90,11 +91,27 @@ func unregister_provider(key: String) -> void:
 
 # ------------------------------------------------------------------ slots
 func slot_path(slot: int) -> String:
-	return "%s/slot_%d.json" % [SAVE_DIR, slot]
+	return "%s/slot_%d.json" % [_save_dir, slot]
+
+
+## The picker should confirm overwrites even when both copies are damaged.
+func has_slot_data(slot: int) -> bool:
+	if slot < 0 or slot >= SLOT_COUNT:
+		return false
+	var path := slot_path(slot)
+	return FileAccess.file_exists(path) or FileAccess.file_exists(path + ".bak")
 
 
 func has_save(slot: int) -> bool:
-	return FileAccess.file_exists(slot_path(slot))
+	return not read_slot(slot).is_empty()
+
+
+## Never replace a newer checkpoint, even if it is currently the fallback copy.
+func is_slot_protected(slot: int) -> bool:
+	if slot < 0 or slot >= SLOT_COUNT:
+		return true
+	var path := slot_path(slot)
+	return _future_save(_read_json(path)) or _future_save(_read_json(path + ".bak"))
 
 
 func has_any_save() -> bool:
@@ -106,15 +123,20 @@ func latest_slot() -> int:
 	var best := -1
 	var best_time := ""
 	for i in SLOT_COUNT:
-		var at := String(read_slot(i).get("saved_at", ""))
-		if at != "" and at > best_time:
+		if is_slot_protected(i):
+			continue
+		var data := read_slot(i)
+		if data.is_empty():
+			continue
+		var at := String(data.get("saved_at", ""))
+		if best == -1 or at > best_time:
 			best_time = at
 			best = i
 	return best
 
 
 func save_game(slot: int = current_slot) -> bool:
-	if slot < 0:
+	if slot < 0 or slot >= SLOT_COUNT:
 		save_failed.emit(slot, "no slot selected")
 		return false
 	var providers := _loaded_providers.duplicate(true)
@@ -131,16 +153,117 @@ func save_game(slot: int = current_slot) -> bool:
 		"providers": providers,
 		"nodes": nodes,
 	}
-	var f := FileAccess.open(slot_path(slot), FileAccess.WRITE)
-	if f == null:
-		save_failed.emit(slot, error_string(FileAccess.get_open_error()))
+	var error := _commit_slot(slot, JSON.stringify(data, "\t"))
+	if error != OK:
+		save_failed.emit(slot, error_string(error))
 		return false
-	f.store_string(JSON.stringify(data, "\t"))
-	f.close()
 	current_slot = slot
 	_loaded_providers = providers
 	_loaded_nodes = nodes
 	saved.emit(slot)
+	return true
+
+
+## Only promote verified files. A crash between renames leaves a readable .bak.
+## A damaged primary must never replace a good backup.
+func _commit_slot(slot: int, payload: String) -> Error:
+	if is_slot_protected(slot):
+		return ERR_UNAVAILABLE
+	var path := slot_path(slot)
+	var temp := path + ".tmp"
+	var backup := path + ".bak"
+	if DirAccess.dir_exists_absolute(temp) or DirAccess.dir_exists_absolute(path):
+		return ERR_FILE_CANT_WRITE
+	var file := FileAccess.open(temp, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	var written := file.store_string(payload)
+	file.flush()
+	var error := file.get_error()
+	file.close()
+	if not written or error != OK or FileAccess.get_file_as_string(temp) != payload \
+			or not _valid_save(_read_json(temp)):
+		DirAccess.remove_absolute(temp)
+		return ERR_FILE_CANT_WRITE
+	var rotate := _valid_save(_read_json(path))
+	if rotate:
+		if DirAccess.dir_exists_absolute(backup):
+			error = ERR_FILE_CANT_WRITE
+		else:
+			error = DirAccess.rename_absolute(path, backup)
+	if error == OK:
+		error = DirAccess.rename_absolute(temp, path)
+		if error != OK and rotate:
+			# If rollback itself fails, read_slot still finds the backup.
+			DirAccess.rename_absolute(backup, path)
+	if error != OK:
+		DirAccess.remove_absolute(temp)
+	return error
+
+
+func _read_json(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {}
+	var json := JSON.new()
+	if json.parse(file.get_as_text()) == OK and json.data is Dictionary:
+		return json.data
+	return {}
+
+
+func _number(value: Variant) -> bool:
+	return value is int or (value is float and is_finite(value))
+
+
+func _future_save(data: Dictionary) -> bool:
+	return _number(data.get("version")) and data.version > SAVE_VERSION
+
+
+## Validate the fields consumed by GameState.from_dict before changing live state.
+## Older checkpoints may lack inventory, quests, providers or timestamp.
+func _valid_save(data: Dictionary) -> bool:
+	var version: Variant = data.get("version", 0)
+	if not _number(version) or version < 0 or version > SAVE_VERSION or int(version) != version:
+		return false
+	if not data.get("saved_at", "") is String or not data.get("state") is Dictionary:
+		return false
+	if not data.get("providers", {}) is Dictionary or not data.get("nodes", {}) is Dictionary:
+		return false
+	var state: Dictionary = data.state
+	if not state.has("health") and not state.has("spawn_area"):
+		return false
+	for field in ["health", "max_health", "keys", "glimmers", "max_glimmers", "heart_pieces"]:
+		var value: Variant = state.get(field, 0)
+		if not _number(value) or value < 0 or value != int(value):
+			return false
+	if state.get("max_health", 6) <= 0 or state.get("health", 0) > state.get("max_health", 6):
+		return false
+	if not _number(state.get("play_time", 0)) or state.get("play_time", 0) < 0:
+		return false
+	for field in ["spawn_area", "spawn_point", "equipped_item"]:
+		if not state.get(field, "") is String:
+			return false
+	var area: String = state.get("spawn_area", GameState.START_AREA)
+	if area.get_base_dir() != "res://scenes/levels" or not area.ends_with(".tscn") \
+			or not ResourceLoader.exists(area, "PackedScene"):
+		return false
+	for field in ["flags", "item_counts", "quests"]:
+		if not state.get(field, {}) is Dictionary:
+			return false
+	if not state.get("owned_items", []) is Array:
+		return false
+	for item in state.get("owned_items", []):
+		if not item is String:
+			return false
+	for count in state.get("item_counts", {}).values():
+		if not _number(count):
+			return false
+	for entry in state.get("quests", {}).values():
+		if not entry is Dictionary or not _number(entry.get("stage", 0)) \
+				or not entry.get("completed", false) is bool:
+			return false
 	return true
 
 
@@ -153,6 +276,7 @@ func load_game(slot: int) -> bool:
 		return false
 	data = _migrate(data)
 	current_slot = slot
+	_last_autosave_ms = -AUTOSAVE_MIN_INTERVAL_MS
 	_loaded_providers = data.get("providers", {})
 	_loaded_nodes = data.get("nodes", {})
 	GameState.from_dict(data.get("state", {}))
@@ -167,32 +291,59 @@ func load_game(slot: int) -> bool:
 
 ## Starts a fresh run in `slot` (written at the first autosave or save).
 func new_game(slot: int) -> void:
+	if slot < 0 or slot >= SLOT_COUNT:
+		return
 	current_slot = slot
+	_last_autosave_ms = -AUTOSAVE_MIN_INTERVAL_MS
 	_loaded_providers = {}
 	_loaded_nodes = {}
 	GameState.reset_run()
 
 
 func delete_save(slot: int) -> void:
-	if has_save(slot):
-		DirAccess.remove_absolute(slot_path(slot))
+	if slot < 0 or slot >= SLOT_COUNT:
+		return
+	var path := slot_path(slot)
+	for file in [path + ".tmp", path + ".bak", path]:
+		if FileAccess.file_exists(file):
+			var error := DirAccess.remove_absolute(file)
+			if error != OK:
+				save_failed.emit(slot, error_string(error))
+				return
+	if current_slot == slot:
+		current_slot = -1
+		_loaded_nodes.clear()
+		_loaded_providers.clear()
 
 
 func read_slot(slot: int) -> Dictionary:
-	if not has_save(slot):
+	return _slot_copy(slot).get("data", {})
+
+
+func _slot_copy(slot: int) -> Dictionary:
+	if not has_slot_data(slot):
 		return {}
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(slot_path(slot)))
-	return parsed if parsed is Dictionary else {}
+	var path := slot_path(slot)
+	var data := _read_json(path)
+	if _valid_save(data):
+		return {"data": data, "recovered": false}
+	if not _future_save(data):
+		data = _read_json(path + ".bak")
+		if _valid_save(data):
+			return {"data": data, "recovered": true}
+	return {}
 
 
 ## Short info for the file picker.
 func slot_summary(slot: int) -> Dictionary:
-	var d := read_slot(slot)
+	var copy := _slot_copy(slot)
+	var d: Dictionary = copy.get("data", {})
 	if d.is_empty():
-		return {"exists": false}
+		return {"exists": false, "recovered": false}
 	var state: Dictionary = d.get("state", {})
 	return {
 		"exists": true,
+		"recovered": copy.recovered,
 		"play_time": float(state.get("play_time", 0.0)),
 		"glimmers": int(state.get("glimmers", 0)),
 		"hearts": int(state.get("max_health", 6)) / 2,
@@ -216,10 +367,9 @@ func _persist_id(node: Node) -> String:
 
 
 func _migrate(data: Dictionary) -> Dictionary:
-	var v := int(data.get("version", 0))
-	# Add migrations here when the format changes: if v < 2: ...
-	if v > SAVE_VERSION:
-		push_warning("SaveManager: save is from a newer version (%d)" % v)
+	# Don't inherit the previous run's location when loading an older file.
+	if not data.state.has("spawn_area"):
+		data.state.spawn_area = GameState.START_AREA
 	return data
 
 

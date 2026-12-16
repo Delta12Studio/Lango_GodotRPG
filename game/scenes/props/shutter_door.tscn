@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/props/door.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/shutter_door.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="s"]
 size = Vector2(32, 16)
@@ -9,23 +10,9 @@ size = Vector2(32, 16)
 script = ExtResource("1")
 kind = 1
 
-[node name="Sprite" type="Node2D" parent="."]
-
-[node name="Bars" type="Polygon2D" parent="Sprite"]
-color = Color(0.35, 0.33, 0.42, 1)
-polygon = PackedVector2Array(-16, -20, 16, -20, 16, 4, -16, 4)
-
-[node name="Bar1" type="Polygon2D" parent="Sprite"]
-color = Color(0.72, 0.7, 0.8, 1)
-polygon = PackedVector2Array(-12, -20, -9, -20, -9, 4, -12, 4)
-
-[node name="Bar2" type="Polygon2D" parent="Sprite"]
-color = Color(0.72, 0.7, 0.8, 1)
-polygon = PackedVector2Array(-2, -20, 1, -20, 1, 4, -2, 4)
-
-[node name="Bar3" type="Polygon2D" parent="Sprite"]
-color = Color(0.72, 0.7, 0.8, 1)
-polygon = PackedVector2Array(8, -20, 11, -20, 11, 4, 8, 4)
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+offset = Vector2(0, -8)
 
 [node name="Shape" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
