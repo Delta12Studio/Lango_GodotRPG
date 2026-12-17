@@ -3,6 +3,31 @@
 The Art Lead owns PixelLab and reviews all incoming visuals, including hand edits
 and assets supplied by other teams. The Lead Designer decides changes in style.
 
+## Style rule (Lead Designer, binding)
+
+Only create or use art that exactly matches the current art style and fidelity of
+the game: the same pixel resolution, sprite size, palette, outline style, shading
+and proportions as Kiana and the existing tiles. This applies to every task unless
+the Lead Designer states in that task that they want something different.
+
+- Create every new asset with PixelLab, using existing sprites as style references
+  (Kiana v2 as `style_character_id`, or an approved in-game sprite or tile as the reference image).
+- Never mix in other styles, higher-resolution art or placeholder art in the final build.
+- Compare each new asset side by side with existing art at native scale before using it,
+  and redo anything that doesn't match. A mismatch is a **revise** verdict, never ready.
+
+The reference style, as measured in the repo:
+
+| Trait | Reference |
+| --- | --- |
+| Resolution | 480×270 viewport, nearest filtering, integer scaling. No sub-pixel or smoothed art. |
+| Characters | 48×48 transparent canvas; adults about 44 px tall (Kiana's south frame spans rows 1–47, about 28 px wide), feet on row 47. |
+| Tiles | 16×16 grid. PixelLab tilesets in `assets/tiles/pixellab/` are 64×64 or 64×128 sheets of 16 px tiles. |
+| Palette | Limited, hand-picked colours: Kiana uses about 40 colours. Fully opaque or fully transparent pixels only, no partial alpha or anti-aliased edges. |
+| Outline | Selective dark outline in near-black navy (around `#00000F` to `#0D0C20`), not pure black and not on every edge. |
+| Shading | Low top-down view, compact shadow shapes, two to four ramp steps per material, small crisp highlights. No gradients, dithering noise or painterly blending. |
+| Proportions | Match the [reference lineup](#reference-lineup): Kiana, Hilda and Tobi. |
+
 ## Reference lineup
 
 | Kiana v2 | Hilda | Tobi |

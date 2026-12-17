@@ -15,6 +15,18 @@ local changes and write access before starting production.
 Consult [design](DESIGN.md), [world](WORLD.md) and [decisions](DECISIONS.md)
 when relevant. Use the matching [project skills](.agents/skills) on demand.
 
+## Art style rule (Lead Designer, binding)
+
+Only create or use art that exactly matches the current art style and fidelity of the
+game: same pixel resolution, sprite size, palette, outline style, shading and proportions
+as Kiana and the existing tiles (48×48 character canvas, 16 px tiles, 480×270 viewport,
+limited palette with no partial alpha, selective dark navy outlines). Create every new
+asset with PixelLab using existing sprites as style references. Never mix in other
+styles, higher-resolution art or placeholder art in the final build. Compare each new
+asset side by side with existing art before using it, and redo anything that doesn't
+match. Full rule and measured reference: [the art guide](game/ART.md#style-rule-lead-designer-binding).
+This applies to every task unless the Lead Designer states that they want something different.
+
 ## Staffing
 
 All five native agents are registered and verified. Use the linked definitions
