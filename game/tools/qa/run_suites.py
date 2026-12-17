@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""QA runner for The Legend of Kiana: every Godot test suite plus a native startup check.
+
+    python3 game/tools/qa/run_suites.py --godot /path/to/godot --out /tmp/qa [--only combat,items]
+
+Run from the repository root. Each suite gets its own empty HOME (so saves and settings
+never touch a real profile), runs under xvfb with a renderer when xvfb-run exists (so
+capture suites save screenshots to <out>/<suite>/shots), and is judged on:
+exit code 0, its exact "... TEST PASS" line, and no SCRIPT ERROR / ERROR / WARNING /
+leak lines in the log. Writes <out>/summary.json and prints one line per suite.
+It never edits the project; it only reads it and writes under --out.
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+# suite -> (pass text, needs a capture dir after --, extra args after the dir)
+SUITES = {
+    "audio_shutdown": ("AUDIO TEST PASS", False, []),
+    "boss": ("BOSS", True, ["god"]),          # dev tool without a PASS line: judged on errors + "BOSS ... defeated"
+    "collision": ("COLLISION TEST PASS", False, []),
+    "combat": ("COMBAT TEST PASS", True, []),
+    "desert": ("DESERT TEST PASS", True, []),
+    "fury": ("FURY TEST PASS", False, []),
+    "interiors": ("INTERIORS TEST PASS", False, []),
+    "item_get": ("ITEM GET TEST PASS", True, []),
+    "items": ("ITEMS TEST PASS", True, []),
+    "magic": ("MAGIC TEST PASS", True, []),
+    "save_picker": ("PICKER TEST PASS", False, []),
+    "save": ("SAVE TEST PASS", False, []),
+    "secrets": ("SECRETS TEST PASS", True, []),
+    "shrine_bow": ("SHRINE BOW TEST PASS", True, []),
+    "spin_run": ("SPINRUN TEST PASS", True, []),
+    "temple": ("TEMPLE TEST PASS", True, []),
+    "village": ("VILLAGE TEST PASS", True, []),
+    "woods": ("WOODS TEST PASS", False, []),
+    "world_map": ("WORLD MAP TEST PASS", True, []),
+    "scene_load_check": ("SCENE LOAD CHECK PASS", False, []),
+    "qa_playthrough": ("QA PLAYTHROUGH PASS", True, []),   # tools/qa_playthrough.gd, real key + pad events
+}
+NOT_TESTS = {"scene_load_check", "qa_playthrough"}      # scripts named without the _test suffix
+ERROR = re.compile(r"SCRIPT ERROR|^\s*ERROR:|USER ERROR|^\s*WARNING:|USER WARNING|"
+                   r"\bLEAKED\b|resources still in use|\bFAIL\b", re.M)
+# Noise from the CI box itself (no sound card, software GL), not from the game.
+IGNORE = re.compile(r"ALSA|pulse|PulseAudio|Xlib|XInput|libdecor|V-Sync|"
+                    r"dri3|MESA|lavapipe|swrast|glx|GLX|OpenGL API", re.I)
+# Lines a suite provokes on purpose (it feeds bad input to check the game copes).
+EXPECTED = {
+    "world_map": re.compile(r"WorldMapData: skipping missing scene 'res://scenes/levels/no_such_"),
+}
+
+
+def problems(text, suite=""):
+    allowed = EXPECTED.get(suite)
+    return [line.strip() for line in text.splitlines()
+            if ERROR.search(line) and not IGNORE.search(line)
+            and not (allowed and allowed.search(line))]
+
+
+def run(cmd, env, log, timeout):
+    t0 = time.time()
+    with log.open("wb") as stream:
+        try:
+            code = subprocess.run(cmd, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                                  timeout=timeout).returncode
+        except subprocess.TimeoutExpired:
+            code = "timeout"
+    return code, round(time.time() - t0, 1)
+
+
+def profile_env(home):
+    home.mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    for key in ("HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME",
+                "APPDATA", "LOCALAPPDATA", "USERPROFILE"):
+        env[key] = str(home)
+    return env
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
+    ap.add_argument("--out", type=Path, default=Path("/tmp/kiana-qa"))
+    ap.add_argument("--only", default="", help="comma-separated suite names")
+    ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--headless", action="store_true", help="never use xvfb (no screenshots)")
+    args = ap.parse_args()
+    if not Path("game/project.godot").is_file():
+        ap.error("run from the repository root")
+    godot = shutil.which(args.godot) or args.godot
+    xvfb = None if args.headless else shutil.which("xvfb-run")
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    found = sorted(p.stem for p in Path("game/tools").glob("*_test.gd"))
+    unknown = [s for s in found if s.removesuffix("_test") not in SUITES]
+    names = [n for n in SUITES if not args.only or n in args.only.split(",")]
+    results = {}
+    if unknown:
+        results["_new_suites"] = {"ok": False, "note": "add to run_suites.py SUITES: " + ", ".join(unknown)}
+
+    # 1. Import once, then the 300-frame startup check (STUDIO.md "Before opening a PR").
+    env = profile_env(out / "_startup" / "home")
+    code, secs = run([godot, "--headless", "--path", "game", "--import"], env, out / "_startup" / "import.log", 900)
+    imp = problems((out / "_startup" / "import.log").read_text(errors="replace"))
+    results["import"] = {"ok": code == 0 and not imp, "exit": code, "secs": secs, "problems": imp[:20]}
+    code, secs = run([godot, "--headless", "--path", "game", "--quit-after", "300"], env,
+                     out / "_startup" / "startup_headless.log", 120)
+    pr = problems((out / "_startup" / "startup_headless.log").read_text(errors="replace"))
+    results["startup_headless"] = {"ok": code == 0 and not pr, "exit": code, "secs": secs, "problems": pr[:20]}
+    if xvfb:
+        cmd = [xvfb, "-a", "-s", "-screen 0 1280x720x24", godot, "--path", "game",
+               "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--quit-after", "600"]
+        code, secs = run(cmd, env, out / "_startup" / "startup_window.log", 180)
+        pr = problems((out / "_startup" / "startup_window.log").read_text(errors="replace"))
+        results["startup_window"] = {"ok": code == 0 and not pr, "exit": code, "secs": secs, "problems": pr[:20]}
+
+    # 2. Every suite in its own profile.
+    for name in names:
+        pass_text, wants_dir, extra = SUITES[name]
+        script = f"res://tools/{name}.gd" if name in NOT_TESTS else f"res://tools/{name}_test.gd"
+        d = out / name
+        env = profile_env(d / "home")
+        cmd = [godot, "--path", "game", "--fixed-fps", "60", "--script", script]
+        if name == "audio_shutdown":
+            cmd.insert(1, "--verbose")
+        if xvfb:
+            cmd = [xvfb, "-a", "-s", "-screen 0 1280x720x24"] + cmd[:1] + ["--rendering-driver", "opengl3", "--audio-driver", "Dummy"] + cmd[1:]
+            if wants_dir:
+                (d / "shots").mkdir(parents=True, exist_ok=True)
+                cmd += ["--", str(d / "shots")] + extra
+            elif name == "fury":
+                (d / "shots").mkdir(parents=True, exist_ok=True)
+                cmd += ["--", "7", "18", str(d / "shots")]
+        else:
+            cmd.insert(1, "--headless")
+            if name == "boss":
+                cmd += ["--", str(d / "shots"), "god"]
+        code, secs = run(cmd, env, d / "test.log", args.timeout)
+        text = (d / "test.log").read_text(errors="replace")
+        pr = problems(text, name)
+        if name == "boss":
+            passed = code == 0 and re.search(r"BOSS.*(defeat|victory|won)", text, re.I) is not None
+        else:
+            passed = code == 0 and any(line.strip() == pass_text or line.strip().endswith(pass_text)
+                                       for line in text.splitlines())
+        results[name] = {"ok": passed and not pr, "pass_line": passed, "exit": code, "secs": secs,
+                         "problems": pr[:20], "log": str(d / "test.log")}
+        print(f"{name:18} {'PASS' if results[name]['ok'] else 'FAIL'}  exit={code} {secs}s"
+              + (f"  {len(pr)} problem lines" if pr else ""), flush=True)
+
+    for k in ("import", "startup_headless", "startup_window"):
+        if k in results:
+            print(f"{k:18} {'PASS' if results[k]['ok'] else 'FAIL'}  exit={results[k]['exit']}")
+    (out / "summary.json").write_text(json.dumps(results, indent=2))
+    bad = [k for k, v in results.items() if not v["ok"]]
+    print("QA SUITES", "PASS" if not bad else "FAIL: " + ", ".join(bad))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
