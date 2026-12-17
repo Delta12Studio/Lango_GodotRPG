@@ -90,6 +90,30 @@ func _face(dir: Vector2) -> void:
 	p.facing = dir
 
 
+## A one-off enemy attack (enemy_attack layer) at `at`, live for a few frames.
+func _attack_at(at: Vector2, dmg := 2, unblockable := false) -> void:
+	var src := Node2D.new()
+	main.area.entities().add_child(src)
+	src.global_position = at
+	var hb := Hitbox.new()
+	hb.collision_layer = 16
+	hb.collision_mask = 0
+	hb.damage = dmg
+	hb.hit_once = true
+	hb.unblockable = unblockable
+	hb.source = src
+	var cs := CollisionShape2D.new()
+	var c := CircleShape2D.new()
+	c.radius = 10.0
+	cs.shape = c
+	cs.position = Vector2(0, -8)
+	hb.add_child(cs)
+	src.add_child(hb)
+	await _frames(6)
+	src.queue_free()
+	await _frames(2)
+
+
 func _run() -> void:
 	await _frames(40)
 	main = get_first_node_in_group(&"main")
@@ -106,32 +130,23 @@ func _run() -> void:
 	await _shot_png("shield_chest")
 	await _close_dialogue()
 	_check(gs.has_item(&"shield"), "shield chest gives the shield")
-	# ---- block a slime from the front
+	# ---- block an attack from the front; one from behind still hurts
 	for e in get_nodes_in_group(&"enemies"):
 		e.queue_free()
-	await _frames(2)
-	var slime: Node2D = load("res://scenes/enemies/slime.tscn").instantiate()
-	main.area.entities().add_child(slime)
 	await _tp(Vector2(700, 420))
 	_face(Vector2.RIGHT)
-	slime.global_position = p.global_position + Vector2(16, 0)
 	var hp0: int = gs.health
 	Input.action_press(&"shield")
-	await _frames(40)
+	await _frames(30)          # past the parry window: a plain block
+	await _attack_at(p.global_position + Vector2(16, 0))
 	await _shot_png("shield_block")
 	_check(p.is_shielding(), "holding shield puts Kiana in guard")
-	_check(gs.health == hp0, "frontal slime contact is blocked (hp %d -> %d)" % [hp0, gs.health])
+	_check(gs.health == hp0, "a frontal attack is blocked (hp %d -> %d)" % [hp0, gs.health])
+	await _attack_at(p.global_position + Vector2(-16, 0))
 	Input.action_release(&"shield")
-	await _frames(2)
-	# hit from behind still hurts
-	slime.global_position = p.global_position + Vector2(-8, 0)
-	slime.set_physics_process(false)
-	Input.action_press(&"shield")
-	await _frames(45)
-	Input.action_release(&"shield")
-	_check(gs.health < hp0, "hit from behind is not blocked")
-	slime.queue_free()
+	_check(gs.health < hp0, "an attack from behind is not blocked")
 	gs.heal(99)
+	gs.add_stamina(100.0)
 	await _frames(70)
 	# ---- bow chest + arrow vs slime
 	print("BOW")
@@ -166,61 +181,21 @@ func _run() -> void:
 	_check(not is_instance_valid(s2) or s2.hp < shp, "arrow hurts a slime 90 px away")
 	if is_instance_valid(s2):
 		s2.queue_free()
-	# ---- the watchtower: shoot the ladder's rope, climb, shoot the hatch rope, take the powder
-	print("TOWER")
-	_check(not gs.get_flag(&"tower_ladder"), "the ladder starts rolled up")
-	await _tp(Vector2(1076, 170))
-	_face(Vector2.UP)
-	await _frames(10)
-	await _press(&"use_item")
-	await _frames(50)
-	await _shot_png("ladder_rope")
-	_check(gs.get_flag(&"tower_ladder"), "an arrow through the rope drops the ladder")
-	await _tp(Vector2(1076, 140))
-	for i in 40:
-		Input.action_press(&"move_up")
-		await physics_frame
-	Input.action_release(&"move_up")
-	await _frames(80)
-	_check(main.area.area_name == "Ruined Watchtower", "the ladder leads into the watchtower (%s)" % main.area.area_name)
-	if main.area.area_name != "Ruined Watchtower":
-		await main.change_area("res://scenes/levels/watchtower.tscn", &"start", false)
+	# ---- bombs: the woodcutters' leftover powder sits in an open chest at the camp
+	print("BOMB")
 	for e in get_nodes_in_group(&"enemies"):
 		e.queue_free()
-	await _tp(Vector2(300, 220))
-	_face(Vector2.UP)
-	await _frames(10)
-	await _press(&"use_item")
-	await _frames(70)
-	_check(gs.get_flag(&"tower_hatch"), "an arrow through the hatch rope lifts the hatch")
 	var chest: Node2D = _ent("BombChest")
+	_check(chest != null, "the camp has the bomb chest")
 	await _tp(chest.global_position + Vector2(0, 18))
 	_face(Vector2.UP)
 	await _frames(5)
 	await _press(&"interact")
 	await _frames(70)
 	await _close_dialogue()
-	_check(gs.item_count(&"bomb") == 5, "the powder store gives 5 bombs")
-	# ---- bomb the rotten floor: drop down beside the camp road
+	_check(gs.item_count(&"bomb") == 5, "the camp chest gives 5 bombs (%d)" % gs.item_count(&"bomb"))
 	gs.equip_item(&"bomb")
-	await _tp(Vector2(380, 124))
-	_face(Vector2.UP)
-	await _frames(5)
-	await _press(&"use_item")
-	await _frames(20)
-	await _shot_png("tower_bomb")
-	await _frames(110)
-	_check(gs.get_flag(&"tower_floor"), "a bomb breaks the cracked floor")
-	await _tp(Vector2(380, 96))
-	await _frames(60)
-	_check(main.area.area_name == "Sunleaf Woods", "the hole drops Kiana back into the woods (%s)" % main.area.area_name)
-	if main.area.area_name != "Sunleaf Woods":
-		await main.change_area(WOODS, &"from_tower_drop", false)
-	# ---- bomb the rockslide shortcut
-	print("BOMB")
-	for e in get_nodes_in_group(&"enemies"):
-		e.queue_free()
-	await _tp(Vector2(1200, 316))
+	await _tp(Vector2(1300, 420))
 	_face(Vector2.UP)
 	await _frames(5)
 	await _press(&"use_item")
@@ -228,10 +203,16 @@ func _run() -> void:
 	await _shot_png("bomb_lit")
 	await _frames(100)
 	await _shot_png("bomb_boom")
-	_check(gs.item_count(&"bomb") == 3, "placing bombs uses them (%d left)" % gs.item_count(&"bomb"))
-	_check(gs.get_flag(&"rock_east_pass"), "bomb breaks the rockslide")
-	await _tp(Vector2(1200, 250))
-	_check(absf(_player().global_position.y - 250) < 4, "the shortcut is open")
+	_check(gs.item_count(&"bomb") == 4, "placing a bomb uses it (%d left)" % gs.item_count(&"bomb"))
+	# ---- the rockslide is cleared: the short way north is open on foot
+	await _tp(Vector2(1200, 320))
+	for i in 60:
+		Input.action_press(&"move_up")
+		await physics_frame
+	Input.action_release(&"move_up")
+	_check(_player().global_position.y < 270, "the cleared rockslide lets Kiana through (y %d)" % _player().global_position.y)
+	await _tp(Vector2(1200, 330))   # back into the south room (the walk north slid the camera up)
+	await _frames(40)
 	await _tp(Vector2(1400, 423))
 	await _frames(20)
 	for i in 50:
@@ -264,7 +245,7 @@ func _run() -> void:
 	var saved := JSON.stringify(gs.to_dict())
 	gs.reset_run()
 	gs.from_dict(JSON.parse_string(saved))
-	_check(gs.has_item(&"shield") and gs.has_item(&"bow") and gs.item_count(&"bomb") == 2, "items survive a save round trip")
+	_check(gs.has_item(&"shield") and gs.has_item(&"bow") and gs.item_count(&"bomb") == 3, "items survive a save round trip")
 	if _fails.is_empty():
 		print("ITEMS TEST PASS")
 	else:

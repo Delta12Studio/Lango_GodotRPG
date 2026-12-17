@@ -668,6 +668,72 @@ def burrow():
     return fade(mix((x, 0, 0.8), (tone("sine", 90, 45, 0.6, 0.4), 0, 0.6)))
 
 
+# ----------------------------------------------------------------------------- combat timing
+
+def parry():
+    """Perfect parry: a bright double ping over the block clang."""
+    ring = metal(2100, 0.7, 0.25) + metal(3150, 0.7, 0.18) * 0.6
+    ping = mix((note(midi("B6"), 0.04, "pulse", 0.25, a=0.001, d=0.08, s=0.3, r=0.2), 0, 0.5),
+               (note(midi("E7"), 0.05, "pulse", 0.25, a=0.001, d=0.08, s=0.3, r=0.25), 0.05, 0.45))
+    snap = noise_burst(0.04, 12000, 4000, 0.008)
+    return reverb(mix((ring, 0, 0.6), (ping, 0, 0.7), (snap, 0, 0.6)), 0.25, 0.2)
+
+
+def perfect_dodge():
+    """Time slows: a reversed whoosh and a falling shimmer."""
+    n = seconds(0.45)
+    x = RNG.uniform(-1, 1, n)
+    whoosh = (sweep_lowpass(x, 300, 6000) - sweep_lowpass(x, 120, 900)) * env_adsr(n, 0.2, 0.05, 0.6, 0.15)
+    shimmer = seq([(91, 1), (88, 1), (84, 1), (79, 2)], 0.05, "pulse", 0.125, vel=0.4, r=0.1)
+    return reverb(fade(mix((whoosh, 0, 0.8), (shimmer, 0.1, 0.6))), 0.35, 0.25)
+
+
+def guard_break():
+    """The shield gives way: a crack and a dull thud."""
+    crack = noise_burst(0.12, 9000, 900, 0.03, nes=6000)
+    clank = metal(620, 0.4, 0.1) + metal(870, 0.4, 0.08) * 0.6
+    thud = tone("sine", 140, 40, 0.25, 0.1)
+    return mix((crack, 0, 0.8), (clank, 0, 0.5), (thud, 0.01, 0.9))
+
+
+def stamina_empty():
+    """Out of breath: a short dry rasp, two quick low blips."""
+    rasp = bandpass(noise_burst(0.12, 3000, 1200, 0.06), 700, 2600)
+    a = note(midi("D4"), 0.04, "pulse", 0.5, a=0.001, d=0.02, s=0.6, r=0.02)
+    return mix((rasp, 0, 0.6), (a, 0, 0.35), (a, 0.07, 0.3))
+
+
+def counter_hit():
+    """A riposte or counter lands: the heavy hit with a sharp high crack on top."""
+    crack = highpass(noise_burst(0.05, 14000, 5000, 0.01), 3000)
+    ping = metal(2600, 0.3, 0.08) * 0.5
+    return mix((hit_heavy(), 0, 0.9), (crack, 0, 0.7), (ping, 0, 0.5))
+
+
+def danger():
+    """Red telegraph: an unblockable attack is coming. A low rising two-note sting."""
+    a = note(midi("A3"), 0.07, "pulse", 0.5, vel=0.8, a=0.002, d=0.04, s=0.7, r=0.04)
+    b = note(midi("D#4"), 0.1, "pulse", 0.5, vel=0.8, a=0.002, d=0.04, s=0.7, r=0.06)
+    return mix((a, 0, 0.6), (b, 0.08, 0.6), (tone("sine", 90, 70, 0.2, 0.1), 0, 0.5))
+
+
+def slime_gurgle():
+    """A slime squashes down before it pounces."""
+    n = seconds(0.3)
+    t = np.arange(n) / SR
+    f = 180 + 60 * np.sin(2 * np.pi * 14 * t)
+    return fade(osc("sine", f) * env_adsr(n, 0.02, 0.05, 0.8, 0.08, gate=seconds(0.24)) * 0.8)
+
+
+def scarab_rattle():
+    """The scarab clicks its shell before it rushes."""
+    out = np.zeros(seconds(0.32))
+    for i in range(7):
+        c = noise_burst(0.02, 9000, 2500, 0.004)
+        place(out, c * 0.7, i * 0.045)
+    return out
+
+
 SOUNDS = {name: fn for name, fn in globals().items()
           if callable(fn) and fn.__module__ == __name__ and not name.startswith("_")
           and name not in {"sweep", "tone", "noise_burst", "note", "seq", "pluck", "metal", "mix", "main"}}

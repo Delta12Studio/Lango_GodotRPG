@@ -4,8 +4,9 @@ extends Enemy
 ##
 ## Its bronze shell turns swords and arrows aside. It wanders the floor; when
 ## Kiana lines up with it (same row or column, close) it clicks and rushes at her.
+## Its rush is announced by a shell rattle and a white flash (0.5 s).
 ## Flip it on its back to hit the soft belly:
-##   - catch the rush on the Leaf Shield,
+##   - parry the rush with the Leaf Shield (a plain block only stops it),
 ##   - hook it with the Sunhook,
 ##   - a spin attack or a bomb.
 ## On its back it kicks for `flip_time` seconds, then rights itself.
@@ -27,6 +28,7 @@ var _clang_cd := 0.0
 func _ready() -> void:
 	super()
 	auto_flip = false
+	poise = 99
 	_play(&"walk")
 	_pick_wander()
 
@@ -34,9 +36,16 @@ func _ready() -> void:
 func reset_enemy() -> void:
 	super()
 	state = S.WANDER
-	contact.active = true
 	_play(&"walk")
 	_pick_wander()
+
+
+func _interrupted() -> void:
+	if state == S.WINDUP or state == S.RUSH:
+		sprite.speed_scale = 1.0
+		sprite.position.x = 0.0
+		state = S.WANDER
+		_t = 0.6
 
 
 func _ai(delta: float) -> void:
@@ -56,9 +65,12 @@ func _ai(delta: float) -> void:
 				state = S.RUSH
 				_t = 0.9
 				sprite.speed_scale = 2.5
+				strike(true, contact_damage, 160.0)
 		S.RUSH:
 			velocity = _dir * rush_speed
 			if _t <= 0.0 or get_slide_collision_count() > 0:
+				strike(false)
+				release_attack()
 				sprite.speed_scale = 1.0
 				state = S.WANDER
 				_t = 0.6
@@ -71,7 +83,6 @@ func _ai(delta: float) -> void:
 			velocity = Vector2.ZERO
 			if _t <= 0.0:
 				state = S.WANDER
-				contact.active = true
 				_play(&"walk")
 				_pick_wander()
 
@@ -93,11 +104,11 @@ func _look_for_kiana() -> void:
 	var to := p.global_position - global_position
 	if to.length() > sight:
 		return
-	if absf(to.x) < 10.0 or absf(to.y) < 10.0:
+	if (absf(to.x) < 10.0 or absf(to.y) < 10.0) and request_attack():
 		_face(to)
 		state = S.WINDUP
-		_t = 0.35
-		Audio.sfx(&"scarab_click")
+		_t = 0.5
+		windup(false, 0.5, &"scarab_rattle")
 
 
 func _face(v: Vector2) -> void:
@@ -126,7 +137,9 @@ func flip_over(from: Vector2 = Vector2.ZERO) -> void:
 		return
 	state = S.FLIPPED
 	_t = flip_time
-	contact.active = false
+	strike(false)
+	release_attack()
+	end_windup()
 	sprite.speed_scale = 1.0
 	sprite.position.x = 0.0
 	_play(&"flipped")
@@ -151,7 +164,12 @@ func _right_itself() -> void:
 	tw.tween_property(sprite, "position:y", sprite.position.y, 0.12)
 
 
-## The Leaf Shield pushes it back: a rushing scarab goes over.
+## A perfect parry turns a rushing scarab over.
+func parried(by: Node2D) -> void:
+	flip_over(by.global_position if by else Vector2.ZERO)
+
+
+## Shoves (bomb shockwave, Divine Shield burst): a rushing scarab goes over.
 func knock_back(dir: Vector2, force: float) -> void:
 	if state == S.RUSH or state == S.WINDUP:
 		flip_over(global_position - dir * 10.0)

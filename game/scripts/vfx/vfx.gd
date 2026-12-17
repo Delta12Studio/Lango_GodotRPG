@@ -61,13 +61,34 @@ var _light_texture: Texture2D
 var _shake_tween: Tween
 var _hitstop_active := false
 var _normal_speed := 1.0
+var _slowmo := 1.0
+var _slowmo_id := 0
 
 
 func spell_focus(on: bool) -> void:
 	# A hit may start or finish while the spell wheel is open.
 	_normal_speed = 0.18 if on else 1.0
 	if not _hitstop_active:
-		Engine.time_scale = _normal_speed
+		Engine.time_scale = _speed()
+
+
+func _speed() -> float:
+	return minf(_normal_speed, _slowmo)
+
+
+## Slow motion for `time` real seconds (Kiana's perfect dodge). Hitstop still works inside it.
+func slowmo(scale := 0.4, time := 0.5) -> void:
+	_slowmo_id += 1
+	var id := _slowmo_id
+	_slowmo = scale
+	if not _hitstop_active:
+		Engine.time_scale = _speed()
+	await get_tree().create_timer(time, true, false, true).timeout
+	if id != _slowmo_id:
+		return
+	_slowmo = 1.0
+	if not _hitstop_active:
+		Engine.time_scale = _speed()
 
 
 # ---------------------------------------------------------------- spawning
@@ -209,7 +230,7 @@ func hitstop(time := 0.06, slow := 0.02) -> void:
 	_hitstop_active = true
 	Engine.time_scale = slow
 	await get_tree().create_timer(time, true, false, true).timeout
-	Engine.time_scale = _normal_speed
+	Engine.time_scale = _speed()
 	_hitstop_active = false
 
 

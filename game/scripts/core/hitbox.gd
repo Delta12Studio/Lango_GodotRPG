@@ -8,6 +8,8 @@ extends Area2D
 @export var damage: int = 1          ## in half hearts (player sword: tap 2, spin 4)
 @export var knockback: float = 160.0
 @export var hit_once: bool = false
+## Red telegraph: the Leaf Shield cannot stop this, only a dodge can.
+@export var unblockable: bool = false
 @export var active: bool = true:
 	set(v):
 		active = v

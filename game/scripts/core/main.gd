@@ -77,3 +77,14 @@ func _reload_keep_flags() -> GameArea:
 	await change_area(GameState.spawn_area, GameState.spawn_point)
 	return area
 
+
+
+## Debug builds only: F9 warps straight to the combat arena (the training ground).
+const ARENA := "res://scenes/levels/training_ground.tscn"
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
+			and event.keycode == KEY_F9 and not _busy and player:
+		get_viewport().set_input_as_handled()
+		change_area(ARENA, &"start")

@@ -15,10 +15,7 @@
         {"scene": "res://scenes/levels/mira_home.tscn", "inside": "village"},
         {"scene": "res://scenes/levels/elder_home.tscn", "inside": "village"},
         {"scene": "res://scenes/levels/bram_home.tscn", "inside": "village"},
-        {"scene": "res://scenes/levels/well_bottom.tscn", "inside": "village"},
-        {"scene": "res://scenes/levels/mossy_hollow.tscn", "inside": "woods"},
         {"scene": "res://scenes/levels/training_ground.tscn", "inside": "woods"},
-        {"scene": "res://scenes/levels/watchtower.tscn", "inside": "woods"},
         {"scene": "res://scenes/levels/dungeon.tscn", "inside": "woods"},
         {"scene": "res://scenes/levels/sunscar_grotto.tscn", "inside": "desert"},
         {"scene": "res://scenes/levels/sunscar_temple.tscn", "inside": "desert"}

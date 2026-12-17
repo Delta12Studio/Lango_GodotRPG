@@ -1,8 +1,14 @@
 extends Node
 ## Tap to cast. Holding enters focus and releasing only equips the selection.
+## Spells are combat-only. Cast on its own, a spell has a short exposed cast pose.
+## Linked out of a slash's recovery (Kiana.spell_link_open), it costs LINK_COST, has
+## no cast pose and gets a bonus: wider Fire Breath with a stronger first burst,
+## Healing Bloom +1 after a parry or perfect dodge, a Divine Shield that bursts.
 const BOLT := preload("res://scripts/items/spell_bolt.gd")
 const HOLD := 0.23
 const COST := 10.0
+const LINK_COST := 7.0
+const WARD_BURST_RADIUS := 40.0
 enum Spell { BLOOM, FIRE, ICE, SHIELD }
 
 var wheel_open := false
@@ -12,6 +18,9 @@ var _cooldown := 0.0
 var _ward: Node2D
 var _ward_left := 0.0
 var _breath: Node2D
+var _ward_burst := false
+## Linked casts so far (tests and the practice post).
+var links := 0
 @onready var player := get_parent() as CharacterBody2D
 
 
@@ -77,37 +86,50 @@ func handle_input(delta: float, movement: Vector2) -> bool:
 	return true
 
 
-func _cast() -> void:
+## A spell linked into a combo (Kiana calls this from a slash's recovery).
+func cast_linked() -> bool:
+	return _cast(true)
+
+
+func _cast(linked := false) -> bool:
 	var spell := GameState.equipped_spell
 	if _cooldown > 0.0:
-		return
+		return false
 	if spell == Spell.SHIELD and is_instance_valid(_ward):
 		player._toast("Shield active")
-		return
-	if not GameState.spend_mana(COST):
-		player._toast("Need 10 mana")
+		return false
+	var cost := LINK_COST if linked else COST
+	if not GameState.spend_mana(cost):
+		player._toast("Need %d mana" % int(cost))
 		Audio.sfx(&"ui_error")
-		return
+		return false
 	_cooldown = 0.42
+	if linked:
+		links += 1
+		VFX.flash(player.sprite, Color(0.7, 0.8, 1.0), 0.15)
+	else:
+		player.begin_cast()
 	match spell:
 		Spell.BLOOM:
 			var spot: Vector2 = player.global_position + player.facing * 32
 			var flower := VFX.spawn(&"healing-bloom", spot, 0.0, player.get_parent()) as AnimatedSprite2D
 			flower.speed_scale = 1.6
 			flower.z_index = -1 if player.facing.y < -0.1 else 2
-			GameState.heal(2)
+			GameState.heal(3 if player.counter_open() else 2)
 			VFX.flash(player.sprite, Color("#93ffb5"), 0.28)
 			Audio.sfx(&"charge_ready", 1.35)
 		Spell.SHIELD:
 			_ward = VFX.attach(&"divine-shield", player)
 			_ward.z_index = 2
 			_ward_left = 5.0
+			_ward_burst = linked
 			_ward.scale = Vector2.ONE * 0.5
 			_ward.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(_ward, "scale", Vector2.ONE, 0.24)
 			Audio.sfx(&"charge_ready", 1.2)
 		Spell.FIRE, Spell.ICE:
 			var bolt := BOLT.new()
 			bolt.fire = spell == Spell.FIRE
+			bolt.linked = linked
 			bolt.source = player
 			bolt.direction = player.facing
 			bolt.position = Vector2(0, -8)
@@ -120,6 +142,7 @@ func _cast() -> void:
 				player.get_parent().add_child(bolt)
 				Audio.sfx(&"sword_wave", 1.45)
 	player.attacked.emit(&"magic")
+	return true
 
 
 func release_ward() -> bool:
@@ -127,6 +150,12 @@ func release_ward() -> bool:
 		return false
 	_ward.queue_free()
 	_ward = null
+	if _ward_burst:
+		_ward_burst = false
+		for e in player.get_tree().get_nodes_in_group(&"enemies"):
+			if e is Enemy and e.active and e.global_position.distance_to(player.global_position) <= WARD_BURST_RADIUS:
+				e.parried(player)
+		VFX.spawn(&"mana-burst", player.global_position + Vector2(0, -12))
 	VFX.spawn(&"parry", player.global_position + Vector2(0, -16)).scale *= 0.5
 	Audio.sfx(&"shield_block", 1.3)
 	return true

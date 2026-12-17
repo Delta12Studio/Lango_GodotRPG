@@ -1,10 +1,6 @@
 {
 	"start": [
 		{
-			"if": "flag:bram_ram_1 and flag:bram_ram_2 and !flag:bram_rams_thanked",
-			"node": "rams_done"
-		},
-		{
 			"if": "quest_done:cabbage_slimes",
 			"node": "thanks"
 		},
@@ -96,40 +92,7 @@
 			"speaker": "Bram",
 			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
 			"lines": [
-				"Cabbage soup tonight! Now if only my rams would stay in their pen..."
-			],
-			"choices": [
-				{
-					"text": "Your rams?",
-					"next": "rams"
-				},
-				{
-					"text": "Enjoy the soup!"
-				}
-			]
-		},
-		"rams": {
-			"speaker": "Bram",
-			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
-			"lines": [
-				"Two of them, horns like cartwheels. They bash the gate open every morning and go charging up and down the road.",
-				"You can't pull a ram. You have to let it run itself silly first. Then it'll go where it's shoved. The pen's down by the old hay pile."
-			]
-		},
-		"rams_done": {
-			"speaker": "Bram",
-			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
-			"actions": [
-				{
-					"set_flag": "bram_rams_thanked"
-				},
-				{
-					"give_glimmers": 30
-				}
-			],
-			"lines": [
-				"Both rams in the pen! And you didn't lose a single finger!",
-				"Here's 30 Glimmers. And my wife says there was something shiny in their hay. She left it in the pen for you."
+				"Cabbage soup tonight! You've earned a bowl, {player}."
 			]
 		}
 	}

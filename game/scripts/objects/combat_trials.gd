@@ -1,0 +1,207 @@
+class_name CombatTrials
+extends Node2D
+## The guardians' training ground as a combat arena (scenes/levels/training_ground.tscn).
+##
+## Talk to the trial board (data/dialogue/trial_board.json) to pick one of six trials.
+## The gate closes, the waves come in at the spawn markers, and the gate opens again
+## once the last enemy falls. A first win leaves a Piece of Heart in the middle of the
+## floor. Falling in a trial reloads the arena at its entrance with full health (the
+## normal fall in main.gd), so there is no other penalty.
+##
+## The six heart pieces reuse the ids of the overworld secrets removed on 2026-12-17,
+## so a save that already found one cannot collect it twice.
+##
+## Also shows a small readout over Kiana while she is here: her combo count, and how
+## many frames late a block was or how early a dodge was, so the parry and perfect
+## dodge windows can be practised.
+
+signal trial_started(index: int)
+signal trial_won(index: int)
+
+const SLIME := "res://scenes/enemies/slime.tscn"
+const BAT := "res://scenes/enemies/bat.tscn"
+const WOLF := "res://scenes/enemies/wolf.tscn"
+const BOAR := "res://scenes/enemies/boar.tscn"
+const SCARAB := "res://scenes/enemies/scarab.tscn"
+const HEART_PIECE := "res://scenes/props/heart_piece.tscn"
+
+## name, heart piece id, waves (each wave: enemy scene paths)
+const TRIALS := [
+	{name = "Footwork", piece = &"mossy_hollow", waves = [[SLIME, SLIME, SLIME]]},
+	{name = "Eyes Up", piece = &"guardian_trial", waves = [[BAT, BAT, SLIME, SLIME]]},
+	{name = "The Pack", piece = &"grove_island", waves = [[WOLF, WOLF, WOLF]]},
+	{name = "Stampede", piece = &"old_well", waves = [[BOAR, WOLF, WOLF]]},
+	{name = "Shell Game", piece = &"hidden_garden", waves = [[SCARAB, SCARAB, SLIME, SLIME]]},
+	{name = "Gauntlet", piece = &"bram_rams", waves = [[SLIME, SLIME, BAT], [WOLF, WOLF, BAT], [BOAR, SCARAB, WOLF]]},
+]
+
+@export var gate: NodePath
+## Where enemies appear (local positions, cycled through).
+@export var spawn_points: PackedVector2Array = PackedVector2Array([Vector2(120, 110), Vector2(360, 110), Vector2(240, 80), Vector2(110, 190), Vector2(370, 190)])
+@export var reward_spot := Vector2(240, 140)
+
+var current := -1
+var wave := -1
+var _alive := 0
+var _readout: Label
+var _readout_t := 0.0
+var _combo := 0
+var _combo_t := 0.0
+
+
+static func won_flag(index: int) -> StringName:
+	return StringName("trial_%d_won" % (index + 1))
+
+
+func _ready() -> void:
+	add_to_group(&"combat_trials")
+	DialogueManager.dialogue_event.connect(_on_dialogue_event)
+	_readout = Label.new()
+	_readout.add_theme_font_size_override("font_size", 8)
+	_readout.add_theme_color_override("font_outline_color", Color("#0d0c20"))
+	_readout.add_theme_constant_override("outline_size", 3)
+	_readout.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_readout.size = Vector2(120, 12)
+	_readout.z_index = 60
+	_readout.visible = false
+	add_child(_readout)
+	_hook_player.call_deferred()
+	var g := get_node_or_null(gate)
+	if g and g.has_method(&"open"):
+		g.open.call_deferred(true)
+
+
+func _hook_player() -> void:
+	var k := get_tree().get_first_node_in_group(&"player")
+	if k and k.has_signal(&"attacked") and not k.attacked.is_connected(_on_kiana):
+		k.attacked.connect(_on_kiana)
+
+
+func _exit_tree() -> void:
+	if DialogueManager.dialogue_event.is_connected(_on_dialogue_event):
+		DialogueManager.dialogue_event.disconnect(_on_dialogue_event)
+
+
+func _on_dialogue_event(event_name: String, args: Dictionary) -> void:
+	if event_name == "start_trial":
+		start_trial(int(args.get("trial", 1)) - 1)
+
+
+func is_running() -> bool:
+	return current >= 0
+
+
+func start_trial(index: int) -> void:
+	if is_running() or index < 0 or index >= TRIALS.size():
+		return
+	_hook_player()
+	current = index
+	wave = -1
+	var g := get_node_or_null(gate)
+	if g and g.has_method(&"close"):
+		g.close()
+	GameState.heal(GameState.max_health)
+	GameState.add_stamina(GameState.MAX_STAMINA)
+	_toast("Trial %d: %s" % [index + 1, TRIALS[index].name])
+	trial_started.emit(index)
+	await get_tree().create_timer(1.0, false).timeout
+	_next_wave()
+
+
+func _next_wave() -> void:
+	wave += 1
+	var waves: Array = TRIALS[current].waves
+	if wave >= waves.size():
+		_win()
+		return
+	if wave > 0:
+		_toast("Wave %d" % (wave + 1))
+	var entities := get_parent().get_node_or_null(^"Entities")
+	var parent: Node = entities if entities else get_parent()
+	_alive = 0
+	var list: Array = waves[wave]
+	for i in list.size():
+		var e: Node2D = load(list[i]).instantiate()
+		e.position = position + spawn_points[i % spawn_points.size()]
+		parent.add_child(e)
+		e.add_to_group(&"trial_enemy")
+		VFX.spawn(&"poof", e.global_position + Vector2(0, -6))
+		if e.has_signal(&"died"):
+			_alive += 1
+			e.died.connect(_on_enemy_died, CONNECT_ONE_SHOT)
+	Audio.sfx(&"alert")
+
+
+func _on_enemy_died(_e: Node) -> void:
+	_alive -= 1
+	if _alive <= 0 and is_running():
+		await get_tree().create_timer(0.8, false).timeout
+		if is_running():
+			_next_wave()
+
+
+func _win() -> void:
+	var index := current
+	current = -1
+	var g := get_node_or_null(gate)
+	if g and g.has_method(&"open"):
+		g.open()
+	var first: bool = not GameState.get_flag(won_flag(index))
+	GameState.set_flag(won_flag(index))
+	Audio.sfx(&"secret")
+	_toast("Trial %d cleared!" % (index + 1))
+	var piece: StringName = TRIALS[index].piece
+	if first and not GameState.has_heart_piece(piece) and ResourceLoader.exists(HEART_PIECE):
+		var hp: Node2D = load(HEART_PIECE).instantiate()
+		hp.set(&"piece_id", piece)
+		hp.position = position + reward_spot
+		var entities := get_parent().get_node_or_null(^"Entities")
+		(entities if entities else get_parent()).add_child(hp)
+	trial_won.emit(index)
+
+
+func _toast(text: String) -> void:
+	var hud := get_tree().get_first_node_in_group(&"hud")
+	if hud and hud.has_method(&"toast"):
+		hud.toast(text)
+
+
+# --- readout over Kiana -------------------------------------------------------------
+
+func _process(delta: float) -> void:
+	_combo_t -= delta
+	if _combo_t <= 0.0:
+		_combo = 0
+	_readout_t -= delta
+	var k := get_tree().get_first_node_in_group(&"player") as Node2D
+	_readout.visible = _readout_t > 0.0 and k != null
+	if k:
+		_readout.global_position = k.global_position + Vector2(-60, -64)
+
+
+func _show(text: String, color: Color) -> void:
+	_readout.text = text
+	_readout.add_theme_color_override("font_color", color)
+	_readout_t = 1.0
+
+
+func _on_kiana(kind: StringName) -> void:
+	var k := get_tree().get_first_node_in_group(&"player")
+	match kind:
+		&"slash", &"spin":
+			_combo = _combo + 1 if _combo_t > 0.0 else 1
+			_combo_t = 0.9
+			if _combo >= 2:
+				_show("%d-hit chain" % _combo, Color("#ffd65c"))
+		&"parry":
+			_show("PARRY!", Color("#fff1b0"))
+		&"perfect_dodge":
+			_show("PERFECT DODGE!", Color("#84eeff"))
+		&"block":
+			var f: int = k.last_guard_frame if k else -1
+			_show("Block (parry not ready)" if f < 0 else "Block: %d frames late" % (f - 8), Color("#aea8bd"))
+		&"evade":
+			var e: int = k.last_evade_frame if k else 0
+			_show("Dodge: %d frames early" % (e - 7), Color("#aea8bd"))
+		&"guard_break":
+			_show("GUARD BREAK", Color("#ff4d6d"))

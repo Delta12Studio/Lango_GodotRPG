@@ -11,6 +11,11 @@ extends Enemy
 ## At half health he roars into phase 2: faster, double smashes, leap slams,
 ## and the arena (BossArena) calls in bats.
 ##
+## Combat contract (STUDIO.md "Combat"): his body never hurts on its own. The smash
+## flashes white (block or parry it: a parry staggers him for 1.2 s). The charge and
+## the leap slam flash red (dodge them). In phase 2 the follow-up smash comes after a
+## varied delay, so read the raised club, not the rhythm.
+##
 ## Driven by BossArena: it spawns him, plays the intro and calls awaken().
 
 signal health_changed(hp: int, max_hp: int)
@@ -24,10 +29,10 @@ const ROCK_SPEED := 105.0
 @export var display_name: String = "Gorrak the Goblin Chief"
 @export var walk_speed: float = 34.0
 @export var charge_speed: float = 215.0
-@export var smash_damage: int = 2       ## half hearts
-@export var charge_damage: int = 2
-@export var slam_damage: int = 2
-@export var rock_damage: int = 1
+@export var smash_damage: int = 3       ## half hearts
+@export var charge_damage: int = 3
+@export var slam_damage: int = 4
+@export var rock_damage: int = 2
 @export var smash_reach: float = 30.0   ## club impact point in front of his feet
 @export var smash_radius: float = 22.0
 
@@ -45,6 +50,7 @@ var _stun_fx: Node2D
 var _rock_turn := false
 var _chase_time: float = 0.0
 var _since_ranged: int = 0   ## smashes since the last charge / leap
+var _slam_warned := false
 
 @onready var smash_box: Hitbox = $SmashBox
 @onready var smash_shape: CollisionShape2D = $SmashBox/Shape
@@ -77,7 +83,7 @@ func is_alive() -> bool:
 
 ## Called by the arena once the intro is over.
 func awaken() -> void:
-	contact.active = true
+	contact.active = false
 	_to_chase(0.6)
 
 
@@ -202,11 +208,13 @@ func _begin_swing(to_p: Vector2) -> void:
 	_face(to_p)
 	_impacted = false
 	velocity = Vector2.ZERO
-	var windup := 0.72 if phase == 1 else 0.5
+	var windup := 0.72 if phase == 1 else 0.55
 	if _smashes_left == 1 and phase >= 2:
-		windup = 0.42   # the follow-up swing comes quicker
+		windup = randf_range(0.45, 0.85)   # the follow-up swing: read the club, not the rhythm
 	_play(&"attack", true)
 	Audio.sfx(&"boss_grunt", 0.9)
+	smash_box.unblockable = false
+	super.windup(false, windup)
 	sprite.speed_scale = 6.0 / (windup * 20.0)   # frames 0-5 are the wind-up (20 fps sheet)
 	telegraph.show_circle(_impact_point(), smash_radius, windup)
 	_t = 99.0
@@ -223,6 +231,7 @@ func _on_frame() -> void:
 
 func _smash_impact() -> void:
 	_impacted = true
+	end_windup()
 	sprite.speed_scale = 1.0
 	telegraph.clear()
 	var at := _impact_point()
@@ -266,9 +275,10 @@ func _start_charge_windup(to_p: Vector2) -> void:
 	_lane = to_p.normalized() if to_p.length() > 1.0 else _dir4
 	_face(_lane)
 	velocity = Vector2.ZERO
-	_t = 0.85 if phase == 1 else 0.6
+	_t = 0.85 if phase == 1 else 0.7
 	_play(&"walk")
 	sprite.speed_scale = 2.4   # stamping his feet
+	super.windup(true, _t)
 	telegraph.show_line(global_position + Vector2(0, -6), _lane, 200.0, 26.0, _t)
 	_fx(&"exclamation", global_position + Vector2(0, -66), 0.0)
 	Audio.sfx(&"alert")
@@ -288,8 +298,7 @@ func _state_charge_windup() -> void:
 		telegraph.clear()
 		state = S.CHARGE
 		_t = 1.4
-		contact.damage = charge_damage
-		contact.knockback = 260.0
+		strike(true, charge_damage, 260.0)
 		sprite.speed_scale = 2.0
 		_fx(&"dirt-explosion", global_position, 0.0)
 		Audio.sfx(&"boss_grunt", 1.15)
@@ -307,14 +316,15 @@ func _state_charge() -> void:
 		_t = 0.45
 		velocity = Vector2.ZERO
 		sprite.speed_scale = 1.0
-		contact.damage = contact_damage
+		strike(false)
+		contact.unblockable = false
 		_play(&"idle")
 
 
 func _crash() -> void:
 	velocity = Vector2.ZERO
-	contact.damage = contact_damage
-	contact.knockback = 160.0
+	strike(false)
+	contact.unblockable = false
 	sprite.speed_scale = 1.0
 	_fx(&"dirt-explosion", global_position + _lane * 14.0, 0.0)
 	_fx(&"blunt-hit", global_position + _lane * 14.0 + Vector2(0, -20), _lane.angle())
@@ -359,7 +369,8 @@ func _state_leap_up() -> void:
 		return
 	state = S.LEAP_AIR
 	_t = 1.25
-	contact.active = false
+	_slam_warned = false
+	strike(false)
 	_fx(&"dirt-explosion", global_position, 0.0)
 	Audio.sfx(&"boss_leap")
 	var tw := create_tween()
@@ -377,6 +388,10 @@ func _state_leap_air(_delta: float) -> void:
 	else:
 		velocity = Vector2.ZERO
 	telegraph.global_position = global_position
+	if not _slam_warned and _t <= 0.5:
+		_slam_warned = true
+		super.windup(true, 0.5)      # red: the landing cannot be blocked
+		smash_box.unblockable = true
 	if _t <= 0.0:
 		state = S.LEAP_DOWN
 		_t = 0.16
@@ -392,7 +407,6 @@ func _state_leap_down() -> void:
 	_air_height = 0.0
 	_apply_air()
 	telegraph.clear()
-	contact.active = true
 	_pulse_hitbox(Vector2(0, -4), 30.0, slam_damage, 260.0)
 	_fx(&"dirt-explosion", global_position + Vector2(0, 4), 0.0)
 	Audio.sfx(&"boss_smash", 0.85)
@@ -413,8 +427,13 @@ func _throw_rocks() -> void:
 	var n := 8
 	var off := (PI / n) if _rock_turn else 0.0
 	_rock_turn = not _rock_turn
+	# The ring always has a gap: no rock is thrown straight at Kiana.
+	var p := player()
+	var aim := (p.global_position - global_position).angle() if p else 0.0
 	for i in n:
 		var a := off + TAU * i / n
+		if absf(angle_difference(a, aim)) < PI / n:
+			continue
 		var v := Vector2.from_angle(a)
 		var r := BossRock.create(global_position + v * 18.0, v * ROCK_SPEED, rock_damage)
 		get_parent().add_child(r)
@@ -430,6 +449,8 @@ func _on_hurt(hb: Hitbox) -> void:
 	if state in [S.DORMANT, S.DYING, S.ROAR, S.LEAP_AIR, S.LEAP_DOWN]:
 		return
 	var dmg := _spell_damage(hb, 0.5)
+	if is_instance_valid(hb.source) and hb.source.is_in_group(&"player"):
+		GameState.gain_mana(1.0)
 	if frozen:
 		smash_box.active = false
 	if state == S.STUNNED:
@@ -450,6 +471,24 @@ func _on_hurt(hb: Hitbox) -> void:
 		_start_dying()
 	elif not frozen and phase == 1 and hp <= max_hp / 2:
 		_enter_phase_two()
+
+
+## Kiana parried the club: he reels, open for 1.2 s.
+func parried(_by: Node2D) -> void:
+	if state != S.SMASH:
+		return
+	end_windup()
+	telegraph.clear()
+	smash_box.active = false
+	_smashes_left = 0
+	state = S.STUNNED
+	_t = 1.2
+	velocity = Vector2.ZERO
+	_play(&"idle")
+	sprite.pause()
+	if not is_instance_valid(_stun_fx):
+		_stun_fx = VFX.attach(&"stunned", self, Vector2(0, -60))
+	Audio.sfx(&"boss_grunt", 1.25)
 
 
 func _enter_phase_two() -> void:

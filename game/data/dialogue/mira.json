@@ -31,7 +31,7 @@
 			],
 			"lines": [
 				"{player}! Have you seen my sewing satchel? I had it when I left the house.",
-				"I walked up to the [color=#4ef0d0]old well[/color] this morning. Somewhere along the way the flap came open... my patterns were falling out, I bet."
+				"I walked up to the [color=#4ef0d0]old well[/color] this morning, past the pond. The hens were following me the whole way, the cheeky things."
 			],
 			"next": "ask"
 		},
@@ -69,7 +69,7 @@
 				}
 			],
 			"lines": [
-				"Thank you! It's the blue one with a white star stitched on it. If you find my pattern pages, it can't be far from them."
+				"Thank you! It's the blue one with a white star stitched on it. Try up by the pond, where the hens nest."
 			]
 		},
 		"decline": {
@@ -83,7 +83,7 @@
 			"speaker": "Mira",
 			"portrait": "res://assets/characters/npcs/mira/rotations/south.png",
 			"lines": [
-				"Any luck? I went up the path north of the square to the old well. Look for my pattern pages."
+				"Any luck? I went up the path north of the square, past the pond where the hens nest."
 			]
 		},
 		"return_satchel": {

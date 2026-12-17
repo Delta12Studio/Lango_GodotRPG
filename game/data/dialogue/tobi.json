@@ -1,14 +1,6 @@
 {
 	"start": [
 		{
-			"if": "item:guardian_feather and !flag:tobi_got_feather",
-			"node": "feather_give"
-		},
-		{
-			"if": "flag:archery_drill_1 and !flag:well_rope_back",
-			"node": "rope"
-		},
-		{
 			"if": "quest_active:cabbage_slimes and quest:cabbage_slimes=0",
 			"node": "slimes"
 		},
@@ -60,10 +52,6 @@
 					"next": "tips"
 				},
 				{
-					"text": "Want anything?",
-					"next": "feather_ask"
-				},
-				{
 					"text": "Later, Tobi."
 				}
 			]
@@ -79,8 +67,8 @@
 			"speaker": "Tobi",
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
 			"lines": [
-				"Cut the bushes! Sometimes there are [color=#4ef0d0]Glimmers[/color] inside. I found three once!",
-				"And grown-ups never look behind houses. Never ever. You can find all kinds of stuff back there."
+				"Raise your shield right when they hit, not before! Then they wobble and you get a free hit. That's a [color=#ffd65c]parry[/color].",
+				"And if you roll just as a wolf jumps, everything goes slow! Hilda says that's how real guardians do it."
 			]
 		},
 		"slimes": {
@@ -94,54 +82,7 @@
 			"speaker": "Tobi",
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
 			"lines": [
-				"Mira's satchel? She dropped papers all the way up the well path this morning. Follow the papers!"
-			]
-		},
-		"feather_ask": {
-			"speaker": "Tobi",
-			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
-			"lines": [
-				"A real guardian's feather! From the very top of the old watchtower by the shrine. That's where they kept watch.",
-				"The ladder's all rolled up though. Nobody can get up there. Unless they're a really good shot..."
-			]
-		},
-		"feather_give": {
-			"speaker": "Tobi",
-			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
-			"actions": [
-				{
-					"set_flag": "tobi_got_feather"
-				},
-				{
-					"take_item": "guardian_feather"
-				},
-				{
-					"give_glimmers": 20
-				}
-			],
-			"lines": [
-				"Is that... a GUARDIAN FEATHER?! From the TOWER?!",
-				"I'm gonna wear it every day. Here, take my savings! Twenty whole Glimmers!"
-			]
-		},
-		"rope": {
-			"speaker": "Tobi",
-			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
-			"actions": [
-				{
-					"set_flag": "well_rope_back"
-				},
-				{
-					"item_get": {
-						"icon": "res://assets/ui/icons/well_rope.png",
-						"text": "Tobi gave you the [color=#ffd65c]Well Rope[/color]. He tied it back on the old well's crank.",
-						"jingle": "item_fanfare"
-					}
-				}
-			],
-			"lines": [
-				"You passed a guardian drill! A real one! Okay. Okay okay okay. You're a real guardian.",
-				"So... Mira and me pulled the rope out of the old well so grown-ups wouldn't find our hideout. I'll tie it back on. Don't tell Mira I told!"
+				"Mira's satchel? The hens by the pond were pecking at something blue this morning. Up past the old well path!"
 			]
 		}
 	}

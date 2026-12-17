@@ -1,0 +1,153 @@
+{
+	"start": "board",
+	"nodes": {
+		"board": {
+			"lines": [
+				"The guardians' trial board. Six trials are chalked on it, each harder than the last. Below: \"Read the wind-up. White, guard. Red, roll.\""
+			],
+			"choices": [
+				{
+					"text": "1 Footwork (cleared)",
+					"if": "flag:trial_1_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 1
+						}
+					]
+				},
+				{
+					"text": "1 Footwork",
+					"if": "!flag:trial_1_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 1
+						}
+					]
+				},
+				{
+					"text": "2 Eyes Up (cleared)",
+					"if": "flag:trial_2_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 2
+						}
+					]
+				},
+				{
+					"text": "2 Eyes Up",
+					"if": "!flag:trial_2_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 2
+						}
+					]
+				},
+				{
+					"text": "3 The Pack (cleared)",
+					"if": "flag:trial_3_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 3
+						}
+					]
+				},
+				{
+					"text": "3 The Pack",
+					"if": "!flag:trial_3_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 3
+						}
+					]
+				},
+				{
+					"text": "More trials...",
+					"next": "more"
+				},
+				{
+					"text": "Leave"
+				}
+			]
+		},
+		"more": {
+			"lines": [
+				"Trials four to six. The chalk is fresher here."
+			],
+			"choices": [
+				{
+					"text": "4 Stampede (cleared)",
+					"if": "flag:trial_4_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 4
+						}
+					]
+				},
+				{
+					"text": "4 Stampede",
+					"if": "!flag:trial_4_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 4
+						}
+					]
+				},
+				{
+					"text": "5 Shell Game (cleared)",
+					"if": "flag:trial_5_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 5
+						}
+					]
+				},
+				{
+					"text": "5 Shell Game",
+					"if": "!flag:trial_5_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 5
+						}
+					]
+				},
+				{
+					"text": "6 Gauntlet (cleared)",
+					"if": "flag:trial_6_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 6
+						}
+					]
+				},
+				{
+					"text": "6 Gauntlet",
+					"if": "!flag:trial_6_won",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 6
+						}
+					]
+				},
+				{
+					"text": "Back",
+					"next": "board"
+				},
+				{
+					"text": "Leave"
+				}
+			]
+		}
+	}
+}
