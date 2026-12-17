@@ -1,0 +1,18 @@
+# Decisions | The Legend of Kiana
+
+| Approved direction | Implication |
+| --- | --- |
+| Strive develops a compact 5–10 hour adventure | Estimate the time a new mandatory objective adds. |
+| Kiana v2 sets the visual style | The Art Lead reviews all changed visuals in context. |
+| Kiana begins at her Willowbrook home and can return to rest | New games start there. Keep existing checkpoints playable. |
+| Kiana begins as an apprentice training to become a village guardian (Option B) | No mentor or plot details have been approved yet. |
+| Kiana is a Spellblade Guardian | Swordplay and magic share the spotlight. The revised starter spells are Healing Bloom, Fire Breath, Ice Spikes and Divine Shield. |
+| Secrets reward careful observation | Use subtle environmental clues that players can discover without explicit directions. |
+| The Living World begins in Willowbrook and Sunleaf Woods | Leave the desert for a later pass. |
+| Kiana finds the Starwood Bow inside Mossroot Shrine | Keep the forest route open with the Leaf Shield alone. Teach archery with puzzles inside the shrine. |
+| Magic plays a growing role in puzzles | Teach spell interactions individually before asking players to combine them. |
+| Peaceful exploration alternates with danger | Leave room between encounters to explore, notice clues and recover. |
+| Studio 2.0 uses focused assignments and milestone handoffs | Keep the current brief on the board and use specialist workflows on demand. |
+
+Record future design decisions with their scope and the decision they replace.
+Track unresolved ideas on [the board](PRODUCTION.md).

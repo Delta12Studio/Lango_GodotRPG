@@ -1,0 +1,25 @@
+# Resource log
+
+Record one row per pass. Track PixelLab generation units separately from Codex.
+Use measured usage only. Unknown costs stay unknown. Keep pending jobs against
+the pass allowance until their status is known.
+
+| Pass | Specialists used | PixelLab allowance | Units used | Codex usage | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Willowbrook 1 | Art, World, QA | Unrecorded | 30 | Unmeasured | Object IDs on the production board |
+| Studio 2.0 setup | Director only | 0 | 0 | Unmeasured | Skill and installation checks |
+| Spellblade starter spells | Art, Engineering, UI, QA | 0 | 0 | Unmeasured | Local PixelFX sheets, magic_test.gd and native-size captures |
+| Spell VFX revision | Art, Engineering, QA | 0 | 0 | Unmeasured | Three free PixelFX downloads and verified Divine Shield, rendered magic tests |
+| Spell movement and impact | Art | 0 | 0 | Unmeasured | Reused PixelFX sheets, eight-direction captures and shield contact test |
+| World Logic setup | World Logic | 0 | 0 | Unmeasured | Read-only overworld placement review |
+| Native roster documentation | Director only | 0 | 0 | Unmeasured | Checked the five native definitions against the charter and handbook |
+| Living World first pass | Art, Engineering, World, World Logic, QA | 0 | 0 | Unmeasured | Existing art, rendered route and shrine tests, isolated save checks |
+
+For a new art pass record the allowance before submission. Estimate it from
+the requested deliverables and current tool quotes. Start with one representative
+sample and reserve the rest for approved variants. Review-only tasks use zero.
+Revisit scope before exceeding the allowance. Treat a user spending cap as binding.
+
+Compare similar completed tasks by actual usage, rework and test outcomes.
+Record model and elapsed time when available. Parallel work can reduce elapsed
+time while increasing usage. Leave percentage savings unset until measured.
