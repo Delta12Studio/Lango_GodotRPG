@@ -485,6 +485,7 @@ Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` expo
 | Willowbrook rework: straw target, guardian banner, culvert grate | 20041a03…, 33c9320d…, 10be4bad… |
 | Tileset bog water (pro 16px, chained on grass base 6018cb33…) | 0f607388… |
 | Bram's ram (pro quadruped) + `running-4-frames` group | 788f36d9…, e83df10c… |
+| Fury harpy side view fix (pro rotate of the harpy's south view; east rotation + 6 east clips) | e6fadd8d… |
 | Fury monsters (pro + Kiana style): harpy, slime girl, cat girl, ghost girl, fox girl, dusk imp, bunny girl, lamia | a5b5dd31…, f96adabf…, 6f04caed…, dafff7c8…, 81fd73d2…, 50f145ce…, df5633d3…, 6a395eea… |
 | Fury bosses (80 px): Kitsune Empress, Harpy Queen, Dryad Queen, Banshee Reaper | d3b1e8b3…, daec9796…, 94caef83…, 55147208… |
 

@@ -458,7 +458,7 @@ def build_desert(looks, mesa_tiles):
     # auto-numbered nodes above so their names stay the same.
     F = "res://scenes/enemies/fury/"
     for name, scene, room, (x, y) in [("OasisLamia", "lamia", (1, 0), (388, 160)),
-                                      ("DuneBunnyGirl", "bunny_girl", (0, 1), (200, 180))]:
+                                      ("DuneBunnyGirl", "bunny_girl", (0, 1), (390, 196))]:
         assert free(*R(*room, x, y), 2), name
         put(F + scene + ".tscn", *R(*room, x, y), name=name)
 

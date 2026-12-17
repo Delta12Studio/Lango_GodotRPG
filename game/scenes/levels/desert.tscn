@@ -647,7 +647,7 @@ target_spawn = &"start"
 position = Vector2(868, 160)
 
 [node name="DuneBunnyGirl" parent="Entities" instance=ExtResource("e33")]
-position = Vector2(200, 452)
+position = Vector2(390, 468)
 
 [node name="ToDunegate" parent="." instance=ExtResource("e34")]
 position = Vector2(2, 424)
