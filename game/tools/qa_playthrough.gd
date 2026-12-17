@@ -185,7 +185,7 @@ func _walk(axis: int, goal: float, max_frames := 420) -> bool:
 
 
 func _dump_state() -> Dictionary:
-	var d: Dictionary = gs.to_dict()
+	var d: Dictionary = gs.to_dict().duplicate(true)   # to_dict() shares the live flags/items/quests
 	d.erase("play_time")
 	return d
 
