@@ -137,16 +137,26 @@ func _run() -> void:
 	_face(Vector2.RIGHT)
 	var hp0: int = gs.health
 	Input.action_press(&"shield")
-	await _frames(30)          # past the parry window: a plain block
-	await _attack_at(p.global_position + Vector2(16, 0))
+	await _frames(30)          # past the parry window: only projectiles are blocked
+	var rock: Node2D = load("res://scripts/enemies/boss_rock.gd").create(p.global_position + Vector2(40, 0), Vector2(-160, 0), 2)
+	p.get_parent().add_child(rock)
+	await _frames(20)
 	await _shot_png("shield_block")
 	_check(p.is_shielding(), "holding shield puts Kiana in guard")
-	_check(gs.health == hp0, "a frontal attack is blocked (hp %d -> %d)" % [hp0, gs.health])
+	_check(gs.health == hp0, "a frontal projectile is blocked (hp %d -> %d)" % [hp0, gs.health])
+	await _frames(30)          # let the block's push-back settle
+	await _attack_at(p.global_position + Vector2(16, 0))
+	_check(gs.health < hp0, "a late frontal melee hit is not blocked (hp %d -> %d)" % [hp0, gs.health])
+	Input.action_release(&"shield")
+	gs.heal(99)
+	await _frames(70)
+	Input.action_press(&"shield")
+	await _frames(30)
+	hp0 = gs.health
 	await _attack_at(p.global_position + Vector2(-16, 0))
 	Input.action_release(&"shield")
 	_check(gs.health < hp0, "an attack from behind is not blocked")
 	gs.heal(99)
-	gs.add_stamina(100.0)
 	await _frames(70)
 	# ---- bow chest + arrow vs slime
 	print("BOW")

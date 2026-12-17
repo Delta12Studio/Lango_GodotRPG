@@ -1,7 +1,7 @@
 extends SceneTree
 ## Combat contract test (2026-12-17 combat overhaul), run in the Guardian Training Ground:
-## input buffer, stamina costs and denial, recovery, perfect parry and its recharge, block
-## stamina, guard break, unblockable (red) attacks, perfect / late dodge, the counter hit,
+## input buffer, no stamina (actions never run dry), recovery, perfect parry and its recharge,
+## melee only stopped by a parry (a held shield blocks projectiles only), unblockable (red) attacks, perfect / late dodge, the counter hit,
 ## a spell linked out of a combo, wind-up before every enemy attack, the two-attacker
 ## token, an old save from a removed interior, and the arena trial board.
 ##   xvfb-run -a godot --path game --fixed-fps 60 --script res://tools/combat_test.gd -- out_dir
@@ -51,7 +51,7 @@ func _tap(action: StringName) -> void:
 
 
 func _settle() -> void:
-	## Back to a calm stance: standing, full stamina, nothing buffered.
+	## Back to a calm stance: standing, healed, nothing buffered.
 	for a in [&"attack", &"dash", &"shield", &"magic", &"move_left", &"move_right", &"move_up", &"move_down"]:
 		Input.action_release(a)
 	for i in 240:
@@ -64,7 +64,6 @@ func _settle() -> void:
 	player.facing = Vector2.RIGHT
 	player.facing4 = Vector2.RIGHT
 	gs.heal(99)
-	gs.stamina = gs.MAX_STAMINA
 	gs.restore_mana()
 	player._buffer.clear()
 	player._counter_t = 0.0
@@ -149,7 +148,7 @@ func _run() -> void:
 	await _settle()
 	await _shot("00_arena")
 
-	await _stamina_and_buffer()
+	await _buffer_and_recovery()
 	await _shield()
 	await _dodge()
 	await _counter_and_link()
@@ -169,14 +168,13 @@ func _finish() -> void:
 		quit(1)
 
 
-# --- stamina, buffer, recovery ---------------------------------------------------------
+# --- buffer, recovery -------------------------------------------------------------------
 
-func _stamina_and_buffer() -> void:
+func _buffer_and_recovery() -> void:
 	# A press during the swing's startup is too early: it expires before the chain opens.
 	await _tap(&"attack")
 	await _frames(1)
 	_check(player.state == player.State.ATTACK and player.combo == 1, "attack starts slash 1")
-	_check(is_equal_approx(gs.stamina, gs.MAX_STAMINA - 12.0), "slash 1 costs 12 stamina (%.1f)" % gs.stamina)
 	await _frames(1)
 	await _tap(&"attack")      # frame ~3 of 5 startup: mashing
 	await _frames(30)
@@ -200,28 +198,16 @@ func _stamina_and_buffer() -> void:
 	await _shot("01_finisher")
 	await _settle()
 
-	# Spamming runs dry: the denied swing does not start.
-	var denied := [0]
-	var on_denied := func() -> void: denied[0] += 1
-	gs.stamina_denied.connect(on_denied)
-	gs.stamina = 10.0
-	player._stamina_idle = 1.0
-	await _tap(&"attack")
-	await _frames(2)
-	_check(player.state == player.State.MOVE and denied[0] > 0, "no swing without stamina (denied %d)" % denied[0])
-	gs.stamina = 10.0
-	player._stamina_idle = 1.0
-	await _tap(&"dash")
-	await _frames(2)
-	_check(player.state == player.State.MOVE, "no dodge without stamina")
-	gs.stamina_denied.disconnect(on_denied)
-	await _shot("02_stamina_empty")
-	var low: float = gs.stamina
-	await _frames(15)
-	_check(gs.stamina <= low + 0.5, "stamina waits before refilling")
-	await _frames(45)
-	_check(gs.stamina > low + 20.0, "then refills (%.1f -> %.1f)" % [low, gs.stamina])
-	await _settle()
+	# No stamina: back-to-back combos and dodges never run dry.
+	for i in 4:
+		await _tap(&"attack")
+		await _frames(2)
+		_check(player.state == player.State.ATTACK, "swing %d starts (no stamina)" % (i + 1))
+		await _settle()
+		await _tap(&"dash")
+		await _frames(2)
+		_check(player.state == player.State.DASH, "dodge %d starts (no stamina)" % (i + 1))
+		await _settle()
 
 
 # --- shield ------------------------------------------------------------------------------
@@ -232,33 +218,35 @@ func _shield() -> void:
 	await _frames(3)
 	_check(player.state == player.State.SHIELD, "the shield goes up")
 	var parries: int = player.parries
-	var stamina: float = gs.stamina
 	var health: int = gs.health
 	await _attack(main.area.entities(), foe)
 	_check(player.parries == parries + 1, "a hit in the first 8 frames is parried")
-	_check(gs.stamina == stamina and gs.health == health, "a parry costs nothing")
+	_check(gs.health == health, "a parry costs nothing")
 	_check(foe.staggered > 0.0, "the parried attacker reels")
 	await _shot("03_parry")
-	# held: a late hit is only a block and costs stamina
+	# held: a late melee hit is not parried and is not blocked either
 	await _frames(30)
-	stamina = gs.stamina
 	await _attack(main.area.entities(), foe, 2)
 	_check(player.parries == parries + 1, "a late hit is not parried (%d frames)" % player.last_guard_frame)
-	_check(gs.health == health and gs.stamina <= stamina - 29.0, "a block costs 15 stamina a half heart (%.1f -> %.1f)" % [stamina, gs.stamina])
-	# lower and raise at once: the parry has not recharged
+	_check(gs.health < health, "a late melee hit goes through the shield (hp %d -> %d)" % [health, gs.health])
+	await _settle()
+	# held: projectiles are blocked hit after hit, at any time
+	Input.action_press(&"shield")
+	await _frames(30)
+	health = gs.health
+	for i in 3:
+		var rock: Node2D = load("res://scripts/enemies/boss_rock.gd").create(player.global_position + Vector2(40, 0), Vector2(-160, 0), 2)
+		main.area.entities().add_child(rock)
+		await _frames(40)
+	_check(gs.health == health and player.state == player.State.SHIELD, "a held shield blocks projectiles, hit after hit")
+	await _shot("04_projectiles_blocked")
+	# lower and raise at once: the parry has not recharged, the melee hit lands
 	Input.action_release(&"shield")
 	await _frames(2)
 	Input.action_press(&"shield")
 	await _frames(2)
 	await _attack(main.area.entities(), foe)
-	_check(player.parries == parries + 1 and player.last_guard_frame == -1, "re-raising at once only blocks")
-	# out of stamina: the guard breaks
-	await _frames(40)
-	gs.stamina = 10.0
-	var breaks: int = player.guard_breaks
-	await _attack(main.area.entities(), foe, 2)
-	_check(player.guard_breaks == breaks + 1 and player.state == player.State.HURT, "a block without stamina breaks the guard")
-	await _shot("04_guard_break")
+	_check(player.parries == parries + 1 and player.last_guard_frame == -1 and gs.health < health, "re-raising at once cannot parry")
 	Input.action_release(&"shield")
 	await _settle()
 	# red: unblockable, even a fresh raise does not stop it
@@ -299,11 +287,9 @@ func _dodge_at(frame: int, live := 4) -> void:
 func _dodge() -> void:
 	var health: int = gs.health
 	var perfect: int = player.perfect_dodges
-	gs.stamina = 50.0
 	await _dodge_at(2)
 	_check(player.perfect_dodges == perfect + 1, "an attack in the first invulnerable frames is a perfect dodge (frame %d)" % player.last_evade_frame)
 	_check(gs.health == health, "a dodged attack does no damage")
-	_check(gs.stamina > 50.0 - 25.0 + 30.0, "a perfect dodge gives stamina back (%.1f)" % gs.stamina)
 	_check(Engine.time_scale < 1.0, "a perfect dodge slows time")
 	_check(player.counter_open(), "a perfect dodge opens a counter")
 	await _shot("05_perfect_dodge")

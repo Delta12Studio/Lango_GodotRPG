@@ -107,7 +107,6 @@ func _run() -> void:
 	for range_name in RANGES:
 		var spots: Array = RANGES[range_name]
 		p.global_position = home
-		gs.stamina = gs.MAX_STAMINA       # each range starts rested (a slash + spin is 42 stamina)
 		p.facing4 = Vector2.DOWN
 		p.facing = Vector2.DOWN
 		await _frames(4)

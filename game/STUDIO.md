@@ -129,27 +129,27 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 Frame data at 60 fps lives in `scripts/player/kiana.gd` (`SLASHES`, `SPIN`, `DODGE`) and the
 enemy contract in `scripts/enemies/enemy.gd`. Test: `tools/combat_test.gd` (COMBAT TEST PASS).
 
-| Move | Startup | Active | Recovery | Stamina | Damage | Cancels |
-| --- | --- | --- | --- | --- | --- | --- |
-| Slash 1 | 5 | 4 | 12 | 12 | 2 | slash 2 from rec 6, dodge from rec 8 |
-| Slash 2 (backhand) | 5 | 4 | 14 | 12 | 2 | slash 3 from rec 6, dodge from rec 10, linked spell from rec 6 |
-| Slash 3 (lunge finisher) | 9 | 5 | 22 | 18 | 4 | linked spell from rec 12 (nothing else) |
-| Charged spin | 4 | 10 | 24 | 30 | 4 | none |
-| Dodge roll | 2 | 10 i-frames | 8 | 25 | - | slash from rec 4 |
-| Bow shot | | | | 10 | 2 | |
-| Unlinked spell | 12 standing frames | | | | | |
+| Move | Startup | Active | Recovery | Damage | Cancels |
+| --- | --- | --- | --- | --- | --- |
+| Slash 1 | 5 | 4 | 12 | 2 | slash 2 from rec 6, dodge from rec 8 |
+| Slash 2 (backhand) | 5 | 4 | 14 | 2 | slash 3 from rec 6, dodge from rec 10, linked spell from rec 6 |
+| Slash 3 (lunge finisher) | 9 | 5 | 22 | 4 | linked spell from rec 12 (nothing else) |
+| Charged spin | 4 | 10 | 24 | 4 | none |
+| Dodge roll | 2 | 10 i-frames | 8 | - | slash from rec 4 |
+| Bow shot | | | | 2 | |
+| Unlinked spell | 12 standing frames | | | | |
 
 - **Input buffer**: attack and dodge pressed up to 9 frames (0.15 s) early still come out at the
   first legal frame. A press during a swing's startup expires before the chain opens: mashing fails.
-- **Stamina** (`GameState.stamina`, max 100, HUD bar under the mana bar): refills 45/s after 0.4 s
-  without spending; sprinting drains 15/s. Without enough, the action does not start
-  (`stamina_denied`: the bar flashes red, `stamina_empty` rasp).
+- **No stamina** (removed 2026-12-17 by the Lead Designer: too restrictive). Attacks, dodges, blocks,
+  the bow and sprinting are free; the cost of an action is its recovery.
 - **Shield**: a hit within 8 frames of raising it is a **perfect parry** (free, the attacker reels via
   `parried(by)`, projectiles fly back, a 0.6 s counter window opens). Lowering it starts a 0.5 s recharge:
-  re-raising at once only blocks. A plain block costs 15 stamina per half heart; without the stamina the
-  **guard breaks** (0.6 s stagger). Red attacks (`Hitbox.unblockable`) ignore the shield.
+  re-raising at once cannot parry. **Past the parry window the shield blocks projectiles only**
+  (`Kiana.is_projectile`: `EnemyBolt`, `BossRock`), hit after hit with no guard break; a late melee hit gets
+  through and does full damage (readout "Parry: N frames late"). Red attacks (`Hitbox.unblockable`) ignore the shield.
 - **Perfect dodge**: an attack that touches Kiana in the first 5 i-frames (roll frame <= 7) slows time to
-  0.4x for 0.5 s and gives +40 stamina, +5 mana and the counter window. A later evade still avoids the hit.
+  0.4x for 0.5 s and gives +5 mana and the counter window. A later evade still avoids the hit.
   A swing evaded during the i-frames cannot hit after them while it keeps overlapping (`Hurtbox._evaded`).
 - **Counter**: the first hit inside the counter window deals double damage.
 - **Spells in the combo**: pressing magic in slash 2's or 3's link window casts a linked spell (7 mana,
@@ -260,8 +260,8 @@ one shared 48-colour palette per character, no partial alpha), imported by
 ### Items: shield, bow, bombs
 - **Shield** (`shield` item, not equippable): hold the `shield` action (U / V, LB or left trigger, touch "S").
   Kiana strafes at 45 % speed with her facing locked, playing `shield_walk_<dir>` (the raised shield
-  pose on top, walking legs below; same shield size and spot as the idle block); hits whose source is in front of her
-  (dot > 0.25) are blocked: no damage, `parry` + `hit-spark` (+ `shield-block` dome east/west),
+  pose on top, walking legs below; same shield size and spot as the idle block); melee hits from the front are
+  only stopped by a parry (see "Combat"); projectiles whose source is in front of her (dot > 0.25) are blocked: no damage, `parry` + `hit-spark` (+ `shield-block` dome east/west),
   she slides back a little and the attacker gets `knock_back(dir, force)` (added to `Enemy`).
   A hitbox with a `blocked(by)` method is told (arrows use it; enemy projectiles can too).
   `Kiana.is_shielding()` for other code.
@@ -368,7 +368,7 @@ one shared 48-colour palette per character, no partial alpha), imported by
 - **Doors**: `Door.Kind.BIG_KEY` (`scenes/props/big_key_door.tscn`) opens once Kiana owns `big_key` (item `sunscar_big_key`);
   the HUD shows the Big Key next to the small keys until that dungeon's boss flag is set (`hud.gd` `BIG_KEYS`).
 - **Sand Scarab** (`scenes/enemies/scarab.tscn`, 4 HP): top-down art turned in 90 degree steps. Shell clangs swords and arrows;
-  rushes when Kiana lines up. Flip it (shield block during the rush, Sunhook, spin or bomb) and hit the belly for 3 s.
+  rushes when Kiana lines up. Flip it (parry during the rush, Sunhook, spin or bomb) and hit the belly for 3 s.
 - **Skarrak, the Sunscar Stinger** (`scenes/enemies/sand_scorpion.tscn`, 48 HP): armour turns everything until it is flipped.
   Claw snap (close, red circle), tail strike (red circle in front, then the stinger is stuck 1.7 s: hook it -> on its back 2.6 s),
   phase 2 at half: burrows, a dust mound hunts Kiana, erupts with a ring of sand clods; BossArena sends 2 scarabs.
