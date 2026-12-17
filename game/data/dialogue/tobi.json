@@ -11,7 +11,7 @@
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
 			"actions": [{"set_flag": "met_tobi"}],
 			"lines": [
-				"Whoa! A real sword! Are you an adventurer? I'm gonna be an adventurer too!",
+				"{player}! Can I train at the practice posts with you? I'm gonna be a guardian too!",
 				"I already have a sword. It's made of wood. Mom says it's a [i]stick[/i]."
 			],
 			"choices": [
@@ -39,8 +39,8 @@
 			"lines": [
 				"Cut the bushes! Sometimes there are [color=#4ef0d0]Glimmers[/color] inside. I found three once!",
 				"And Pip sells hearts. Hearts! In a jar! How do they fit?",
-				"Oh, and a secret! In the woods, by the big oak north-west of the start, there's a bush that whistles. Bushes don't whistle!",
-				"And don't tell Mira, but the old well by the pond is our secret hideout. Shhh!"
+				"I heard a bush whistle once, by the big oak in the northwest woods. Bushes don't whistle!",
+				"Mira and I have a hiding place. If you see our initials, you're getting warm!"
 			]
 		},
 		"slimes": {

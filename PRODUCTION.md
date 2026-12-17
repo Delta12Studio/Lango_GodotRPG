@@ -1,6 +1,71 @@
 # Strive | The Legend of Kiana production board
 
-## Studio setup complete
+## Current handoff | 05 The Living World
+
+The first playable pass is local in the main checkout. The director owns
+integration. World Logic reviewed the route, Art reviewed the captures and
+QA checked regressions. This pass leaves desert content alone.
+
+Willowbrook has practice posts, clearer quest landmarks and two plants
+that respond to Healing Bloom. Sunleaf Woods has a safe return road,
+an optional bomb shortcut, separated encounters and three spell secrets.
+The Leaf Shield remains at the crossroads. The Starwood Bow is just
+inside Mossroot Shrine. Two archery puzzles lead to the sanctum.
+
+Godot 4.8 isolated checks passed for village, woods, frost crossing,
+forest items, local secrets, shrine bow, interiors, save, save picker,
+collision, magic and audio shutdown. The route test uses damage immunity.
+Puzzle checks stage positions and remove enemies. Combat balance, a full
+boss run, hardware controls and exports remain unverified.
+
+**Next playtest** — Start a new slot, leave Willowbrook west and follow
+the shield route to the shrine. Can you find the north turn without a
+marker? Check whether the west eye teaches the shot clearly and whether
+the statues make the second room satisfying to solve. Return with the bow
+to try the pond caches. Existing slots keep previously collected bows.
+
+## Previous handoff | 04 Spellblade Guardian
+
+All [five native agents](AGENTS.md#staffing) are verified across two Strive threads.
+[World Logic](.codex/agents/strive_world_logic.toml) is fully registered
+and owns room layouts, placements, puzzles and secrets. It traced the pond
+eye puzzle from generator to scene in a fresh thread. The rendered items
+test passed with an isolated save.
+
+The four starter spells are available immediately on new and existing slots
+for playtesting. No new quest steps or story commitments. Tap F to cast, or
+hold F and steer to choose a spell. Release to equip. RT and touch M use
+the same gestures. Tap B to dodge or keep B held to sprint afterward.
+Each blue segment is one cast.
+
+**Next playtest** — Walk from Willowbrook into the forest. Cast Fire Breath
+east, then strafe north and back up while keeping the flame aimed east.
+Try Ice Spikes along a diagonal and straight up or down. Let a slime break
+Divine Shield and check whether the bounce gives enough room to escape.
+Return home to refill mana at the bed. Check the wheel speed and whether
+the sword follow-up feels rewarding. Unlock pacing remains open.
+
+## Previous handoff | 03 Willowbrook
+
+**Next playtest** — Start a new slot at Kiana's cottage, read the desk,
+walk into town, re-enter and rest. Check whether the westward hint is clear.
+The designer's playtest verdict is pending. The main checkout contains Pass 1.
+The earlier isolated tests passed for interiors, saves, slot selection, collision,
+audio shutdown, village and secrets. See Willowbrook interiors below for art IDs.
+
+**Open decisions** — The desk hint, room variety and Hilda's post-victory
+dialogue await feedback. Opening Adventure, Combat Polish and First Dungeon
+are candidate thread topics. Confirm priorities before starting new content.
+
+**Studio 2.0** — Use the [charter](AGENTS.md), [ticket](studio/TICKET.md)
+and [usage log](studio/USAGE.md). On a milestone change, move this handoff
+into history and replace it with the current goal, approved scope, owner,
+working tree state, evidence, gaps and next playable check. Start a fresh
+project thread with the milestone name and a link to this section.
+
+## History
+
+### Original studio setup
 
 **Art direction** — Kiana v2 is the approved reference. Assign `strive_art`
 to every visual change and record its [review](game/ART.md) with the task.
@@ -99,3 +164,31 @@ These are candidates for the next milestone. No gameplay changes have been appro
 | --- | --- | --- | --- |
 | 1 | World and narrative | Hilda responds to Kiana's victory | Check first and repeat conversations before and after `sunscar_boss_defeated`, including after reload. Keep the original rumor before victory. |
 | 2 | QA and release | Browser saves survive a refresh | Verify the primary and recovered slots in the web build after reloading the page. |
+
+## Willowbrook interiors · Pass 1
+
+**Ready for local playtest.** New games start by Kiana's bed in the eastern
+cottage. Rest restores all hearts and saves at the bed when autosave is on.
+Existing saves retain their checkpoints. Mira, Bram and Rowan stay outdoors.
+
+| Owner | Acceptance check | Result |
+| --- | --- | --- |
+| World | Walk out, approach each of four doors, enter and return to the matching doorstep | Passed |
+| Gameplay | Rest on first spawn and after returning, retain wallet, regain control | Passed |
+| QA | Reload Mira's cottage and an existing forest checkpoint in isolated slots | Passed |
+| Art | Compare Kiana v2 with four rooms and the village at 480 × 270 | Ready for playtest |
+
+PixelLab objects in `game/assets/props/interiors/` used 30 generation units.
+
+| Asset | Object |
+| --- | --- |
+| bed | 9607f648-ff52-4a12-b5da-6b425f82b6a7 |
+| bookshelf | e14f763d-1147-4bdb-835b-c277bfb1ae9a |
+| desk | ed448da2-663f-4b3c-ae5f-248920c58dac |
+| hearth | 3309a373-beea-480e-aa9d-dcdc5ca57f6c |
+| rug | 939fe4ad-ccd5-49f6-b110-bedf5c388735 |
+| window | 16e43070-8898-413e-87d9-c016c4b1d0e4 |
+
+**Open for design review** — Try the desk note as an optional lead to Rowan.
+It gives direction without adding a mandatory conversation. All four interiors
+share a floor plan and central rug. Distinct layouts can follow playtest feedback.

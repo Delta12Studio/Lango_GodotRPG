@@ -1,5 +1,6 @@
 {
 	"start": [
+		{"if": "quest_done:cabbage_slimes and flag:secret_bram_bloom", "node": "harvest"},
 		{"if": "quest_done:cabbage_slimes", "node": "thanks"},
 		{"if": "quest:cabbage_slimes=1", "node": "done"},
 		{"if": "quest_active:cabbage_slimes", "node": "reminder"},
@@ -10,7 +11,7 @@
 			"speaker": "Bram",
 			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
 			"lines": [
-				"Ho there, traveller. Name's Bram. I'd shake your hand, but mine are covered in slime.",
+				"{player}, have you got a minute? Look at my hands. Slime right up to the elbows!",
 				"A whole family of slimes moved into my [color=#4ef0d0]cabbage field[/color], up north past the farmhouse. They're eating everything!",
 				"You've got a sword. Would you chase them out for me?"
 			],
@@ -49,10 +50,15 @@
 				{"save_game": true}
 			]
 		},
+		"harvest": {
+			"speaker": "Bram",
+			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
+			"lines": ["Even that last little seedling is standing tall again. I'll save you a bowl of soup, {player}."]
+		},
 		"thanks": {
 			"speaker": "Bram",
 			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
-			"lines": ["Cabbage soup tonight! Come by any time, {player}."]
+			"lines": ["Cabbage soup tonight! Shame about that wilted seedling. Even a whole bucket of water couldn't perk it up."]
 		}
 	}
 }

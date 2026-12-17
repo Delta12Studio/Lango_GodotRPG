@@ -33,6 +33,8 @@ func _frames(n: int) -> void:
 
 
 func _shot_png(name: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	await process_frame
 	await process_frame
 	var img := root.get_texture().get_image()
@@ -91,6 +93,22 @@ func _talk(npc_name: String, picks: Array = [], shot := "") -> void:
 	await create_timer(0.3, true).timeout
 
 
+func _bloom(plot: String, key: StringName) -> void:
+	var plant := _ent(plot) as Node2D
+	await _tp(plant.global_position + Vector2(32, 0))
+	_player().facing = Vector2.LEFT
+	_player().facing4 = Vector2.LEFT
+	gs.equipped_spell = 0
+	gs.restore_mana()
+	var before: int = gs.glimmers
+	for i in 2:
+		Input.action_press("magic")
+		await _frames(3)
+		Input.action_release("magic")
+		await _frames(33)
+	_check(gs.is_secret_found(key) and gs.glimmers == before + 10, "bloom rewards once at " + plot)
+
+
 func _run() -> void:
 	await _frames(60)
 	main = get_first_node_in_group(&"main")
@@ -98,6 +116,35 @@ func _run() -> void:
 	for n in ["Pip", "Mira", "Elder", "Bram", "Tobi", "Hilda"]:
 		_check(_ent(n) != null, "villager %s is there" % n)
 	await _shot_png("west_gate")
+	_check(not gs.get_flag(&"rock_east_pass") and not gs.has_item(&"bomb"), "fresh arrival without bombs")
+	Input.action_press("move_left")
+	await _frames(29)
+	Input.action_release("move_left")
+	await _frames(60)
+	_check(main.area.area_name == "Sunleaf Woods", "walk west from village to forest")
+	Input.action_press("move_right")
+	await _frames(32)
+	Input.action_release("move_right")
+	await _frames(60)
+	_check(main.area.area_name == "Willowbrook", "walk straight home before collecting equipment")
+	if main.area.area_name != "Willowbrook":
+		await main.change_area(VILLAGE, &"from_forest", false)
+	await _tp(Vector2(131, 477))
+	_player().facing = Vector2.RIGHT
+	_player().facing4 = Vector2.RIGHT
+	Input.action_press("attack")
+	await _frames(3)
+	Input.action_release("attack")
+	await _frames(32)
+	_check(_ent("PracticePost0").hits > 0, "sword strikes straw post")
+	var prior_hits: int = _ent("PracticePost1").hits
+	gs.equipped_spell = 2
+	Input.action_press("magic")
+	await _frames(3)
+	Input.action_release("magic")
+	await _frames(44)
+	_check(_ent("PracticePost1").hits > prior_hits, "ice reaches second practice post")
+	await _frames(95)
 
 	# ---- shop
 	print("SHOP")
@@ -134,7 +181,7 @@ func _run() -> void:
 	await _tp(Vector2(600, 440))
 	await _talk("Mira", [0], "mira_talk")
 	_check(gs.is_quest_active(&"lost_satchel"), "Mira gives the satchel quest")
-	await _tp(Vector2(830, 130))
+	await _tp(Vector2(749, 156))
 	await _shot_png("old_well")
 	var sat := _ent("Satchel")
 	_check(sat != null and sat.visible, "the satchel lies by the old well")
@@ -178,6 +225,8 @@ func _run() -> void:
 	await _talk("Bram")
 	_check(gs.is_quest_completed(&"cabbage_slimes"), "telling Bram completes the quest")
 	_check(gs.max_health == mh + 2, "reward: a Heart Container")
+	await _bloom("LastSeedling", &"bram_bloom")
+	await _bloom("GardenPot", &"home_bloom")
 
 	# ---- other villagers + the elder
 	print("TALK")
@@ -194,14 +243,14 @@ func _run() -> void:
 
 	# ---- warps
 	print("WARPS")
-	gs.set_flag(&"rock_east_pass")   # the cracked rock by the forest exit is blown up
-	await _tp(Vector2(930, 422))
-	_player().global_position = Vector2(957, 422)
-	await create_timer(1.5, true).timeout
-	_check(main.area.area_name == "Dunegate Pass", "east road leads to Dunegate Pass (%s)" % main.area.area_name)
-	_player().global_position = Vector2(4, 152)
-	await create_timer(1.5, true).timeout
-	_check(main.area.area_name == "Willowbrook", "Dunegate Pass leads back to the village")
+	if not OS.get_cmdline_user_args().has("--village-only"):
+		await _tp(Vector2(930, 422))
+		_player().global_position = Vector2(957, 422)
+		await create_timer(1.5, true).timeout
+		_check(main.area.area_name == "Dunegate Pass", "east road leads to Dunegate Pass (%s)" % main.area.area_name)
+		_player().global_position = Vector2(4, 152)
+		await create_timer(1.5, true).timeout
+		_check(main.area.area_name == "Willowbrook", "Dunegate Pass leads back to the village")
 	await _tp(Vector2(40, 422))
 	_player().global_position = Vector2(3, 422)
 	await create_timer(1.5, true).timeout
@@ -210,6 +259,8 @@ func _run() -> void:
 	_player().global_position = Vector2(957, 423)
 	await create_timer(1.5, true).timeout
 	_check(main.area.area_name == "Willowbrook", "the forest's east exit leads to the village")
+	_check(not _ent("GardenPot").is_in_group(&"living_bloom") and not _ent("LastSeedling").is_in_group(&"living_bloom"),
+			"restored garden and crop stay restored after leaving the village")
 
 	print("VILLAGE TEST PASS" if _fails.is_empty() else "VILLAGE TEST FAIL: " + ", ".join(_fails))
 	quit(0 if _fails.is_empty() else 1)

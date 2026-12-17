@@ -25,13 +25,14 @@ var _controls_panel: PanelContainer
 ## Shown by the Controls button: action, keyboard, gamepad.
 const CONTROLS := [
 	["Move", "WASD / Arrows", "Left stick / D-pad"],
-	["Run (hold)", "Shift", "RT / L3"],
+	["Run (hold)", "Shift", "B"],
 	["Sword (hold: spin)", "J / Space / Z", "A"],
 	["Dash", "K / X", "B"],
 	["Talk / open", "E / Enter / C", "Y"],
 	["Shield (hold)", "U / V", "LB / LT"],
 	["Use item", "L / Q", "X"],
 	["Switch item", "Tab", "RB"],
+	["Cast (hold for wheel)", "F", "RT"],
 	["Pause", "Esc / P", "Start"],
 ]
 
@@ -151,7 +152,7 @@ func _build() -> void:
 
 func _build_controls() -> void:
 	_controls_panel = PanelContainer.new()
-	_controls_panel.position = Vector2(70, 18)
+	_controls_panel.position = Vector2(58, 14)
 	_controls_panel.custom_minimum_size = Vector2(340, 0)
 	_controls_panel.visible = false
 	add_child(_controls_panel)
@@ -166,7 +167,7 @@ func _build_controls() -> void:
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 14)
-	grid.add_theme_constant_override("v_separation", -3)
+	grid.add_theme_constant_override("v_separation", -4)
 	v.add_child(grid)
 	for row in [["", "Keyboard", "Gamepad"]] + CONTROLS:
 		for i in 3:
@@ -176,7 +177,7 @@ func _build_controls() -> void:
 				l.add_theme_color_override("font_color", Color(0.86, 0.84, 1) if row[0] != "" else Color(1, 0.84, 0.36))
 			grid.add_child(l)
 	var touch := Label.new()
-	touch.text = "Touch: stick on the left, buttons on the right. Tap Run to run, tap again to walk."
+	touch.text = "Touch: tap Run to toggle. Tap M to cast. Hold M and steer to choose a spell."
 	touch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	touch.custom_minimum_size = Vector2(330, 0)
 	touch.add_theme_color_override("font_color", Color(0.86, 0.84, 1))

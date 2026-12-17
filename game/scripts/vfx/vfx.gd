@@ -60,6 +60,14 @@ var _meta_cache: Dictionary = {}     # StringName -> Dictionary (meta.pixelfx)
 var _light_texture: Texture2D
 var _shake_tween: Tween
 var _hitstop_active := false
+var _normal_speed := 1.0
+
+
+func spell_focus(on: bool) -> void:
+	# A hit may start or finish while the spell wheel is open.
+	_normal_speed = 0.18 if on else 1.0
+	if not _hitstop_active:
+		Engine.time_scale = _normal_speed
 
 
 # ---------------------------------------------------------------- spawning
@@ -199,10 +207,9 @@ func hitstop(time := 0.06, slow := 0.02) -> void:
 	if _hitstop_active:
 		return
 	_hitstop_active = true
-	var prev := Engine.time_scale
 	Engine.time_scale = slow
 	await get_tree().create_timer(time, true, false, true).timeout
-	Engine.time_scale = prev
+	Engine.time_scale = _normal_speed
 	_hitstop_active = false
 
 

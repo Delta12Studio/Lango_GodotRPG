@@ -20,34 +20,43 @@ The [Art Lead](ART.md) handles PixelLab and checks all incoming art against Kian
 - Texture filter: nearest (project default). Never scale pixel art by non-integers.
 
 ## Folders (all under `game/`)
+
+Use the [five native agents](../AGENTS.md#staffing) for specialist work.
+The director owns shared files and assigns one editor per scene and its generator.
+World owns travel between areas, story, dialogue and quest progression.
+World Logic owns room layouts, environmental design, asset and enemy placement,
+puzzles, secrets and exploration rewards. Art reviews all visual changes.
+QA independently verifies routes, regressions and local builds with isolated saves.
+
 | Path | Owner | What |
 |---|---|---|
 | `assets/characters/<name>/` | Art | `rotations/<dir>.png`, `animations/<action>/<dir>/frame_NNN.png` (PixelLab zip layout) |
 | `assets/characters/enemies/<name>/` | Art | same layout, or flat `frame_NNN.png` for 1-direction loops |
-| `assets/tiles/`, `assets/props/` | World / Art | tilesets (PixelLab Wang sets + metadata json), prop sprites |
-| `assets/vfx/pixelfx/<effect>/sheet.png+sheet.json` | VFX | pixelfx sheets, untouched; LICENSE + NOTICE.md alongside |
-| `scenes/core/`, `scripts/core/` | Lead | main scene, room camera, area base, hit/hurtboxes, warps |
-| `scenes/player/`, `scripts/player/` | Lead | Kiana |
-| `scenes/enemies/`, `scripts/enemies/` | Lead (AI) / Art (sprites) | `Enemy` base + slime, bat |
-| `scenes/props/`, `scripts/props/` | Lead | push block, floor switch, doors, chest, pickups, bush, sign, tree |
-| `scenes/levels/` | World | areas (overworld, dungeon). `sandbox.tscn` is the lead's test area |
-| `scenes/ui/`, `scripts/systems/`, `assets/ui/`, `data/` | UI | HUD, dialogue, save, touch controls, menus, items/quests/dialogue data |
-| `scenes/vfx/`, `scripts/vfx/` | VFX | `VFX` autoload, loop scene, weather, day/night |
-| `tools/` | anyone | headless dev scripts (sprite frame builder, screenshot capture) |
+| `assets/tiles/`, `assets/props/`, `assets/ui/` | Art | tilesets, prop sprites, interface art |
+| `assets/vfx/pixelfx/<effect>/sheet.png+sheet.json` | Art | pixelfx sheets, untouched; LICENSE + NOTICE.md alongside |
+| `scenes/core/`, `scripts/core/` | Engineering | main scene, room camera, area base, hit/hurtboxes, warp mechanics |
+| `scenes/player/`, `scripts/player/` | Engineering | Kiana |
+| `scenes/enemies/`, `scripts/enemies/` | Engineering | enemy behavior and AI |
+| `scenes/props/`, `scripts/props/` | Engineering | push block, floor switch, doors, chest, pickups, bush, sign, tree |
+| `scenes/levels/` and matching generators | World or World Logic | assign by task as above. The director uses `sandbox.tscn` for testing |
+| `scenes/ui/`, `scripts/systems/` | Engineering | HUD, dialogue system, saves, touch controls, menus |
+| `data/` | World or Engineering | World handles quests and dialogue. Engineering handles item mechanics |
+| `scenes/vfx/`, `scripts/vfx/` | Engineering | `VFX` autoload, loop scene, weather, day/night |
+| `tools/` | Assigned specialist | development scripts and tests. QA edits only assigned tests |
 
 ## Contracts between areas
 
 ### Autoloads
-- `GameState` (`scripts/systems/game_state.gd`, lead): health in **half hearts**
+- `GameState` (`scripts/systems/game_state.gd`, Engineering): health in **half hearts**
   (`max_health = 6` = 3 hearts), `keys`, `flags` dictionary, `spawn_area/spawn_point`.
   Signals: `health_changed(health, max)`, `keys_changed(keys)`, `flag_changed`,
   `player_died`, `message(text)`. Save system: `to_dict()` / `from_dict()`.
   Input actions are registered in code: `move_up/down/left/right, attack, dash, run, interact, pause`.
-  `run` (hold Shift, gamepad RT or L3; a tap-to-toggle Run button on touch) moves Kiana at 1.6x walking
+  `run` (hold Shift or keep B held after a dodge, tap to toggle on touch) moves Kiana at 1.6x walking
   speed with the `run` animation and `run-dust` puffs; not while guarding or charging. Dash is K/X/B.
   The title screen's Controls panel lists every binding.
   Touch controls should call `Input.action_press/release` with these names.
-- `VFX` (`scripts/vfx/vfx.gd`, VFX thread): `VFX.spawn(name, pos, rotation := 0.0, parent := null)`,
+- `VFX` (`scripts/vfx/vfx.gd`, Engineering): `VFX.spawn(name, pos, rotation := 0.0, parent := null)`,
   `VFX.flash(canvas_item)`. Gameplay code calls it via `get_node_or_null("/root/VFX")` so the game runs without it.
   Effects used by gameplay today: `sword-slash`, `spin-slash`, `hit-spark`, `poof`, `collect-burst`, `chest-open`,
   `arrow`, `parry`, `shield-block`, `small-explosion`, `dirt-explosion`.
@@ -58,7 +67,7 @@ The [Art Lead](ART.md) handles PixelLab and checks all incoming art against Kian
 Dialogue: listen to `GameState.message`; while a box is open, lock the player with
 `get_tree().get_first_node_in_group("player").lock(true)`.
 
-### UI & systems (UI thread)
+### UI & systems
 - Autoloads: `SaveManager` (3 JSON slots in `user://saves/`, settings in `user://settings.cfg`)
   and `DialogueManager` (branching dialogue from `data/dialogue/*.json`). `GameState` also holds
   Glimmers (the currency), items, quests and play time; all of it is in `to_dict()`.
@@ -115,6 +124,29 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - Debug: **F3** toggles the hitbox view (red = attack, green = hurtbox). On web, add `?hitboxes` to the URL.
 - Optional Kiana animations the code picks up when present: `charge`, `spin`.
 
+### Guardian magic
+
+Tap `magic` (F, RT, touch M) to cast. Hold for 0.23 s to slow time and
+select with movement or right stick. Release equips without casting.
+Up, right, down and left are saved as indices 0 through 3 respectively.
+Each cast costs 10 mana. Capacity starts at 60. The frost_isle and
+shrine_embers secrets add 10 each through GameState.mana_capacity().
+Restore flags before clamping saved mana. Rest refills it. Old saves default to full
+mana and Healing Bloom. VFX owns time scaling for both focus and hitstop.
+
+- Healing Bloom grows in front of Kiana and restores one heart.
+- Fire Breath holds its cast direction for 3 s. Strafe at shield speed (45%)
+  or dodge to cancel.
+- Ice Spikes rises upright along the cast direction in all eight directions.
+  It deals 1 damage and freezes vulnerable targets for 2 s. A sword
+  hit or wave breaks the freeze for 2 additional damage.
+- Divine Shield absorbs one hit within 5 s and pushes the attacker away
+  using its own knockback resistance. Active effects are transient.
+
+Use `tools/magic_test.gd` with an isolated profile. For captures, run with
+a renderer and pass an existing output directory after `--`. Check for
+`MAGIC TEST PASS`. PixelFX sheets are reused under the existing MIT notices.
+
 ### Bosses
 - `BossArena` (`scripts/objects/boss_arena.gd`) runs a fight in one room: Kiana crosses `trigger_line`,
   the `gate` (a SHUTTER door) slams shut, the boss drops in and `BossBar` (`scenes/ui/boss_bar.gd`)
@@ -127,7 +159,7 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - Test: `xvfb-run godot --path game --script res://tools/boss_test.gd -- /tmp/boss god [hitboxes]`
   (a bot plays the fight and saves screenshots; drop `god` to check that losing restarts it).
 
-### Items: shield, bow, bombs (items thread)
+### Items: shield, bow, bombs
 - **Shield** (`shield` item, not equippable): hold the `shield` action (U / V, LB or left trigger, touch "S").
   Kiana strafes at 45 % speed with her facing locked, playing `shield_walk_<dir>` (the raised shield
   pose on top, walking legs below; same shield size and spot as the idle block); hits whose source is in front of her
@@ -152,10 +184,17 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   `item_pickup.tscn` (`ItemPickup`: `item_id`, `count`, `flag`, `lifetime`). Bushes drop arrows/bombs
   once Kiana owns the bow/bombs. Chests: `contents = ITEM` (3) with `item_id`/`item_count`; a bow
   from a chest comes with 15 arrows.
-- **Where they are**: Leaf Shield chest by the start crossroads, Starwood Bow chest south of the
-  north-west pond, stone eye across the east pond reveals the Bombs chest, the cracked rock at the
-  east end of the forest path opens the way to **Dunegate Pass** (`scenes/levels/desert_pass.tscn`,
-  placeholder for the desert; its eye opens a nook with a Heart Container).
+- The Leaf Shield is at the forest crossroads. The road home stays open.
+  The east pond eye reveals bombs for the optional shortcut (`rock_east_pass`).
+- Mossroot Shrine's entrance chest retains `chest_bow` and grants 15 arrows
+  with the Starwood Bow. Press the west plate and shoot the revealed eye
+  for the key. Each hall eye lights the opposite brazier. Both open the
+  sanctum. Puzzle signs replenish an empty quiver and the west sign can
+  reset a misplaced block before the plate activates.
+- Run `woods_test.gd`, `frost_crossing_test.gd` and `shrine_bow_test.gd`
+  from `res://tools/` with isolated saves. For rendered local checks pass
+  `-- <capture-directory> forest_only` to items and secrets tests and
+  `-- <capture-directory> --village-only` to the village test.
 - **HUD/touch**: the item slot shows arrows/bombs left; a shield badge sits left of the slot.
   Touch: "S" (shield) and "B" (use) appear once there is something to use, "<>" cycles items.
 - Kiana animations `shield_<dir>` and `bow_<dir>` (PixelLab v3 on Kiana v2; bow west is east mirrored).
@@ -184,7 +223,7 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   New dialogue actions: `set_max_glimmers`, `add_heart_container`, `take_item`.
 - Test: `xvfb-run godot --path game --script res://tools/village_test.gd -- /tmp/village` (prints VILLAGE TEST PASS).
 
-### Sunscar Desert (desert thread)
+### Sunscar Desert
 - `scenes/levels/desert.tscn`, 3x2 screens east of Dunegate Pass (its east gap, spawn `from_pass`;
   Dunegate Pass gets `from_desert`). Built by `tools/gen_desert.py` (also writes
   `assets/tiles/desert_tiles.tres`; the temple inside is `gen_temple.py`); re-running overwrites hand edits.
@@ -241,7 +280,7 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 - Test: `xvfb-run godot --path game --script res://tools/temple_test.gd -- /tmp/temple` (prints TEMPLE TEST PASS):
   a bot solves every room in order with the real sword/shield/hook inputs and beats Skarrak.
 
-### Overworld rewards: Pieces of Heart and secrets (rewards thread)
+### Overworld rewards: Pieces of Heart and secrets
 - **Data**: `data/secrets.json` lists every Piece of Heart (`heart_pieces`) and secret (`secrets`) with its area.
   Found ones are flags `heart_piece_<id>` / `secret_<id>`; `GameState.heart_pieces` counts pieces (in the save).
   API: `GameState.collect_heart_piece(id)` (every 4th adds a heart), `find_secret(id)`, `has_heart_piece`,
@@ -266,7 +305,7 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   d5846320…, rim added by hand).
 - Test: `xvfb-run godot --path game --script res://tools/secrets_test.gd -- /tmp/secrets` (prints SECRETS TEST PASS).
 
-### Audio (sound thread)
+### Audio
 - `Audio` autoload (`scripts/systems/audio.gd`). Gameplay calls `Audio.sfx(&"name")`
   (file `assets/audio/sfx/<name>.wav`; optional pitch, extra dB). Per-sound volume, random pitch and
   anti-stacking gap live in `Audio.MIX`. `Audio.jingle(&"name")` ducks the music while it plays.
@@ -346,3 +385,18 @@ Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` expo
 
 ## Credits
 See `CREDITS.md`.
+
+## Willowbrook interiors
+
+`SaveManager.new_game` sets the starting area to `kiana_home.tscn`.
+Keep the legacy forest fallback in GameState for older saves. The bed heals
+and sets the return point to `start`. It respects the autosave preference.
+
+Each cottage scene exports a home ID, has a door marker and uses
+`scripts/core/cottage.gd` for furniture and the south exit. The exit resolves
+`from_<home ID>` in the village. Keep those markers and the cottage bindings
+in `tools/gen_village.py` in sync with `scenes/levels/village.tscn`.
+
+Run `godot --headless --path game --fixed-fps 60 --quit-after 6000 --script res://tools/interiors_test.gd`.
+Require exit zero, `INTERIORS TEST PASS` and no errors. The test uses temporary
+slots. Check visual changes at 480 × 270 with a renderer.

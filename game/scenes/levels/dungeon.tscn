@@ -4,21 +4,23 @@
 [ext_resource type="TileSet" path="res://assets/tiles/dungeon_tiles.tres" id="e2"]
 [ext_resource type="PackedScene" path="res://scenes/objects/brazier.tscn" id="e3"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/bat.tscn" id="e4"]
-[ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="e5"]
-[ext_resource type="PackedScene" path="res://scenes/props/locked_door.tscn" id="e6"]
-[ext_resource type="PackedScene" path="res://scenes/props/push_block.tscn" id="e7"]
-[ext_resource type="PackedScene" path="res://scenes/props/floor_switch.tscn" id="e8"]
-[ext_resource type="PackedScene" path="res://scenes/props/chest.tscn" id="e9"]
-[ext_resource type="PackedScene" path="res://scenes/objects/boss_door.tscn" id="e10"]
-[ext_resource type="PackedScene" path="res://scenes/props/heart_pickup.tscn" id="e11"]
-[ext_resource type="PackedScene" path="res://scenes/props/heart_container.tscn" id="e12"]
-[ext_resource type="PackedScene" path="res://scenes/objects/guardian_statue.tscn" id="e13"]
-[ext_resource type="Script" path="res://scripts/objects/brazier_puzzle.gd" id="e14"]
-[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e15"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="101"]
-[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="b1"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/goblin_boss.tscn" id="b2"]
-[ext_resource type="PackedScene" path="res://scenes/props/shutter_door.tscn" id="b3"]
+[ext_resource type="Script" path="res://scripts/objects/shrine_sign.gd" id="e5"]
+[ext_resource type="PackedScene" path="res://scenes/props/chest.tscn" id="e6"]
+[ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="e7"]
+[ext_resource type="PackedScene" path="res://scenes/props/locked_door.tscn" id="e8"]
+[ext_resource type="PackedScene" path="res://scenes/props/push_block.tscn" id="e9"]
+[ext_resource type="PackedScene" path="res://scenes/props/floor_switch.tscn" id="e10"]
+[ext_resource type="PackedScene" path="res://scenes/props/eye_target.tscn" id="e11"]
+[ext_resource type="PackedScene" path="res://scenes/objects/boss_door.tscn" id="e12"]
+[ext_resource type="PackedScene" path="res://scenes/props/heart_pickup.tscn" id="e13"]
+[ext_resource type="PackedScene" path="res://scenes/props/heart_container.tscn" id="e14"]
+[ext_resource type="PackedScene" path="res://scenes/props/shutter_door.tscn" id="e15"]
+[ext_resource type="PackedScene" path="res://scenes/objects/guardian_statue.tscn" id="e16"]
+[ext_resource type="Script" path="res://scripts/objects/brazier_puzzle.gd" id="e17"]
+[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="e18"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/goblin_boss.tscn" id="e19"]
+[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e20"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e21"]
 
 [node name="Dungeon" type="Node2D"]
 script = ExtResource("e1")
@@ -47,26 +49,44 @@ position = Vector2(600, 664)
 [node name="EntranceBat2" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(840, 694)
 
-[node name="EntranceSign" parent="Entities" instance=ExtResource("e5")]
-position = Vector2(752, 744)
-text = "Mossroot Shrine. West: the stone that moves. North: the door that waits for a key."
+[node name="BowChest" parent="Entities" instance=ExtResource("e6")]
+position = Vector2(616, 736)
+contents = 3
+item_id = &"bow"
+flag = &"chest_bow"
+message = "You found the Starwood Bow and 15 arrows! Shoot with L or Q (X). Switch items with Tab (RB). Shrine signs offer spare arrows when you run out."
 
-[node name="LockedDoor" parent="Entities" instance=ExtResource("e6")]
+[node name="EntranceSign" parent="Entities" instance=ExtResource("e7")]
+position = Vector2(752, 744)
+script = ExtResource("e5")
+text = "Mossroot Shrine. Take the bow from the chest. Seek the key in the west chamber. The locked door lies north."
+
+[node name="LockedDoor" parent="Entities" instance=ExtResource("e8")]
 position = Vector2(712, 588)
 
-[node name="PushBlock" parent="Entities" instance=ExtResource("e7")]
+[node name="PushBlock" parent="Entities" instance=ExtResource("e9")]
 position = Vector2(192, 704)
 
-[node name="BlockSwitch" parent="Entities" instance=ExtResource("e8")]
+[node name="BlockSwitch" parent="Entities" instance=ExtResource("e10")]
 position = Vector2(96, 624)
-targets = Array[NodePath]([NodePath("../KeyChest")])
 flag = &"shrine_block_switch"
 
-[node name="KeyChest" parent="Entities" instance=ExtResource("e9")]
+[node name="KeyChest" parent="Entities" instance=ExtResource("e6")]
 position = Vector2(296, 640)
 contents = 0
 hidden_until_revealed = true
 flag = &"shrine_key_chest"
+
+[node name="KeyEye" parent="Entities" instance=ExtResource("e11")]
+position = Vector2(224, 616)
+targets = Array[NodePath]([NodePath("../KeyChest")])
+flag = &"shrine_key_eye"
+
+[node name="BlockSign" parent="Entities" instance=ExtResource("e7")]
+position = Vector2(394, 644)
+script = ExtResource("e5")
+block_room = true
+text = "Weight wakes the eye. An arrow closes it. Read this sign to reset a misplaced stone."
 
 [node name="BlockBat" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(380, 734)
@@ -82,10 +102,27 @@ lit = true
 [node name="HallBrazier3" parent="Entities" instance=ExtResource("e3")]
 position = Vector2(552, 488)
 flag = &"shrine_brazier_3"
+light_by_sword = false
 
 [node name="HallBrazier4" parent="Entities" instance=ExtResource("e3")]
 position = Vector2(872, 488)
 flag = &"shrine_brazier_4"
+light_by_sword = false
+
+[node name="HallEyeWest" parent="Entities" instance=ExtResource("e11")]
+position = Vector2(624, 344)
+targets = Array[NodePath]([NodePath("../HallBrazier4")])
+flag = &"shrine_eye_west"
+
+[node name="HallEyeEast" parent="Entities" instance=ExtResource("e11")]
+position = Vector2(800, 344)
+targets = Array[NodePath]([NodePath("../HallBrazier3")])
+flag = &"shrine_eye_east"
+
+[node name="HallSign" parent="Entities" instance=ExtResource("e7")]
+position = Vector2(756, 478)
+script = ExtResource("e5")
+text = "Two watchers face each other beyond the statues. Close each eye to kindle the opposite flame."
 
 [node name="HallBat1" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(640, 452)
@@ -93,7 +130,7 @@ position = Vector2(640, 452)
 [node name="HallBat2" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(790, 382)
 
-[node name="SanctumDoor" parent="Entities" instance=ExtResource("e10")]
+[node name="SanctumDoor" parent="Entities" instance=ExtResource("e12")]
 position = Vector2(712, 316)
 flag = &"shrine_sanctum_open"
 
@@ -106,13 +143,13 @@ position = Vector2(1290, 362)
 [node name="RoostBat3" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(1340, 472)
 
-[node name="RoostHeart1" parent="Entities" instance=ExtResource("e11")]
+[node name="RoostHeart1" parent="Entities" instance=ExtResource("e13")]
 position = Vector2(1380, 344)
 
-[node name="RoostHeart2" parent="Entities" instance=ExtResource("e11")]
+[node name="RoostHeart2" parent="Entities" instance=ExtResource("e13")]
 position = Vector2(1380, 488)
 
-[node name="RoostHeart3" parent="Entities" instance=ExtResource("e11")]
+[node name="RoostHeart3" parent="Entities" instance=ExtResource("e13")]
 position = Vector2(1260, 408)
 
 [node name="SanctumBrazierL" parent="Entities" instance=ExtResource("e3")]
@@ -123,58 +160,58 @@ lit = true
 position = Vector2(784, 76)
 lit = true
 
-[node name="DemoEndSign" parent="Entities" instance=ExtResource("e5")]
+[node name="DemoEndSign" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(760, 176)
 text = "The goblin chief is gone and Mossroot Shrine is at peace. This is the end of the demo. Thank you for playing The Legend of Kiana!"
 
-[node name="HeartContainer" parent="Entities" instance=ExtResource("e12")]
+[node name="HeartContainer" parent="Entities" instance=ExtResource("e14")]
 position = Vector2(712, 104)
 flag = &"shrine_heart_container"
 
-[node name="BossGate" parent="Entities" instance=ExtResource("b3")]
+[node name="BossGate" parent="Entities" instance=ExtResource("e15")]
 position = Vector2(712, 250)
 flag = &"shrine_boss_gate"
 
-[node name="Statue_BlockRoom_1" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_BlockRoom_1" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(344, 632)
 
-[node name="Statue_BlockRoom_2" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_BlockRoom_2" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(344, 760)
 
-[node name="Statue_BrazierHall_1" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_BrazierHall_1" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(624, 424)
 
-[node name="Statue_BrazierHall_2" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_BrazierHall_2" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(800, 424)
 
-[node name="Statue_Sanctum_1" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_Sanctum_1" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(584, 112)
 
-[node name="Statue_Sanctum_2" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_Sanctum_2" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(840, 112)
 
-[node name="Statue_Sanctum_3" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_Sanctum_3" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(584, 200)
 
-[node name="Statue_Sanctum_4" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_Sanctum_4" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(840, 200)
 
-[node name="Statue_BatRoost_1" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_BatRoost_1" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(1176, 376)
 
-[node name="Statue_BatRoost_2" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_BatRoost_2" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(1176, 472)
 
-[node name="Statue_Entrance_1" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_Entrance_1" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(552, 664)
 
-[node name="Statue_Entrance_2" parent="Entities" instance=ExtResource("e13")]
+[node name="Statue_Entrance_2" parent="Entities" instance=ExtResource("e16")]
 position = Vector2(872, 664)
 
 [node name="Puzzles" type="Node" parent="."]
 
 [node name="BrazierPuzzle" type="Node" parent="Puzzles"]
-script = ExtResource("e14")
+script = ExtResource("e17")
 braziers = Array[NodePath]([NodePath("../../Entities/HallBrazier3"), NodePath("../../Entities/HallBrazier4")])
 targets = Array[NodePath]([NodePath("../../Entities/SanctumDoor")])
 
@@ -195,18 +232,18 @@ position = Vector2(560, 64)
 position = Vector2(864, 64)
 
 [node name="BossArena" type="Node2D" parent="."]
-script = ExtResource("b1")
-boss_scene = ExtResource("b2")
+script = ExtResource("e18")
+boss_scene = ExtResource("e19")
 spawn_marker = NodePath("../Markers/boss_spot")
 gate = NodePath("../Entities/BossGate")
 reveal_on_victory = Array[NodePath]([NodePath("../Entities/HeartContainer"), NodePath("../Entities/DemoEndSign")])
 minion_scene = ExtResource("e4")
 minion_spots = Array[NodePath]([NodePath("../Markers/minion_spot_1"), NodePath("../Markers/minion_spot_2")])
 
-[node name="ExitWarp" parent="." instance=ExtResource("e15")]
+[node name="ExitWarp" parent="." instance=ExtResource("e20")]
 position = Vector2(712, 810)
 target_area = "res://scenes/levels/overworld.tscn"
 target_spawn = &"from_dungeon"
 
-[node name="Weather" parent="." instance=ExtResource("101")]
+[node name="Weather" parent="." instance=ExtResource("e21")]
 mode = 7

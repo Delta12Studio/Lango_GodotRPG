@@ -12,8 +12,8 @@
 			"portrait": "res://assets/characters/npcs/mira/rotations/south.png",
 			"actions": [{"set_flag": "met_mira"}],
 			"lines": [
-				"Oh! A traveller! You must be {player}. Everyone says you cleared the rockslide in the woods!",
-				"Could I ask a small favour? I dropped my satchel somewhere by the [color=#4ef0d0]old well[/color], up in the north-east corner of the village..."
+				"{player}! Have you seen my sewing satchel? I had it when I left the house.",
+				"I went up to the [color=#4ef0d0]old well[/color] this morning and sat by the pond. It must have slipped off my shoulder."
 			],
 			"next": "ask"
 		},

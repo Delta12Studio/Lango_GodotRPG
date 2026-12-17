@@ -138,6 +138,9 @@ func _run() -> void:
 	await _press(&"move_up", 30)
 	await _frames(60)
 	_check(main.area.area_name == "Mossy Hollow", "the stairs lead into Mossy Hollow (%s)" % main.area.area_name)
+	if main.area.area_name != "Mossy Hollow":
+		quit(1)
+		return
 	await _shot_png("03_mossy_hollow")
 	# push the block west 4 tiles and south 1 onto the switch
 	var block: Node2D = _ent("PushBlock")
@@ -235,6 +238,11 @@ func _run() -> void:
 	await _press(&"move_up", 40)
 	await _frames(60)
 	_check(main.area.area_name == "Willowbrook", "the rope leads back up (%s)" % main.area.area_name)
+	if OS.get_cmdline_user_args().has("forest_only"):
+		_check(gs.collection_count("secrets")[0] == 4, "four original village and woods secrets")
+		print("LOCAL SECRETS TEST PASS" if _fails.is_empty() else "LOCAL SECRETS TEST FAIL")
+		quit(0 if _fails.is_empty() else 1)
+		return
 
 	# ---------------------------------------------------------------- desert: quicksand isle
 	gs.heal(99)
@@ -309,7 +317,7 @@ func _run() -> void:
 	_check(gs.heart_pieces == 4 and gs.has_heart_piece(&"old_well") and gs.is_secret_found(&"well_wall"),
 			"heart pieces and secrets survive a save round trip")
 	_check(gs.collection_count("heart_pieces") == [4, 4], "4 of 4 pieces counted")
-	_check(gs.collection_count("secrets") == [5, 5], "5 of 5 secrets counted (%s)" % [gs.collection_count("secrets")])
+	_check(gs.collection_count("secrets") == [5, gs.secret_db.secrets.size()], "five original secrets counted")
 	gs.heal(99)
 	await _goto("res://scenes/levels/overworld.tscn", &"from_hollow")
 	var pm := get_first_node_in_group(&"pause_menu")

@@ -85,12 +85,16 @@ func set_room_active(on: bool) -> void:
 
 
 func reset_enemy() -> void:
-	pass
+	_clear_binding()
 
 
 # ------------------------------------------------------------------ loop
 
 func _physics_process(delta: float) -> void:
+	if _tick_freeze(delta):
+		if not frozen and phase == 1 and hp <= max_hp / 2:
+			_enter_phase_two()
+		return
 	_t -= delta
 	match state:
 		S.DORMANT, S.DYING, S.ROAR:
@@ -370,7 +374,7 @@ func _on_hurt(hb: Hitbox) -> void:
 			hb.blocked(self)
 		_clang_fx(hb.source.global_position if is_instance_valid(hb.source) else hb.global_position)
 		return
-	hp = maxi(hp - hb.damage, 0)
+	hp = maxi(hp - _spell_damage(hb, 0.5), 0)
 	health_changed.emit(hp, max_hp)
 	var away := hb.knock_dir(global_position)
 	_flash()
@@ -382,8 +386,9 @@ func _on_hurt(hb: Hitbox) -> void:
 	if vfx and vfx.has_method(&"hitstop"):
 		vfx.hitstop(0.12 if hp <= 0 else (0.09 if hb.damage >= 4 else 0.05))
 	if hp <= 0:
+		_clear_binding()
 		_start_dying()
-	elif phase == 1 and hp <= max_hp / 2:
+	elif not frozen and phase == 1 and hp <= max_hp / 2:
 		_enter_phase_two()
 
 

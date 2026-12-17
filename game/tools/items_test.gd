@@ -132,7 +132,11 @@ func _run() -> void:
 	await _frames(70)
 	# ---- bow chest + arrow vs slime
 	print("BOW")
-	await _tp(Vector2(196, 208))
+	_check(_ent("BowChest") == null, "forest has no bow chest")
+	await main.change_area("res://scenes/levels/dungeon.tscn", &"start", false)
+	for e in get_nodes_in_group(&"enemies"):
+		e.queue_free()
+	await _tp(_ent("BowChest").global_position + Vector2(0, 20))
 	_face(Vector2.UP)
 	await _frames(5)
 	await _press(&"interact")
@@ -140,6 +144,10 @@ func _run() -> void:
 	await _close_dialogue()
 	_check(gs.has_item(&"bow") and gs.item_count(&"arrows") == 15, "bow chest gives bow + 15 arrows (%d)" % gs.item_count(&"arrows"))
 	_check(gs.equipped_item == &"bow", "bow is equipped")
+	await main.change_area("res://scenes/levels/overworld.tscn", &"from_dungeon", false)
+	for e in get_nodes_in_group(&"enemies"):
+		e.queue_free()
+	await _frames(3)
 	var s2: Node2D = load("res://scenes/enemies/slime.tscn").instantiate()
 	main.area.entities().add_child(s2)
 	await _tp(Vector2(150, 236))
@@ -179,8 +187,8 @@ func _run() -> void:
 	# ---- bomb the cracked rock
 	print("BOMB")
 	gs.equip_item(&"bomb")
-	await _tp(Vector2(918, 428))
-	_face(Vector2.RIGHT)
+	await _tp(Vector2(720, 313))
+	_face(Vector2.UP)
 	await _frames(5)
 	await _press(&"use_item")
 	await _frames(20)
@@ -189,6 +197,7 @@ func _run() -> void:
 	await _shot_png("bomb_boom")
 	_check(gs.item_count(&"bomb") == 4, "placing a bomb uses one")
 	_check(gs.get_flag(&"rock_east_pass"), "bomb breaks the cracked rock")
+	await _tp(Vector2(918, 428))
 	await _frames(20)
 	for i in 50:
 		Input.action_press(&"move_right")
@@ -196,6 +205,10 @@ func _run() -> void:
 	Input.action_release(&"move_right")
 	await _frames(90)
 	_check(main.area.area_name == "Willowbrook", "walking east enters Willowbrook (%s)" % main.area.area_name)
+	if OS.get_cmdline_user_args().has("forest_only"):
+		print("FOREST ITEMS TEST PASS" if _fails.is_empty() else "FOREST ITEMS TEST FAIL")
+		quit(0 if _fails.is_empty() else 1)
+		return
 	# the village's east road leads on to the pass (tools/village_test.gd walks it)
 	await main.change_area("res://scenes/levels/desert_pass.tscn", &"from_forest")
 	await _frames(30)
