@@ -2,16 +2,16 @@ extends Control
 ## Dialogue box at the bottom of the screen. Driven entirely by DialogueManager's signals.
 ## Confirm (interact / attack / ui_accept, or a tap) finishes the typing, then advances.
 
-const NEXT_ARROW := preload("res://assets/ui/dialogue_next.png")
-const CURSOR := preload("res://assets/ui/cursor.png")
+const NEXT_ARROW := preload("res://assets/ui/min/next.png")
 
 const CHARS_PER_SECOND := 45.0
-const BOX_HEIGHT := 62
+const BOX_HEIGHT := 60
 const CONFIRM_ACTIONS: Array[StringName] = [&"interact", &"attack", &"ui_accept"]
 
 var _panel: PanelContainer
 var _text: RichTextLabel
-var _name_plate: PanelContainer
+var _name_plate: MarginContainer
+var _portrait_frame: PanelContainer
 var _name_label: Label
 var _portrait: TextureRect
 var _next: TextureRect
@@ -37,6 +37,7 @@ func _ready() -> void:
 
 func _build() -> void:
 	_panel = PanelContainer.new()
+	_panel.add_theme_stylebox_override(&"panel", UIStyle.panel_box(6, 5))
 	_panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_panel.offset_left = 8
 	_panel.offset_right = -8
@@ -49,60 +50,59 @@ func _build() -> void:
 	row.add_theme_constant_override("separation", 8)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.add_child(row)
+	# Portrait in a small raised frame (NPC canvases are 48 px; the frame shows the head and chest).
+	_portrait_frame = PanelContainer.new()
+	_portrait_frame.add_theme_stylebox_override(&"panel", UIStyle.raised_box(0, 0))
+	_portrait_frame.custom_minimum_size = Vector2(44, 50)
+	_portrait_frame.clip_contents = true
+	_portrait_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(_portrait_frame)
 	_portrait = TextureRect.new()
 	_portrait.custom_minimum_size = Vector2(48, 48)
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(_portrait)
+	_portrait_frame.add_child(_portrait)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(col)
+	# Speaker name inline above the text (teal), no separate plate.
+	_name_plate = MarginContainer.new()
+	_name_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(_name_plate)
+	_name_label = Label.new()
+	_name_label.theme_type_variation = &"NameLabel"
+	_name_plate.add_child(_name_label)
 
 	_text = RichTextLabel.new()
 	_text.bbcode_enabled = true
 	_text.scroll_active = false
 	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_text.add_theme_constant_override("line_separation", 0)
+	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-	row.add_child(_text)
+	col.add_child(_text)
 
 	_next = TextureRect.new()
 	_next.texture = NEXT_ARROW
 	_next.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_next)   # not inside the PanelContainer, which would stretch it
 
-	_name_plate = PanelContainer.new()
-	_name_plate.theme_type_variation = &""
-	_name_plate.position = Vector2(16, 270 - BOX_HEIGHT - 6 - 20)
-	_name_plate.add_theme_stylebox_override("panel", _accent_style())
-	_name_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_name_plate)
-	_name_label = Label.new()
-	_name_label.add_theme_color_override("font_color", Color(1, 0.96, 0.77))
-	_name_plate.add_child(_name_label)
-
 	_choices_panel = PanelContainer.new()
+	_choices_panel.add_theme_stylebox_override(&"panel", UIStyle.panel_box(4, 4))
 	_choices_panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_choices_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_choices_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_choices_panel.offset_right = -12
-	_choices_panel.offset_bottom = -BOX_HEIGHT - 4
+	_choices_panel.offset_bottom = -BOX_HEIGHT - 10
 	add_child(_choices_panel)
 	_choices_box = VBoxContainer.new()
-	_choices_box.add_theme_constant_override("separation", 0)
+	_choices_box.add_theme_constant_override("separation", 2)
 	_choices_panel.add_child(_choices_box)
 	_choices_panel.visible = false
-
-
-func _accent_style() -> StyleBoxTexture:
-	var s := StyleBoxTexture.new()
-	s.texture = preload("res://assets/ui/panel_accent.png")
-	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
-		s.set_texture_margin(side, 8)
-	s.content_margin_left = 8
-	s.content_margin_right = 8
-	s.content_margin_top = 2
-	s.content_margin_bottom = 3
-	return s
 
 
 func _process(delta: float) -> void:
@@ -116,7 +116,7 @@ func _process(delta: float) -> void:
 		if _text.visible_characters >= _text.get_total_character_count():
 			_finish_typing()
 	# Bob the "next" arrow.
-	_next.position = _panel.position + _panel.size - Vector2(18, 13 - (1 if (Time.get_ticks_msec() / 300) % 2 == 0 else 0))
+	_next.position = _panel.position + _panel.size - Vector2(13, 8 - (1 if (Time.get_ticks_msec() / 300) % 2 == 0 else 0))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -174,8 +174,9 @@ func _on_line(speaker: String, text: String, portrait: String) -> void:
 	_clear_choices()
 	_name_plate.visible = speaker != ""
 	_name_label.text = speaker
-	_portrait.visible = portrait != "" and ResourceLoader.exists(portrait)
-	_portrait.texture = load(portrait) if _portrait.visible else null
+	var has_portrait := portrait != "" and ResourceLoader.exists(portrait)
+	_portrait_frame.visible = has_portrait
+	_portrait.texture = load(portrait) if has_portrait else null
 	_text.text = text
 	_text.visible_characters = 0
 	_type_progress = 0.0
@@ -189,10 +190,7 @@ func _on_choices(choices: Array) -> void:
 		var b := Button.new()
 		b.text = c["text"]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.icon = CURSOR
-		b.add_theme_constant_override("h_separation", 4)
 		b.pressed.connect(_on_choice_pressed.bind(int(c["index"])))
-		b.focus_entered.connect(_update_cursor_icons)
 		b.mouse_entered.connect(b.grab_focus)
 		_choices_box.add_child(b)
 	# A node with no lines shows its choices at once.
@@ -221,15 +219,3 @@ func _clear_choices() -> void:
 func _focus_first_choice() -> void:
 	if _choices_box.get_child_count() > 0:
 		(_choices_box.get_child(0) as Button).grab_focus()
-	_update_cursor_icons()
-
-
-func _update_cursor_icons() -> void:
-	for b: Button in _choices_box.get_children():
-		b.self_modulate.a = 1.0
-		b.icon = CURSOR if b.has_focus() else null
-		b.add_theme_constant_override("icon_max_width", 7)
-		if not b.has_focus():
-			b.add_theme_constant_override("h_separation", 11)
-		else:
-			b.add_theme_constant_override("h_separation", 4)

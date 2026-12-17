@@ -3,7 +3,6 @@ extends Control
 ## After a slot is chosen it changes to `game_scene`; the world reads SaveManager.checkpoint
 ## (empty on a new game) to pick the starting room and spawn point.
 
-const CURSOR := preload("res://assets/ui/cursor.png")
 const GLIMMER := preload("res://assets/ui/glimmer.png")
 
 @export_file("*.tscn") var game_scene: String = "res://scenes/core/main.tscn"
@@ -73,9 +72,9 @@ func _draw() -> void:
 		if a > 0.25:
 			draw_rect(Rect2(s[0].floor(), Vector2.ONE), Color(1, 0.95, 0.85, a))
 	# Big moon.
-	draw_circle(Vector2(392, 58), 22, Color(1, 0.93, 0.78))
-	draw_circle(Vector2(384, 52), 5, Color(0.97, 0.86, 0.7))
-	draw_circle(Vector2(399, 66), 3, Color(0.97, 0.86, 0.7))
+	draw_circle(Vector2(440, 44), 22, Color(1, 0.93, 0.78))
+	draw_circle(Vector2(432, 38), 5, Color(0.97, 0.86, 0.7))
+	draw_circle(Vector2(447, 52), 3, Color(0.97, 0.86, 0.7))
 	# Layered hills / forest silhouettes with gentle parallax.
 	_hills(150, 18.0, 0.010, 0.0, Color(0.36, 0.2, 0.46), 0.15)
 	_hills(176, 14.0, 0.023, 2.0, Color(0.21, 0.14, 0.36), 0.35)
@@ -111,11 +110,11 @@ func _trees(base: float, color: Color, speed: float) -> void:
 func _build() -> void:
 	_title = Label.new()
 	_title.text = "The Legend of Kiana"
-	_title.add_theme_font_size_override("font_size", 32)
-	_title.add_theme_color_override("font_color", Color(1, 0.86, 0.42))
-	_title.add_theme_color_override("font_outline_color", Color(0.16, 0.07, 0.24))
-	_title.add_theme_constant_override("outline_size", 4)
-	_title.add_theme_color_override("font_shadow_color", Color(0.98, 0.42, 0.55))
+	# Round 16 at exactly 2x so it stays pixel-crisp.
+	_title.add_theme_font_override("font", UIStyle.TITLE_FONT)
+	_title.add_theme_font_size_override("font_size", UIStyle.TITLE_SIZE * 2)
+	_title.add_theme_color_override("font_color", UIStyle.GOLD)
+	_title.add_theme_color_override("font_shadow_color", UIStyle.INK)
 	_title.add_theme_constant_override("shadow_offset_y", 2)
 	_title.add_theme_constant_override("shadow_offset_x", 0)
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -124,67 +123,66 @@ func _build() -> void:
 	add_child(_title)
 	_subtitle = Label.new()
 	_subtitle.text = "~ a tale of hidden treasures ~"
-	_subtitle.add_theme_color_override("font_color", Color(0.86, 0.84, 1))
+	_subtitle.add_theme_color_override("font_color", UIStyle.CREAM)
 	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_subtitle.size = Vector2(480, 14)
 	_subtitle.position = Vector2(0, 88)
 	add_child(_subtitle)
 
 	_menu = VBoxContainer.new()
-	_menu.add_theme_constant_override("separation", 0)
-	_menu.position = Vector2(190, 132)
-	_menu.custom_minimum_size = Vector2(100, 0)
+	_menu.add_theme_constant_override("separation", 3)
+	_menu.position = Vector2(186, 128)
+	_menu.custom_minimum_size = Vector2(108, 0)
 	add_child(_menu)
 
 	_slots_panel = PanelContainer.new()
-	_slots_panel.position = Vector2(110, 110)
-	_slots_panel.custom_minimum_size = Vector2(260, 0)
+	_slots_panel.add_theme_stylebox_override(&"panel", UIStyle.panel_box(12, 8))
+	_slots_panel.position = Vector2(100, 112)
+	_slots_panel.custom_minimum_size = Vector2(280, 0)
 	add_child(_slots_panel)
 	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 5)
 	_slots_panel.add_child(v)
-	_slots_title = Label.new()
-	_slots_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_slots_title.add_theme_color_override("font_color", Color(1, 0.84, 0.36))
+	_slots_title = UIStyle.title("")
 	v.add_child(_slots_title)
+	v.add_child(UIStyle.divider())
 	_slots_box = VBoxContainer.new()
-	_slots_box.add_theme_constant_override("separation", 0)
+	_slots_box.add_theme_constant_override("separation", 3)
 	v.add_child(_slots_box)
 	_build_controls()
 
 
 func _build_controls() -> void:
 	_controls_panel = PanelContainer.new()
-	_controls_panel.position = Vector2(58, 14)
-	_controls_panel.custom_minimum_size = Vector2(340, 0)
+	_controls_panel.add_theme_stylebox_override(&"panel", UIStyle.panel_box(12, 7))
 	_controls_panel.visible = false
 	add_child(_controls_panel)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 0)
+	v.add_theme_constant_override("separation", 4)
 	_controls_panel.add_child(v)
-	var head := Label.new()
-	head.text = "Controls"
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	head.add_theme_color_override("font_color", Color(1, 0.84, 0.36))
-	v.add_child(head)
+	v.add_child(UIStyle.title("Controls"))
+	v.add_child(UIStyle.divider())
 	var grid := GridContainer.new()
 	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 14)
-	grid.add_theme_constant_override("v_separation", -4)
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 1)
 	v.add_child(grid)
 	for row in [["", "Keyboard", "Gamepad"]] + CONTROLS:
 		for i in 3:
 			var l := Label.new()
 			l.text = row[i]
-			if row[0] == "" or i == 0:
-				l.add_theme_color_override("font_color", Color(0.86, 0.84, 1) if row[0] != "" else Color(1, 0.84, 0.36))
+			if row[0] == "":
+				l.add_theme_color_override("font_color", UIStyle.GOLD)
+			elif i == 0:
+				l.add_theme_color_override("font_color", UIStyle.MUTED)
 			grid.add_child(l)
-	var touch := Label.new()
-	touch.text = "Touch: tap Run to toggle. Tap M to cast. Hold M and steer to choose a spell."
+	v.add_child(UIStyle.divider())
+	var touch := UIStyle.label("Touch: tap Run to toggle. Tap M to cast. Hold M and steer to choose a spell.", UIStyle.MUTED)
 	touch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	touch.custom_minimum_size = Vector2(330, 0)
-	touch.add_theme_color_override("font_color", Color(0.86, 0.84, 1))
+	touch.custom_minimum_size = Vector2(360, 0)
 	v.add_child(touch)
 	var back := _button(v, "Back", _show_menu)
+	back.custom_minimum_size.x = 60
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 
 
@@ -193,6 +191,8 @@ func _open_controls() -> void:
 	_title.visible = false
 	_subtitle.visible = false
 	_controls_panel.visible = true
+	_controls_panel.reset_size()
+	_controls_panel.position = ((Vector2(480, 270) - _controls_panel.get_combined_minimum_size()) / 2).floor()
 	(_controls_panel.get_child(0).get_child(-1) as Button).grab_focus()
 
 
@@ -251,8 +251,7 @@ func _fill_slots() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		if protected_slot or (_pick_mode == PickMode.LOAD and not info["exists"]):
 			b.disabled = true
-		if info["exists"]:
-			b.icon = GLIMMER
+			b.theme_type_variation = &"DisabledButton"
 		if first == null and not b.disabled:
 			first = b
 		if _confirm_slot == i:

@@ -17,10 +17,12 @@
   smoke-bomb, spell-charge, spin-slash, splash, stunned, sword-slash, thorns, torch, vine-whip.
 - Weather and particle textures (`assets/vfx/particles/`), Kiana sword effects (`assets/vfx/kiana/`,
   `tools/make_kiana_vfx.py`), flash shader: made for this project.
-- UI font: **Jersey 15** by The Soft Type Project Authors, SIL Open Font License 1.1
-  (`assets/fonts/Jersey15-OFL.txt`), https://github.com/scfried/soft-type-jersey
-- UI art (hearts, Glimmer, keys, panels, item icons, touch buttons): drawn for this project
-  by `tools/make_ui_art.py`.
+- UI fonts: **Kiana Clean 12** (body) and **Kiana Round 16** (titles), made for this project
+  with PixelLab `create_font`; `tools/make_ui_fonts.py` adds the < > ~ and » glyphs.
+- UI art (hearts, Glimmer, keys, item icons, touch buttons): drawn for this project
+  by `tools/make_ui_art.py`. Minimal panels and button states: `tools/make_minimal_ui_art.py`,
+  after the PixelLab UI kit "kiana_ui_minimal_kit". World map illustration (`assets/ui/map/`):
+  PixelLab `create_image_pixen`.
 - Music and sound effects: composed and synthesised for this project in code
   (`tools/make_music.py`, `tools/make_sfx.py`, `tools/audio_synth.py`); no samples or third-party
   recordings. Released as **CC0 1.0** (public domain dedication),

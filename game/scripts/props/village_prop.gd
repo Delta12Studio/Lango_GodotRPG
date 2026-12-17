@@ -34,8 +34,8 @@ func _ready() -> void:
 	if Engine.is_editor_hint() or interior.is_empty():
 		return
 	_prompt = Label.new()
-	_prompt.add_theme_font_override("font", preload("res://assets/fonts/Jersey15.ttf"))
-	_prompt.add_theme_font_size_override("font_size", 16)
+	_prompt.add_theme_font_override("font", UIStyle.BODY_FONT)
+	_prompt.add_theme_font_size_override("font_size", UIStyle.BODY_SIZE)
 	_prompt.add_theme_color_override("font_color", Color("ffe6a5"))
 	_prompt.add_theme_constant_override("outline_size", 4)
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

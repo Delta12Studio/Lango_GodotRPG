@@ -7,14 +7,10 @@ extends Control
 signal opened()
 signal closed()
 
-const GOLD := Color(1, 0.84, 0.36)
-const CREAM := Color(1, 0.96, 0.77)
-const LAVENDER := Color(0.86, 0.84, 1)
-const TEAL := Color(0.3, 0.94, 0.82)
-const SEEN := Color(0.2, 0.46, 0.47)
-const UNSEEN := Color(0.15, 0.13, 0.27)
-const SCARF := Color(0.93, 0.27, 0.3)
+const PIN := preload("res://assets/ui/min/map_pin.png")
 const MAP_MAX := Vector2(420, 150)
+## Room under the map for the area-name chips (two staggered rows).
+const LABEL_ROWS := 34
 
 var regions: Array = []
 var page := 0
@@ -27,6 +23,9 @@ var _title: Label
 var _where: Label
 var _hint: Label
 var _canvas: Control
+var _page_label: Label
+var _art: Texture2D
+var _art_dim: Texture2D
 
 
 func _ready() -> void:
@@ -141,36 +140,45 @@ func _build() -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override(&"panel", UIStyle.panel_box(10, 6))
 	center.add_child(panel)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 2)
+	box.add_theme_constant_override("separation", 4)
 	panel.add_child(box)
-	_title = Label.new()
-	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.add_theme_font_size_override("font_size", 32)
-	_title.add_theme_color_override("font_color", GOLD)
-	box.add_child(_title)
+	var head := HBoxContainer.new()
+	box.add_child(head)
+	_title = UIStyle.title("")
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(_title)
+	_page_label = UIStyle.label("", UIStyle.MUTED)
+	_page_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(_page_label)
 	_canvas = Control.new()
-	_canvas.custom_minimum_size = MAP_MAX + Vector2(0, 36)
+	_canvas.custom_minimum_size = MAP_MAX + Vector2(0, LABEL_ROWS)
 	_canvas.draw.connect(_draw_map)
 	box.add_child(_canvas)
-	_where = Label.new()
-	_where.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_where.add_theme_color_override("font_color", CREAM)
-	box.add_child(_where)
-	_hint = Label.new()
-	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.add_theme_color_override("font_color", LAVENDER)
-	box.add_child(_hint)
+	box.add_child(UIStyle.divider())
+	var where := HBoxContainer.new()
+	where.add_theme_constant_override("separation", 6)
+	box.add_child(where)
+	where.add_child(UIStyle.label("You are here", UIStyle.MUTED))
+	_where = UIStyle.label("")
+	_where.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	where.add_child(_where)
+	_hint = UIStyle.label("", UIStyle.MUTED)
+	where.add_child(_hint)
 
 
 func _show_page() -> void:
 	var region: Dictionary = regions[page]
 	_title.text = region["name"]
-	_where.text = "You are here: " + _here_text()
+	_where.text = _here_text()
 	var pages := _visible_pages()
-	_hint.text = ("< >  Map  %d/%d     " % [pages.find(page) + 1, pages.size()] if pages.size() > 1 else "") \
-			+ "M / Back: Close"
+	_page_label.text = "%d / %d" % [pages.find(page) + 1, pages.size()] if pages.size() > 1 else ""
+	_hint.text = ("< >  Page     " if pages.size() > 1 else "") + "M / Back  Close"
+	var art: Dictionary = region.get("art", {})
+	_art = load(art["image"]) if art.has("image") and ResourceLoader.exists(art["image"]) else null
+	_art_dim = load(art["dim"]) if _art and art.has("dim") and ResourceLoader.exists(art["dim"]) else _art
 	_canvas.queue_redraw()
 
 
@@ -188,9 +196,12 @@ func _here_text() -> String:
 
 
 # ------------------------------------------------------------------ drawing
-## Screen size on the map in pixels (same 30:17 shape as a real screen).
+## Screen size on the map in pixels. Illustrated pages: the art's own grid (image size / screens).
+## Flat pages: the same 30:17 shape as a real screen, as large as fits.
 func cell_size() -> Vector2:
 	var b: Rect2i = regions[page]["bounds"]
+	if _art:
+		return (_art.get_size() / Vector2(b.size)).floor()
 	var w := minf(MAP_MAX.x / b.size.x, MAP_MAX.y / b.size.y * 30.0 / 17.0)
 	w = clampf(floorf(w), 12.0, 64.0)
 	return Vector2(w, roundf(w * 17.0 / 30.0))
@@ -200,12 +211,14 @@ func _map_origin() -> Vector2:
 	var b: Rect2i = regions[page]["bounds"]
 	var c := cell_size()
 	var used := Vector2(b.size) * c
-	return ((_canvas.size - Vector2(0, 36)) - used) / 2.0 + Vector2(0, 18) - Vector2(b.position) * c
+	return ((MAP_MAX - used) / 2.0).floor() - Vector2(b.position) * c
 
 
 ## Where screen `room` (page coordinates) is drawn inside the canvas.
 func cell_rect(room: Vector2i) -> Rect2:
 	var c := cell_size()
+	if _art:
+		return Rect2(_map_origin() + Vector2(room) * c, c)
 	return Rect2(_map_origin() + Vector2(room) * c + Vector2.ONE, c - Vector2(2, 2))
 
 
@@ -213,9 +226,15 @@ func _draw_map() -> void:
 	if regions.is_empty():
 		return
 	var region: Dictionary = regions[page]
-	var font := get_theme_default_font()
-	var blink_on := fmod(_blink, 0.8) < 0.5
+	var bob := 1.0 if fmod(_blink, 0.8) < 0.4 else 0.0
 	var areas: Array = region["areas"]
+	var b: Rect2i = region["bounds"]
+	if _art:
+		var whole := Rect2(_map_origin() + Vector2(b.position) * cell_size(), _art.get_size())
+		_canvas.draw_texture(_art_dim, whole.position)
+		_canvas.draw_rect(whole.grow(1), UIStyle.LINE, false, 1.0)
+	var here_rect := Rect2()
+	var chips: Array = []
 	for i in areas.size():
 		var a: Dictionary = areas[i]
 		var seen_area: bool = GameState.has_visited(a["scene"]) or a["scene"] == current_scene
@@ -227,34 +246,51 @@ func _draw_map() -> void:
 			box = r if box.size == Vector2.ZERO else box.merge(r)
 			var here: bool = a["scene"] == current_scene and room == current_room
 			var seen: bool = here or GameState.has_visited(a["scene"], room)
-			_canvas.draw_rect(r, SEEN if seen else UNSEEN)
-			_canvas.draw_rect(r, Color(LAVENDER, 0.5 if seen else 0.18), false, 1.0)
 			if here:
-				_canvas.draw_rect(r.grow(1), GOLD if blink_on else CREAM, false, 2.0)
-				var at := r.position + r.size * player_at
-				_canvas.draw_circle(at, 3.0, Color(0.08, 0.06, 0.16))
-				_canvas.draw_circle(at, 2.0, SCARF if blink_on else CREAM)
+				here_rect = r
+			if _art:
+				if seen:
+					var src := Rect2(r.position - (_map_origin() + Vector2(b.position) * cell_size()), r.size)
+					_canvas.draw_texture_rect_region(_art, r, src)
+			else:
+				UIStyle.draw_frame(_canvas, r, UIStyle.RAISE if seen else UIStyle.INK, UIStyle.TEAL if seen else UIStyle.LINE)
 		if areas.size() == 1 and a["name"] == region["name"]:
 			continue   # the page title already names it
-		# Name above (odd) or below (even) the block, so narrow neighbours don't collide.
-		var label: String = a["name"] if seen_area else "?"
-		var w: float = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-		var y: float = box.end.y + 13 if i % 2 == 0 else box.position.y - 4
-		var pos: Vector2 = Vector2(box.get_center().x - w / 2.0, y)
-		_canvas.draw_string_outline(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(0.08, 0.06, 0.16))
-		_canvas.draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, GOLD if a["scene"] == current_scene else LAVENDER)
+		chips.append([a["name"] if seen_area else "?", box, a["scene"] == current_scene, seen_area, i])
 	# Entrances to places already visited (homes, caves, dungeons).
 	for p: Dictionary in region["places"]:
-		var here: bool = p["scene"] == current_scene
-		if not here and not GameState.has_visited(p["scene"]):
+		var inside: bool = p["scene"] == current_scene
+		if not inside and not GameState.has_visited(p["scene"]):
 			continue
 		var r: Rect2 = cell_rect(p["room"])
 		var at: Vector2 = (r.position + r.size * (p["at"] as Vector2)).round()
-		if here:
-			# Kiana is inside: outline the screen with the entrance and mark the door.
-			_canvas.draw_rect(r.grow(1), GOLD if blink_on else CREAM, false, 2.0)
-			_canvas.draw_rect(Rect2(at - Vector2(4, 4), Vector2(8, 8)), Color(0.08, 0.06, 0.16))
-			_canvas.draw_rect(Rect2(at - Vector2(3, 3), Vector2(6, 6)), SCARF if blink_on else CREAM)
+		if inside:
+			here_rect = r
 		else:
-			_canvas.draw_rect(Rect2(at - Vector2(3, 3), Vector2(6, 6)), Color(0.08, 0.06, 0.16))
-			_canvas.draw_rect(Rect2(at - Vector2(2, 2), Vector2(4, 4)), TEAL)
+			_canvas.draw_rect(Rect2(at - Vector2(3, 3), Vector2(6, 6)), UIStyle.INK)
+			_canvas.draw_rect(Rect2(at - Vector2(2, 2), Vector2(4, 4)), UIStyle.TEAL)
+	# Area names: chips under the map, alternating two rows so narrow neighbours never collide.
+	var font := UIStyle.BODY_FONT
+	var map_bottom := cell_rect(Vector2i(b.position.x, b.end.y - 1)).end.y
+	for c: Array in chips:
+		var label: String = c[0]
+		var w: float = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UIStyle.BODY_SIZE).x
+		var box: Rect2 = c[1]
+		var y: float = map_bottom + 4 + (15 if int(c[4]) % 2 == 1 else 0)
+		var x: float = clampf(roundf(box.get_center().x - w / 2.0), 2, MAP_MAX.x - w - 2)
+		var chip := Rect2(x - 4, y, w + 8, 14)
+		UIStyle.draw_frame(_canvas, chip, UIStyle.RAISE if c[3] else UIStyle.FILL, UIStyle.GOLD if c[2] else UIStyle.LINE)
+		UIStyle.draw_text(_canvas, Vector2(x, y + 11), label, UIStyle.CREAM if c[3] else UIStyle.MUTED)
+	# You are here: gold frame around the screen and Kiana's pin, gently bobbing.
+	if here_rect.size != Vector2.ZERO:
+		_canvas.draw_rect(here_rect, UIStyle.GOLD, false, 1.0)
+		_canvas.draw_rect(here_rect.grow(-1), UIStyle.INK, false, 1.0)
+		var at := (here_rect.position + here_rect.size * player_at).round()
+		var inside_place := false
+		for p: Dictionary in region["places"]:
+			if p["scene"] == current_scene:
+				at = (here_rect.position + here_rect.size * (p["at"] as Vector2)).round()
+				inside_place = true
+		if not inside_place and not _art:
+			at = here_rect.get_center().round()
+		_canvas.draw_texture(PIN, at - Vector2(4, 11 + bob))

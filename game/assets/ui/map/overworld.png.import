@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clm71yholodmy"
-path="res://.godot/imported/panel.png-3b9543c06792d57fdee8f168520a6a81.ctex"
+uid="uid://ba1dwy7nf3dns"
+path="res://.godot/imported/overworld.png-2741ea2eff6dd9adf6aa62e9948555e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/panel.png"
-dest_files=["res://.godot/imported/panel.png-3b9543c06792d57fdee8f168520a6a81.ctex"]
+source_file="res://assets/ui/map/overworld.png"
+dest_files=["res://.godot/imported/overworld.png-2741ea2eff6dd9adf6aa62e9948555e8.ctex"]
 
 [params]
 

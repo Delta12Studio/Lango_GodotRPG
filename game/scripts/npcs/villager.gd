@@ -36,8 +36,8 @@ func _ready() -> void:
 	_face(facing)
 	_marker = Label.new()
 	_marker.text = "!"
-	_marker.add_theme_font_override("font", preload("res://assets/fonts/Jersey15.ttf"))
-	_marker.add_theme_font_size_override("font_size", 16)
+	_marker.add_theme_font_override("font", UIStyle.BODY_FONT)
+	_marker.add_theme_font_size_override("font_size", UIStyle.BODY_SIZE)
 	_marker.add_theme_color_override("font_color", Color(1, 0.84, 0.36))
 	_marker.add_theme_color_override("font_outline_color", Color(0.1, 0.07, 0.15))
 	_marker.add_theme_constant_override("outline_size", 4)

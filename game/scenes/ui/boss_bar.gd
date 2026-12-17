@@ -6,8 +6,8 @@ extends CanvasLayer
 
 const THEME := preload("res://scenes/ui/theme/kiana_theme.tres")
 const BAR_SIZE := Vector2(220, 7)
-const FRAME := Color(0.08, 0.07, 0.16)
-const TRIM := Color(0.91, 0.76, 0.36)
+const FRAME := UIStyle.INK
+const TRIM := UIStyle.LINE
 const FILL := Color(0.86, 0.22, 0.2)
 const FILL_HI := Color(1.0, 0.45, 0.35)
 const FILL_RAGE := Color(0.95, 0.42, 0.12)
@@ -36,17 +36,15 @@ func _ready() -> void:
 	add_child(_root)
 	_name = Label.new()
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_name.add_theme_color_override(&"font_color", Color(1, 0.96, 0.82))
-	_name.add_theme_color_override(&"font_outline_color", FRAME)
-	_name.add_theme_constant_override(&"outline_size", 4)
+	_name.add_theme_color_override(&"font_color", UIStyle.CREAM)
 	_name.anchor_left = 0.5
 	_name.anchor_right = 0.5
 	_name.anchor_top = 1.0
 	_name.anchor_bottom = 1.0
 	_name.offset_left = -120
 	_name.offset_right = 120
-	_name.offset_top = -34
-	_name.offset_bottom = -16
+	_name.offset_top = -31
+	_name.offset_bottom = -19
 	_root.add_child(_name)
 	_bar = Control.new()
 	_bar.anchor_left = 0.5
@@ -108,10 +106,9 @@ func _process(delta: float) -> void:
 func _draw_bar() -> void:
 	var w := BAR_SIZE.x
 	var h := BAR_SIZE.y
-	# frame: dark border with a gold trim line
-	_bar.draw_rect(Rect2(-2, -2, w + 4, h + 4), FRAME)
-	_bar.draw_rect(Rect2(-1, -1, w + 2, h + 2), TRIM, false, 1.0)
-	_bar.draw_rect(Rect2(0, 0, w, h), Color(0.2, 0.1, 0.14))
+	# frame: flat panel with a 1 px line, like the rest of the UI
+	UIStyle.draw_frame(_bar, Rect2(-2, -2, w + 4, h + 4), FRAME, TRIM)
+	_bar.draw_rect(Rect2(0, 0, w, h), UIStyle.FILL)
 	var lag_w := roundf(w * _lag)
 	var fill_w := roundf(w * _ratio)
 	if lag_w > fill_w:

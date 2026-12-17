@@ -87,8 +87,16 @@ Dialogue: listen to `GameState.message`; while a box is open, lock the player wi
   `action_just_pressed()`: a menu button still held is ignored until released (no dodge, sprint or swing).
 - Pause menu (`pause` action): Resume, Quests, Settings, Save, Title. Touch controls appear on
   touchscreens (setting: Auto/On/Off) and press the same input actions.
-- UI look: `scenes/ui/theme/kiana_theme.tres` (Jersey 15 font at 16 px, gold-trim navy panels),
-  art in `assets/ui/` from `tools/make_ui_art.py`. Screens test: `tools/ui_capture.gd`.
+- UI look (minimal, Dec 2026): `scenes/ui/theme/kiana_theme.tres` plus `scenes/ui/ui_style.gd`
+  (`UIStyle`: palette, fonts, panel boxes, code drawing helpers). Body text is Kiana Clean 12 at 12 px,
+  titles Kiana Round 16 at 16 px (both PixelLab). Use only these sizes or exact multiples (the title
+  logo is Round 16 at 32), never anything in between, or the pixels blur. Panels are flat navy with a
+  1 px line (`assets/ui/min/`, `tools/make_minimal_ui_art.py`) and 90% opacity set in the theme, never
+  in the art. Text has a 1 px ink shadow instead of an outline. Selected = lighter face with a gold
+  line, pressed = ink face, disabled = `DisabledButton`. Theme variations: `TitleLabel`, `NameLabel`,
+  `MutedLabel`, `RaisedPanel`, `DimPanel`. Icons and hearts still come from `tools/make_ui_art.py`.
+  Screens: `tools/ui_audit_capture.gd -- <dir>` shoots every screen (title, controls, files, HUD,
+  dialogue, item get, pause pages, shop, world map); `tools/ui_capture.gd` is the older save/load run.
 - Web export: preset "Web" in `export_presets.cfg` (no threads, so it runs on any static host).
   Deploy with `tools/deploy_web.sh <gh-pages checkout>`: no PWA service worker (keep it off),
   the .pck gets a per-commit name, and `tools/web/index.service.worker.js` must stay on gh-pages
@@ -109,6 +117,10 @@ Dialogue: listen to `GameState.message`; while a box is open, lock the player wi
   unlisted area gets a page of its own.
 - Visits: `GameArea` calls `GameState.visit_room()` on every room change; `visited_rooms` is in the save.
   Unvisited screens are dim, unvisited areas are "?", and home/cave entrances appear once entered.
+- Look: the overworld page is an illustrated PixelLab map (`assets/ui/map/overworld.png`, 44x72 px per
+  screen, set by the region's `art` in the JSON); visited screens show it in colour, the rest the dimmed
+  copy from `tools/make_world_map_art.py`. Pages without art (dungeons) draw flat frames. Area names are
+  chips under the map; "you are here" is a gold frame around the screen and a red pin (`map_pin.png`).
 - Test: `godot --headless --path game --fixed-fps 60 --quit-after 6000 --script res://tools/world_map_test.gd`
   (isolated save folder; prints WORLD MAP TEST PASS). Run under xvfb with `-- <dir>` for captures.
 

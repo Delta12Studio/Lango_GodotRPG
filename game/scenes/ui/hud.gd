@@ -13,10 +13,10 @@ const KEY := preload("res://assets/ui/key.png")
 const BIG_KEY := preload("res://assets/ui/boss_key.png")
 ## Big Key item -> the flag that retires it (its dungeon's boss beaten).
 const BIG_KEYS := {&"sunscar_big_key": &"sunscar_boss_defeated"}
-const ITEM_SLOT := preload("res://assets/ui/item_slot.png")
 
 const HEARTS_PER_ROW := 10
-const MARGIN := Vector2(8, 6)
+const MARGIN := Vector2(4, 4)
+const SLOT_SIZE := Vector2(34, 30)
 
 @export var hp_per_heart: int = 2
 ## Input action name shown on the item slot (as its first key).
@@ -27,7 +27,11 @@ var _glimmer_label: Label
 var _key_row: HBoxContainer
 var _key_label: Label
 var _big_key_icon: TextureRect
-var _slot: TextureRect
+var _stats: PanelContainer
+var _spell_chip: PanelContainer
+var _item_hint_chip: PanelContainer
+var _toast_box: PanelContainer
+var _slot: Panel
 var _item_icon: TextureRect
 var _item_count: Label
 var _item_hint: Label
@@ -74,7 +78,7 @@ func _process(delta: float) -> void:
 	if int(_shown_glimmers) != _target_glimmers:
 		var step := maxf(30.0 * delta, absf(_target_glimmers - _shown_glimmers) * 6.0 * delta)
 		_shown_glimmers = move_toward(_shown_glimmers, _target_glimmers, step)
-		_glimmer_label.text = "%03d" % int(round(_shown_glimmers))
+		_glimmer_label.text = str(int(round(_shown_glimmers)))
 
 
 func _physics_process(_delta: float) -> void:
@@ -132,26 +136,57 @@ func _heart_texture(fill: int) -> Texture2D:
 
 # ------------------------------------------------------------------ build
 func _build() -> void:
+	# Stats card, top-left: hearts, mana, Glimmers and keys on one flat panel.
+	_stats = PanelContainer.new()
+	_stats.add_theme_stylebox_override(&"panel", UIStyle.panel_box(4, 4))
+	_stats.position = MARGIN
+	_stats.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_stats)
 	var left := VBoxContainer.new()
-	left.position = MARGIN
 	left.add_theme_constant_override("separation", 3)
 	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(left)
+	_stats.add_child(left)
 
 	_hearts_box = GridContainer.new()
 	_hearts_box.columns = HEARTS_PER_ROW
-	_hearts_box.add_theme_constant_override("h_separation", 1)
+	_hearts_box.add_theme_constant_override("h_separation", 2)
 	_hearts_box.add_theme_constant_override("v_separation", 1)
 	left.add_child(_hearts_box)
 
 	_mana_bar = Control.new()
-	_mana_bar.custom_minimum_size = Vector2(62, 6)
+	_mana_bar.custom_minimum_size = Vector2(62, 4)
 	_mana_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mana_bar.draw.connect(_draw_mana)
 	left.add_child(_mana_bar)
+
+	var money := HBoxContainer.new()
+	money.add_theme_constant_override("separation", 3)
+	left.add_child(money)
+	money.add_child(_icon(GLIMMER))
+	_glimmer_label = _label("0")
+	money.add_child(_glimmer_label)
+
+	_key_row = HBoxContainer.new()
+	_key_row.add_theme_constant_override("separation", 2)
+	_key_row.add_child(_icon(KEY))
+	_key_label = _label("0")
+	_key_row.add_child(_key_label)
+	# a dungeon's Big Key shows next to the small keys until its boss is beaten
+	_big_key_icon = _icon(BIG_KEY)
+	_key_row.add_child(_big_key_icon)
+	money.add_child(_spacer(4))
+	money.add_child(_key_row)
+
+	# Equipped spell: a small chip under the card.
+	_spell_chip = PanelContainer.new()
+	_spell_chip.add_theme_stylebox_override(&"panel", UIStyle.panel_box(4, 1))
+	_spell_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_spell_chip)
 	_spell_label = _label("")
 	_magic_key = _action_key_name(&"magic")
-	left.add_child(_spell_label)
+	_spell_chip.add_child(_spell_label)
+	_stats.resized.connect(func(): _spell_chip.position = MARGIN + Vector2(0, _stats.size.y + 2))
+
 	_wheel = Control.new()
 	_wheel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wheel.visible = false
@@ -159,64 +194,58 @@ func _build() -> void:
 	_wheel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_wheel.draw.connect(_draw_wheel)
 
-	var money := HBoxContainer.new()
-	money.add_theme_constant_override("separation", 3)
-	left.add_child(money)
-	money.add_child(_icon(GLIMMER))
-	_glimmer_label = _label("000")
-	money.add_child(_glimmer_label)
-
-	_key_row = HBoxContainer.new()
-	_key_row.add_theme_constant_override("separation", 3)
-	_key_row.add_child(_icon(KEY))
-	_key_label = _label("x0")
-	_key_row.add_child(_key_label)
-	# a dungeon's Big Key shows next to the small keys until its boss is beaten
-	_big_key_icon = _icon(BIG_KEY)
-	_key_row.add_child(_big_key_icon)
-	money.add_child(_spacer(6))
-	money.add_child(_key_row)
-
-	# Item slot, top-right.
-	_slot = TextureRect.new()
-	_slot.texture = ITEM_SLOT
+	# Item slot, top-right: a 30 px frame with the item, its count and the key to use it.
+	_slot = Panel.new()
+	_slot.add_theme_stylebox_override(&"panel", UIStyle.panel_box(0, 0))
 	_slot.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_slot.position = Vector2(-MARGIN.x - 26, MARGIN.y)
-	_slot.pivot_offset = Vector2(13, 13)
+	_slot.position = Vector2(-MARGIN.x - SLOT_SIZE.x, MARGIN.y)
+	_slot.size = SLOT_SIZE
+	_slot.pivot_offset = SLOT_SIZE / 2
 	add_child(_slot)
 	_item_icon = TextureRect.new()
-	_item_icon.position = Vector2(5, 5)
+	_item_icon.position = Vector2(3, 3)
 	_item_icon.size = Vector2(16, 16)
 	_item_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	_slot.add_child(_item_icon)
 	_item_count = _label("")
-	_item_count.position = Vector2(17, 12)
+	_item_count.position = Vector2(0, SLOT_SIZE.y - 15)
+	_item_count.size = Vector2(SLOT_SIZE.x - 3, 12)
+	_item_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_slot.add_child(_item_count)
+	_item_hint_chip = PanelContainer.new()
+	_item_hint_chip.theme_type_variation = &"RaisedPanel"
+	_item_hint_chip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_item_hint_chip.position = Vector2(-MARGIN.x - SLOT_SIZE.x - 13, MARGIN.y)
+	_item_hint_chip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	add_child(_item_hint_chip)
 	_item_hint = _label(_action_key_name(item_action))
-	_item_hint.position = Vector2(-9, -4)
-	_item_hint.add_theme_color_override("font_color", Color(1, 0.84, 0.36))
-	_slot.add_child(_item_hint)
-	for c in [_slot, _item_icon, _item_count, _item_hint]:
+	_item_hint.add_theme_color_override("font_color", UIStyle.GOLD)
+	_item_hint_chip.add_child(_item_hint)
+	for c in [_slot, _item_icon, _item_count, _item_hint, _item_hint_chip]:
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Shield badge left of the item slot once Kiana owns the shield.
+	# Shield badge under the key hint once Kiana owns the shield.
 	_shield_icon = TextureRect.new()
 	_shield_icon.texture = load(SHIELD_ICON) if ResourceLoader.exists(SHIELD_ICON) else null
 	_shield_icon.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_shield_icon.position = Vector2(-MARGIN.x - 26 - 18, MARGIN.y + 5)
+	_shield_icon.position = Vector2(-MARGIN.x - SLOT_SIZE.x - 18, MARGIN.y + 16)
 	_shield_icon.size = Vector2(16, 16)
 	_shield_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	_shield_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_shield_icon)
 
+	# Toast: a small panel bottom-right.
+	_toast_box = PanelContainer.new()
+	_toast_box.add_theme_stylebox_override(&"panel", UIStyle.panel_box(5, 1))
+	_toast_box.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_toast_box.grow_horizontal = Control.GROW_DIRECTION_BEGIN   # long toasts grow left, not off screen
+	_toast_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_toast_box.position = Vector2(-MARGIN.x, -MARGIN.y)
+	_toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast_box.modulate.a = 0.0
+	add_child(_toast_box)
 	_toast = _label("")
-	_toast.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_toast.position = Vector2(-80, -20)
-	_toast.size = Vector2(72, 14)
-	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_toast.grow_horizontal = Control.GROW_DIRECTION_BEGIN   # long toasts grow left, not off screen
-	_toast.add_theme_color_override("font_color", Color(0.3, 0.94, 0.82))
-	_toast.modulate.a = 0.0
-	add_child(_toast)
+	_toast.add_theme_color_override("font_color", UIStyle.TEAL)
+	_toast_box.add_child(_toast)
 
 
 func _refresh_magic() -> void:
@@ -229,7 +258,7 @@ func _refresh_magic() -> void:
 	var spell := GameState.equipped_spell
 	var hint := "M" if SaveManager.touch_controls_wanted() else _magic_key
 	_spell_label.text = "%s  %s" % [hint, SPELL_NAMES[spell]]
-	_spell_label.modulate = SPELL_COLORS[spell] if mana >= 10 else Color("#aea8bd")
+	_spell_label.modulate = SPELL_COLORS[spell] if mana >= 10 else UIStyle.MUTED
 	var player := get_tree().get_first_node_in_group(&"player")
 	var magic: Variant = player.get(&"magic") if player else null
 	var selection: int = magic.selection if magic and magic.wheel_open and not get_tree().paused else -1
@@ -240,44 +269,43 @@ func _refresh_magic() -> void:
 
 
 func _draw_mana() -> void:
-	_mana_bar.draw_rect(Rect2(0, 0, _mana_bar.custom_minimum_size.x, 6), Color("#18152e"))
+	_mana_bar.draw_rect(Rect2(0, 0, _mana_bar.custom_minimum_size.x, 4), UIStyle.INK)
 	for i in int(GameState.mana_capacity() / 10):
-		var x := 2 + i * 10
-		_mana_bar.draw_rect(Rect2(x, 1, 8, 4), Color("#39395d"))
-		var fill := floori(clampf((_mana_shown - i * 10) * 0.8, 0, 8))
+		var x := 1 + i * 10
+		_mana_bar.draw_rect(Rect2(x, 1, 9, 2), UIStyle.RAISE)
+		var fill := floori(clampf((_mana_shown - i * 10) * 0.9, 0, 9))
 		if fill > 0:
-			_mana_bar.draw_rect(Rect2(x, 1, fill, 4), Color("#407fe7"))
-			_mana_bar.draw_rect(Rect2(x, 1, fill, 1), Color("#84eeff"))
+			_mana_bar.draw_rect(Rect2(x, 1, fill, 2), UIStyle.TEAL)
 
 
 func _draw_wheel() -> void:
 	var center := (_wheel.size / 2).floor()
-	var font := get_theme_default_font()
-	var ink := Color("#17152e")
-	_wheel.draw_rect(Rect2(Vector2.ZERO, _wheel.size), Color(0.06, 0.04, 0.15, 0.42))
-	_wheel.draw_circle(center, 57, Color("#181630db"))
-	_wheel.draw_circle(center, 54, Color("#8076ac"), false, 2)
-	_wheel.draw_string(font, center + Vector2(-47, -3), "10 mana", HORIZONTAL_ALIGNMENT_CENTER, 94, 16, Color("#84eeff"))
-	_wheel.draw_string(font, center + Vector2(-47, 13), "Release to equip", HORIZONTAL_ALIGNMENT_CENTER, 94, 14)
+	var font := UIStyle.BODY_FONT
+	_wheel.draw_rect(Rect2(Vector2.ZERO, _wheel.size), Color(UIStyle.INK, 0.45))
+	var mid := Rect2(center - Vector2(46, 16), Vector2(92, 32))
+	UIStyle.draw_frame(_wheel, mid, Color(UIStyle.FILL, UIStyle.PANEL_ALPHA), UIStyle.LINE)
+	_wheel.draw_string(font, center + Vector2(-46, -3), "10 mana", HORIZONTAL_ALIGNMENT_CENTER, 92, 12, UIStyle.TEAL)
+	_wheel.draw_string(font, center + Vector2(-46, 11), "Release to equip", HORIZONTAL_ALIGNMENT_CENTER, 92, 12, UIStyle.MUTED)
 	for i in 4:
 		var dir: Vector2 = [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT][i]
-		var point := center + dir * (99 if dir.x else 56)
-		var box := Rect2(point - Vector2(48, 12), Vector2(96, 24))
+		var point := center + dir * (100 if dir.x else 38)
+		var box := Rect2(point - Vector2(46, 9), Vector2(92, 18))
 		var color: Color = SPELL_COLORS[i]
 		var chosen := i == _selected
-		_wheel.draw_rect(box.grow(2), ink)
-		_wheel.draw_rect(box, color if chosen else ink)
-		_wheel.draw_rect(box, Color.WHITE if chosen else color, false, 1)
-		_wheel.draw_string(font, point + Vector2(-48, 5), SPELL_NAMES[i], HORIZONTAL_ALIGNMENT_CENTER, 96, 16, ink if chosen else color)
+		UIStyle.draw_frame(_wheel, box, UIStyle.LINE if chosen else Color(UIStyle.FILL, UIStyle.PANEL_ALPHA),
+				UIStyle.GOLD if chosen else UIStyle.LINE)
+		_wheel.draw_string(font, point + Vector2(-46, 4), SPELL_NAMES[i], HORIZONTAL_ALIGNMENT_CENTER, 92, 12,
+				UIStyle.CREAM if chosen else color)
 
 
 ## Short message bottom-right that fades away ("Saved", "Got 5 bombs" ...).
 func toast(text: String) -> void:
 	_toast.text = text
+	_toast_box.reset_size()
 	var tw := create_tween()
-	tw.tween_property(_toast, "modulate:a", 1.0, 0.15)
+	tw.tween_property(_toast_box, "modulate:a", 1.0, 0.15)
 	tw.tween_interval(1.2)
-	tw.tween_property(_toast, "modulate:a", 0.0, 0.4)
+	tw.tween_property(_toast_box, "modulate:a", 0.0, 0.4)
 
 
 func _icon(tex: Texture2D) -> TextureRect:
@@ -316,7 +344,7 @@ func _action_key_name(action: StringName) -> String:
 func _refresh_all() -> void:
 	_target_glimmers = GameState.glimmers
 	_shown_glimmers = GameState.glimmers
-	_glimmer_label.text = "%03d" % GameState.glimmers
+	_glimmer_label.text = str(GameState.glimmers)
 	_refresh_keys()
 	_refresh_item()
 
@@ -340,7 +368,7 @@ func _refresh_keys() -> void:
 	_key_label.visible = GameState.keys > 0
 	_key_row.get_child(0).visible = GameState.keys > 0
 	_key_row.visible = GameState.keys > 0 or big
-	_key_label.text = "x%d" % GameState.keys
+	_key_label.text = str(GameState.keys)
 
 
 func _refresh_item() -> void:

@@ -1,65 +1,138 @@
-[gd_resource type="Theme" load_steps=9 format=3]
+[gd_resource type="Theme" load_steps=17 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/Jersey15.ttf" id="1_font"]
-[ext_resource type="Texture2D" path="res://assets/ui/panel.png" id="2_panel"]
-[ext_resource type="Texture2D" path="res://assets/ui/panel_accent.png" id="3_accent"]
+[ext_resource type="FontFile" path="res://assets/fonts/KianaClean12.ttf" id="1_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/KianaRound16.ttf" id="2_title"]
+[ext_resource type="Texture2D" path="res://assets/ui/min/panel.png" id="3_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/min/panel_raised.png" id="4_raised"]
+[ext_resource type="Texture2D" path="res://assets/ui/min/button_selected.png" id="5_sel"]
+[ext_resource type="Texture2D" path="res://assets/ui/min/button_pressed.png" id="6_press"]
+[ext_resource type="Texture2D" path="res://assets/ui/min/button_disabled.png" id="7_dis"]
 
 [sub_resource type="StyleBoxTexture" id="panel"]
-texture = ExtResource("2_panel")
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
+texture = ExtResource("3_panel")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
 content_margin_left = 10.0
-content_margin_top = 8.0
+content_margin_top = 7.0
 content_margin_right = 10.0
-content_margin_bottom = 8.0
+content_margin_bottom = 7.0
+modulate_color = Color(1, 1, 1, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="raised"]
+texture = ExtResource("4_raised")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxTexture" id="button_focus"]
-texture = ExtResource("3_accent")
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
-content_margin_left = 10.0
+texture = ExtResource("5_sel")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+content_margin_left = 7.0
+content_margin_top = 2.0
+content_margin_right = 7.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="button_pressed"]
+texture = ExtResource("6_press")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+content_margin_left = 7.0
 content_margin_top = 3.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="button_disabled"]
+texture = ExtResource("7_dis")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+content_margin_left = 7.0
+content_margin_top = 2.0
+content_margin_right = 7.0
+content_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxEmpty" id="button_normal"]
-content_margin_left = 10.0
-content_margin_top = 3.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
+content_margin_left = 7.0
+content_margin_top = 2.0
+content_margin_right = 7.0
+content_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
 [sub_resource type="StyleBoxFlat" id="dim"]
-bg_color = Color(0.06, 0.05, 0.14, 0.6)
+bg_color = Color(0.078, 0.063, 0.165, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="slider"]
+bg_color = Color(0.078, 0.063, 0.165, 1)
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="slider_fill"]
+bg_color = Color(0.306, 0.941, 0.816, 1)
+content_margin_top = 2.0
+content_margin_bottom = 2.0
 
 [resource]
 default_font = ExtResource("1_font")
-default_font_size = 16
-Button/colors/font_color = Color(0.86, 0.84, 1, 1)
-Button/colors/font_focus_color = Color(1, 0.96, 0.77, 1)
-Button/colors/font_hover_color = Color(1, 0.96, 0.77, 1)
-Button/colors/font_pressed_color = Color(1, 0.84, 0.36, 1)
-Button/colors/font_disabled_color = Color(0.5, 0.48, 0.62, 1)
-Button/colors/font_outline_color = Color(0.08, 0.06, 0.16, 1)
-Button/constants/outline_size = 2
+default_font_size = 12
+Button/colors/font_color = Color(1, 0.965, 0.769, 1)
+Button/colors/font_focus_color = Color(1, 0.839, 0.361, 1)
+Button/colors/font_hover_color = Color(1, 0.839, 0.361, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.839, 0.361, 1)
+Button/colors/font_pressed_color = Color(1, 0.839, 0.361, 1)
+Button/colors/font_disabled_color = Color(0.549, 0.58, 0.769, 1)
+Button/colors/font_outline_color = Color(0.078, 0.063, 0.165, 1)
+Button/constants/outline_size = 0
 Button/styles/disabled = SubResource("button_normal")
 Button/styles/focus = SubResource("button_focus")
 Button/styles/hover = SubResource("button_focus")
+Button/styles/hover_pressed = SubResource("button_pressed")
 Button/styles/normal = SubResource("button_normal")
-Button/styles/pressed = SubResource("button_focus")
+Button/styles/pressed = SubResource("button_pressed")
 CheckButton/styles/focus = SubResource("button_focus")
-Label/colors/font_color = Color(0.95, 0.94, 1, 1)
-Label/colors/font_outline_color = Color(0.08, 0.06, 0.16, 1)
-Label/constants/outline_size = 2
-Panel/styles/panel = SubResource("panel")
-PanelContainer/styles/panel = SubResource("panel")
-RichTextLabel/colors/default_color = Color(0.95, 0.94, 1, 1)
-RichTextLabel/colors/font_outline_color = Color(0.08, 0.06, 0.16, 1)
-RichTextLabel/constants/outline_size = 0
+DisabledButton/base_type = &"Button"
+DisabledButton/styles/disabled = SubResource("button_disabled")
 DimPanel/base_type = &"Panel"
 DimPanel/styles/panel = SubResource("dim")
+HSlider/styles/slider = SubResource("slider")
+HSlider/styles/grabber_area = SubResource("slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("slider_fill")
+Label/colors/font_color = Color(1, 0.965, 0.769, 1)
+Label/colors/font_outline_color = Color(0.078, 0.063, 0.165, 1)
+Label/colors/font_shadow_color = Color(0.078, 0.063, 0.165, 1)
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 0
+MutedLabel/base_type = &"Label"
+MutedLabel/colors/font_color = Color(0.549, 0.58, 0.769, 1)
+NameLabel/base_type = &"Label"
+NameLabel/colors/font_color = Color(0.306, 0.941, 0.816, 1)
+Panel/styles/panel = SubResource("panel")
+PanelContainer/styles/panel = SubResource("panel")
+RaisedPanel/base_type = &"PanelContainer"
+RaisedPanel/styles/panel = SubResource("raised")
+RichTextLabel/colors/default_color = Color(1, 0.965, 0.769, 1)
+RichTextLabel/colors/font_outline_color = Color(0.078, 0.063, 0.165, 1)
+RichTextLabel/colors/font_shadow_color = Color(0.078, 0.063, 0.165, 1)
+RichTextLabel/constants/outline_size = 0
+RichTextLabel/constants/shadow_offset_x = 0
+RichTextLabel/constants/shadow_offset_y = 1
+RichTextLabel/constants/line_separation = 2
+TitleLabel/base_type = &"Label"
+TitleLabel/colors/font_color = Color(1, 0.839, 0.361, 1)
+TitleLabel/font_sizes/font_size = 16
+TitleLabel/fonts/font = ExtResource("2_title")

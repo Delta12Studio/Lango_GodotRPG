@@ -36,8 +36,8 @@ func _ready() -> void:
 	hint.position = Vector2(0,245)
 	hint.size = Vector2(480,20)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_override("font", preload("res://assets/fonts/Jersey15.ttf"))
-	hint.add_theme_font_size_override("font_size", 17)
+	hint.add_theme_font_override("font", UIStyle.BODY_FONT)
+	hint.add_theme_font_size_override("font_size", UIStyle.BODY_SIZE)
 	hint.modulate = Color("ffe6af")
 	add_child(hint)
 
