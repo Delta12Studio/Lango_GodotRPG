@@ -1,0 +1,861 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/east/frame_000.png" id="1_qp2tb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/east/frame_001.png" id="2_55vmu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/east/frame_002.png" id="3_7f8q5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/east/frame_003.png" id="4_ok7y8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/east/frame_004.png" id="5_85qy0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/east/frame_005.png" id="6_2d4et"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/east/frame_006.png" id="7_k08p2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/east/frame_007.png" id="8_rdkrp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/east/frame_008.png" id="9_64lov"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/north/frame_000.png" id="10_e7xuu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/north/frame_001.png" id="11_5jbnf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/north/frame_002.png" id="12_233pi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/north/frame_003.png" id="13_2f0ya"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/north/frame_004.png" id="14_ipx4p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/north/frame_005.png" id="15_l03qo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/north/frame_006.png" id="16_fxada"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/north/frame_007.png" id="17_1suk4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/north/frame_008.png" id="18_ag44a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/south/frame_000.png" id="19_3mpga"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/south/frame_001.png" id="20_vgxjq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/south/frame_002.png" id="21_7h6yb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/south/frame_003.png" id="22_toj1r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/south/frame_004.png" id="23_w54s4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/south/frame_005.png" id="24_4vqho"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/south/frame_006.png" id="25_sugal"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/south/frame_007.png" id="26_bi4up"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/south/frame_008.png" id="27_akcnb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/west/frame_000.png" id="28_vxu7e"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/west/frame_001.png" id="29_s1ntd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/west/frame_002.png" id="30_k2mhe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/west/frame_003.png" id="31_ee5kh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/west/frame_004.png" id="32_1tq3n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/west/frame_005.png" id="33_afuyx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/west/frame_006.png" id="34_r7633"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/west/frame_007.png" id="35_x6tbf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/attack/west/frame_008.png" id="36_lgga4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/east/frame_000.png" id="37_8plui"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/east/frame_001.png" id="38_50l4e"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/east/frame_002.png" id="39_k7fox"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/east/frame_003.png" id="40_4jnik"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/east/frame_004.png" id="41_338s8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/east/frame_005.png" id="42_u07er"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/east/frame_006.png" id="43_0167j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/east/frame_007.png" id="44_33g2q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/east/frame_008.png" id="45_o5ul0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/north/frame_000.png" id="46_cy2s2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/north/frame_001.png" id="47_3svqu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/north/frame_002.png" id="48_icy3v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/north/frame_003.png" id="49_5x4kd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/north/frame_004.png" id="50_apbfg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/north/frame_005.png" id="51_b7bwb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/north/frame_006.png" id="52_dvad1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/north/frame_007.png" id="53_6pa5u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/north/frame_008.png" id="54_ppdo7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/south/frame_000.png" id="55_mn30p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/south/frame_001.png" id="56_elkmb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/south/frame_002.png" id="57_4uyq7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/south/frame_003.png" id="58_jab17"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/south/frame_004.png" id="59_6seab"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/south/frame_005.png" id="60_560gq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/south/frame_006.png" id="61_jdus4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/south/frame_007.png" id="62_cvt2r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/south/frame_008.png" id="63_iqjk1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/west/frame_000.png" id="64_3bt5g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/west/frame_001.png" id="65_jy1mu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/west/frame_002.png" id="66_7qmyn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/west/frame_003.png" id="67_ivjcq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/west/frame_004.png" id="68_wsrgu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/west/frame_005.png" id="69_jotxa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/west/frame_006.png" id="70_3et4c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/west/frame_007.png" id="71_cbd2d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/death/west/frame_008.png" id="72_u6kfi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/east/frame_000.png" id="73_fhus4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/east/frame_001.png" id="74_n4ai2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/east/frame_002.png" id="75_l1wdh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/east/frame_003.png" id="76_ih0xw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/east/frame_004.png" id="77_umm0t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/north/frame_000.png" id="78_dfdwp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/north/frame_001.png" id="79_1ftwo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/north/frame_002.png" id="80_10yav"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/north/frame_003.png" id="81_t8soy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/north/frame_004.png" id="82_2e1qg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/south/frame_000.png" id="83_8sxpd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/south/frame_001.png" id="84_4j3bj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/south/frame_002.png" id="85_yja63"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/south/frame_003.png" id="86_d7o7c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/south/frame_004.png" id="87_fn63w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/west/frame_000.png" id="88_05kxq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/west/frame_001.png" id="89_8cpuo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/west/frame_002.png" id="90_4cn3m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/west/frame_003.png" id="91_73u2f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/hit/west/frame_004.png" id="92_hhsf5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/east/frame_000.png" id="93_8ofdi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/east/frame_001.png" id="94_sl1os"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/east/frame_002.png" id="95_8xwmx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/east/frame_003.png" id="96_7jgju"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/east/frame_004.png" id="97_a3mcq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/east/frame_005.png" id="98_f04df"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/east/frame_006.png" id="99_rnlcl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/east/frame_007.png" id="100_3dm7t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/east/frame_008.png" id="101_wkdm4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/north/frame_000.png" id="102_p61sy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/north/frame_001.png" id="103_4sroy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/north/frame_002.png" id="104_mftky"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/north/frame_003.png" id="105_pefrc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/north/frame_004.png" id="106_df70g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/north/frame_005.png" id="107_ge3qe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/north/frame_006.png" id="108_7jtjy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/north/frame_007.png" id="109_bekc7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/north/frame_008.png" id="110_ddojm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/south/frame_000.png" id="111_q3oti"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/south/frame_001.png" id="112_2rsf5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/south/frame_002.png" id="113_5e0yu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/south/frame_003.png" id="114_xovg0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/south/frame_004.png" id="115_j558n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/south/frame_005.png" id="116_tlh6i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/south/frame_006.png" id="117_l2dqx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/south/frame_007.png" id="118_qmvxs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/south/frame_008.png" id="119_exgjw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/west/frame_000.png" id="120_5257k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/west/frame_001.png" id="121_37nh1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/west/frame_002.png" id="122_55ub8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/west/frame_003.png" id="123_64fkq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/west/frame_004.png" id="124_f0hng"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/west/frame_005.png" id="125_rg6hb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/west/frame_006.png" id="126_roqpf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/west/frame_007.png" id="127_050v3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/idle/west/frame_008.png" id="128_cn6ot"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/east/frame_000.png" id="129_8rkbe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/east/frame_001.png" id="130_j7eef"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/east/frame_002.png" id="131_0vv8f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/east/frame_003.png" id="132_nru3n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/east/frame_004.png" id="133_xckob"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/east/frame_005.png" id="134_d3vqp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/east/frame_006.png" id="135_7oqp2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/east/frame_007.png" id="136_r68rg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/east/frame_008.png" id="137_32623"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/north/frame_000.png" id="138_gke31"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/north/frame_001.png" id="139_fif1e"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/north/frame_002.png" id="140_y444l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/north/frame_003.png" id="141_kq1yk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/north/frame_004.png" id="142_1w5yw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/north/frame_005.png" id="143_uxkcc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/north/frame_006.png" id="144_oscb8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/north/frame_007.png" id="145_8y5dh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/north/frame_008.png" id="146_7eovb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/south/frame_000.png" id="147_eso5j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/south/frame_001.png" id="148_uopwh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/south/frame_002.png" id="149_um47x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/south/frame_003.png" id="150_tjstv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/south/frame_004.png" id="151_8vy8v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/south/frame_005.png" id="152_y3lo6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/south/frame_006.png" id="153_r65ni"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/south/frame_007.png" id="154_hws65"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/south/frame_008.png" id="155_h1tcg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/west/frame_000.png" id="156_8qiqg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/west/frame_001.png" id="157_o45s6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/west/frame_002.png" id="158_gltsh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/west/frame_003.png" id="159_q74ng"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/west/frame_004.png" id="160_1g5db"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/west/frame_005.png" id="161_bbiaf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/west/frame_006.png" id="162_dwbsh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/west/frame_007.png" id="163_af8rg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/move/west/frame_008.png" id="164_2nidu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/east/frame_000.png" id="165_a0q66"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/east/frame_001.png" id="166_y7dnm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/east/frame_002.png" id="167_kvaus"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/east/frame_003.png" id="168_kti2s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/east/frame_004.png" id="169_lyk6r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/north/frame_000.png" id="170_x4a81"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/north/frame_001.png" id="171_ve5fa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/north/frame_002.png" id="172_10674"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/north/frame_003.png" id="173_u1o2b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/north/frame_004.png" id="174_pawip"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/south/frame_000.png" id="175_d5cp8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/south/frame_001.png" id="176_8btmd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/south/frame_002.png" id="177_x7d3n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/south/frame_003.png" id="178_cvuvp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/south/frame_004.png" id="179_8th4d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/west/frame_000.png" id="180_ppf6o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/west/frame_001.png" id="181_c5lc7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/west/frame_002.png" id="182_gc8fi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/west/frame_003.png" id="183_kj8v6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/kitsune_empress/animations/windup/west/frame_004.png" id="184_x4tv1"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qp2tb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_55vmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7f8q5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ok7y8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_85qy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2d4et")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_k08p2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rdkrp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_64lov")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_e7xuu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5jbnf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_233pi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_2f0ya")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ipx4p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_l03qo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_fxada")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_1suk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ag44a")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_3mpga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_vgxjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_7h6yb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_toj1r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_w54s4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_4vqho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_sugal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_bi4up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_akcnb")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_vxu7e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_s1ntd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_k2mhe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_ee5kh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_1tq3n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_afuyx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_r7633")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_x6tbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_lgga4")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_8plui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_50l4e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_k7fox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_4jnik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_338s8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_u07er")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_0167j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_33g2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_o5ul0")
+}],
+"loop": 0,
+"name": &"death_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_cy2s2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_3svqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_icy3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_5x4kd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_apbfg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_b7bwb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_dvad1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_6pa5u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_ppdo7")
+}],
+"loop": 0,
+"name": &"death_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_mn30p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_elkmb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_4uyq7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_jab17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_6seab")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_560gq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_jdus4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_cvt2r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_iqjk1")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_3bt5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_jy1mu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_7qmyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_ivjcq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_wsrgu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_jotxa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_3et4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_cbd2d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_u6kfi")
+}],
+"loop": 0,
+"name": &"death_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_fhus4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_n4ai2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_l1wdh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_ih0xw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_umm0t")
+}],
+"loop": 0,
+"name": &"hit_east",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("78_dfdwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_1ftwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_10yav")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_t8soy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_2e1qg")
+}],
+"loop": 0,
+"name": &"hit_north",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("83_8sxpd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_4j3bj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_yja63")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_d7o7c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_fn63w")
+}],
+"loop": 0,
+"name": &"hit_south",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_05kxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_8cpuo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_4cn3m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_73u2f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_hhsf5")
+}],
+"loop": 0,
+"name": &"hit_west",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_8ofdi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_sl1os")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_8xwmx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_7jgju")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_a3mcq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_f04df")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_rnlcl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_3dm7t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_wkdm4")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_p61sy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_4sroy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_mftky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_pefrc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_df70g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_ge3qe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_7jtjy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_bekc7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_ddojm")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("111_q3oti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_2rsf5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_5e0yu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_xovg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_j558n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_tlh6i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_l2dqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_qmvxs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_exgjw")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("120_5257k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_37nh1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_55ub8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_64fkq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_f0hng")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_rg6hb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_roqpf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_050v3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_cn6ot")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("129_8rkbe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_j7eef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_0vv8f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_nru3n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_xckob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_d3vqp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_7oqp2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_r68rg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_32623")
+}],
+"loop": 1,
+"name": &"move_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("138_gke31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_fif1e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_y444l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_kq1yk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_1w5yw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_uxkcc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_oscb8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_8y5dh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_7eovb")
+}],
+"loop": 1,
+"name": &"move_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("147_eso5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_uopwh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_um47x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_tjstv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_8vy8v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_y3lo6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_r65ni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_hws65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_h1tcg")
+}],
+"loop": 1,
+"name": &"move_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("156_8qiqg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_o45s6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_gltsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_q74ng")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_1g5db")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_bbiaf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_dwbsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_af8rg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_2nidu")
+}],
+"loop": 1,
+"name": &"move_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("165_a0q66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_y7dnm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_kvaus")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_kti2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_lyk6r")
+}],
+"loop": 0,
+"name": &"windup_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("170_x4a81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_ve5fa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_10674")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_u1o2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_pawip")
+}],
+"loop": 0,
+"name": &"windup_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("175_d5cp8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_8btmd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_x7d3n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_cvuvp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_8th4d")
+}],
+"loop": 0,
+"name": &"windup_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("180_ppf6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_c5lc7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_gc8fi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_kj8v6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_x4tv1")
+}],
+"loop": 0,
+"name": &"windup_west",
+"speed": 12.0
+}]

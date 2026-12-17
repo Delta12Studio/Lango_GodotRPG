@@ -71,6 +71,10 @@
 					"next": "more"
 				},
 				{
+					"text": "Monster sparring...",
+					"next": "spar"
+				},
+				{
 					"text": "Leave"
 				}
 			]
@@ -143,6 +147,158 @@
 				{
 					"text": "Back",
 					"next": "board"
+				},
+				{
+					"text": "Leave"
+				}
+			]
+		},
+		"spar": {
+			"lines": [
+				"Fresh chalk in a different hand: \"Monster folk from the wilds. One at a time, no prizes. Learn their tells.\""
+			],
+			"choices": [
+				{
+					"text": "Harpies (pair)",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 7
+						}
+					]
+				},
+				{
+					"text": "Slime Girl",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 8
+						}
+					]
+				},
+				{
+					"text": "Cat Girl",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 9
+						}
+					]
+				},
+				{
+					"text": "Ghost Girl",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 10
+						}
+					]
+				},
+				{
+					"text": "More monsters...",
+					"next": "spar2"
+				},
+				{
+					"text": "Back",
+					"next": "board"
+				}
+			]
+		},
+		"spar2": {
+			"lines": [
+				"The list goes on down the board."
+			],
+			"choices": [
+				{
+					"text": "Fox Girl",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 11
+						}
+					]
+				},
+				{
+					"text": "Dusk Imp",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 12
+						}
+					]
+				},
+				{
+					"text": "Bunny Girl",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 13
+						}
+					]
+				},
+				{
+					"text": "Lamia",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 14
+						}
+					]
+				},
+				{
+					"text": "Queens of the wild...",
+					"next": "spar3"
+				},
+				{
+					"text": "Back",
+					"next": "spar"
+				}
+			]
+		},
+		"spar3": {
+			"lines": [
+				"At the bottom, four names scored deep into the wood."
+			],
+			"choices": [
+				{
+					"text": "Kitsune Empress",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 15
+						}
+					]
+				},
+				{
+					"text": "Harpy Queen",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 16
+						}
+					]
+				},
+				{
+					"text": "Dryad Queen",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 17
+						}
+					]
+				},
+				{
+					"text": "Banshee Reaper",
+					"actions": [
+						{
+							"event": "start_trial",
+							"trial": 18
+						}
+					]
+				},
+				{
+					"text": "Back",
+					"next": "spar2"
 				},
 				{
 					"text": "Leave"

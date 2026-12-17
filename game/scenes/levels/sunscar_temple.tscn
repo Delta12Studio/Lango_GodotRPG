@@ -15,20 +15,21 @@
 [ext_resource type="PackedScene" path="res://scenes/props/heart_pickup.tscn" id="e13"]
 [ext_resource type="PackedScene" path="res://scenes/props/big_key_door.tscn" id="e14"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/wolf.tscn" id="e15"]
-[ext_resource type="PackedScene" path="res://scenes/props/push_block.tscn" id="e16"]
-[ext_resource type="PackedScene" path="res://scenes/props/floor_switch.tscn" id="e17"]
-[ext_resource type="PackedScene" path="res://scenes/props/chest.tscn" id="e18"]
-[ext_resource type="PackedScene" path="res://scenes/props/locked_door.tscn" id="e19"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/scarab.tscn" id="e20"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/boar.tscn" id="e21"]
-[ext_resource type="PackedScene" path="res://scenes/objects/hook_post.tscn" id="e22"]
-[ext_resource type="PackedScene" path="res://scenes/props/item_pickup.tscn" id="e23"]
-[ext_resource type="PackedScene" path="res://scenes/props/heart_container.tscn" id="e24"]
-[ext_resource type="Script" path="res://scripts/objects/sand_drain.gd" id="e25"]
-[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="e26"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/sand_scorpion.tscn" id="e27"]
-[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e28"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e29"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fury/dusk_imp.tscn" id="e16"]
+[ext_resource type="PackedScene" path="res://scenes/props/push_block.tscn" id="e17"]
+[ext_resource type="PackedScene" path="res://scenes/props/floor_switch.tscn" id="e18"]
+[ext_resource type="PackedScene" path="res://scenes/props/chest.tscn" id="e19"]
+[ext_resource type="PackedScene" path="res://scenes/props/locked_door.tscn" id="e20"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scarab.tscn" id="e21"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boar.tscn" id="e22"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hook_post.tscn" id="e23"]
+[ext_resource type="PackedScene" path="res://scenes/props/item_pickup.tscn" id="e24"]
+[ext_resource type="PackedScene" path="res://scenes/props/heart_container.tscn" id="e25"]
+[ext_resource type="Script" path="res://scripts/objects/sand_drain.gd" id="e26"]
+[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="e27"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sand_scorpion.tscn" id="e28"]
+[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e29"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e30"]
 
 [sub_resource type="RectangleShape2D" id="s1"]
 size = Vector2(60, 14)
@@ -267,6 +268,9 @@ position = Vector2(680, 694)
 [node name="CourtWolf2" parent="Entities" instance=ExtResource("e15")]
 position = Vector2(760, 664)
 
+[node name="CourtDuskImp" parent="Entities" instance=ExtResource("e16")]
+position = Vector2(840, 744)
+
 [node name="CourtSign" parent="Entities" instance=ExtResource("e11")]
 position = Vector2(752, 754)
 text = "The great sun lock answers only to the temple's Big Key. West: the sand that flows. East: the shells that turn steel."
@@ -283,20 +287,20 @@ texture = ExtResource("e4")
 foot = 4
 shape_size = Vector2(14, 8)
 
-[node name="SluiceBlock" parent="Entities" instance=ExtResource("e16")]
+[node name="SluiceBlock" parent="Entities" instance=ExtResource("e17")]
 position = Vector2(280, 640)
 
-[node name="SluiceSwitch" parent="Entities" instance=ExtResource("e17")]
+[node name="SluiceSwitch" parent="Entities" instance=ExtResource("e18")]
 position = Vector2(344, 720)
 targets = Array[NodePath]([NodePath("../../Drains/SandHallDrain")])
 flag = &"sunscar_sluice_switch"
 
-[node name="SandKeyChest" parent="Entities" instance=ExtResource("e18")]
+[node name="SandKeyChest" parent="Entities" instance=ExtResource("e19")]
 position = Vector2(80, 680)
 contents = 0
 flag = &"sunscar_key_1"
 
-[node name="SandHallLockedDoor" parent="Entities" instance=ExtResource("e19")]
+[node name="SandHallLockedDoor" parent="Entities" instance=ExtResource("e20")]
 position = Vector2(232, 588)
 flag = &"sunscar_door_well"
 
@@ -304,10 +308,10 @@ flag = &"sunscar_door_well"
 position = Vector2(400, 640)
 text = "The sluice stone drinks the sand. Weigh it down and the pool will drain."
 
-[node name="SandHallScarab" parent="Entities" instance=ExtResource("e20")]
+[node name="SandHallScarab" parent="Entities" instance=ExtResource("e21")]
 position = Vector2(400, 744)
 
-[node name="SandHallBoar" parent="Entities" instance=ExtResource("e21")]
+[node name="SandHallBoar" parent="Entities" instance=ExtResource("e22")]
 position = Vector2(380, 614)
 
 [node name="SandHallHeart" parent="Entities" instance=ExtResource("e13")]
@@ -319,7 +323,7 @@ texture = ExtResource("e4")
 foot = 4
 shape_size = Vector2(14, 8)
 
-[node name="ScarabLockedDoor" parent="Entities" instance=ExtResource("e19")]
+[node name="ScarabLockedDoor" parent="Entities" instance=ExtResource("e20")]
 position = Vector2(1192, 588)
 flag = &"sunscar_door_gallery"
 
@@ -335,13 +339,13 @@ position = Vector2(1110, 724)
 [node name="ScarabStatue4" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(1290, 724)
 
-[node name="Scarab1" parent="Entities" instance=ExtResource("e20")]
+[node name="Scarab1" parent="Entities" instance=ExtResource("e21")]
 position = Vector2(1200, 644)
 
-[node name="Scarab2" parent="Entities" instance=ExtResource("e20")]
+[node name="Scarab2" parent="Entities" instance=ExtResource("e21")]
 position = Vector2(1060, 734)
 
-[node name="Scarab3" parent="Entities" instance=ExtResource("e20")]
+[node name="Scarab3" parent="Entities" instance=ExtResource("e21")]
 position = Vector2(1340, 734)
 
 [node name="ScarabSign" parent="Entities" instance=ExtResource("e11")]
@@ -397,7 +401,7 @@ position = Vector2(1328, 488)
 targets = Array[NodePath]([NodePath("../HookChest")])
 flag = &"sunscar_crystal_gallery"
 
-[node name="HookChest" parent="Entities" instance=ExtResource("e18")]
+[node name="HookChest" parent="Entities" instance=ExtResource("e19")]
 position = Vector2(1240, 488)
 contents = 3
 item_id = &"hook"
@@ -405,13 +409,13 @@ hidden_until_revealed = true
 flag = &"sunscar_hook_chest"
 message = "You got the Sunhook! Equip it (Tab / RB) and press L / Q (X) to fire. It reels you across to hook posts, drags things to you and flips armored foes."
 
-[node name="GalleryPostN" parent="Entities" instance=ExtResource("e22")]
+[node name="GalleryPostN" parent="Entities" instance=ExtResource("e23")]
 position = Vector2(1200, 344)
 
-[node name="GalleryPostS" parent="Entities" instance=ExtResource("e22")]
+[node name="GalleryPostS" parent="Entities" instance=ExtResource("e23")]
 position = Vector2(1080, 480)
 
-[node name="GalleryKeyChest" parent="Entities" instance=ExtResource("e18")]
+[node name="GalleryKeyChest" parent="Entities" instance=ExtResource("e19")]
 position = Vector2(1290, 340)
 contents = 0
 flag = &"sunscar_key_2"
@@ -420,7 +424,7 @@ flag = &"sunscar_key_2"
 position = Vector2(1390, 448)
 text = "Two mirrors guide the sun. Where light meets crystal, the temple gives up its treasure."
 
-[node name="GalleryArrows" parent="Entities" instance=ExtResource("e23")]
+[node name="GalleryArrows" parent="Entities" instance=ExtResource("e24")]
 position = Vector2(1360, 344)
 item_id = &"arrows"
 count = 10
@@ -442,7 +446,7 @@ position = Vector2(424, 392)
 targets = Array[NodePath]([NodePath("../BigKeyChest")])
 flag = &"sunscar_crystal_well"
 
-[node name="BigKeyChest" parent="Entities" instance=ExtResource("e18")]
+[node name="BigKeyChest" parent="Entities" instance=ExtResource("e19")]
 position = Vector2(400, 472)
 contents = 3
 item_id = &"sunscar_big_key"
@@ -454,10 +458,10 @@ message = "You got the Sunscar Big Key! It opens the great sun lock in the Sun C
 position = Vector2(80, 472)
 text = "A sun mirror lies stranded in the sinking sand. It is too heavy to reach... but not to pull."
 
-[node name="WellScarab1" parent="Entities" instance=ExtResource("e20")]
+[node name="WellScarab1" parent="Entities" instance=ExtResource("e21")]
 position = Vector2(160, 472)
 
-[node name="WellScarab2" parent="Entities" instance=ExtResource("e20")]
+[node name="WellScarab2" parent="Entities" instance=ExtResource("e21")]
 position = Vector2(330, 342)
 
 [node name="Pot9" parent="Entities" instance=ExtResource("e12")]
@@ -520,7 +524,7 @@ lit = true
 position = Vector2(712, 250)
 flag = &"sunscar_boss_gate"
 
-[node name="HeartContainer" parent="Entities" instance=ExtResource("e24")]
+[node name="HeartContainer" parent="Entities" instance=ExtResource("e25")]
 position = Vector2(712, 104)
 flag = &"sunscar_heart_container"
 
@@ -537,7 +541,7 @@ position = Vector2(872, 80)
 [node name="Drains" type="Node2D" parent="."]
 
 [node name="SandHallDrain" type="Node2D" parent="Drains"]
-script = ExtResource("e25")
+script = ExtResource("e26")
 position = Vector2(0, 544)
 rect = Rect2(144, 48, 64, 176)
 quicksand = NodePath("../../SandHallPool")
@@ -564,24 +568,24 @@ position = Vector2(576, 200)
 position = Vector2(864, 200)
 
 [node name="BossArena" type="Node2D" parent="."]
-script = ExtResource("e26")
+script = ExtResource("e27")
 room = Vector2i(1, 0)
 flag = &"sunscar_boss_defeated"
-boss_scene = ExtResource("e27")
+boss_scene = ExtResource("e28")
 spawn_marker = NodePath("../Markers/boss_spot")
 gate = NodePath("../Entities/BossGate")
 trigger_line = 226.0
 reveal_on_victory = Array[NodePath]([NodePath("../Entities/HeartContainer"), NodePath("../Entities/EndSign")])
 glimmer_reward = 60
 quest_id = &""
-minion_scene = ExtResource("e20")
+minion_scene = ExtResource("e21")
 minion_spots = Array[NodePath]([NodePath("../Markers/minion_spot_1"), NodePath("../Markers/minion_spot_2")])
 victory_text = "Skarrak, the Sunscar Stinger, is beaten! Sunlight pours into the temple again. (+%d Glimmers)"
 
-[node name="ExitWarp" parent="." instance=ExtResource("e28")]
+[node name="ExitWarp" parent="." instance=ExtResource("e29")]
 position = Vector2(712, 1082)
 target_area = "res://scenes/levels/desert.tscn"
 target_spawn = &"from_temple"
 
-[node name="Weather" parent="." instance=ExtResource("e29")]
+[node name="Weather" parent="." instance=ExtResource("e30")]
 mode = 7

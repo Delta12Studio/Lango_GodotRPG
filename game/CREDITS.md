@@ -27,4 +27,11 @@
   https://creativecommons.org/publicdomain/zero/1.0/
   Tracks (`assets/audio/music/`): title, forest (Whisperwood), shrine (Mossroot Shrine), village,
   desert (Dunegate Pass), boss (Gorrak the Goblin Chief). 69 sound effects in `assets/audio/sfx/`.
+- Monster designs: the 8 enemies and 4 bosses in `assets/characters/enemies/fury/`,
+  `scenes/enemies/fury/` and `scripts/enemies/fury/` are remakes of the enemies and bosses of
+  **fury-survivors** (https://github.com/FouLu22/fury-survivors), MIT License,
+  Copyright (c) 2026 Leinstay. Only their looks and attacks were used as a design reference:
+  no image, sound or code was copied. The sprites were made new in PixelLab in this game's style,
+  the attack patterns were rewritten for this game's combat, and the Succubus is renamed Dusk Imp.
+  Full licence text: `assets/characters/enemies/fury/LICENSE-fury-survivors.txt`.
 - Engine: Godot Engine (MIT), https://godotengine.org/license

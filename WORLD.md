@@ -37,6 +37,15 @@ Woodcutters' Camp: the cleared rockslide (open on foot) and a chest with
 switches only appear inside dungeons and spells never solve puzzles. Dunegate
 Pass's toll post nook is sealed by rockfall and opens with a bomb.
 
+Monsters from the old wilds (remade from fury-survivors): a Slime Girl wallows
+in the Mirewater bog, a Ghost Girl haunts the scorched dead tree in Old Grove,
+a Cat Girl prowls the woodcutters' camp and a Fox Girl guards the Shrine
+Clearing. Two Harpies nest on the Dunegate Pass cliffs, a Bunny Girl hops
+about the Dune Gate, a Lamia lies by the oasis and a Dusk Imp haunts the
+Sunscar Temple's Sun Court. The four queens (Kitsune Empress, Harpy Queen,
+Dryad Queen, Banshee Reaper) can be sparred at the training ground's trial
+board under "Monster sparring".
+
 From Willowbrook follow the east road to Dunegate Pass,
 then Sunscar Desert and the temple. Check [area contracts](game/STUDIO.md)
 and the actual dialogue conditions before editing flags or rewards.

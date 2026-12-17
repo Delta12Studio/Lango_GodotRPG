@@ -1,0 +1,861 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/east/frame_000.png" id="1_iuqpw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/east/frame_001.png" id="2_o3xeo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/east/frame_002.png" id="3_8htaf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/east/frame_003.png" id="4_uvytq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/east/frame_004.png" id="5_dgqis"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/east/frame_005.png" id="6_aeny7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/east/frame_006.png" id="7_sfwi2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/east/frame_007.png" id="8_hxunf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/east/frame_008.png" id="9_ogmqw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/north/frame_000.png" id="10_3dgd5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/north/frame_001.png" id="11_mej12"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/north/frame_002.png" id="12_y3g30"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/north/frame_003.png" id="13_hd36p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/north/frame_004.png" id="14_yw2ni"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/north/frame_005.png" id="15_vepnf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/north/frame_006.png" id="16_cm1q5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/north/frame_007.png" id="17_qc05w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/north/frame_008.png" id="18_q4deb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/south/frame_000.png" id="19_oxk5t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/south/frame_001.png" id="20_qwvyl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/south/frame_002.png" id="21_ngi2d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/south/frame_003.png" id="22_yog2n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/south/frame_004.png" id="23_kqqf2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/south/frame_005.png" id="24_566r7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/south/frame_006.png" id="25_wi2nm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/south/frame_007.png" id="26_i8s3u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/south/frame_008.png" id="27_sycuf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/west/frame_000.png" id="28_dgmh6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/west/frame_001.png" id="29_p5p1c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/west/frame_002.png" id="30_nq53s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/west/frame_003.png" id="31_tvycf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/west/frame_004.png" id="32_50ket"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/west/frame_005.png" id="33_2qwhe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/west/frame_006.png" id="34_t6p7m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/west/frame_007.png" id="35_4py1n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/attack/west/frame_008.png" id="36_irceh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/east/frame_000.png" id="37_hwd5d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/east/frame_001.png" id="38_sfvd4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/east/frame_002.png" id="39_ti2ui"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/east/frame_003.png" id="40_44u4y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/east/frame_004.png" id="41_l7eaq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/east/frame_005.png" id="42_4n7gr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/east/frame_006.png" id="43_q62er"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/east/frame_007.png" id="44_3rwv0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/east/frame_008.png" id="45_djnkx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/north/frame_000.png" id="46_kr67m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/north/frame_001.png" id="47_2o2xq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/north/frame_002.png" id="48_scpqe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/north/frame_003.png" id="49_a7j4s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/north/frame_004.png" id="50_81e36"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/north/frame_005.png" id="51_swuoo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/north/frame_006.png" id="52_18y44"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/north/frame_007.png" id="53_6wvl1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/north/frame_008.png" id="54_ku61o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/south/frame_000.png" id="55_tu1pe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/south/frame_001.png" id="56_ahkpx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/south/frame_002.png" id="57_g46ao"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/south/frame_003.png" id="58_oulah"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/south/frame_004.png" id="59_u0d7q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/south/frame_005.png" id="60_xfcwy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/south/frame_006.png" id="61_6h1kp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/south/frame_007.png" id="62_7w53q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/south/frame_008.png" id="63_rjj0e"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/west/frame_000.png" id="64_hb1s3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/west/frame_001.png" id="65_map7d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/west/frame_002.png" id="66_4b6ww"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/west/frame_003.png" id="67_m4e6n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/west/frame_004.png" id="68_4uxw1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/west/frame_005.png" id="69_w7wqf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/west/frame_006.png" id="70_85eu2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/west/frame_007.png" id="71_gtm20"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/death/west/frame_008.png" id="72_kg78n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/east/frame_000.png" id="73_4odt1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/east/frame_001.png" id="74_xcruu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/east/frame_002.png" id="75_swugx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/east/frame_003.png" id="76_3d3yj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/east/frame_004.png" id="77_843lj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/north/frame_000.png" id="78_6mndt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/north/frame_001.png" id="79_2mm3c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/north/frame_002.png" id="80_kxm1b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/north/frame_003.png" id="81_vhhss"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/north/frame_004.png" id="82_pv3io"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/south/frame_000.png" id="83_kreg6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/south/frame_001.png" id="84_8ak5j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/south/frame_002.png" id="85_jvrbf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/south/frame_003.png" id="86_a5h44"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/south/frame_004.png" id="87_5vp75"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/west/frame_000.png" id="88_vgtmd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/west/frame_001.png" id="89_2o05c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/west/frame_002.png" id="90_p4mhw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/west/frame_003.png" id="91_q1iqk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/hit/west/frame_004.png" id="92_soiyn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/east/frame_000.png" id="93_jytjy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/east/frame_001.png" id="94_gt3tn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/east/frame_002.png" id="95_nopno"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/east/frame_003.png" id="96_v8td1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/east/frame_004.png" id="97_mlt8t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/east/frame_005.png" id="98_towhd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/east/frame_006.png" id="99_s12q2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/east/frame_007.png" id="100_msllf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/east/frame_008.png" id="101_26alt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/north/frame_000.png" id="102_4jmk0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/north/frame_001.png" id="103_606ep"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/north/frame_002.png" id="104_wnbat"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/north/frame_003.png" id="105_fa0xy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/north/frame_004.png" id="106_ogn11"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/north/frame_005.png" id="107_pw8hk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/north/frame_006.png" id="108_r0hox"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/north/frame_007.png" id="109_fxn6q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/north/frame_008.png" id="110_jcsw3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/south/frame_000.png" id="111_ircah"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/south/frame_001.png" id="112_ot3ik"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/south/frame_002.png" id="113_6pbae"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/south/frame_003.png" id="114_5np6b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/south/frame_004.png" id="115_rrbr3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/south/frame_005.png" id="116_7svxa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/south/frame_006.png" id="117_npmb5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/south/frame_007.png" id="118_u2wru"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/south/frame_008.png" id="119_vsaoa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/west/frame_000.png" id="120_uwswn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/west/frame_001.png" id="121_thh0h"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/west/frame_002.png" id="122_sdcku"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/west/frame_003.png" id="123_f84xd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/west/frame_004.png" id="124_vti8i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/west/frame_005.png" id="125_b6k2h"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/west/frame_006.png" id="126_ncy8i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/west/frame_007.png" id="127_cnglf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/idle/west/frame_008.png" id="128_h3ykh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/east/frame_000.png" id="129_7sfr1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/east/frame_001.png" id="130_y5qyp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/east/frame_002.png" id="131_iko31"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/east/frame_003.png" id="132_s5pes"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/east/frame_004.png" id="133_6txow"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/east/frame_005.png" id="134_2b07k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/east/frame_006.png" id="135_qliqo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/east/frame_007.png" id="136_y66dr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/east/frame_008.png" id="137_fsd7j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/north/frame_000.png" id="138_x4y0n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/north/frame_001.png" id="139_236tk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/north/frame_002.png" id="140_sit5m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/north/frame_003.png" id="141_d5a3o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/north/frame_004.png" id="142_ryqbj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/north/frame_005.png" id="143_cuulm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/north/frame_006.png" id="144_rlygg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/north/frame_007.png" id="145_ttim1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/north/frame_008.png" id="146_3xxsm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/south/frame_000.png" id="147_if3g4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/south/frame_001.png" id="148_c0br2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/south/frame_002.png" id="149_24ri1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/south/frame_003.png" id="150_7adn7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/south/frame_004.png" id="151_qs2ga"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/south/frame_005.png" id="152_5h1c6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/south/frame_006.png" id="153_sevvk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/south/frame_007.png" id="154_hawn1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/south/frame_008.png" id="155_ih6qd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/west/frame_000.png" id="156_drnpv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/west/frame_001.png" id="157_yx1xt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/west/frame_002.png" id="158_lf6ix"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/west/frame_003.png" id="159_si3f4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/west/frame_004.png" id="160_l05wa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/west/frame_005.png" id="161_7kcsb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/west/frame_006.png" id="162_07wll"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/west/frame_007.png" id="163_ilt5i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/move/west/frame_008.png" id="164_n8das"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/east/frame_000.png" id="165_6x0se"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/east/frame_001.png" id="166_nswam"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/east/frame_002.png" id="167_48mrc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/east/frame_003.png" id="168_kslh2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/east/frame_004.png" id="169_ayd3d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/north/frame_000.png" id="170_rr627"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/north/frame_001.png" id="171_nk1u7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/north/frame_002.png" id="172_66em0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/north/frame_003.png" id="173_tkh4u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/north/frame_004.png" id="174_ekkw8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/south/frame_000.png" id="175_io50q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/south/frame_001.png" id="176_fwxd4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/south/frame_002.png" id="177_exc8f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/south/frame_003.png" id="178_c5p3v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/south/frame_004.png" id="179_evdps"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/west/frame_000.png" id="180_y1txy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/west/frame_001.png" id="181_gsj22"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/west/frame_002.png" id="182_hnbud"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/west/frame_003.png" id="183_o0qga"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/bunny_girl/animations/windup/west/frame_004.png" id="184_i0i10"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_iuqpw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o3xeo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8htaf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uvytq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dgqis")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_aeny7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_sfwi2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hxunf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ogmqw")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_3dgd5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_mej12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_y3g30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_hd36p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_yw2ni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_vepnf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_cm1q5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qc05w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_q4deb")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_oxk5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_qwvyl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ngi2d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_yog2n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_kqqf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_566r7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_wi2nm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_i8s3u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_sycuf")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_dgmh6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_p5p1c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_nq53s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_tvycf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_50ket")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_2qwhe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_t6p7m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_4py1n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_irceh")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_hwd5d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_sfvd4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_ti2ui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_44u4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_l7eaq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_4n7gr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_q62er")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_3rwv0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_djnkx")
+}],
+"loop": 0,
+"name": &"death_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_kr67m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_2o2xq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_scpqe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_a7j4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_81e36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_swuoo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_18y44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_6wvl1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_ku61o")
+}],
+"loop": 0,
+"name": &"death_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_tu1pe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_ahkpx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_g46ao")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_oulah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_u0d7q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_xfcwy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_6h1kp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_7w53q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_rjj0e")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_hb1s3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_map7d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_4b6ww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_m4e6n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_4uxw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_w7wqf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_85eu2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_gtm20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_kg78n")
+}],
+"loop": 0,
+"name": &"death_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_4odt1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_xcruu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_swugx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_3d3yj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_843lj")
+}],
+"loop": 0,
+"name": &"hit_east",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("78_6mndt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_2mm3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_kxm1b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_vhhss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_pv3io")
+}],
+"loop": 0,
+"name": &"hit_north",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("83_kreg6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_8ak5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_jvrbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_a5h44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_5vp75")
+}],
+"loop": 0,
+"name": &"hit_south",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_vgtmd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_2o05c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_p4mhw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_q1iqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_soiyn")
+}],
+"loop": 0,
+"name": &"hit_west",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_jytjy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_gt3tn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_nopno")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_v8td1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_mlt8t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_towhd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_s12q2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_msllf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_26alt")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_4jmk0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_606ep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_wnbat")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_fa0xy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_ogn11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_pw8hk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_r0hox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_fxn6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_jcsw3")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("111_ircah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_ot3ik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_6pbae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_5np6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_rrbr3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_7svxa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_npmb5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_u2wru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_vsaoa")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("120_uwswn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_thh0h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_sdcku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_f84xd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_vti8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_b6k2h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_ncy8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_cnglf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_h3ykh")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("129_7sfr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_y5qyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_iko31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_s5pes")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_6txow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_2b07k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_qliqo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_y66dr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_fsd7j")
+}],
+"loop": 1,
+"name": &"move_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("138_x4y0n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_236tk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_sit5m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_d5a3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_ryqbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_cuulm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_rlygg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_ttim1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_3xxsm")
+}],
+"loop": 1,
+"name": &"move_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("147_if3g4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_c0br2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_24ri1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_7adn7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_qs2ga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_5h1c6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_sevvk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_hawn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_ih6qd")
+}],
+"loop": 1,
+"name": &"move_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("156_drnpv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_yx1xt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_lf6ix")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_si3f4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_l05wa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_7kcsb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_07wll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_ilt5i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_n8das")
+}],
+"loop": 1,
+"name": &"move_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("165_6x0se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_nswam")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_48mrc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_kslh2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_ayd3d")
+}],
+"loop": 0,
+"name": &"windup_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("170_rr627")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_nk1u7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_66em0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_tkh4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_ekkw8")
+}],
+"loop": 0,
+"name": &"windup_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("175_io50q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_fwxd4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_exc8f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_c5p3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_evdps")
+}],
+"loop": 0,
+"name": &"windup_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("180_y1txy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_gsj22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_hnbud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_o0qga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_i0i10")
+}],
+"loop": 0,
+"name": &"windup_west",
+"speed": 12.0
+}]

@@ -454,6 +454,14 @@ def build_desert(looks, mesa_tiles):
         "sprite_offset": v2(0, -17), "reveal_message": '"A hidden cave in the cliffs!"',
         "target_area": '"res://scenes/levels/sunscar_grotto.tscn"', "target_spawn": '&"start"'})
 
+    # ---- Monsters remade from fury-survivors (MIT, see CREDITS.md). Appended after the
+    # auto-numbered nodes above so their names stay the same.
+    F = "res://scenes/enemies/fury/"
+    for name, scene, room, (x, y) in [("OasisLamia", "lamia", (1, 0), (388, 160)),
+                                      ("DuneBunnyGirl", "bunny_girl", (0, 1), (200, 180))]:
+        assert free(*R(*room, x, y), 2), name
+        put(F + scene + ".tscn", *R(*room, x, y), name=name)
+
     # ---- Exits and spawns
     sc.node("ToDunegate", parent=".", instance=P + "warp.tscn", props={
         "position": v2(2, RPY + 152), "rotation": "1.5708",

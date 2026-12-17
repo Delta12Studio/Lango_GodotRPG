@@ -1,6 +1,23 @@
 # Strive | The Legend of Kiana production board
 
-## Current handoff | 07 Combat overhaul
+## Current handoff | 08 Fury monsters
+
+Every enemy of the Lead Designer's other game, fury-survivors (MIT, credited in
+game/CREDITS.md), is remade for Kiana: 8 enemies and 4 bosses with new
+PixelLab art in our style (48 px, bosses 80 px; outfits kept as in the
+original) and 4-direction idle, move, wind-up, attack, hit and death clips.
+Each has its own pattern on the combat contract: Harpy, Slime Girl, Cat Girl,
+Ghost Girl, Fox Girl, Dusk Imp (the Succubus, renamed), Bunny Girl, Lamia, and
+the Kitsune Empress, Harpy Queen, Dryad Queen and Banshee Reaper. The 8
+enemies are placed in the woods, Dunegate Pass, the desert and the Sunscar
+Temple; the bosses are fought in the training ground for now. Table and
+placements in game/STUDIO.md ("Fury monsters").
+
+**Next playtest** — Training ground, trial board, "Monster sparring": fight
+each monster. Is every wind-up readable? Are the bosses too long or too
+short? Which boss should get a world arena first?
+
+## Previous handoff | 07 Combat overhaul
 
 The Lead Designer removed every overworld puzzle and secret in Willowbrook and
 Sunleaf Woods (dungeons unchanged) and set combat as the focus: very demanding

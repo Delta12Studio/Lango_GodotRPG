@@ -9,8 +9,9 @@
 [ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="e7"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/slime.tscn" id="e8"]
 [ext_resource type="PackedScene" path="res://scenes/props/item_pickup.tscn" id="e9"]
-[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e10"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e11"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fury/harpy.tscn" id="e10"]
+[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e11"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e12"]
 
 [sub_resource type="RectangleShape2D" id="s1"]
 size = Vector2(480, 34)
@@ -276,13 +277,19 @@ position = Vector2(290, 120)
 item_id = &"arrows"
 count = 5
 
-[node name="ToForest" parent="." instance=ExtResource("e10")]
+[node name="CliffHarpy59" parent="Entities" instance=ExtResource("e10")]
+position = Vector2(250, 196)
+
+[node name="CliffHarpy60" parent="Entities" instance=ExtResource("e10")]
+position = Vector2(360, 96)
+
+[node name="ToForest" parent="." instance=ExtResource("e11")]
 position = Vector2(2, 152)
 rotation = 1.5708
 target_area = "res://scenes/levels/village.tscn"
 target_spawn = &"from_dunegate"
 
-[node name="ToDesert" parent="." instance=ExtResource("e10")]
+[node name="ToDesert" parent="." instance=ExtResource("e11")]
 position = Vector2(478, 152)
 rotation = 1.5708
 target_area = "res://scenes/levels/desert.tscn"
@@ -299,4 +306,4 @@ position = Vector2(34, 152)
 [node name="from_desert" type="Marker2D" parent="Spawns"]
 position = Vector2(440, 152)
 
-[node name="DayNight" parent="." instance=ExtResource("e11")]
+[node name="DayNight" parent="." instance=ExtResource("e12")]

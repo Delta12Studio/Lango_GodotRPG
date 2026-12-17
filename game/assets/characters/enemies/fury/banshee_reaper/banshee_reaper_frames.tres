@@ -1,0 +1,861 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/east/frame_000.png" id="1_qcy55"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/east/frame_001.png" id="2_on7o5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/east/frame_002.png" id="3_ut8xo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/east/frame_003.png" id="4_c6d6t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/east/frame_004.png" id="5_m7dkf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/east/frame_005.png" id="6_0h2so"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/east/frame_006.png" id="7_fkg76"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/east/frame_007.png" id="8_tj5b7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/east/frame_008.png" id="9_n820v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/north/frame_000.png" id="10_3x2eq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/north/frame_001.png" id="11_3pdn1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/north/frame_002.png" id="12_c565o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/north/frame_003.png" id="13_vcgvh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/north/frame_004.png" id="14_iijxa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/north/frame_005.png" id="15_5v46a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/north/frame_006.png" id="16_u7dp7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/north/frame_007.png" id="17_qvtdx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/north/frame_008.png" id="18_n6fyl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/south/frame_000.png" id="19_4polr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/south/frame_001.png" id="20_r3kdn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/south/frame_002.png" id="21_4x4o6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/south/frame_003.png" id="22_17ddr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/south/frame_004.png" id="23_41fhs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/south/frame_005.png" id="24_t01ap"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/south/frame_006.png" id="25_t3r3n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/south/frame_007.png" id="26_lls35"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/south/frame_008.png" id="27_vlq55"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/west/frame_000.png" id="28_y0p7j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/west/frame_001.png" id="29_oh4ua"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/west/frame_002.png" id="30_tlf13"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/west/frame_003.png" id="31_2t5sd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/west/frame_004.png" id="32_eu2mr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/west/frame_005.png" id="33_aya8n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/west/frame_006.png" id="34_ka07b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/west/frame_007.png" id="35_0cg0j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/attack/west/frame_008.png" id="36_hnqe7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/east/frame_000.png" id="37_umuob"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/east/frame_001.png" id="38_kjd17"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/east/frame_002.png" id="39_kf4sx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/east/frame_003.png" id="40_oypwd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/east/frame_004.png" id="41_n3ktn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/east/frame_005.png" id="42_wbif0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/east/frame_006.png" id="43_g7o2p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/east/frame_007.png" id="44_ppad8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/east/frame_008.png" id="45_m2icl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/north/frame_000.png" id="46_37epn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/north/frame_001.png" id="47_loc5h"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/north/frame_002.png" id="48_xpxne"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/north/frame_003.png" id="49_qtewx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/north/frame_004.png" id="50_e38x8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/north/frame_005.png" id="51_aqblh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/north/frame_006.png" id="52_dpqwp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/north/frame_007.png" id="53_dfqgg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/north/frame_008.png" id="54_lai6d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/south/frame_000.png" id="55_hcpjp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/south/frame_001.png" id="56_ml8kj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/south/frame_002.png" id="57_fybu1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/south/frame_003.png" id="58_yay4q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/south/frame_004.png" id="59_ojw21"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/south/frame_005.png" id="60_xslvi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/south/frame_006.png" id="61_xinsw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/south/frame_007.png" id="62_m71uk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/south/frame_008.png" id="63_34sas"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/west/frame_000.png" id="64_jx3h7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/west/frame_001.png" id="65_nwjiw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/west/frame_002.png" id="66_hv1km"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/west/frame_003.png" id="67_c56tp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/west/frame_004.png" id="68_3fvws"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/west/frame_005.png" id="69_e4ic4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/west/frame_006.png" id="70_wx3eh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/west/frame_007.png" id="71_1l7hd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/death/west/frame_008.png" id="72_wppdd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/east/frame_000.png" id="73_nu2wt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/east/frame_001.png" id="74_n085f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/east/frame_002.png" id="75_7y68d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/east/frame_003.png" id="76_jtmer"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/east/frame_004.png" id="77_v8650"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/north/frame_000.png" id="78_cgx0x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/north/frame_001.png" id="79_gexyk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/north/frame_002.png" id="80_qwixg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/north/frame_003.png" id="81_tudb8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/north/frame_004.png" id="82_gk1mg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/south/frame_000.png" id="83_405ta"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/south/frame_001.png" id="84_4lgr2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/south/frame_002.png" id="85_gfxhf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/south/frame_003.png" id="86_xvihj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/south/frame_004.png" id="87_43uyj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/west/frame_000.png" id="88_6b4j5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/west/frame_001.png" id="89_yqbs2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/west/frame_002.png" id="90_5u003"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/west/frame_003.png" id="91_tv3v2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/hit/west/frame_004.png" id="92_mm5as"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/east/frame_000.png" id="93_tlalv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/east/frame_001.png" id="94_pyj2q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/east/frame_002.png" id="95_ifm00"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/east/frame_003.png" id="96_2jeqx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/east/frame_004.png" id="97_f4bd7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/east/frame_005.png" id="98_t3mlt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/east/frame_006.png" id="99_wys27"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/east/frame_007.png" id="100_jh3al"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/east/frame_008.png" id="101_ec1s4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/north/frame_000.png" id="102_o1xvj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/north/frame_001.png" id="103_1cyta"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/north/frame_002.png" id="104_7c66c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/north/frame_003.png" id="105_wykp1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/north/frame_004.png" id="106_ucwcp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/north/frame_005.png" id="107_yiy7v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/north/frame_006.png" id="108_yxjbd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/north/frame_007.png" id="109_no3x8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/north/frame_008.png" id="110_sysdf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/south/frame_000.png" id="111_ibk6f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/south/frame_001.png" id="112_xv6l0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/south/frame_002.png" id="113_elr57"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/south/frame_003.png" id="114_wb3c5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/south/frame_004.png" id="115_25dlo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/south/frame_005.png" id="116_mcdg6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/south/frame_006.png" id="117_fkha7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/south/frame_007.png" id="118_3tf5f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/south/frame_008.png" id="119_bkued"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/west/frame_000.png" id="120_lbci6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/west/frame_001.png" id="121_8l0ui"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/west/frame_002.png" id="122_1me8x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/west/frame_003.png" id="123_35hi3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/west/frame_004.png" id="124_x4iqr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/west/frame_005.png" id="125_brokt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/west/frame_006.png" id="126_fqwo3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/west/frame_007.png" id="127_e41q2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/idle/west/frame_008.png" id="128_44p48"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/east/frame_000.png" id="129_ms000"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/east/frame_001.png" id="130_a2h4y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/east/frame_002.png" id="131_lx2pw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/east/frame_003.png" id="132_6lvqt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/east/frame_004.png" id="133_aclom"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/east/frame_005.png" id="134_crtp7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/east/frame_006.png" id="135_vejkt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/east/frame_007.png" id="136_w5bk0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/east/frame_008.png" id="137_cmmf6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/north/frame_000.png" id="138_kisl5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/north/frame_001.png" id="139_04div"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/north/frame_002.png" id="140_x107o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/north/frame_003.png" id="141_jy6a1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/north/frame_004.png" id="142_ksggc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/north/frame_005.png" id="143_re3tu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/north/frame_006.png" id="144_t63bj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/north/frame_007.png" id="145_uowpl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/north/frame_008.png" id="146_01l37"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/south/frame_000.png" id="147_v8p5u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/south/frame_001.png" id="148_u5aqa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/south/frame_002.png" id="149_nm4rk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/south/frame_003.png" id="150_ngqft"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/south/frame_004.png" id="151_ei54w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/south/frame_005.png" id="152_gkh3j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/south/frame_006.png" id="153_ptmqj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/south/frame_007.png" id="154_p3svc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/south/frame_008.png" id="155_62h7d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/west/frame_000.png" id="156_0urwq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/west/frame_001.png" id="157_lpbxw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/west/frame_002.png" id="158_na5yd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/west/frame_003.png" id="159_gvg1u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/west/frame_004.png" id="160_iw28w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/west/frame_005.png" id="161_cnql6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/west/frame_006.png" id="162_j4kfs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/west/frame_007.png" id="163_qf2ox"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/move/west/frame_008.png" id="164_3m5l0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/east/frame_000.png" id="165_ki34w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/east/frame_001.png" id="166_3c5yq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/east/frame_002.png" id="167_pkvbx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/east/frame_003.png" id="168_458wa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/east/frame_004.png" id="169_q6qki"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/north/frame_000.png" id="170_pioca"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/north/frame_001.png" id="171_ws4r4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/north/frame_002.png" id="172_yuu6m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/north/frame_003.png" id="173_jx31p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/north/frame_004.png" id="174_aqwy3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/south/frame_000.png" id="175_vcg0f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/south/frame_001.png" id="176_lug3g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/south/frame_002.png" id="177_i21y8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/south/frame_003.png" id="178_dui72"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/south/frame_004.png" id="179_x8vbg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/west/frame_000.png" id="180_eqfrk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/west/frame_001.png" id="181_0l67c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/west/frame_002.png" id="182_1no6h"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/west/frame_003.png" id="183_475ji"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/banshee_reaper/animations/windup/west/frame_004.png" id="184_plyt2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qcy55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_on7o5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ut8xo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_c6d6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_m7dkf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0h2so")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fkg76")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tj5b7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_n820v")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_3x2eq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_3pdn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_c565o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_vcgvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_iijxa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_5v46a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_u7dp7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qvtdx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_n6fyl")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_4polr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_r3kdn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_4x4o6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_17ddr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_41fhs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_t01ap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_t3r3n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_lls35")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_vlq55")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_y0p7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_oh4ua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_tlf13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_2t5sd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_eu2mr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_aya8n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_ka07b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_0cg0j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_hnqe7")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_umuob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_kjd17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_kf4sx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_oypwd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_n3ktn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_wbif0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_g7o2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_ppad8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_m2icl")
+}],
+"loop": 0,
+"name": &"death_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_37epn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_loc5h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_xpxne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_qtewx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_e38x8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_aqblh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_dpqwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_dfqgg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_lai6d")
+}],
+"loop": 0,
+"name": &"death_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_hcpjp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_ml8kj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_fybu1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_yay4q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_ojw21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_xslvi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_xinsw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_m71uk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_34sas")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_jx3h7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_nwjiw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_hv1km")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_c56tp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_3fvws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_e4ic4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_wx3eh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_1l7hd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_wppdd")
+}],
+"loop": 0,
+"name": &"death_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_nu2wt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_n085f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_7y68d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_jtmer")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_v8650")
+}],
+"loop": 0,
+"name": &"hit_east",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("78_cgx0x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_gexyk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_qwixg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_tudb8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_gk1mg")
+}],
+"loop": 0,
+"name": &"hit_north",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("83_405ta")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_4lgr2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_gfxhf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_xvihj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_43uyj")
+}],
+"loop": 0,
+"name": &"hit_south",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_6b4j5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_yqbs2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_5u003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_tv3v2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_mm5as")
+}],
+"loop": 0,
+"name": &"hit_west",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_tlalv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_pyj2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_ifm00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_2jeqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_f4bd7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_t3mlt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_wys27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_jh3al")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_ec1s4")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_o1xvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_1cyta")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_7c66c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_wykp1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_ucwcp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_yiy7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_yxjbd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_no3x8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_sysdf")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("111_ibk6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_xv6l0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_elr57")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_wb3c5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_25dlo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_mcdg6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_fkha7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_3tf5f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_bkued")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("120_lbci6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_8l0ui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_1me8x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_35hi3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_x4iqr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_brokt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_fqwo3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_e41q2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_44p48")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("129_ms000")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_a2h4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_lx2pw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_6lvqt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_aclom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_crtp7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_vejkt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_w5bk0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_cmmf6")
+}],
+"loop": 1,
+"name": &"move_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("138_kisl5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_04div")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_x107o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_jy6a1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_ksggc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_re3tu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_t63bj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_uowpl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_01l37")
+}],
+"loop": 1,
+"name": &"move_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("147_v8p5u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_u5aqa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_nm4rk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_ngqft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_ei54w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_gkh3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_ptmqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_p3svc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_62h7d")
+}],
+"loop": 1,
+"name": &"move_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("156_0urwq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_lpbxw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_na5yd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_gvg1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_iw28w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_cnql6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_j4kfs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_qf2ox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_3m5l0")
+}],
+"loop": 1,
+"name": &"move_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("165_ki34w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_3c5yq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_pkvbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_458wa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_q6qki")
+}],
+"loop": 0,
+"name": &"windup_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("170_pioca")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_ws4r4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_yuu6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_jx31p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_aqwy3")
+}],
+"loop": 0,
+"name": &"windup_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("175_vcg0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_lug3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_i21y8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_dui72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_x8vbg")
+}],
+"loop": 0,
+"name": &"windup_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("180_eqfrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_0l67c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_1no6h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_475ji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_plyt2")
+}],
+"loop": 0,
+"name": &"windup_west",
+"speed": 12.0
+}]

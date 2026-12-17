@@ -229,6 +229,34 @@ a renderer and pass an existing output directory after `--`. Check for
 - Test: `xvfb-run godot --path game --script res://tools/boss_test.gd -- /tmp/boss god [hitboxes]`
   (a bot plays the fight and saves screenshots; drop `god` to check that losing restarts it).
 
+### Fury monsters (remade from fury-survivors, MIT)
+Eight enemies and four bosses, designed after the enemies of FouLu22/fury-survivors (credit in
+`CREDITS.md`). New PixelLab art only (Kiana v2 as style reference, 48 px canvas, bosses 80 px,
+one shared 48-colour palette per character, no partial alpha), imported by
+`tools/import_fury_enemies.py` to `assets/characters/enemies/fury/<name>/`. Every character has
+`idle`, `move`, `windup`, `attack`, `hit`, `death` in S/E/N/W (west mirrored from east), built into
+`<name>_frames.tres` by `tools/build_sprite_frames.gd`. Scenes come from `tools/gen_fury_scenes.py`.
+- `FuryFoe` (`scripts/enemies/fury_foe.gd`, extends `Beast`): `_play(action)`, `begin_windup()`,
+  hit and death clips. `EnemyBolt` (`scripts/enemies/enemy_bolt.gd`): enemy projectile; parry sends it
+  back for 4, the shield breaks it, optional homing.
+- Regular enemies (HP in sword units / damage in half hearts; white = parry, red = dodge):
+  Harpy 2/2 (white wing flare 0.4 s, swoop; parried she staggers 1.5 s), Slime Girl 6/2 (white rear-up,
+  grab; leaves slowing goo, splits into 2 slimes), Cat Girl 6/2 (feints, two swipes 0.35 then 0.22 s),
+  Ghost Girl 4/2 (untouchable while faded; red lock-on 0.6 s, rush, then solid 1.1 s), Fox Girl 8/2
+  (homing foxfire, red pounce), Dusk Imp 6/2 (heart bolts, every third cast a fan of 3; blinks away
+  after 2 hits), Bunny Girl 6/2 (two hops, red crouch 0.45 s, drop kick, then sits 0.8 s),
+  Lamia 14/3 (slow; white bite, unblockable red tail sweep ring).
+- Bosses (`FuryBoss`, `scripts/enemies/fury_boss.gd`: attack table, rage at `rage_at` with a roar,
+  `tell`/`bolt_fan`/`bolt_ring`/`summon`/`dash`/`slams`/`blink` helpers, `BossTelegraph` on the floor):
+  Kitsune Empress 64, Harpy Queen 64, Dryad Queen 80, Banshee Reaper 60. For now they are fought only
+  in the training ground; world arenas are follow-up work.
+- World: Harpies on the Dunegate Pass cliffs, Slime Girl in the Mirewater bog, Ghost Girl by the
+  scorched tree in Old Grove, Cat Girl at the woodcutters' camp, Fox Girl in the Shrine Clearing,
+  Lamia on the Sunscar oasis shore, Bunny Girl at the Dune Gate, Dusk Imp in the Sunscar Temple Sun Court.
+- Training ground: the trial board's "Monster sparring" menu runs trials 7-18 (one per monster,
+  no heart pieces). Test: `xvfb-run -a godot --path game --fixed-fps 60 --script res://tools/fury_test.gd -- 7 18`
+  (checks all 24 clips, a wind-up before every hit, and that each trial can be cleared).
+
 ### Items: shield, bow, bombs
 - **Shield** (`shield` item, not equippable): hold the `shield` action (U / V, LB or left trigger, touch "S").
   Kiana strafes at 45 % speed with her facing locked, playing `shield_walk_<dir>` (the raised shield
@@ -457,6 +485,8 @@ Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` expo
 | Willowbrook rework: straw target, guardian banner, culvert grate | 20041a03…, 33c9320d…, 10be4bad… |
 | Tileset bog water (pro 16px, chained on grass base 6018cb33…) | 0f607388… |
 | Bram's ram (pro quadruped) + `running-4-frames` group | 788f36d9…, e83df10c… |
+| Fury monsters (pro + Kiana style): harpy, slime girl, cat girl, ghost girl, fox girl, dusk imp, bunny girl, lamia | a5b5dd31…, f96adabf…, 6f04caed…, dafff7c8…, 81fd73d2…, 50f145ce…, df5633d3…, 6a395eea… |
+| Fury bosses (80 px): Kitsune Empress, Harpy Queen, Dryad Queen, Banshee Reaper | d3b1e8b3…, daec9796…, 94caef83…, 55147208… |
 
 ## Credits
 See `CREDITS.md`.

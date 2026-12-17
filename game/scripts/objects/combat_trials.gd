@@ -24,6 +24,8 @@ const WOLF := "res://scenes/enemies/wolf.tscn"
 const BOAR := "res://scenes/enemies/boar.tscn"
 const SCARAB := "res://scenes/enemies/scarab.tscn"
 const HEART_PIECE := "res://scenes/props/heart_piece.tscn"
+## Monster folk adapted from fury-survivors (MIT, CREDITS.md): sparring only, no prizes.
+const FURY := "res://scenes/enemies/fury/%s.tscn"
 
 ## name, heart piece id, waves (each wave: enemy scene paths)
 const TRIALS := [
@@ -33,7 +35,22 @@ const TRIALS := [
 	{name = "Stampede", piece = &"old_well", waves = [[BOAR, WOLF, WOLF]]},
 	{name = "Shell Game", piece = &"hidden_garden", waves = [[SCARAB, SCARAB, SLIME, SLIME]]},
 	{name = "Gauntlet", piece = &"bram_rams", waves = [[SLIME, SLIME, BAT], [WOLF, WOLF, BAT], [BOAR, SCARAB, WOLF]]},
+	# 7-18: monster sparring (trial board -> "Monster sparring..."), one foe or pair, no heart piece
+	{name = "Harpies", piece = &"", waves = [[FURY % "harpy", FURY % "harpy"]]},
+	{name = "Slime Girl", piece = &"", waves = [[FURY % "slime_girl"]]},
+	{name = "Cat Girl", piece = &"", waves = [[FURY % "cat_girl"]]},
+	{name = "Ghost Girl", piece = &"", waves = [[FURY % "ghost_girl"]]},
+	{name = "Fox Girl", piece = &"", waves = [[FURY % "fox_girl"]]},
+	{name = "Dusk Imp", piece = &"", waves = [[FURY % "dusk_imp"]]},
+	{name = "Bunny Girl", piece = &"", waves = [[FURY % "bunny_girl"]]},
+	{name = "Lamia", piece = &"", waves = [[FURY % "lamia"]]},
+	{name = "Kitsune Empress", piece = &"", waves = [[FURY % "kitsune_empress"]]},
+	{name = "Harpy Queen", piece = &"", waves = [[FURY % "harpy_queen"]]},
+	{name = "Dryad Queen", piece = &"", waves = [[FURY % "dryad_queen"]]},
+	{name = "Banshee Reaper", piece = &"", waves = [[FURY % "banshee_reaper"]]},
 ]
+## Bosses spar in the middle of the floor, under a health bar.
+const BOSS_SPOT := Vector2(240, 96)
 
 @export var gate: NodePath
 ## Where enemies appear (local positions, cycled through).
@@ -47,6 +64,7 @@ var _readout: Label
 var _readout_t := 0.0
 var _combo := 0
 var _combo_t := 0.0
+var _bar: BossBar
 
 
 static func won_flag(index: int) -> StringName:
@@ -122,9 +140,12 @@ func _next_wave() -> void:
 	var list: Array = waves[wave]
 	for i in list.size():
 		var e: Node2D = load(list[i]).instantiate()
-		e.position = position + spawn_points[i % spawn_points.size()]
+		var boss := e.has_signal(&"defeated")
+		e.position = position + (BOSS_SPOT if boss else spawn_points[i % spawn_points.size()])
 		parent.add_child(e)
 		e.add_to_group(&"trial_enemy")
+		if boss:
+			_show_boss_bar(e)
 		VFX.spawn(&"poof", e.global_position + Vector2(0, -6))
 		if e.has_signal(&"died"):
 			_alive += 1
@@ -140,7 +161,20 @@ func _on_enemy_died(_e: Node) -> void:
 			_next_wave()
 
 
+func _show_boss_bar(boss: Node) -> void:
+	if is_instance_valid(_bar):
+		_bar.queue_free()
+	_bar = BossBar.new()
+	add_child(_bar)
+	_bar.show_for(boss.display_name, boss.hp, boss.max_hp)
+	boss.health_changed.connect(func(hp, mx): if is_instance_valid(_bar): _bar.set_health(hp, mx))
+	boss.phase_changed.connect(func(_p): if is_instance_valid(_bar): _bar.set_rage(true))
+	boss.awaken()
+
+
 func _win() -> void:
+	if is_instance_valid(_bar):
+		_bar.queue_free()
 	var index := current
 	current = -1
 	var g := get_node_or_null(gate)
@@ -151,7 +185,7 @@ func _win() -> void:
 	Audio.sfx(&"secret")
 	_toast("Trial %d cleared!" % (index + 1))
 	var piece: StringName = TRIALS[index].piece
-	if first and not GameState.has_heart_piece(piece) and ResourceLoader.exists(HEART_PIECE):
+	if piece != &"" and first and not GameState.has_heart_piece(piece) and ResourceLoader.exists(HEART_PIECE):
 		var hp: Node2D = load(HEART_PIECE).instantiate()
 		hp.set(&"piece_id", piece)
 		hp.position = position + reward_spot

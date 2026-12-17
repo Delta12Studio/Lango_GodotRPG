@@ -11,7 +11,7 @@ extends SceneTree
 ## and writes <folder>/<name>_frames.tres. Directions use underscores
 ## (south_east). Speeds and looping come from ACTIONS below.
 
-const ROOTS := ["res://assets/characters", "res://assets/characters/enemies"]
+const ROOTS := ["res://assets/characters", "res://assets/characters/enemies", "res://assets/characters/enemies/fury"]
 const ACTIONS := {
 	"idle": [6.0, true], "walk": [10.0, true], "run": [12.0, true],
 	"attack": [20.0, false], "dash": [14.0, false], "hurt": [8.0, false],
@@ -20,6 +20,8 @@ const ACTIONS := {
 	"charge": [6.0, true], "spin": [20.0, false],
 	"shield": [16.0, false], "shield_walk": [7.0, true], "bow": [16.0, false],
 	"hook": [18.0, false], "item_get": [10.0, false], "sting": [12.0, false], "flipped": [10.0, true],
+	# fury-survivors remakes (assets/characters/enemies/fury)
+	"move": [10.0, true], "windup": [12.0, false], "hit": [16.0, false],
 }
 
 
@@ -29,7 +31,7 @@ func _init() -> void:
 		if d == null:
 			continue
 		for sub in d.get_directories():
-			if sub == "enemies":
+			if sub in ["enemies", "fury", "bolts"]:
 				continue
 			_build(root + "/" + sub, sub)
 	quit()

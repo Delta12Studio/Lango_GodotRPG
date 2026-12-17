@@ -1,0 +1,861 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/east/frame_000.png" id="1_ku88e"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/east/frame_001.png" id="2_g2xok"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/east/frame_002.png" id="3_1cvud"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/east/frame_003.png" id="4_wsq00"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/east/frame_004.png" id="5_alqfl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/east/frame_005.png" id="6_vyhhp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/east/frame_006.png" id="7_5la0p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/east/frame_007.png" id="8_27mtd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/east/frame_008.png" id="9_gds1x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/north/frame_000.png" id="10_aowy1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/north/frame_001.png" id="11_q772i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/north/frame_002.png" id="12_ml7jv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/north/frame_003.png" id="13_q05w8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/north/frame_004.png" id="14_er5bb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/north/frame_005.png" id="15_bjj4p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/north/frame_006.png" id="16_mge72"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/north/frame_007.png" id="17_y3gi1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/north/frame_008.png" id="18_6loxh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/south/frame_000.png" id="19_7h5wr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/south/frame_001.png" id="20_1sw6o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/south/frame_002.png" id="21_hhply"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/south/frame_003.png" id="22_1sekg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/south/frame_004.png" id="23_03gxk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/south/frame_005.png" id="24_bst3v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/south/frame_006.png" id="25_6chf6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/south/frame_007.png" id="26_2m4ik"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/south/frame_008.png" id="27_xciq4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/west/frame_000.png" id="28_e8gu3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/west/frame_001.png" id="29_r68xb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/west/frame_002.png" id="30_t0mku"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/west/frame_003.png" id="31_7enid"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/west/frame_004.png" id="32_jgg6l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/west/frame_005.png" id="33_akwfl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/west/frame_006.png" id="34_tp1fq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/west/frame_007.png" id="35_ybw31"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/attack/west/frame_008.png" id="36_tuhc5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/east/frame_000.png" id="37_pgo5t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/east/frame_001.png" id="38_p35hb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/east/frame_002.png" id="39_n2t35"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/east/frame_003.png" id="40_dl6gk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/east/frame_004.png" id="41_42fd4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/east/frame_005.png" id="42_i6gyv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/east/frame_006.png" id="43_u7cfo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/east/frame_007.png" id="44_j4afo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/east/frame_008.png" id="45_v2e86"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/north/frame_000.png" id="46_ufj30"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/north/frame_001.png" id="47_o63s8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/north/frame_002.png" id="48_wpc76"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/north/frame_003.png" id="49_si6md"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/north/frame_004.png" id="50_6y6yy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/north/frame_005.png" id="51_226lt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/north/frame_006.png" id="52_fsmyu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/north/frame_007.png" id="53_5cynb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/north/frame_008.png" id="54_fkl7j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/south/frame_000.png" id="55_u3mc2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/south/frame_001.png" id="56_sg6vv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/south/frame_002.png" id="57_8omyx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/south/frame_003.png" id="58_64kgj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/south/frame_004.png" id="59_s86q7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/south/frame_005.png" id="60_fogpx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/south/frame_006.png" id="61_l2bd8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/south/frame_007.png" id="62_si008"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/south/frame_008.png" id="63_iqtbn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/west/frame_000.png" id="64_3l7o0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/west/frame_001.png" id="65_mf8o8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/west/frame_002.png" id="66_pp2hi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/west/frame_003.png" id="67_mm44s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/west/frame_004.png" id="68_hyibo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/west/frame_005.png" id="69_p1e45"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/west/frame_006.png" id="70_vqo36"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/west/frame_007.png" id="71_ollsu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/death/west/frame_008.png" id="72_o57ds"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/east/frame_000.png" id="73_ixlvu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/east/frame_001.png" id="74_ga05q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/east/frame_002.png" id="75_jyrci"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/east/frame_003.png" id="76_8fjrb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/east/frame_004.png" id="77_mqda8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/north/frame_000.png" id="78_hlbcy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/north/frame_001.png" id="79_7halp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/north/frame_002.png" id="80_002jg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/north/frame_003.png" id="81_6w5jm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/north/frame_004.png" id="82_q5ppl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/south/frame_000.png" id="83_taxhb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/south/frame_001.png" id="84_jgp23"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/south/frame_002.png" id="85_nkyag"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/south/frame_003.png" id="86_ue481"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/south/frame_004.png" id="87_rs61g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/west/frame_000.png" id="88_qlexa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/west/frame_001.png" id="89_83mf3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/west/frame_002.png" id="90_4jqxi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/west/frame_003.png" id="91_88jyu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/hit/west/frame_004.png" id="92_mcutt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/east/frame_000.png" id="93_x0o0v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/east/frame_001.png" id="94_xvns4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/east/frame_002.png" id="95_afjbu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/east/frame_003.png" id="96_1vkup"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/east/frame_004.png" id="97_qad7k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/east/frame_005.png" id="98_13trh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/east/frame_006.png" id="99_7ew0k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/east/frame_007.png" id="100_0ubjh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/east/frame_008.png" id="101_7ti3i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/north/frame_000.png" id="102_hw0jv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/north/frame_001.png" id="103_t5x38"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/north/frame_002.png" id="104_xx3sq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/north/frame_003.png" id="105_2gyry"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/north/frame_004.png" id="106_pxr5j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/north/frame_005.png" id="107_6306y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/north/frame_006.png" id="108_vrr73"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/north/frame_007.png" id="109_3si4w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/north/frame_008.png" id="110_tlctc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/south/frame_000.png" id="111_q4irp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/south/frame_001.png" id="112_08xys"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/south/frame_002.png" id="113_mq1ck"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/south/frame_003.png" id="114_epvw4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/south/frame_004.png" id="115_21hva"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/south/frame_005.png" id="116_le613"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/south/frame_006.png" id="117_opw11"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/south/frame_007.png" id="118_lcki1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/south/frame_008.png" id="119_p74jl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/west/frame_000.png" id="120_2cjpa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/west/frame_001.png" id="121_bn0f0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/west/frame_002.png" id="122_v83xp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/west/frame_003.png" id="123_2ei7b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/west/frame_004.png" id="124_aukay"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/west/frame_005.png" id="125_abas3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/west/frame_006.png" id="126_uo7l8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/west/frame_007.png" id="127_2e2lv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/idle/west/frame_008.png" id="128_n6nao"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/east/frame_000.png" id="129_shey0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/east/frame_001.png" id="130_cv8xr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/east/frame_002.png" id="131_pc165"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/east/frame_003.png" id="132_dbw18"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/east/frame_004.png" id="133_f5vun"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/east/frame_005.png" id="134_a8a7w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/east/frame_006.png" id="135_qbe6i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/east/frame_007.png" id="136_qjjy3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/east/frame_008.png" id="137_nsec0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/north/frame_000.png" id="138_ypy7u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/north/frame_001.png" id="139_yj7p4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/north/frame_002.png" id="140_fqv1x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/north/frame_003.png" id="141_rm3q7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/north/frame_004.png" id="142_n8loy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/north/frame_005.png" id="143_ks5yt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/north/frame_006.png" id="144_gcts5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/north/frame_007.png" id="145_pngwa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/north/frame_008.png" id="146_4tklf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/south/frame_000.png" id="147_50rwo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/south/frame_001.png" id="148_nm2tf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/south/frame_002.png" id="149_l6xb7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/south/frame_003.png" id="150_4634d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/south/frame_004.png" id="151_ta3vj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/south/frame_005.png" id="152_ltmw1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/south/frame_006.png" id="153_2lqee"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/south/frame_007.png" id="154_77l0x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/south/frame_008.png" id="155_rwp8d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/west/frame_000.png" id="156_adokt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/west/frame_001.png" id="157_syird"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/west/frame_002.png" id="158_6ykos"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/west/frame_003.png" id="159_srvjo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/west/frame_004.png" id="160_gs5eu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/west/frame_005.png" id="161_rxy03"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/west/frame_006.png" id="162_jd3i7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/west/frame_007.png" id="163_m17md"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/move/west/frame_008.png" id="164_snqhw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/east/frame_000.png" id="165_cdt8i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/east/frame_001.png" id="166_wk1lp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/east/frame_002.png" id="167_oqylc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/east/frame_003.png" id="168_tdbv8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/east/frame_004.png" id="169_loet6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/north/frame_000.png" id="170_e532n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/north/frame_001.png" id="171_n6pvi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/north/frame_002.png" id="172_nphvb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/north/frame_003.png" id="173_awqel"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/north/frame_004.png" id="174_rxgg5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/south/frame_000.png" id="175_2eudc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/south/frame_001.png" id="176_giyh0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/south/frame_002.png" id="177_y66jg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/south/frame_003.png" id="178_qbmop"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/south/frame_004.png" id="179_8dob0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/west/frame_000.png" id="180_kqaeo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/west/frame_001.png" id="181_7y687"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/west/frame_002.png" id="182_lyi21"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/west/frame_003.png" id="183_u2kab"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/cat_girl/animations/windup/west/frame_004.png" id="184_dms27"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ku88e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_g2xok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1cvud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wsq00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_alqfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vyhhp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5la0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_27mtd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_gds1x")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_aowy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_q772i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ml7jv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_q05w8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_er5bb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_bjj4p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_mge72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_y3gi1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_6loxh")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_7h5wr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_1sw6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_hhply")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_1sekg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_03gxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_bst3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_6chf6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_2m4ik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_xciq4")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_e8gu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_r68xb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_t0mku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_7enid")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_jgg6l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_akwfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_tp1fq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_ybw31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_tuhc5")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_pgo5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_p35hb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_n2t35")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_dl6gk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_42fd4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_i6gyv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_u7cfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_j4afo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_v2e86")
+}],
+"loop": 0,
+"name": &"death_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_ufj30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_o63s8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_wpc76")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_si6md")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_6y6yy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_226lt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_fsmyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_5cynb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_fkl7j")
+}],
+"loop": 0,
+"name": &"death_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_u3mc2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_sg6vv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_8omyx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_64kgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_s86q7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_fogpx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_l2bd8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_si008")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_iqtbn")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_3l7o0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_mf8o8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_pp2hi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_mm44s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_hyibo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_p1e45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_vqo36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_ollsu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_o57ds")
+}],
+"loop": 0,
+"name": &"death_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_ixlvu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_ga05q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_jyrci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_8fjrb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_mqda8")
+}],
+"loop": 0,
+"name": &"hit_east",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("78_hlbcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_7halp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_002jg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_6w5jm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_q5ppl")
+}],
+"loop": 0,
+"name": &"hit_north",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("83_taxhb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_jgp23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_nkyag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_ue481")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_rs61g")
+}],
+"loop": 0,
+"name": &"hit_south",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_qlexa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_83mf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_4jqxi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_88jyu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_mcutt")
+}],
+"loop": 0,
+"name": &"hit_west",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_x0o0v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_xvns4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_afjbu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_1vkup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_qad7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_13trh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_7ew0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_0ubjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_7ti3i")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_hw0jv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_t5x38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_xx3sq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_2gyry")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_pxr5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_6306y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_vrr73")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_3si4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_tlctc")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("111_q4irp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_08xys")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_mq1ck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_epvw4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_21hva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_le613")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_opw11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_lcki1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_p74jl")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("120_2cjpa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_bn0f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_v83xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_2ei7b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_aukay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_abas3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_uo7l8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_2e2lv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_n6nao")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("129_shey0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_cv8xr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_pc165")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_dbw18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_f5vun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_a8a7w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_qbe6i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_qjjy3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_nsec0")
+}],
+"loop": 1,
+"name": &"move_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("138_ypy7u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_yj7p4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_fqv1x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_rm3q7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_n8loy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_ks5yt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_gcts5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_pngwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_4tklf")
+}],
+"loop": 1,
+"name": &"move_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("147_50rwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_nm2tf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_l6xb7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_4634d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_ta3vj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_ltmw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_2lqee")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_77l0x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_rwp8d")
+}],
+"loop": 1,
+"name": &"move_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("156_adokt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_syird")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_6ykos")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_srvjo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_gs5eu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_rxy03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_jd3i7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_m17md")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_snqhw")
+}],
+"loop": 1,
+"name": &"move_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("165_cdt8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_wk1lp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_oqylc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_tdbv8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_loet6")
+}],
+"loop": 0,
+"name": &"windup_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("170_e532n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_n6pvi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_nphvb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_awqel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_rxgg5")
+}],
+"loop": 0,
+"name": &"windup_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("175_2eudc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_giyh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_y66jg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_qbmop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_8dob0")
+}],
+"loop": 0,
+"name": &"windup_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("180_kqaeo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_7y687")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_lyi21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_u2kab")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_dms27")
+}],
+"loop": 0,
+"name": &"windup_west",
+"speed": 12.0
+}]

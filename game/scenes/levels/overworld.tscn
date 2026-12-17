@@ -28,8 +28,12 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/wolf.tscn" id="e26"]
 [ext_resource type="Texture2D" path="res://assets/props/forest/hunter_lean_to.png" id="e27"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boar.tscn" id="e28"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e29"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e30"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fury/slime_girl.tscn" id="e29"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fury/ghost_girl.tscn" id="e30"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fury/cat_girl.tscn" id="e31"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fury/fox_girl.tscn" id="e32"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e33"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e34"]
 
 [sub_resource type="RectangleShape2D" id="s1"]
 size = Vector2(1144, 30)
@@ -1013,6 +1017,18 @@ notice_radius = 70
 position = Vector2(54, 96)
 notice_radius = 70
 
+[node name="BogSlimeGirl" parent="Entities" instance=ExtResource("e29")]
+position = Vector2(352, 252)
+
+[node name="GroveGhostGirl" parent="Entities" instance=ExtResource("e30")]
+position = Vector2(640, 196)
+
+[node name="CampCatGirl" parent="Entities" instance=ExtResource("e31")]
+position = Vector2(1130, 410)
+
+[node name="ShrineFoxGirl" parent="Entities" instance=ExtResource("e32")]
+position = Vector2(1262, 206)
+
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="start" type="Marker2D" parent="Spawns"]
@@ -1027,8 +1043,8 @@ position = Vector2(1398, 423)
 [node name="from_training" type="Marker2D" parent="Spawns"]
 position = Vector2(620, 496)
 
-[node name="DayNight" parent="." instance=ExtResource("e29")]
+[node name="DayNight" parent="." instance=ExtResource("e33")]
 
-[node name="Weather" parent="." instance=ExtResource("e30")]
+[node name="Weather" parent="." instance=ExtResource("e34")]
 mode = 3
 auto_fireflies = true

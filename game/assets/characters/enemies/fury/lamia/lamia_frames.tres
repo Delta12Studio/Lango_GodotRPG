@@ -1,0 +1,861 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/east/frame_000.png" id="1_oxp1s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/east/frame_001.png" id="2_734wl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/east/frame_002.png" id="3_s3vb8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/east/frame_003.png" id="4_sbjkv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/east/frame_004.png" id="5_84w71"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/east/frame_005.png" id="6_4tky7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/east/frame_006.png" id="7_y1xc4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/east/frame_007.png" id="8_1ccyp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/east/frame_008.png" id="9_61j07"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/north/frame_000.png" id="10_h3b36"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/north/frame_001.png" id="11_smefi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/north/frame_002.png" id="12_x8mod"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/north/frame_003.png" id="13_5jaov"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/north/frame_004.png" id="14_1exxt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/north/frame_005.png" id="15_xij86"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/north/frame_006.png" id="16_j2j2b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/north/frame_007.png" id="17_0m8pq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/north/frame_008.png" id="18_g5ef2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/south/frame_000.png" id="19_com33"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/south/frame_001.png" id="20_qa2vq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/south/frame_002.png" id="21_sefyq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/south/frame_003.png" id="22_nwb4y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/south/frame_004.png" id="23_cmqgn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/south/frame_005.png" id="24_b2fyq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/south/frame_006.png" id="25_bd6ij"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/south/frame_007.png" id="26_5ym3d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/south/frame_008.png" id="27_ov7pt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/west/frame_000.png" id="28_4sqok"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/west/frame_001.png" id="29_faadd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/west/frame_002.png" id="30_ywjbo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/west/frame_003.png" id="31_7lgbf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/west/frame_004.png" id="32_h4pbr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/west/frame_005.png" id="33_b234o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/west/frame_006.png" id="34_y3hla"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/west/frame_007.png" id="35_hibvk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/attack/west/frame_008.png" id="36_ffocr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/east/frame_000.png" id="37_neqjl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/east/frame_001.png" id="38_o807g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/east/frame_002.png" id="39_mlqq4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/east/frame_003.png" id="40_wuaw1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/east/frame_004.png" id="41_e2dqm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/east/frame_005.png" id="42_nvrsn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/east/frame_006.png" id="43_m48ck"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/east/frame_007.png" id="44_34tsh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/east/frame_008.png" id="45_w3lxr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/north/frame_000.png" id="46_ugucp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/north/frame_001.png" id="47_cvqhn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/north/frame_002.png" id="48_7xmn6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/north/frame_003.png" id="49_0tcil"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/north/frame_004.png" id="50_lu8ef"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/north/frame_005.png" id="51_v2x4c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/north/frame_006.png" id="52_pcu62"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/north/frame_007.png" id="53_l6jh8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/north/frame_008.png" id="54_4m0vp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/south/frame_000.png" id="55_e0nm0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/south/frame_001.png" id="56_pqq6k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/south/frame_002.png" id="57_64rgh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/south/frame_003.png" id="58_oju62"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/south/frame_004.png" id="59_ak7a2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/south/frame_005.png" id="60_ato8r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/south/frame_006.png" id="61_u5ag7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/south/frame_007.png" id="62_a0e1r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/south/frame_008.png" id="63_vddgk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/west/frame_000.png" id="64_f1f72"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/west/frame_001.png" id="65_rurvf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/west/frame_002.png" id="66_t8msb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/west/frame_003.png" id="67_mf3ht"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/west/frame_004.png" id="68_nedvl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/west/frame_005.png" id="69_oqsr4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/west/frame_006.png" id="70_o4kfu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/west/frame_007.png" id="71_6ehib"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/death/west/frame_008.png" id="72_kilge"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/east/frame_000.png" id="73_grejg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/east/frame_001.png" id="74_h13co"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/east/frame_002.png" id="75_ylvyl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/east/frame_003.png" id="76_lvjam"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/east/frame_004.png" id="77_seoan"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/north/frame_000.png" id="78_wq4cd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/north/frame_001.png" id="79_pr5pw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/north/frame_002.png" id="80_l3s5m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/north/frame_003.png" id="81_feady"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/north/frame_004.png" id="82_0qs8x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/south/frame_000.png" id="83_ilufn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/south/frame_001.png" id="84_16bj5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/south/frame_002.png" id="85_otrdu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/south/frame_003.png" id="86_38d8f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/south/frame_004.png" id="87_day83"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/west/frame_000.png" id="88_mybtx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/west/frame_001.png" id="89_gvt85"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/west/frame_002.png" id="90_lufu6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/west/frame_003.png" id="91_ip02t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/hit/west/frame_004.png" id="92_ke1mj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/east/frame_000.png" id="93_s87fm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/east/frame_001.png" id="94_10sp4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/east/frame_002.png" id="95_0lcgf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/east/frame_003.png" id="96_chwo0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/east/frame_004.png" id="97_u4dox"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/east/frame_005.png" id="98_fbvw3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/east/frame_006.png" id="99_qg8d8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/east/frame_007.png" id="100_q354x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/east/frame_008.png" id="101_tnqy2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/north/frame_000.png" id="102_kyx6k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/north/frame_001.png" id="103_6bdg7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/north/frame_002.png" id="104_rktaf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/north/frame_003.png" id="105_gx1hn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/north/frame_004.png" id="106_fsvoq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/north/frame_005.png" id="107_17yud"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/north/frame_006.png" id="108_itmrt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/north/frame_007.png" id="109_wextc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/north/frame_008.png" id="110_r2t5v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/south/frame_000.png" id="111_lqp71"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/south/frame_001.png" id="112_63rii"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/south/frame_002.png" id="113_nefr6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/south/frame_003.png" id="114_4idkv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/south/frame_004.png" id="115_4qgnf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/south/frame_005.png" id="116_cu0ju"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/south/frame_006.png" id="117_y4mnn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/south/frame_007.png" id="118_0uwu1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/south/frame_008.png" id="119_wq0ki"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/west/frame_000.png" id="120_pxc28"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/west/frame_001.png" id="121_wwsj7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/west/frame_002.png" id="122_gu73s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/west/frame_003.png" id="123_ucnwp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/west/frame_004.png" id="124_fv8do"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/west/frame_005.png" id="125_331ic"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/west/frame_006.png" id="126_pmh08"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/west/frame_007.png" id="127_t5ava"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/idle/west/frame_008.png" id="128_xse5p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/east/frame_000.png" id="129_g1n4l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/east/frame_001.png" id="130_acg7p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/east/frame_002.png" id="131_4uyen"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/east/frame_003.png" id="132_18d2y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/east/frame_004.png" id="133_ot2js"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/east/frame_005.png" id="134_aj8yg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/east/frame_006.png" id="135_yuevw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/east/frame_007.png" id="136_d7ii2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/east/frame_008.png" id="137_ic3ls"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/north/frame_000.png" id="138_wv40a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/north/frame_001.png" id="139_5np5l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/north/frame_002.png" id="140_bn381"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/north/frame_003.png" id="141_7rx65"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/north/frame_004.png" id="142_lqv3h"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/north/frame_005.png" id="143_vexkh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/north/frame_006.png" id="144_dqud0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/north/frame_007.png" id="145_yu5ph"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/north/frame_008.png" id="146_ntckg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/south/frame_000.png" id="147_v7pn2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/south/frame_001.png" id="148_gvpmv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/south/frame_002.png" id="149_8hgm7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/south/frame_003.png" id="150_eqlpc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/south/frame_004.png" id="151_xiilx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/south/frame_005.png" id="152_swefo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/south/frame_006.png" id="153_2ia18"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/south/frame_007.png" id="154_7kkg7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/south/frame_008.png" id="155_vm2ef"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/west/frame_000.png" id="156_or2ml"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/west/frame_001.png" id="157_ypvj3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/west/frame_002.png" id="158_7wm57"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/west/frame_003.png" id="159_h83u3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/west/frame_004.png" id="160_snuww"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/west/frame_005.png" id="161_0h54b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/west/frame_006.png" id="162_wcc6j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/west/frame_007.png" id="163_w862w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/move/west/frame_008.png" id="164_3a1ey"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/east/frame_000.png" id="165_6we2k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/east/frame_001.png" id="166_na34n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/east/frame_002.png" id="167_r1tsu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/east/frame_003.png" id="168_pij6i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/east/frame_004.png" id="169_ral5l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/north/frame_000.png" id="170_7gx02"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/north/frame_001.png" id="171_6pick"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/north/frame_002.png" id="172_j2s8g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/north/frame_003.png" id="173_21qao"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/north/frame_004.png" id="174_hfcsx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/south/frame_000.png" id="175_mv1ls"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/south/frame_001.png" id="176_j8tlr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/south/frame_002.png" id="177_rrpux"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/south/frame_003.png" id="178_l0u8d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/south/frame_004.png" id="179_2a748"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/west/frame_000.png" id="180_kxaru"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/west/frame_001.png" id="181_j7pb6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/west/frame_002.png" id="182_xm2wg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/west/frame_003.png" id="183_cw8fs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/lamia/animations/windup/west/frame_004.png" id="184_m0vys"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_oxp1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_734wl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_s3vb8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sbjkv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_84w71")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4tky7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_y1xc4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_1ccyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_61j07")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_h3b36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_smefi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_x8mod")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5jaov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_1exxt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_xij86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_j2j2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_0m8pq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_g5ef2")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_com33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_qa2vq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_sefyq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_nwb4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_cmqgn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_b2fyq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_bd6ij")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_5ym3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_ov7pt")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_4sqok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_faadd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_ywjbo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_7lgbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_h4pbr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_b234o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_y3hla")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_hibvk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ffocr")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_neqjl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_o807g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_mlqq4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_wuaw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_e2dqm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_nvrsn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_m48ck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_34tsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_w3lxr")
+}],
+"loop": 0,
+"name": &"death_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_ugucp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_cvqhn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_7xmn6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_0tcil")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_lu8ef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_v2x4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_pcu62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_l6jh8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_4m0vp")
+}],
+"loop": 0,
+"name": &"death_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_e0nm0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_pqq6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_64rgh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_oju62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_ak7a2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_ato8r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_u5ag7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_a0e1r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_vddgk")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_f1f72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_rurvf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_t8msb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_mf3ht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_nedvl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_oqsr4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_o4kfu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_6ehib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_kilge")
+}],
+"loop": 0,
+"name": &"death_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_grejg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_h13co")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_ylvyl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_lvjam")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_seoan")
+}],
+"loop": 0,
+"name": &"hit_east",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("78_wq4cd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_pr5pw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_l3s5m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_feady")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_0qs8x")
+}],
+"loop": 0,
+"name": &"hit_north",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("83_ilufn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_16bj5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_otrdu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_38d8f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_day83")
+}],
+"loop": 0,
+"name": &"hit_south",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_mybtx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_gvt85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_lufu6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_ip02t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_ke1mj")
+}],
+"loop": 0,
+"name": &"hit_west",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_s87fm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_10sp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_0lcgf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_chwo0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_u4dox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_fbvw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_qg8d8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_q354x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_tnqy2")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_kyx6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_6bdg7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_rktaf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_gx1hn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_fsvoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_17yud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_itmrt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_wextc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_r2t5v")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("111_lqp71")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_63rii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_nefr6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_4idkv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_4qgnf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_cu0ju")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_y4mnn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_0uwu1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_wq0ki")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("120_pxc28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_wwsj7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_gu73s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_ucnwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_fv8do")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_331ic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_pmh08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_t5ava")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_xse5p")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("129_g1n4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_acg7p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_4uyen")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_18d2y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_ot2js")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_aj8yg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_yuevw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_d7ii2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_ic3ls")
+}],
+"loop": 1,
+"name": &"move_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("138_wv40a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_5np5l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_bn381")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_7rx65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_lqv3h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_vexkh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_dqud0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_yu5ph")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_ntckg")
+}],
+"loop": 1,
+"name": &"move_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("147_v7pn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_gvpmv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_8hgm7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_eqlpc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_xiilx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_swefo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_2ia18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_7kkg7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_vm2ef")
+}],
+"loop": 1,
+"name": &"move_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("156_or2ml")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_ypvj3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_7wm57")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_h83u3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_snuww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_0h54b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_wcc6j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_w862w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_3a1ey")
+}],
+"loop": 1,
+"name": &"move_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("165_6we2k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_na34n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_r1tsu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_pij6i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_ral5l")
+}],
+"loop": 0,
+"name": &"windup_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("170_7gx02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_6pick")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_j2s8g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_21qao")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_hfcsx")
+}],
+"loop": 0,
+"name": &"windup_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("175_mv1ls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_j8tlr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_rrpux")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_l0u8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_2a748")
+}],
+"loop": 0,
+"name": &"windup_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("180_kxaru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_j7pb6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_xm2wg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_cw8fs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_m0vys")
+}],
+"loop": 0,
+"name": &"windup_west",
+"speed": 12.0
+}]

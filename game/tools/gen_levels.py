@@ -456,6 +456,13 @@ def build_overworld():
     # The wolves' den in the north-west corner.
     put(E + "wolf.tscn", 96, 66, "DenWolf", {"notice_radius": 70}, name="DenWolf1")
     put(E + "wolf.tscn", 54, 96, "DenWolf", {"notice_radius": 70}, name="DenWolf2")
+    # Monsters remade from fury-survivors (MIT, see CREDITS.md). Appended last with fixed
+    # names so the auto-numbered nodes above keep their names.
+    F = "res://scenes/enemies/fury/"
+    put(F + "slime_girl.tscn", 352, 252, "SlimeGirl", name="BogSlimeGirl")       # Mirewater bog
+    put(F + "ghost_girl.tscn", 640, 196, "GhostGirl", name="GroveGhostGirl")     # by the scorched dead tree
+    put(F + "cat_girl.tscn", 1130, 410, "CatGirl", name="CampCatGirl")           # prowls the woodcutters' camp
+    put(F + "fox_girl.tscn", 1262, 206, "FoxGirl", name="ShrineFoxGirl")         # Shrine Clearing
     sc.node("Spawns", "Node2D")
     sc.node("start", "Marker2D", "Spawns", {"position": v2(600, 420)})
     sc.node("from_dungeon", "Marker2D", "Spawns", {"position": v2(1200, 128)})
@@ -547,6 +554,9 @@ def build_desert_pass():
     for x, y in [(200, 130), (320, 160)]:
         put(E + "slime.tscn", x, y, "Slime")
     put(P + "item_pickup.tscn", 290, 120, "Arrows", {"item_id": '&"arrows"', "count": 5})
+    # Harpies from fury-survivors (MIT, see CREDITS.md) nest on the pass cliffs.
+    for x, y in [(250, 196), (360, 96)]:
+        put("res://scenes/enemies/fury/harpy.tscn", x, y, "CliffHarpy")
 
     sc.node("ToForest", parent=".", instance=P + "warp.tscn", props={
         "position": v2(2, 152), "rotation": "1.5708",

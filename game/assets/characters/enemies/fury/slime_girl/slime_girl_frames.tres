@@ -1,0 +1,861 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/east/frame_000.png" id="1_jboj6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/east/frame_001.png" id="2_jwdcj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/east/frame_002.png" id="3_mlrp1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/east/frame_003.png" id="4_nbq8j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/east/frame_004.png" id="5_ynhwj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/east/frame_005.png" id="6_uw2av"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/east/frame_006.png" id="7_duovw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/east/frame_007.png" id="8_2yg1a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/east/frame_008.png" id="9_xbpqn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/north/frame_000.png" id="10_vvg7t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/north/frame_001.png" id="11_afcoy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/north/frame_002.png" id="12_cxsm7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/north/frame_003.png" id="13_e8asg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/north/frame_004.png" id="14_0f2i8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/north/frame_005.png" id="15_n0rgj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/north/frame_006.png" id="16_62160"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/north/frame_007.png" id="17_25ogs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/north/frame_008.png" id="18_fvt6a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/south/frame_000.png" id="19_3oeuh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/south/frame_001.png" id="20_x0411"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/south/frame_002.png" id="21_el0o7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/south/frame_003.png" id="22_6mhom"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/south/frame_004.png" id="23_xqxep"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/south/frame_005.png" id="24_oaia2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/south/frame_006.png" id="25_nytbq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/south/frame_007.png" id="26_ev7ih"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/south/frame_008.png" id="27_45c2b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/west/frame_000.png" id="28_kxbnn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/west/frame_001.png" id="29_20yu6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/west/frame_002.png" id="30_2gbt7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/west/frame_003.png" id="31_1jne0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/west/frame_004.png" id="32_o6a45"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/west/frame_005.png" id="33_hc764"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/west/frame_006.png" id="34_pqyna"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/west/frame_007.png" id="35_srki6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/attack/west/frame_008.png" id="36_bpt4c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/east/frame_000.png" id="37_y4m13"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/east/frame_001.png" id="38_tken7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/east/frame_002.png" id="39_ke73y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/east/frame_003.png" id="40_m8dgi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/east/frame_004.png" id="41_v1odo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/east/frame_005.png" id="42_iwrht"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/east/frame_006.png" id="43_s83xo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/east/frame_007.png" id="44_lum63"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/east/frame_008.png" id="45_ybbk7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/north/frame_000.png" id="46_lkihj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/north/frame_001.png" id="47_pxrn7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/north/frame_002.png" id="48_6pg1r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/north/frame_003.png" id="49_86shp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/north/frame_004.png" id="50_jmbhq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/north/frame_005.png" id="51_5or4g"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/north/frame_006.png" id="52_sguh0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/north/frame_007.png" id="53_nwv34"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/north/frame_008.png" id="54_p0nhj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/south/frame_000.png" id="55_vojog"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/south/frame_001.png" id="56_04mqd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/south/frame_002.png" id="57_ggxj5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/south/frame_003.png" id="58_c2s0n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/south/frame_004.png" id="59_5de62"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/south/frame_005.png" id="60_nsf7y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/south/frame_006.png" id="61_21skb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/south/frame_007.png" id="62_pdx6t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/south/frame_008.png" id="63_veq7e"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/west/frame_000.png" id="64_bxi1p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/west/frame_001.png" id="65_lxj14"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/west/frame_002.png" id="66_ng6ac"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/west/frame_003.png" id="67_re6ru"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/west/frame_004.png" id="68_whm41"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/west/frame_005.png" id="69_e2wmi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/west/frame_006.png" id="70_c7oy0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/west/frame_007.png" id="71_r0jiq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/death/west/frame_008.png" id="72_er0kc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/east/frame_000.png" id="73_o81bi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/east/frame_001.png" id="74_j8ed3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/east/frame_002.png" id="75_8ln7l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/east/frame_003.png" id="76_f7h4i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/east/frame_004.png" id="77_e77a8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/north/frame_000.png" id="78_et01w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/north/frame_001.png" id="79_i55da"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/north/frame_002.png" id="80_lwwjn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/north/frame_003.png" id="81_oglkc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/north/frame_004.png" id="82_vbtgp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/south/frame_000.png" id="83_26mdn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/south/frame_001.png" id="84_031js"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/south/frame_002.png" id="85_ry2k3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/south/frame_003.png" id="86_gl5pk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/south/frame_004.png" id="87_hnlyn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/west/frame_000.png" id="88_m4xqu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/west/frame_001.png" id="89_8jq6o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/west/frame_002.png" id="90_vy2hu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/west/frame_003.png" id="91_gjmh6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/hit/west/frame_004.png" id="92_wf66s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/east/frame_000.png" id="93_mpgxb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/east/frame_001.png" id="94_5se2v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/east/frame_002.png" id="95_hpe34"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/east/frame_003.png" id="96_kktjf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/east/frame_004.png" id="97_pkrry"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/east/frame_005.png" id="98_215hb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/east/frame_006.png" id="99_bqj28"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/east/frame_007.png" id="100_me2ky"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/east/frame_008.png" id="101_fsj1m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/north/frame_000.png" id="102_dms7k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/north/frame_001.png" id="103_7djw8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/north/frame_002.png" id="104_resnq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/north/frame_003.png" id="105_s7oet"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/north/frame_004.png" id="106_yi06y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/north/frame_005.png" id="107_ogtnl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/north/frame_006.png" id="108_pumdq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/north/frame_007.png" id="109_b6hxi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/north/frame_008.png" id="110_ybgvf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/south/frame_000.png" id="111_5idxb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/south/frame_001.png" id="112_capnh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/south/frame_002.png" id="113_o6kbk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/south/frame_003.png" id="114_msurr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/south/frame_004.png" id="115_vbt55"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/south/frame_005.png" id="116_ef3e4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/south/frame_006.png" id="117_p1t6a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/south/frame_007.png" id="118_q0mep"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/south/frame_008.png" id="119_l1g8w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/west/frame_000.png" id="120_hcd6b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/west/frame_001.png" id="121_5rh4m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/west/frame_002.png" id="122_k5hv6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/west/frame_003.png" id="123_2iu65"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/west/frame_004.png" id="124_78bmy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/west/frame_005.png" id="125_s5m2e"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/west/frame_006.png" id="126_ck0bc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/west/frame_007.png" id="127_6w63c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/idle/west/frame_008.png" id="128_lvsep"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/east/frame_000.png" id="129_jw6qc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/east/frame_001.png" id="130_ajadn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/east/frame_002.png" id="131_o6f7l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/east/frame_003.png" id="132_jvhcx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/east/frame_004.png" id="133_0slav"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/east/frame_005.png" id="134_rtuow"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/east/frame_006.png" id="135_m032c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/east/frame_007.png" id="136_knjbm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/east/frame_008.png" id="137_osf02"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/north/frame_000.png" id="138_qsim7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/north/frame_001.png" id="139_d7iu8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/north/frame_002.png" id="140_smqgc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/north/frame_003.png" id="141_ufrak"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/north/frame_004.png" id="142_0il3n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/north/frame_005.png" id="143_cxchc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/north/frame_006.png" id="144_ije3k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/north/frame_007.png" id="145_ce6la"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/north/frame_008.png" id="146_k4eio"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/south/frame_000.png" id="147_ju7bc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/south/frame_001.png" id="148_dp5lq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/south/frame_002.png" id="149_7fppl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/south/frame_003.png" id="150_0tiga"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/south/frame_004.png" id="151_npqm5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/south/frame_005.png" id="152_wke74"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/south/frame_006.png" id="153_ku54l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/south/frame_007.png" id="154_kimu7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/south/frame_008.png" id="155_lcpys"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/west/frame_000.png" id="156_f7me3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/west/frame_001.png" id="157_ddncb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/west/frame_002.png" id="158_o4lw6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/west/frame_003.png" id="159_nhafe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/west/frame_004.png" id="160_6v3bs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/west/frame_005.png" id="161_ol1vs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/west/frame_006.png" id="162_scf2d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/west/frame_007.png" id="163_aqcry"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/move/west/frame_008.png" id="164_845qx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/east/frame_000.png" id="165_p5pm2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/east/frame_001.png" id="166_5jjw5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/east/frame_002.png" id="167_xr74r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/east/frame_003.png" id="168_oglo6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/east/frame_004.png" id="169_b1dqs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/north/frame_000.png" id="170_03omn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/north/frame_001.png" id="171_feb42"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/north/frame_002.png" id="172_tsvd7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/north/frame_003.png" id="173_hog7b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/north/frame_004.png" id="174_1ni5y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/south/frame_000.png" id="175_84xs2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/south/frame_001.png" id="176_e3kp2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/south/frame_002.png" id="177_dhtes"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/south/frame_003.png" id="178_7e2k3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/south/frame_004.png" id="179_tabw8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/west/frame_000.png" id="180_hdbqe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/west/frame_001.png" id="181_37nnu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/west/frame_002.png" id="182_c2mat"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/west/frame_003.png" id="183_wuwrq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/slime_girl/animations/windup/west/frame_004.png" id="184_6w3ui"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jboj6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jwdcj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mlrp1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_nbq8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ynhwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uw2av")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_duovw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2yg1a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_xbpqn")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_vvg7t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_afcoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_cxsm7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_e8asg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_0f2i8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_n0rgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_62160")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_25ogs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_fvt6a")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_3oeuh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_x0411")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_el0o7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_6mhom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_xqxep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_oaia2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_nytbq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_ev7ih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_45c2b")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_kxbnn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_20yu6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_2gbt7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_1jne0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_o6a45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_hc764")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_pqyna")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_srki6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_bpt4c")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_y4m13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_tken7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_ke73y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_m8dgi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_v1odo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_iwrht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_s83xo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_lum63")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_ybbk7")
+}],
+"loop": 0,
+"name": &"death_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_lkihj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_pxrn7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_6pg1r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_86shp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_jmbhq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_5or4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_sguh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_nwv34")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_p0nhj")
+}],
+"loop": 0,
+"name": &"death_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_vojog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_04mqd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_ggxj5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_c2s0n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_5de62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_nsf7y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_21skb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_pdx6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_veq7e")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_bxi1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_lxj14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_ng6ac")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_re6ru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_whm41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_e2wmi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_c7oy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_r0jiq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_er0kc")
+}],
+"loop": 0,
+"name": &"death_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_o81bi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_j8ed3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_8ln7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_f7h4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_e77a8")
+}],
+"loop": 0,
+"name": &"hit_east",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("78_et01w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_i55da")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_lwwjn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_oglkc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_vbtgp")
+}],
+"loop": 0,
+"name": &"hit_north",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("83_26mdn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_031js")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_ry2k3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_gl5pk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_hnlyn")
+}],
+"loop": 0,
+"name": &"hit_south",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_m4xqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_8jq6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_vy2hu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_gjmh6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_wf66s")
+}],
+"loop": 0,
+"name": &"hit_west",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_mpgxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_5se2v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_hpe34")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_kktjf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_pkrry")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_215hb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_bqj28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_me2ky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_fsj1m")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_dms7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_7djw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_resnq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_s7oet")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_yi06y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_ogtnl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_pumdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_b6hxi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_ybgvf")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("111_5idxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_capnh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_o6kbk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_msurr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_vbt55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_ef3e4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_p1t6a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_q0mep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_l1g8w")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("120_hcd6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_5rh4m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_k5hv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_2iu65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_78bmy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_s5m2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_ck0bc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_6w63c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_lvsep")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("129_jw6qc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_ajadn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_o6f7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_jvhcx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_0slav")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_rtuow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_m032c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_knjbm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_osf02")
+}],
+"loop": 1,
+"name": &"move_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("138_qsim7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_d7iu8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_smqgc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_ufrak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_0il3n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_cxchc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_ije3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_ce6la")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_k4eio")
+}],
+"loop": 1,
+"name": &"move_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("147_ju7bc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_dp5lq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_7fppl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_0tiga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_npqm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_wke74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_ku54l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_kimu7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_lcpys")
+}],
+"loop": 1,
+"name": &"move_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("156_f7me3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_ddncb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_o4lw6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_nhafe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_6v3bs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_ol1vs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_scf2d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_aqcry")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_845qx")
+}],
+"loop": 1,
+"name": &"move_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("165_p5pm2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_5jjw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_xr74r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_oglo6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_b1dqs")
+}],
+"loop": 0,
+"name": &"windup_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("170_03omn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_feb42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_tsvd7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_hog7b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_1ni5y")
+}],
+"loop": 0,
+"name": &"windup_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("175_84xs2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_e3kp2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_dhtes")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_7e2k3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_tabw8")
+}],
+"loop": 0,
+"name": &"windup_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("180_hdbqe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_37nnu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_c2mat")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_wuwrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_6w3ui")
+}],
+"loop": 0,
+"name": &"windup_west",
+"speed": 12.0
+}]
