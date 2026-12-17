@@ -298,6 +298,7 @@ func new_game(slot: int) -> void:
 	_loaded_providers = {}
 	_loaded_nodes = {}
 	GameState.reset_run()
+	GameState.spawn_area = "res://scenes/levels/kiana_home.tscn"
 
 
 func delete_save(slot: int) -> void:

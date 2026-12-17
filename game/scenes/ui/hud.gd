@@ -37,6 +37,14 @@ var _hp: int = 6
 var _max_hp: int = 6
 var _toast: Label
 var _shield_icon: TextureRect
+var _mana_bar: Control
+var _spell_label: Label
+var _wheel: Control
+var _selected := -1
+var _mana_shown := -1
+var _magic_key := ""
+const SPELL_NAMES := ["Healing Bloom", "Fire Breath", "Ice Spikes", "Divine Shield"]
+const SPELL_COLORS := [Color("#80f5ac"), Color("#ff9a68"), Color("#87e6ff"), Color("#ffda70")]
 const SHIELD_ICON := "res://assets/ui/icons/shield.png"
 
 
@@ -61,6 +69,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_refresh_magic()
 	# Count the money up/down like a till.
 	if int(_shown_glimmers) != _target_glimmers:
 		var step := maxf(30.0 * delta, absf(_target_glimmers - _shown_glimmers) * 6.0 * delta)
@@ -135,6 +144,21 @@ func _build() -> void:
 	_hearts_box.add_theme_constant_override("v_separation", 1)
 	left.add_child(_hearts_box)
 
+	_mana_bar = Control.new()
+	_mana_bar.custom_minimum_size = Vector2(62, 6)
+	_mana_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mana_bar.draw.connect(_draw_mana)
+	left.add_child(_mana_bar)
+	_spell_label = _label("")
+	_magic_key = _action_key_name(&"magic")
+	left.add_child(_spell_label)
+	_wheel = Control.new()
+	_wheel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wheel.visible = false
+	add_child(_wheel)
+	_wheel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_wheel.draw.connect(_draw_wheel)
+
 	var money := HBoxContainer.new()
 	money.add_theme_constant_override("separation", 3)
 	left.add_child(money)
@@ -192,6 +216,58 @@ func _build() -> void:
 	_toast.add_theme_color_override("font_color", Color(0.3, 0.94, 0.82))
 	_toast.modulate.a = 0.0
 	add_child(_toast)
+
+
+func _refresh_magic() -> void:
+	var mana := floori(GameState.mana)
+	var width := GameState.mana_capacity() + 2.0
+	if _mana_shown != mana or _mana_bar.custom_minimum_size.x != width:
+		_mana_bar.custom_minimum_size.x = width
+		_mana_shown = mana
+		_mana_bar.queue_redraw()
+	var spell := GameState.equipped_spell
+	var hint := "M" if SaveManager.touch_controls_wanted() else _magic_key
+	_spell_label.text = "%s  %s" % [hint, SPELL_NAMES[spell]]
+	_spell_label.modulate = SPELL_COLORS[spell] if mana >= 10 else Color("#aea8bd")
+	var player := get_tree().get_first_node_in_group(&"player")
+	var magic: Variant = player.get(&"magic") if player else null
+	var selection: int = magic.selection if magic and magic.wheel_open and not get_tree().paused else -1
+	if selection != _selected:
+		_selected = selection
+		_wheel.visible = selection >= 0
+		_wheel.queue_redraw()
+
+
+func _draw_mana() -> void:
+	_mana_bar.draw_rect(Rect2(0, 0, _mana_bar.custom_minimum_size.x, 6), Color("#18152e"))
+	for i in int(GameState.mana_capacity() / 10):
+		var x := 2 + i * 10
+		_mana_bar.draw_rect(Rect2(x, 1, 8, 4), Color("#39395d"))
+		var fill := floori(clampf((_mana_shown - i * 10) * 0.8, 0, 8))
+		if fill > 0:
+			_mana_bar.draw_rect(Rect2(x, 1, fill, 4), Color("#407fe7"))
+			_mana_bar.draw_rect(Rect2(x, 1, fill, 1), Color("#84eeff"))
+
+
+func _draw_wheel() -> void:
+	var center := (_wheel.size / 2).floor()
+	var font := get_theme_default_font()
+	var ink := Color("#17152e")
+	_wheel.draw_rect(Rect2(Vector2.ZERO, _wheel.size), Color(0.06, 0.04, 0.15, 0.42))
+	_wheel.draw_circle(center, 57, Color("#181630db"))
+	_wheel.draw_circle(center, 54, Color("#8076ac"), false, 2)
+	_wheel.draw_string(font, center + Vector2(-47, -3), "10 mana", HORIZONTAL_ALIGNMENT_CENTER, 94, 16, Color("#84eeff"))
+	_wheel.draw_string(font, center + Vector2(-47, 13), "Release to equip", HORIZONTAL_ALIGNMENT_CENTER, 94, 14)
+	for i in 4:
+		var dir: Vector2 = [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT][i]
+		var point := center + dir * (99 if dir.x else 56)
+		var box := Rect2(point - Vector2(48, 12), Vector2(96, 24))
+		var color: Color = SPELL_COLORS[i]
+		var chosen := i == _selected
+		_wheel.draw_rect(box.grow(2), ink)
+		_wheel.draw_rect(box, color if chosen else ink)
+		_wheel.draw_rect(box, Color.WHITE if chosen else color, false, 1)
+		_wheel.draw_string(font, point + Vector2(-48, 5), SPELL_NAMES[i], HORIZONTAL_ALIGNMENT_CENTER, 96, 16, ink if chosen else color)
 
 
 ## Short message bottom-right that fades away ("Saved", "Got 5 bombs" ...).

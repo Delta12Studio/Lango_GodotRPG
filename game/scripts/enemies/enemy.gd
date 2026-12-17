@@ -25,6 +25,13 @@ var home: Vector2
 var active: bool = true
 var _knock: Vector2 = Vector2.ZERO
 var _stun: float = 0.0
+const ICE_SHEET := preload("res://assets/vfx/pixelfx/ice-spikes/sheet.png")
+var bound_left := 0.0
+var frozen := false
+var _ice: Sprite2D
+var _before_ice_tint: Color
+var _before_ice_speed: float
+var _before_ice_contact: bool
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -56,6 +63,7 @@ func set_room_active(on: bool) -> void:
 
 
 func reset_enemy() -> void:
+	_clear_binding()
 	position = home
 	hp = max_hp
 	_knock = Vector2.ZERO
@@ -64,6 +72,8 @@ func reset_enemy() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _tick_freeze(delta):
+		return
 	if _stun > 0.0:
 		_stun -= delta
 		velocity = _knock
@@ -86,11 +96,68 @@ func knock_back(dir: Vector2, force: float) -> void:
 	_stun = 0.22
 
 
+func _freeze(crystal_scale: float) -> void:
+	bound_left = 2.0
+	if frozen:
+		return
+	frozen = true
+	_before_ice_tint = sprite.self_modulate
+	_before_ice_speed = sprite.speed_scale
+	_before_ice_contact = contact.active
+	sprite.self_modulate = Color(0.45, 1.5, 2.0)
+	sprite.speed_scale = 0.0
+	contact.active = false
+	_ice = Sprite2D.new()
+	_ice.texture = ICE_SHEET
+	_ice.region_enabled = true
+	_ice.region_rect = Rect2(93, 352, 78, 88)
+	_ice.centered = false
+	_ice.offset = Vector2(-39, -80)
+	_ice.scale = Vector2.ONE * crystal_scale
+	_ice.modulate.a = 0.9
+	_ice.z_index = 1
+	add_child(_ice)
+
+
+func _tick_freeze(delta: float) -> bool:
+	if not frozen:
+		return false
+	bound_left -= delta
+	if bound_left <= 0.00001:
+		_clear_binding()
+	return true
+
+
+func _clear_binding() -> void:
+	if not frozen:
+		return
+	bound_left = 0.0
+	frozen = false
+	sprite.self_modulate = _before_ice_tint
+	sprite.speed_scale = _before_ice_speed
+	contact.active = _before_ice_contact
+	_ice.queue_free()
+	_ice = null
+
+
+## Only called after armour and invulnerability checks.
+func _spell_damage(hb: Hitbox, crystal_scale := 0.45) -> int:
+	GameState.mark_combat()
+	if hb.is_in_group(&"ice_spikes"):
+		_freeze(crystal_scale)
+	# At full health the sword wave can reach a foe before the blade.
+	elif frozen and hb is EffectHitbox and is_instance_valid(hb.source) and hb.source.is_in_group(&"player"):
+		_clear_binding()
+		VFX.spawn(&"crit-hit", global_position + Vector2.UP * 8).modulate = Color.SKY_BLUE
+		return hb.damage + 2
+	return hb.damage
+
+
 func _on_hurt(hb: Hitbox) -> void:
-	hp -= hb.damage
+	hp -= _spell_damage(hb)
 	var away := hb.knock_dir(global_position)
 	_knock = away * hb.knockback * (1.0 - knockback_resist)
-	_stun = 0.18
+	_stun = 0.0 if frozen else 0.18
 	_flash()
 	Audio.sfx(&"hit_heavy" if hb.damage >= 4 or hp <= 0 else &"hit")
 	# spark on the side the blow came from
@@ -112,6 +179,7 @@ func _flash() -> void:
 
 
 func _die() -> void:
+	_clear_binding()
 	_fx(death_effect, global_position + Vector2(0, -6), 0.0)
 	Audio.sfx(&"enemy_die")
 	if randf() < heart_drop_chance and ResourceLoader.exists(HEART_SCENE):

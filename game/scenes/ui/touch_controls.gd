@@ -20,6 +20,7 @@ var buttons_layout: Array = [
 	{"action": &"shield", "label": "S", "pos": Vector2(-34, -82), "scale": 1.0},
 	{"action": &"interact", "label": "!", "pos": Vector2(-108, -40), "scale": 1.0},
 	{"action": &"item_cycle", "label": "<>", "pos": Vector2(-108, -78), "scale": 0.8},
+	{"action": &"magic", "label": "M", "pos": Vector2(-146, -74), "scale": 1.0},
 	{"action": &"run", "label": "Run", "pos": Vector2(-146, -34), "scale": 0.9, "toggle": true},
 ]
 const STICK_RADIUS := 24.0
@@ -138,6 +139,8 @@ func _input(event: InputEvent) -> void:
 			_update_stick(event.position)
 			get_viewport().set_input_as_handled()
 		elif _button_touches.has(event.index):
+			if _button_touches[event.index] == &"magic":
+				return  # keep the wheel open while the other thumb steers
 			# Sliding a thumb onto another button switches to it.
 			var action: Variant = _button_at(event.position)
 			if action != null and action != _button_touches[event.index] and not _is_toggle(action):

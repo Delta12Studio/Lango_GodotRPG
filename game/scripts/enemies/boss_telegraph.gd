@@ -53,7 +53,8 @@ func _start(time: float) -> void:
 
 
 func _process(delta: float) -> void:
-	if kind == Kind.NONE:
+	var boss := get_parent() as Enemy
+	if kind == Kind.NONE or (boss and boss.frozen):
 		return
 	_t += delta
 	queue_redraw()

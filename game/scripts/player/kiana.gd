@@ -15,7 +15,7 @@ enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH, SHIELD, 
 const DIRS := [&"east", &"south_east", &"south", &"south_west", &"west", &"north_west", &"north", &"north_east"]
 
 @export var speed: float = 92.0
-## Holding `run` (Shift / RT / L3 / the touch run toggle) multiplies walking speed by this.
+## Holding `run` (Shift / B after dodging / the touch run toggle) multiplies walking speed by this.
 @export var run_multiplier: float = 1.6
 @export var dash_speed: float = 270.0
 @export var dash_time: float = 0.17
@@ -37,6 +37,7 @@ var _ghost_t: float = 0.0
 var _anim_time: float = 0.0
 var running := false                      ## true while Kiana is actually running (moving + run held)
 var _dust_t: float = 0.0
+var magic := preload("res://scripts/player/guardian_magic.gd").new()
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -44,6 +45,7 @@ var _dust_t: float = 0.0
 
 
 func _ready() -> void:
+	add_child(magic)
 	add_to_group(&"player")
 	hurtbox.hurt.connect(_on_hurt)
 	GameState.player_died.connect(_on_died)
@@ -51,6 +53,8 @@ func _ready() -> void:
 
 
 func lock(locked: bool) -> void:
+	magic.cancel()
+	magic.stop_breath()
 	## Cutscenes, room transitions and dialogue lock the player.
 	if state == State.DEAD:
 		return
@@ -87,13 +91,29 @@ func _input_dir() -> Vector2:
 
 func _state_move(delta: float) -> void:
 	var dir := _input_dir()
-	if dir.length() > 0.1:
+	if magic.breathing():
+		if Input.is_action_just_pressed(&"dash") and _dash_cd <= 0.0:
+			magic.stop_breath()
+			_start_dash(dir)
+			return
+		velocity = _strafe_velocity(dir)
+		move_and_slide()
+		_play(&"walk" if dir.length() > 0.1 else &"idle")
+		return
+	if not magic.wheel_open and dir.length() > 0.1:
 		facing = _snap8(dir)
 		if absf(dir.x) > absf(dir.y) + 0.05:
 			facing4 = Vector2(signf(dir.x), 0)
 		elif absf(dir.y) > 0.0:
 			facing4 = Vector2(0, signf(dir.y))
-		running = InputMap.has_action(&"run") and Input.is_action_pressed(&"run") and dir.length() > 0.5
+	if magic.handle_input(delta, dir):
+		velocity = Vector2.ZERO
+		running = false
+		_play(&"idle")
+		return
+	if dir.length() > 0.1:
+		# B starts a dodge on press. Only use its held state after the dodge.
+		running = Input.is_action_pressed(&"run") and not Input.is_action_just_pressed(&"dash") and dir.length() > 0.5
 		var mult := run_multiplier if running else 1.0
 		velocity = dir.normalized() * speed * mult * minf(dir.length() * 1.2, 1.0)
 		if running:
@@ -327,6 +347,7 @@ func _has_action(action: StringName) -> bool:
 
 
 func _start_dash(dir: Vector2) -> void:
+	running = false
 	state = State.DASH
 	_t = dash_time
 	_dash_cd = dash_cooldown + dash_time
@@ -374,6 +395,11 @@ func _spawn_ghost() -> void:
 func _on_hurt(hb: Hitbox) -> void:
 	if state == State.DEAD or state == State.LOCKED or pulled:
 		return
+	GameState.mark_combat()
+	if magic.absorb(hb):
+		return
+	magic.cancel()
+	magic.stop_breath()
 	if state == State.SHIELD and _blocks(hb):
 		_block(hb)
 		return
@@ -412,6 +438,8 @@ func _state_hurt(delta: float) -> void:
 
 
 func _on_died() -> void:
+	magic.cancel()
+	magic.stop_breath()
 	state = State.DEAD
 	velocity = Vector2.ZERO
 	_play(&"hurt", true)
@@ -581,12 +609,16 @@ func _start_shield() -> void:
 	Audio.sfx(&"shield_up")
 
 
+func _strafe_velocity(dir: Vector2) -> Vector2:
+	return dir.normalized() * speed * SHIELD_SPEED if dir.length() > 0.1 else Vector2.ZERO
+
+
 func _state_shield(delta: float) -> void:
 	if not _wants_shield():
 		state = State.MOVE
 		return
 	var dir := _input_dir()
-	velocity = dir.normalized() * speed * SHIELD_SPEED if dir.length() > 0.1 else Vector2.ZERO
+	velocity = _strafe_velocity(dir)
 	velocity += _shield_push
 	_shield_push = _shield_push.move_toward(Vector2.ZERO, 600.0 * delta)
 	move_and_slide()

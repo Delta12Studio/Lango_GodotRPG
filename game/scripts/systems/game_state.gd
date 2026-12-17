@@ -21,6 +21,15 @@ signal secret_found(secret_id: StringName)
 
 const ROOM_SIZE := Vector2i(480, 272)   ## one screen = 30 x 17 tiles of 16 px
 const TILE := 16
+const MAX_MANA := 60.0
+const MANA_SECRETS := [&"frost_isle", &"shrine_embers"]
+const COMBAT_SECONDS := 4.0
+const COMBAT_REGEN := 2.0
+const EXPLORATION_REGEN := 8.0
+
+var mana := MAX_MANA
+var equipped_spell := 0
+var _combat_left := 0.0
 
 var max_health: int = 6
 var health: int = 6
@@ -66,15 +75,56 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not get_tree().paused:
-		play_time += delta
+	if get_tree().paused:
+		return
+	play_time += delta
+	if health <= 0 or DialogueManager.is_active() or not get_tree().has_group(&"player"):
+		return
+	var rate := COMBAT_REGEN if _combat_left > 0.0 else EXPLORATION_REGEN
+	_combat_left = maxf(0.0, _combat_left - delta)
+	mana = minf(mana_capacity(), mana + rate * delta)
+
+
+func mark_combat() -> void:
+	_combat_left = COMBAT_SECONDS
+
+
+func spend_mana(cost: float) -> bool:
+	if not is_finite(cost) or cost <= 0.0 or mana < cost:
+		return false
+	mana -= cost
+	mark_combat()
+	return true
+
+
+func mana_capacity() -> float:
+	var capacity := MAX_MANA
+	for id in MANA_SECRETS:
+		if is_secret_found(id):
+			capacity += 10.0
+	return capacity
+
+
+func award_mana_secret(id: StringName) -> bool:
+	if not id in MANA_SECRETS or not find_secret(id):
+		return false
+	mana = minf(mana_capacity(), mana + 10.0)
+	SecretMarker.announce(self, "Maximum mana +10")
+	return true
+
+
+func restore_mana() -> void:
+	mana = mana_capacity()
+	_combat_left = 0.0
 
 
 func reset_run() -> void:
+	flags.clear()
+	restore_mana()
+	equipped_spell = 0
 	max_health = 6
 	health = max_health
 	keys = 0
-	flags.clear()
 	spawn_area = START_AREA
 	spawn_point = &"start"
 	glimmers = 0
@@ -141,6 +191,7 @@ func say(text: String) -> void:
 ## Serialisable snapshot for the save system.
 func to_dict() -> Dictionary:
 	return {
+		"mana": mana, "equipped_spell": equipped_spell,
 		"max_health": max_health, "health": health, "keys": keys,
 		"flags": flags, "spawn_area": spawn_area, "spawn_point": String(spawn_point),
 		"glimmers": glimmers, "max_glimmers": max_glimmers,
@@ -151,10 +202,19 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
+	flags = d.get("flags", {})
+	restore_mana()
+	equipped_spell = 0
+	var saved_mana: Variant = d.get("mana")
+	if saved_mana is float or saved_mana is int:
+		mana = clampf(saved_mana, 0.0, mana_capacity())
+	var saved_spell: Variant = d.get("equipped_spell")
+	if saved_spell is float or saved_spell is int:
+		if saved_spell >= 0 and saved_spell <= 3 and saved_spell == int(saved_spell):
+			equipped_spell = int(saved_spell)
 	max_health = int(d.get("max_health", 6))
 	health = int(d.get("health", max_health))
 	keys = int(d.get("keys", 0))
-	flags = d.get("flags", {})
 	spawn_area = d.get("spawn_area", spawn_area)
 	spawn_point = StringName(d.get("spawn_point", "start"))
 	glimmers = int(d.get("glimmers", 0))
@@ -376,13 +436,17 @@ func _setup_input() -> void:
 	_bind(&"move_right", [KEY_D, KEY_RIGHT], [JOY_BUTTON_DPAD_RIGHT], [[JOY_AXIS_LEFT_X, 1.0]])
 	_bind(&"attack", [KEY_J, KEY_SPACE, KEY_Z], [JOY_BUTTON_A], [])
 	_bind(&"dash", [KEY_K, KEY_X], [JOY_BUTTON_B], [])
-	# Hold to run (~1.6x walking speed): Shift, gamepad right trigger or left-stick click.
-	_bind(&"run", [KEY_SHIFT], [JOY_BUTTON_LEFT_STICK], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]])
+	_bind(&"run", [KEY_SHIFT], [JOY_BUTTON_B], [])
 	_bind(&"interact", [KEY_E, KEY_ENTER, KEY_C], [JOY_BUTTON_Y], [])
 	_bind(&"pause", [KEY_ESCAPE, KEY_P], [JOY_BUTTON_START], [])
 	_bind(&"debug_hitboxes", [KEY_F3], [], [])
 	_bind(&"use_item", [KEY_L, KEY_Q], [JOY_BUTTON_X], [])
 	_bind(&"item_cycle", [KEY_TAB], [JOY_BUTTON_RIGHT_SHOULDER], [])
+	_bind(&"magic", [KEY_F], [], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]])
+	_bind(&"spell_left", [], [], [[JOY_AXIS_RIGHT_X, -1.0]])
+	_bind(&"spell_right", [], [], [[JOY_AXIS_RIGHT_X, 1.0]])
+	_bind(&"spell_up", [], [], [[JOY_AXIS_RIGHT_Y, -1.0]])
+	_bind(&"spell_down", [], [], [[JOY_AXIS_RIGHT_Y, 1.0]])
 	# Hold to raise the shield (needs the Leaf Shield).
 	_bind(&"shield", [KEY_U, KEY_V], [JOY_BUTTON_LEFT_SHOULDER], [[JOY_AXIS_TRIGGER_LEFT, 1.0]])
 
