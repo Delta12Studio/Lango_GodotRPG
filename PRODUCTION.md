@@ -18,6 +18,17 @@ collision, magic and audio shutdown. The route test uses damage immunity.
 Puzzle checks stage positions and remove enemies. Combat balance, a full
 boss run, hardware controls and exports remain unverified.
 
+**World map and menu buttons** — M or controller Back opens a paused world
+map built from `data/world_map.json` plus the level scenes, so new Sunleaf
+Woods screens appear without data edits (new area scenes need one line).
+Visited screens are saved. Controller A confirms and B backs out of menus;
+a held A or B no longer swings, dodges or sprints as a menu closes. Godot
+4.8 checks passed for the new world map test and the magic, items, village,
+interiors, save, save picker, collision, audio, woods, shrine bow, frost,
+secrets, item get, desert, temple, spin run and boss suites. The ui_capture
+dialogue-close checks fail before and after this change. Real gamepads and
+touch devices remain unverified.
+
 **Next playtest** — Start a new slot, leave Willowbrook west and follow
 the shield route to the shrine. Can you find the north turn without a
 marker? Check whether the west eye teaches the shot clearly and whether

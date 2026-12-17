@@ -124,6 +124,7 @@ func end() -> void:
 	_visible_choices = []
 	if pause_game:
 		get_tree().paused = _was_paused
+	GameState.guard_menu_input()
 	var id := _dialogue_id
 	_dialogue_id = ""
 	_ended_this_frame = true

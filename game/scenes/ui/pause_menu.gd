@@ -31,7 +31,9 @@ func is_open() -> bool:
 
 
 func can_open() -> bool:
-	return get_tree().get_first_node_in_group("player") != null and not DialogueManager.is_active()
+	var map := get_tree().get_first_node_in_group(&"world_map")
+	return get_tree().get_first_node_in_group("player") != null and not DialogueManager.is_active() \
+			and not (map and map.is_open())
 
 
 func open() -> void:
@@ -52,6 +54,7 @@ func close() -> void:
 	visible = false
 	Audio.sfx(&"pause_close")
 	get_tree().paused = _was_paused
+	GameState.guard_menu_input()   # B that closed the menu must not dodge on the way out
 	closed.emit()
 
 
