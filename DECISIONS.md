@@ -7,12 +7,14 @@
 | Kiana begins at her Willowbrook home and can return to rest | New games start there. Keep existing checkpoints playable. |
 | Kiana begins as an apprentice training to become a village guardian (Option B) | No mentor or plot details have been approved yet. |
 | Kiana is a Spellblade Guardian | Swordplay and magic share the spotlight. The revised starter spells are Healing Bloom, Fire Breath, Ice Spikes and Divine Shield. |
-| Secrets reward careful observation | Use subtle environmental clues that players can discover without explicit directions. |
+| Secrets reward careful observation (desert and dungeons only since 2026-12-17) | Use subtle environmental clues that players can discover without explicit directions. |
 | The Living World begins in Willowbrook and Sunleaf Woods | Leave the desert for a later pass. |
 | Kiana finds the Starwood Bow inside Mossroot Shrine | Keep the forest route open with the Leaf Shield alone. Teach archery with puzzles inside the shrine. |
 | Spells are combat-only for now (replaces "Magic plays a growing role in puzzles", 2026-12-17) | No puzzle, secret, plant, brazier or crossing reacts to a spell. Overworld puzzles use the sword, shield, bow, bombs, pushing, timing and observation. |
 | Eye-switches appear only inside dungeons (2026-12-17) | Remove them from the woods, village and fields. Inside a dungeon, set them into architecture. |
 | Every puzzle and secret has a reason to exist in the world | Review layouts with `.claude/agents/world-logic.md` before and after building. |
+| No overworld puzzles or secrets in Willowbrook and Sunleaf Woods (2026-12-17, replaces the 06 puzzle pass) | Dungeons keep theirs. Shield (memorial chest), bow (Mossroot Shrine) and bombs (camp chest) are found directly. The six forest and village heart pieces are training-ground trial rewards. |
+| Combat is the focus: very demanding but fair (2026-12-17) | Every enemy attack has a wind-up (white = block or parry, red = dodge only). No unavoidable hits. At most two enemies attack at once. Every action costs stamina or commits Kiana to a recovery. Frame data and the contract live in game/STUDIO.md ("Combat"). |
 | Peaceful exploration alternates with danger | Leave room between encounters to explore, notice clues and recover. |
 | Studio 2.0 uses focused assignments and milestone handoffs | Keep the current brief on the board and use specialist workflows on demand. |
 

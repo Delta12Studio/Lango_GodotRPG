@@ -2,6 +2,13 @@ class_name Enemy
 extends CharacterBody2D
 ## Base enemy: health, knockback, i-frames, flash, death poof and drops.
 ## Subclasses override _ai(delta) and set `velocity`; the base handles the rest.
+##
+## Combat contract (STUDIO.md "Combat"): the Contact hitbox only hurts while an attack
+## is out (strike(true)). Every attack is announced by windup(): a held wind-up,
+## a pulsing flash (white = block or parry it, red = dodge it) and a cue sound, at
+## least 0.4 s before damage. At most MAX_ATTACKERS enemies wind up or attack at
+## once (request_attack / release_attack); the rest reposition. A perfect parry calls
+## parried(): the enemy is staggered and open.
 ## Rooms call reset_enemy() when the player re-enters (classic screen-room respawn).
 ##
 ## Scene contract: children Sprite (AnimatedSprite2D), Hurtbox (Hurtbox, mask
@@ -11,7 +18,7 @@ signal died(enemy: Enemy)
 
 @export var max_hp: int = 2                ## in sword damage units (tap = 2, spin = 4)
 @export var contact_damage: int = 1        ## half hearts
-@export var heart_drop_chance: float = 0.3
+@export var heart_drop_chance: float = 0.15
 ## Chance to drop a Glimmer (1, sometimes 5) when no heart dropped.
 @export var glimmer_drop_chance: float = 0.6
 ## Chance to drop a bundle of 5 arrows (only once Kiana has the bow) when no heart dropped.
@@ -19,6 +26,10 @@ signal died(enemy: Enemy)
 @export var knockback_resist: float = 0.0  ## 0 = full knockback, 1 = none
 @export var death_effect: StringName = &"poof"
 @export var auto_flip: bool = true       ## mirror the sprite when moving left (off for 4/8-direction art)
+## Hits taken without flinching before poise breaks. 0 = every hit flinches.
+@export var poise: int = 0
+## How long a perfect parry leaves this enemy open.
+@export var parry_stagger: float = 1.0
 
 var hp: int
 var home: Vector2
@@ -33,6 +44,14 @@ var _before_ice_tint: Color
 var _before_ice_speed: float
 var _before_ice_contact: bool
 
+const MAX_ATTACKERS := 2
+static var _attackers: Array = []
+var staggered := 0.0            ## > 0 after a parry: open, cannot attack
+var _poise_hits := 0
+var _poise_t := 0.0
+var _tele: Tween
+var _parry_fx: Node2D
+
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var contact: Hitbox = $Contact
@@ -46,6 +65,8 @@ func _ready() -> void:
 	hp = max_hp
 	home = position
 	contact.damage = contact_damage
+	contact.source = self
+	contact.active = false
 	hurtbox.invulnerable_time = 0.25
 	hurtbox.hurt.connect(_on_hurt)
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(&"idle"):
@@ -64,6 +85,11 @@ func set_room_active(on: bool) -> void:
 
 func reset_enemy() -> void:
 	_clear_binding()
+	release_attack()
+	end_windup()
+	strike(false)
+	_end_stagger()
+	_poise_hits = 0
 	position = home
 	hp = max_hp
 	_knock = Vector2.ZERO
@@ -73,6 +99,18 @@ func reset_enemy() -> void:
 
 func _physics_process(delta: float) -> void:
 	if _tick_freeze(delta):
+		return
+	_poise_t -= delta
+	if _poise_t <= 0.0:
+		_poise_hits = 0
+	if staggered > 0.0:
+		staggered -= delta
+		velocity = _knock
+		_knock = _knock.move_toward(Vector2.ZERO, 600.0 * delta)
+		move_and_slide()
+		sprite.rotation = sin(staggered * 30.0) * 0.06
+		if staggered <= 0.0:
+			_end_stagger()
 		return
 	if _stun > 0.0:
 		_stun -= delta
@@ -90,6 +128,93 @@ func _ai(_delta: float) -> void:
 	velocity = Vector2.ZERO
 
 
+# --- combat contract ----------------------------------------------------------------
+
+## Asks for one of the room's attack slots. Hold it from wind-up to recovery.
+func request_attack() -> bool:
+	_attackers = _attackers.filter(func(e): return is_instance_valid(e) and e.is_inside_tree() \
+			and e.active and e.hp > 0 and not e.frozen and e.staggered <= 0.0)
+	if self in _attackers:
+		return true
+	if _attackers.size() >= MAX_ATTACKERS:
+		return false
+	_attackers.append(self)
+	return true
+
+
+func release_attack() -> void:
+	_attackers.erase(self)
+
+
+static func attackers() -> int:
+	return _attackers.filter(func(e): return is_instance_valid(e)).size()
+
+
+## Wind-up: a pulsing flash on the held pose and its cue sound. red = unblockable.
+func windup(red: bool, time: float, sound: StringName = &"") -> void:
+	end_windup()
+	contact.unblockable = red
+	if red:
+		Audio.sfx(&"danger")
+	if sound != &"":
+		Audio.sfx(sound)
+	var hot := Color(2.4, 0.55, 0.45) if red else Color(2.2, 2.2, 2.2)
+	var pulses := maxi(2, int(time / 0.16))
+	_tele = create_tween()
+	for i in pulses:
+		_tele.tween_property(sprite, "modulate", hot, time / pulses * 0.35)
+		_tele.tween_property(sprite, "modulate", Color.WHITE, time / pulses * 0.65)
+
+
+func end_windup() -> void:
+	if _tele and _tele.is_valid():
+		_tele.kill()
+	_tele = null
+	if is_instance_valid(sprite):
+		sprite.modulate = Color.WHITE
+
+
+## Turns the attack hitbox on or off. Damage and knockback stay as set unless given.
+func strike(on: bool, dmg := -1, knock := -1.0) -> void:
+	if dmg >= 0:
+		contact.damage = dmg
+	if knock >= 0.0:
+		contact.knockback = knock
+	contact._hit.clear()
+	contact.active = on and not frozen
+
+
+## Kiana's perfect parry: the attack stops, the enemy reels and stays open.
+func parried(by: Node2D) -> void:
+	release_attack()
+	end_windup()
+	strike(false)
+	_on_parried()
+	staggered = parry_stagger
+	var away := (global_position - by.global_position).normalized() if by else Vector2.ZERO
+	_knock = away * 140.0 * (1.0 - knockback_resist)
+	if not is_instance_valid(_parry_fx):
+		_parry_fx = VFX.attach(&"stunned", self, Vector2(0, -22))
+
+
+func _end_stagger() -> void:
+	staggered = 0.0
+	sprite.rotation = 0.0
+	if is_instance_valid(_parry_fx):
+		_parry_fx.queue_free()
+	_parry_fx = null
+
+
+## Subclasses: drop the current attack (wind-up interrupted, parried, frozen).
+func _interrupted() -> void:
+	pass
+
+
+## Subclasses: extra reaction to a parry (default: same as an interruption).
+func _on_parried() -> void:
+	_interrupted()
+
+
 ## Pushed away without damage (Kiana's shield, explosions' shockwave).
 func knock_back(dir: Vector2, force: float) -> void:
 	_knock = dir.normalized() * force * (1.0 - knockback_resist)
@@ -101,6 +226,9 @@ func _freeze(crystal_scale: float) -> void:
 	if frozen:
 		return
 	frozen = true
+	release_attack()
+	end_windup()
+	_interrupted()
 	_before_ice_tint = sprite.self_modulate
 	_before_ice_speed = sprite.speed_scale
 	_before_ice_contact = contact.active
@@ -135,7 +263,7 @@ func _clear_binding() -> void:
 	frozen = false
 	sprite.self_modulate = _before_ice_tint
 	sprite.speed_scale = _before_ice_speed
-	contact.active = _before_ice_contact
+	contact.active = false
 	_ice.queue_free()
 	_ice = null
 
@@ -154,17 +282,35 @@ func _spell_damage(hb: Hitbox, crystal_scale := 0.45) -> int:
 
 
 func _on_hurt(hb: Hitbox) -> void:
-	hp -= _spell_damage(hb)
+	var dmg := _spell_damage(hb)
+	hp -= dmg
 	var away := hb.knock_dir(global_position)
-	_knock = away * hb.knockback * (1.0 - knockback_resist)
-	_stun = 0.0 if frozen else 0.18
+	if is_instance_valid(hb.source) and hb.source.is_in_group(&"player"):
+		GameState.gain_mana(1.0)
+	var heavy := dmg >= 4 or hp <= 0
+	# Poise: big enemies shrug off the first hits, then flinch (and drop their attack).
+	_poise_t = 2.0
+	_poise_hits += 1
+	var flinch := poise <= 0 or _poise_hits > poise or staggered > 0.0
+	if flinch:
+		_poise_hits = 0
+		_knock = away * hb.knockback * (1.0 - knockback_resist)
+		_stun = 0.0 if frozen else 0.18
+		if staggered <= 0.0:
+			release_attack()
+			end_windup()
+			strike(false)
+			_interrupted()
+	else:
+		_knock = away * hb.knockback * 0.15
+		_stun = 0.04
 	_flash()
-	Audio.sfx(&"hit_heavy" if hb.damage >= 4 or hp <= 0 else &"hit")
+	Audio.sfx(&"hit_heavy" if heavy else &"hit")
 	# spark on the side the blow came from
-	_fx(&"hit-spark", global_position + Vector2(0, -8) - away * 6.0, away.angle() + PI)
-	var vfx := get_node_or_null(^"/root/VFX")
-	if vfx and vfx.has_method(&"hitstop"):
-		vfx.hitstop(0.09 if hp <= 0 or hb.damage >= 4 else 0.05)
+	_fx(&"crit-hit" if dmg >= 4 else &"hit-spark", global_position + Vector2(0, -8) - away * 6.0, away.angle() + PI)
+	VFX.hitstop(0.1 if heavy else 0.05)
+	if heavy:
+		VFX.shake(1.5, 0.12)
 	if hp <= 0:
 		_die()
 
@@ -180,6 +326,8 @@ func _flash() -> void:
 
 func _die() -> void:
 	_clear_binding()
+	release_attack()
+	_end_stagger()
 	_fx(death_effect, global_position + Vector2(0, -6), 0.0)
 	Audio.sfx(&"enemy_die")
 	if randf() < heart_drop_chance and ResourceLoader.exists(HEART_SCENE):

@@ -206,25 +206,31 @@ func _physics_process(_d: float) -> bool:
 				var s = node("Entities/Scarab1")
 				s.global_position = W(2, 2, 240, 120)
 				place(W(2, 2, 240, 200), Vector2.UP)
-			if _t > 4:
-				if gs.has_item(&"shield"):
-					Input.action_press(&"shield")
 			var s = node("Entities/Scarab1")
+			# a held shield only blocks (and breaks); raise it as the rush arrives to parry
+			if _t > 40 and s and gs.has_item(&"shield"):
+				if s.state == 2 and s.global_position.distance_to(p.global_position) < 30.0:
+					Input.action_press(&"shield")
+				elif s.state != 2:
+					Input.action_release(&"shield")
 			if _t % 60 == 0 and s:
 				print("TEMPLE dbg scarab state=", s.state, " pos=", s.global_position - W(2, 2, 0, 0), " active=", s.active, " kiana=", p.global_position - W(2, 2, 0, 0), " kstate=", p.state)
 			if s and s.is_flipped():
 				_shoot("scarab_flipped")
-				check(true, "a scarab rushing into the shield goes over")
+				check(true, "a scarab parried mid-rush goes over")
+				Input.action_release(&"shield")
 				next()
 			elif _t > 400:
 				_shoot("scarab_not_flipped")
-				check(false, "a scarab rushing into the shield goes over (shield=%s)" % gs.has_item(&"shield"))
+				check(false, "a scarab parried mid-rush goes over (shield=%s)" % gs.has_item(&"shield"))
 				next()
 		9:
-			if _t < 20 and _t % 10 < 2:
+			if _t == 1 and node("Entities/Scarab1"):
+				place(node("Entities/Scarab1").global_position + Vector2(0, -24), Vector2.DOWN)   # the parry knocked it to the wall
+			if _t > 2 and _t < 24 and _t % 10 < 2:
 				Input.action_press(&"attack")
 			if _t == 60:
-				check(not is_instance_valid(node("Entities/Scarab1")) or node("Entities/Scarab1").hp < 4, "sword hurts a flipped scarab")
+				check(not is_instance_valid(node("Entities/Scarab1")) or node("Entities/Scarab1").hp < node("Entities/Scarab1").max_hp, "sword hurts a flipped scarab")
 				place(W(2, 2, 232, 70), Vector2.UP)
 				next()
 		10:

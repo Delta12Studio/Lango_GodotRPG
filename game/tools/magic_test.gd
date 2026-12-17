@@ -96,7 +96,7 @@ func _check_dodge_run() -> void:
 	_button_b(true)
 	await _frames(3)
 	_check(player.state == player.State.DASH, "second press dodges")
-	await _frames(13)
+	await _frames(24)   # the roll is 20 frames with its recovery
 	_check(player.running and player.velocity.length() > player.speed, "held B sprints after dodge")
 	await _frames(22)
 	_check(player.running and player.state == player.State.MOVE, "holding past cooldown does not dodge again")

@@ -1,6 +1,39 @@
 # Strive | The Legend of Kiana production board
 
-## Current handoff | 06 Deeper Willowbrook and Sunleaf Woods
+## Current handoff | 07 Combat overhaul
+
+The Lead Designer removed every overworld puzzle and secret in Willowbrook and
+Sunleaf Woods (dungeons unchanged) and set combat as the focus: very demanding
+but fair (DECISIONS.md). The shield is in the memorial chest, the bow in
+Mossroot Shrine and the first 5 bombs in the woodcutters' camp chest; the
+rockslide is open. Mossy Hollow, the well cistern and the watchtower interior
+are gone; saves made inside them load nearby. The six heart pieces moved to
+the six trials of the Guardian Training Ground arena.
+
+Combat: frame data with startup and recovery on every move, a 9-frame input
+buffer, stamina (attacks, dodges, blocks, bow, sprint), perfect parry
+(8 frames, 0.5 s recharge), guard break, perfect dodge (slowmo, stamina back,
+counter for double damage), spells linked out of the combo. Enemies wind up
+before every attack (white = parry, red = dodge), at most two attack at once,
+and each has its own pattern; HP, damage and the two bosses were retuned.
+Hitstop, shake, knockback, sparks and sound on every hit. The full contract
+and table are in game/STUDIO.md ("Combat"). New sounds from tools/make_sfx.py.
+No new art: the stamina bar is drawn in code from existing palette colours and
+the trial board reuses the signpost.
+
+All `*_test.gd` suites pass under xvfb, plus the new `combat_test.gd`
+(buffer, stamina, parry and recharge, guard break, red attacks, perfect and
+late dodge, counter, linked spell, wind-up before every enemy attack, the
+two-attacker token, an old save from the removed cistern, the trial board).
+
+**Next playtest** — Press F9 in a debug build (or walk to the training ground
+south-west of the memorial) and run trials 1 to 3. Can you read every wind-up?
+Does any hit feel unavoidable? Is the parry window too tight or too loose?
+Then fight Gorrak: parry his white smash, dodge the red charge and leap.
+
+## Previous handoff | 06 Deeper Willowbrook and Sunleaf Woods
+
+(Superseded by 07: its overworld puzzles and secrets were removed.)
 
 Rebuilt both starting areas from the approved world-logic audit. Eye switches
 now live only in dungeons and spells no longer touch puzzles (DECISIONS.md).

@@ -146,7 +146,7 @@ func _run() -> void:
 	_check(shop.buy(stock[0]) == "" and gs.health == mini(hp + 6, gs.max_health), "Recovery Hearts heal")
 	_check(gs.glimmers == 80, "hearts cost 10 Glimmers (%d left)" % gs.glimmers)
 	_check(shop.buy(stock[0]) == "Your hearts are already full.", "no hearts sold at full health")
-	gs.give_item(&"bomb", 1)   # the watchtower's bomb bag
+	gs.give_item(&"bomb", 1)   # the camp chest's blasting powder
 	shop._fill()
 	stock = shop.visible_stock()
 	_check(stock.size() == 2, "once Kiana carries bombs, Pip sells them")
@@ -171,7 +171,6 @@ func _run() -> void:
 	_check(gs.is_quest_active(&"lost_satchel"), "Mira gives the satchel quest")
 	var sat := _ent("Satchel")
 	_check(sat != null and sat.visible, "the satchel lies in the hens' nest")
-	_check(_ent("Page1") != null and _ent("Page4") != null, "Mira's pattern pages mark the trail")
 	await _tp(sat.global_position + Vector2(0, 30))
 	await _shot_png("hens_nest")
 	await _tp(sat.global_position)

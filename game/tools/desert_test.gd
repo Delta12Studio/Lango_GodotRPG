@@ -116,10 +116,9 @@ func _run() -> void:
 		gs.heal(99)
 
 	# remove enemies for the hazard checks
+	# (freed: room changes wake a paused enemy, and enemies now hunt Kiana down)
 	for e in get_nodes_in_group(&"enemies"):
-		e.set_physics_process(false)
-		e.visible = false
-		e.get_node("Contact").active = false
+		e.queue_free()
 
 	# ---- quicksand: stand in a pit -> swallowed, hurt, put back outside
 	var qs: Node = main.area.get_node("Quicksand")
@@ -158,7 +157,7 @@ func _run() -> void:
 		hp0 = gs.health
 		heat.heat = 0.9
 		await _frames(60 * 4)
-		_check(gs.health == hp0 and heat.heat < 0.2, "shade cools Kiana down (heat %.2f)" % heat.heat)
+		_check(gs.health == hp0 and heat.heat < 0.2, "shade cools Kiana down (heat %.2f, hp %d -> %d)" % [heat.heat, hp0, gs.health])
 
 	# ---- boar: lines up and charges
 	for e in get_nodes_in_group(&"enemies"):

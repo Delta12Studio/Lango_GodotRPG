@@ -1,7 +1,9 @@
 class_name Kiana
 extends CharacterBody2D
-## Kiana, the player. Top-down 8-way movement, sword (tap) / spin slash (hold),
-## dash with i-frames, block pushing, interaction and knockback.
+## Kiana, the player. Top-down 8-way movement, a three-hit sword combo with fixed
+## startup and recovery, a charged spin, a dodge roll with i-frames, the Leaf Shield
+## with perfect parry, stamina, input buffering, block pushing and interaction.
+## Frame data and the combat contract: STUDIO.md "Combat".
 ##
 ## Animation contract (see STUDIO.md): $Sprite.sprite_frames has animations named
 ## "<action>_<direction>", e.g. "walk_east", "attack_north", with direction one of
@@ -10,26 +12,22 @@ extends CharacterBody2D
 
 signal attacked(kind: StringName)
 
-enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH, SHIELD, BOW, HOOK }
+enum State { MOVE, ATTACK, CHARGE_SPIN, DASH, HURT, DEAD, LOCKED, PUSH, SHIELD, BOW, HOOK, CAST }
 
 const DIRS := [&"east", &"south_east", &"south", &"south_west", &"west", &"north_west", &"north", &"north_east"]
 
 @export var speed: float = 92.0
 ## Holding `run` (Shift / B after dodging / the touch run toggle) multiplies walking speed by this.
 @export var run_multiplier: float = 1.6
-@export var dash_speed: float = 270.0
-@export var dash_time: float = 0.17
-@export var dash_cooldown: float = 0.35
-@export var attack_time: float = 0.26
+@export var dash_speed: float = 250.0
 @export var spin_charge_time: float = 0.55
-@export var hurt_time: float = 0.22
-@export var invuln_after_hit: float = 1.0
+@export var hurt_time: float = 0.3
+@export var invuln_after_hit: float = 0.6
 
 var state: State = State.MOVE
 var facing: Vector2 = Vector2.DOWN        ## last 8-way movement direction (normalized)
 var facing4: Vector2 = Vector2.DOWN       ## cardinal facing for attacks
 var _t: float = 0.0
-var _dash_cd: float = 0.0
 var _charge: float = 0.0
 var _push_t: float = 0.0
 var _knock: Vector2 = Vector2.ZERO
@@ -48,6 +46,7 @@ func _ready() -> void:
 	add_child(magic)
 	add_to_group(&"player")
 	hurtbox.hurt.connect(_on_hurt)
+	hurtbox.evaded.connect(_on_evaded)
 	GameState.player_died.connect(_on_died)
 	_play(&"idle")
 
@@ -67,9 +66,9 @@ func lock(locked: bool) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_dash_cd = maxf(_dash_cd - delta, 0.0)
 	_grace = maxf(_grace - delta, 0.0)
 	_anim_time += delta
+	_tick_combat(delta)
 	match state:
 		State.MOVE: _state_move(delta)
 		State.ATTACK: _state_attack(delta)
@@ -80,6 +79,7 @@ func _physics_process(delta: float) -> void:
 		State.SHIELD: _state_shield(delta)
 		State.BOW: _state_bow(delta)
 		State.HOOK: _state_hook(delta)
+		State.CAST: _state_cast(delta)
 		_: velocity = Vector2.ZERO
 	# i-frame flicker
 	sprite.visible = not (hurtbox.is_invulnerable() and state != State.DASH and fmod(_anim_time, 0.1) < 0.05)
@@ -92,8 +92,9 @@ func _input_dir() -> Vector2:
 func _state_move(delta: float) -> void:
 	var dir := _input_dir()
 	if magic.breathing():
-		if GameState.action_just_pressed(&"dash") and _dash_cd <= 0.0:
+		if _buffered(&"dash") and _can_pay(DODGE_COST):
 			magic.stop_breath()
+			_take(&"dash")
 			_start_dash(dir)
 			return
 		velocity = _strafe_velocity(dir)
@@ -113,13 +114,16 @@ func _state_move(delta: float) -> void:
 		return
 	if dir.length() > 0.1:
 		# B starts a dodge on press. Only use its held state after the dodge.
-		running = GameState.action_pressed(&"run") and not GameState.action_just_pressed(&"dash") and dir.length() > 0.5
+		running = GameState.action_pressed(&"run") and not GameState.action_just_pressed(&"dash") \
+				and dir.length() > 0.5 and GameState.stamina > 0.0
 		var mult := run_multiplier if running else 1.0
 		velocity = dir.normalized() * speed * mult * minf(dir.length() * 1.2, 1.0)
 		if running:
 			_play(&"run" if _has_action(&"run") else &"walk")
 			sprite.speed_scale = 1.0 if _has_action(&"run") else run_multiplier
 			_run_dust(delta)
+			GameState.drain_stamina(SPRINT_DRAIN * delta)
+			_stamina_idle = STAMINA_DELAY
 		else:
 			sprite.speed_scale = 1.0
 			_play(&"walk")
@@ -134,9 +138,11 @@ func _state_move(delta: float) -> void:
 	_try_push(dir, delta)
 	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
 
-	if GameState.action_just_pressed(&"attack"):
+	if _buffered(&"attack"):
+		_take(&"attack")
 		_start_attack()
-	elif GameState.action_just_pressed(&"dash") and _dash_cd <= 0.0:
+	elif _buffered(&"dash"):
+		_take(&"dash")
 		_start_dash(dir)
 	elif GameState.action_just_pressed(&"interact"):
 		_interact()
@@ -157,15 +163,21 @@ func _run_dust(delta: float) -> void:
 
 
 # --- sword ---------------------------------------------------------------------
-# Every swing has the same timing, reach and arc in all four directions: the slash
-# effect is drawn facing east and rotated to the facing, and the effect's own
-# opaque pixels are the damage area (EffectHitbox).
+# Every swing has the same reach and arc in all four directions: the slash effect is
+# drawn facing east and rotated to the facing, and the effect's own opaque pixels are
+# the damage area (EffectHitbox). Timing is in frames at 60 fps (STUDIO.md "Combat").
 
-const SWING_WINDUP := 0.08      ## 2 wind-up frames of 6; the slash starts on the strike frame
-const SWING_TIME := 0.24         ## whole swing incl. recovery
-const COMBO_OPEN := 0.09         ## from here a tap queues the next hit
-const COMBO_GRACE := 0.12        ## after the swing, still chains if tapped
-const SPIN_TIME := 0.42
+const F := 1.0 / 60.0
+## startup, active, recovery (frames); stamina; damage; knockback; lunge speed;
+## chain = recovery frame from which the next slash may start (-1: never), dodge =
+## the same for a dodge, spell = the same for a linked spell.
+const SLASHES := [
+	{start = 5, active = 4, rec = 12, cost = 12.0, dmg = 2, knock = 170.0, lunge = 30.0, chain = 6, dodge = 8, spell = -1},
+	{start = 5, active = 4, rec = 14, cost = 12.0, dmg = 2, knock = 170.0, lunge = 30.0, chain = 6, dodge = 10, spell = 6},
+	{start = 9, active = 5, rec = 22, cost = 18.0, dmg = 4, knock = 260.0, lunge = 80.0, chain = -1, dodge = -1, spell = 12},
+]
+const SPIN := {start = 4, active = 10, rec = 24, cost = 30.0, dmg = 4, knock = 320.0}
+const COMBO_GRACE := 0.2         ## after a swing ends, a tap still continues the combo
 const CHEST := Vector2(0, -14)
 
 ## [effect, folder, scale, speed]; the first available entry is used.
@@ -175,54 +187,86 @@ const FX_WAVE := [[&"sword-wave", "res://assets/vfx/kiana/", 1.0, 1.0], [&"sword
 const FX_CHARGE := [[&"charge-glow", "res://assets/vfx/kiana/", 1.0, 1.0]]
 
 var combo := 0                   ## 1..3 during a combo
-var _queued := false
 var _grace := 0.0
 var _swung := false
+var _spinning := false
+var _move: Dictionary = {}       ## the SLASHES / SPIN entry being performed
 var _charge_fx: Node2D
 var _charged := false
 var _wave: Node2D
 
 
+## Frames since the move's recovery began (negative during startup and active).
+func recovery_frame() -> float:
+	return (_t - (_move.start + _move.active) * F) / F
+
+
 func _start_attack() -> void:
 	if _grace <= 0.0:
 		combo = 0
-	combo = combo % 3 + 1
+	var next := combo % 3 + 1
+	if not _pay(SLASHES[next - 1].cost):
+		return
+	combo = next
 	_grace = 0.0
 	state = State.ATTACK
 	_t = 0.0
-	_queued = false
 	_swung = false
+	_spinning = false
+	_move = SLASHES[combo - 1]
 	facing = facing4
-	velocity = facing4 * (55.0 if combo == 3 else 30.0)
-	_play_timed(&"attack", SWING_TIME)
+	velocity = facing4 * _move.lunge
+	_play_timed(&"attack", (_move.start + _move.active + _move.rec) * F)
 
 
 func _state_attack(delta: float) -> void:
 	_t += delta
 	velocity = velocity.move_toward(Vector2.ZERO, 500.0 * delta)
 	move_and_slide()
-	if not _swung and _t >= SWING_WINDUP:
+	if not _swung and _t >= _move.start * F:
 		_swung = true
-		_swing()
-	if _t >= COMBO_OPEN and GameState.action_just_pressed(&"attack") and combo < 3:
-		_queued = true
-	if _t >= SWING_TIME:
+		if _spinning:
+			_spin_strike()
+		else:
+			_swing()
+	var r := recovery_frame()
+	if spell_link_open() and Input.is_action_just_pressed(&"magic") and magic.cast_linked():
 		sprite.speed_scale = 1.0
-		if _queued:
+		state = State.MOVE
+		return
+	if not _spinning:
+		if _move.chain >= 0 and r >= _move.chain and _buffered(&"attack") and combo < 3 \
+				and _can_pay(SLASHES[combo].cost):
+			_take(&"attack")
+			_grace = 1.0
 			_start_attack()
-		elif Input.is_action_pressed(&"attack"):
+			return
+		if _move.dodge >= 0 and r >= _move.dodge and _buffered(&"dash") and _can_pay(DODGE_COST):
+			_take(&"dash")
+			sprite.speed_scale = 1.0
+			_start_dash(_input_dir())
+			return
+	if r >= _move.rec:
+		sprite.speed_scale = 1.0
+		if not _spinning and Input.is_action_pressed(&"attack"):
 			_start_charge()
 		else:
-			_grace = COMBO_GRACE if combo < 3 else 0.0
+			_grace = COMBO_GRACE if combo < 3 and not _spinning else 0.0
+			_spinning = false
 			state = State.MOVE
+
+
+## May a spell be linked out of the current swing right now? (GuardianMagic asks.)
+func spell_link_open() -> bool:
+	return state == State.ATTACK and not _spinning and _move.spell >= 0 and recovery_frame() >= _move.spell
 
 
 func _swing() -> void:
 	var fx := _make_fx(FX_SLASH)
 	if fx == null:
 		return
-	fx.damage = 2
-	fx.knockback = 260.0 if combo == 3 else 170.0
+	fx.damage = _move.dmg * (2 if _use_counter() else 1)
+	fx.knockback = _move.knock
 	fx.flip_v = combo == 2          # backhand on the 2nd hit, same arc and reach
 	fx.center_on_axis = true
 	fx.clang_mask = 32              # sparks off the push block
@@ -230,9 +274,11 @@ func _swing() -> void:
 	fx.rotation = facing4.angle()
 	fx.z_index = -1 if facing4.y < 0 else 1
 	add_child(fx)
+	if fx.damage > _move.dmg:
+		fx.landed.connect(_on_counter_landed)
 	Audio.sfx(&"sword_swing_heavy" if combo == 3 else &"sword_swing", 1.0 + 0.07 * (combo - 1))
 	attacked.emit(&"slash")
-	if GameState.health >= GameState.max_health and not is_instance_valid(_wave):
+	if combo == 3 and GameState.health >= GameState.max_health and not is_instance_valid(_wave):
 		_fire_wave()
 
 
@@ -265,6 +311,7 @@ func _state_charge(delta: float) -> void:
 	var dir := _input_dir()
 	velocity = dir.normalized() * speed * 0.45 if dir.length() > 0.1 else Vector2.ZERO
 	move_and_slide()
+	_stamina_idle = STAMINA_DELAY
 	_play(&"charge" if _has_action(&"charge") else (&"walk" if velocity != Vector2.ZERO else &"idle"))
 	if not _charged and _charge >= spin_charge_time:
 		_charged = true
@@ -282,9 +329,14 @@ func _state_charge(delta: float) -> void:
 			_charge_fx = g
 	# full-charge glow pulse (works with or without the glow sheet)
 	sprite.modulate = Color(1.5, 1.6, 2.0) if _charged and fmod(_anim_time, 0.14) < 0.07 else Color.WHITE
+	if _buffered(&"dash") and _can_pay(DODGE_COST):
+		_take(&"dash")
+		_end_charge()
+		_start_dash(dir)
+		return
 	if not Input.is_action_pressed(&"attack"):
 		_end_charge()
-		if _charged:
+		if _charged and _pay(SPIN.cost):
 			_start_spin()
 		else:
 			state = State.MOVE
@@ -300,23 +352,25 @@ func _end_charge() -> void:
 func _start_spin() -> void:
 	state = State.ATTACK
 	combo = 3
-	_t = SWING_TIME - SPIN_TIME     # reuse the swing timer, longer
-	_swung = true
-	_queued = false
+	_t = 0.0
+	_swung = false
+	_spinning = true
+	_move = SPIN
 	velocity = Vector2.ZERO
-	_play_timed(&"spin" if _has_action(&"spin") else &"attack", SPIN_TIME)
+	_play_timed(&"spin" if _has_action(&"spin") else &"attack", (SPIN.start + SPIN.active + SPIN.rec) * F)
+
+
+func _spin_strike() -> void:
 	var fx := _make_fx(FX_SPIN)
 	if fx:
 		if fx.effect == &"spin-hit-kiana" or fx.effect == &"kiana-spin":
 			fx.visual = &"spin-slash-kiana"   # pixelfx spin slash; spin-hit-kiana is traced from it
-		fx.damage = 4
-		fx.knockback = 320.0
+		fx.damage = SPIN.dmg * (2 if _use_counter() else 1)
+		fx.knockback = SPIN.knock
 		fx.clang_mask = 32
 		fx.position = Vector2.ZERO
 		add_child(fx)
-	var vfx := get_node_or_null(^"/root/VFX")
-	if vfx and vfx.has_method(&"hitstop"):
-		vfx.hitstop(0.04)
+	VFX.hitstop(0.04)
 	Audio.sfx(&"spin_attack")
 	attacked.emit(&"spin")
 
@@ -346,15 +400,30 @@ func _has_action(action: StringName) -> bool:
 	return sprite.sprite_frames.has_animation(StringName(String(action) + "_south"))
 
 
+# --- dodge roll ----------------------------------------------------------------
+# 2 frames of startup, 10 of invulnerability, 8 of recovery (slow, still vulnerable).
+# An attack that would have hit in the first 5 invulnerable frames is a perfect dodge.
+
+const DODGE := {start = 2, iframes = 10, rec = 8}
+const DODGE_COST := 25.0
+const PERFECT_DODGE_FRAMES := 5
+const DODGE_CANCEL := 4            ## recovery frame from which a slash may start
+
+
 func _start_dash(dir: Vector2) -> void:
+	if not _pay(DODGE_COST):
+		return
 	running = false
 	state = State.DASH
-	_t = dash_time
-	_dash_cd = dash_cooldown + dash_time
+	_t = 0.0
 	var d := dir.normalized() if dir.length() > 0.1 else facing
 	facing = _snap8(d)
+	if absf(d.x) > absf(d.y) + 0.05:
+		facing4 = Vector2(signf(d.x), 0)
+	elif absf(d.y) > 0.0:
+		facing4 = Vector2(0, signf(d.y))
 	velocity = d * dash_speed
-	hurtbox.set_invulnerable(dash_time + 0.05)
+	hurtbox.set_invulnerable((DODGE.start + DODGE.iframes) * F)
 	_ghost_t = 0.0
 	_play(&"dash", true)
 	_fx(&"dust", global_position, 0.0)
@@ -363,15 +432,47 @@ func _start_dash(dir: Vector2) -> void:
 
 
 func _state_dash(delta: float) -> void:
-	_t -= delta
-	_ghost_t -= delta
-	if _ghost_t <= 0.0:
-		_ghost_t = 0.035
-		_spawn_ghost()
+	_t += delta
+	var frame := _t / F
+	var rolling := frame < DODGE.start + DODGE.iframes
+	if rolling:
+		_ghost_t -= delta
+		if _ghost_t <= 0.0:
+			_ghost_t = 0.035
+			_spawn_ghost()
+	else:
+		velocity = velocity.move_toward(Vector2.ZERO, 1400.0 * delta)
+		var r := frame - DODGE.start - DODGE.iframes
+		if r >= DODGE_CANCEL and _buffered(&"attack"):
+			_take(&"attack")
+			_grace = 0.0
+			state = State.MOVE
+			_start_attack()
+			return
 	move_and_slide()
-	if _t <= 0.0:
+	if frame >= DODGE.start + DODGE.iframes + DODGE.rec:
 		velocity = Vector2.ZERO
 		state = State.MOVE
+
+
+## An enemy attack passed through Kiana during her roll's invulnerability.
+func _on_evaded(_hb: Hitbox) -> void:
+	if state != State.DASH:
+		return
+	last_evade_frame = int(_t / F)
+	if _t / F > DODGE.start + PERFECT_DODGE_FRAMES:
+		attacked.emit(&"evade")
+		return
+	perfect_dodges += 1
+	_counter_t = COUNTER_WINDOW
+	GameState.add_stamina(40.0)
+	GameState.gain_mana(5.0)
+	hurtbox.set_invulnerable(0.25)
+	VFX.slowmo(0.4, 0.5)
+	VFX.flash(sprite, Color(0.6, 0.9, 1.0), 0.3)
+	VFX.afterimage(sprite, Color(0.5, 0.8, 1.0, 0.9), 0.5)
+	Audio.sfx(&"perfect_dodge")
+	attacked.emit(&"perfect_dodge")
 
 
 func _spawn_ghost() -> void:
@@ -411,21 +512,26 @@ func _on_hurt(hb: Hitbox) -> void:
 		return
 	hurtbox.set_invulnerable(invuln_after_hit)
 	var from := hb.global_position
-	_knock = (global_position - from).normalized() * hb.knockback * 1.3
+	_stagger(hb, hurt_time, 1.3)
+	Audio.sfx(&"kiana_hurt")
+	Audio.sfx(&"hit_heavy" if hb.damage >= 3 else &"hit", 0.9)
+	_fx(&"hit-spark", global_position + Vector2(0, -14), (from - global_position).angle())
+	VFX.flash(sprite, Color(1.0, 0.35, 0.3), 0.18)
+	VFX.hitstop(0.08)
+	VFX.shake(3.0, 0.2)
+
+
+## Knocked back and unable to act for `time` (hit, or guard broken).
+func _stagger(hb: Hitbox, time: float, push: float) -> void:
+	_knock = (global_position - hb.global_position).normalized() * hb.knockback * push
 	if _knock == Vector2.ZERO:
 		_knock = -facing * hb.knockback
 	state = State.HURT
-	_t = hurt_time
+	_t = time
+	combo = 0
+	_grace = 0.0
 	sprite.modulate = Color.WHITE
 	_play(&"hurt", true)
-	Audio.sfx(&"kiana_hurt")
-	_fx(&"hit-spark", global_position + Vector2(0, -14), (from - global_position).angle())
-	var vfx := get_node_or_null(^"/root/VFX")
-	if vfx and vfx.has_method(&"flash"):
-		vfx.flash(sprite)
-	var cam := get_viewport().get_camera_2d()
-	if cam and cam.has_method(&"shake"):
-		cam.shake(3.0, 0.2)
 
 
 func _state_hurt(delta: float) -> void:
@@ -583,6 +689,10 @@ func _fx(effect: StringName, pos: Vector2, rot: float) -> void:
 
 const SHIELD_SPEED := 0.45          ## of normal speed while guarding
 const SHIELD_ARC := 0.25            ## dot(facing, to attacker) above this is blocked
+const PARRY_FRAMES := 8             ## a hit this soon after raising the shield is parried
+const PARRY_RECHARGE := 0.5         ## after lowering, the next raise only blocks until this passes
+const BLOCK_COST := 15.0            ## stamina per half heart of a blocked hit
+const GUARD_BREAK_TIME := 0.6
 const BOW_TIME := 0.36
 const BOW_RELEASE := 0.2
 const ARROW_SCRIPT := "res://scripts/items/arrow.gd"
@@ -590,6 +700,9 @@ const BOMB_SCRIPT := "res://scripts/items/bomb.gd"
 
 var _shield_push := Vector2.ZERO
 var _bow_fired := false
+var _shield_t := 0.0
+var _parry_armed := false
+var _parry_cd := 0.0
 
 
 func is_shielding() -> bool:
@@ -605,6 +718,8 @@ func _start_shield() -> void:
 	state = State.SHIELD
 	facing = facing4
 	_shield_push = Vector2.ZERO
+	_shield_t = 0.0
+	_parry_armed = _parry_cd <= 0.0
 	_play(&"shield", true)
 	Audio.sfx(&"shield_up")
 
@@ -614,7 +729,10 @@ func _strafe_velocity(dir: Vector2) -> Vector2:
 
 
 func _state_shield(delta: float) -> void:
+	_shield_t += delta
+	_stamina_idle = STAMINA_DELAY * 0.5
 	if not _wants_shield():
+		_parry_cd = PARRY_RECHARGE
 		state = State.MOVE
 		return
 	var dir := _input_dir()
@@ -631,11 +749,21 @@ func _state_shield(delta: float) -> void:
 	else:
 		_play(&"shield" if _has_action(&"shield") else &"idle")
 	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
-	if GameState.action_just_pressed(&"attack"):
+	if _buffered(&"attack"):
+		_take(&"attack")
+		_parry_cd = PARRY_RECHARGE
+		state = State.MOVE
 		_start_attack()
+	elif _buffered(&"dash"):
+		_take(&"dash")
+		_parry_cd = PARRY_RECHARGE
+		state = State.MOVE
+		_start_dash(dir)
 
 
 func _blocks(hb: Hitbox) -> bool:
+	if hb.unblockable:
+		return false
 	var from := hb.source.global_position if is_instance_valid(hb.source) else hb.global_position
 	var to := from - global_position
 	if to.length() < 0.5:
@@ -645,29 +773,164 @@ func _blocks(hb: Hitbox) -> bool:
 
 func _block(hb: Hitbox) -> void:
 	var front := global_position + CHEST + facing4 * 12.0
-	_fx(&"hit-spark", front, facing4.angle() + PI)
-	Audio.sfx(&"shield_block")
-	var vfx := get_node_or_null(^"/root/VFX")
-	if vfx:
-		var ring: Node2D = vfx.spawn(&"parry", front, 0.0)
-		if ring:
-			ring.scale *= 0.5
-		if facing4.x != 0.0 and vfx.has_method(&"spawn_dir"):
-			var dome: Node2D = vfx.spawn_dir(&"shield-block", global_position, facing4)
-			if dome:
-				dome.scale *= 0.5
-		if vfx.has_method(&"hitstop"):
-			vfx.hitstop(0.04)
-	var cam := get_viewport().get_camera_2d()
-	if cam and cam.has_method(&"shake"):
-		cam.shake(1.5, 0.12)
-	_shield_push = -facing4 * 110.0
 	var attacker := hb.source if is_instance_valid(hb.source) else hb.get_parent()
-	if attacker and attacker.has_method(&"knock_back"):
-		attacker.knock_back(facing4, 240.0)
+	last_guard_frame = int(_shield_t / F) if _parry_armed else -1
+	if _parry_armed and _shield_t <= PARRY_FRAMES * F:
+		_parry(hb, attacker, front)
+		return
+	_fx(&"hit-spark", front, facing4.angle() + PI)
+	if GameState.drain_stamina(BLOCK_COST * hb.damage) > 0.0:
+		_guard_break(hb)
+		return
+	Audio.sfx(&"shield_block")
+	if facing4.x != 0.0:
+		var dome: Node2D = VFX.spawn_dir(&"shield-block", global_position, facing4)
+		if dome:
+			dome.scale *= 0.5
+	VFX.hitstop(0.05)
+	VFX.shake(1.5, 0.12)
+	_shield_push = -facing4 * (90.0 + hb.knockback * 0.4)
 	if hb.has_method(&"blocked"):
 		hb.blocked(self)        # projectiles bounce off / break
+	elif attacker and attacker.has_method(&"blocked"):
+		attacker.blocked(self)
 	attacked.emit(&"block")
+
+
+## Perfect parry: no stamina, the attacker reels, projectiles fly back, riposte opens.
+func _parry(hb: Hitbox, attacker: Node, front: Vector2) -> void:
+	parries += 1
+	_counter_t = COUNTER_WINDOW
+	GameState.gain_mana(5.0)
+	hurtbox.set_invulnerable(0.2)
+	var ring: Node2D = VFX.spawn(&"parry", front, 0.0)
+	if ring:
+		ring.scale *= 0.75
+	_fx(&"crit-hit", front, facing4.angle())
+	VFX.flash(sprite, Color(1.0, 0.95, 0.6), 0.2)
+	VFX.hitstop(0.13)
+	VFX.shake(2.5, 0.15)
+	Audio.sfx(&"parry")
+	if attacker and attacker.has_method(&"parried"):
+		attacker.parried(self)
+	elif attacker and attacker.has_method(&"knock_back"):
+		attacker.knock_back(facing4, 240.0)
+	var p := hb.get_parent()
+	if p and p.has_method(&"reflect"):
+		p.reflect(self, facing4)
+	elif hb.has_method(&"blocked"):
+		hb.blocked(self)
+	attacked.emit(&"parry")
+
+
+func _guard_break(hb: Hitbox) -> void:
+	guard_breaks += 1
+	_parry_cd = PARRY_RECHARGE
+	Audio.sfx(&"guard_break")
+	_fx(&"blunt-hit", global_position + CHEST + facing4 * 10.0, 0.0)
+	VFX.hitstop(0.1)
+	VFX.shake(3.0, 0.2)
+	_stagger(hb, GUARD_BREAK_TIME, 1.0)
+	attacked.emit(&"guard_break")
+
+
+# --- stamina, input buffer, counters ---------------------------------------------
+
+const STAMINA_REGEN := 45.0        ## per second, once Kiana has rested for STAMINA_DELAY
+const STAMINA_DELAY := 0.4
+const SPRINT_DRAIN := 15.0
+const BUFFER_TIME := 0.15          ## 9 frames: inputs pressed this early still count
+const BUFFERED: Array[StringName] = [&"attack", &"dash"]
+const COUNTER_WINDOW := 0.6        ## after a parry or perfect dodge, the next hit deals double
+
+## Counters for tests and the arena's practice post.
+var parries := 0
+var perfect_dodges := 0
+var guard_breaks := 0
+var counters := 0
+## Frames between raising the shield and the last blocked hit (-1: parry not armed),
+## and the roll frame of the last evaded hit. The arena's readout shows them.
+var last_guard_frame := 0
+var last_evade_frame := 0
+
+var _stamina_idle := 0.0
+var _buffer: Dictionary = {}
+var _counter_t := 0.0
+
+
+func _tick_combat(delta: float) -> void:
+	for a in BUFFERED:
+		if GameState.action_just_pressed(a):
+			_buffer[a] = BUFFER_TIME
+		elif _buffer.has(a):
+			_buffer[a] -= delta
+			if _buffer[a] <= 0.0:
+				_buffer.erase(a)
+	_parry_cd = maxf(_parry_cd - delta, 0.0)
+	_counter_t = maxf(_counter_t - delta, 0.0)
+	if state in [State.ATTACK, State.DASH, State.SHIELD, State.CHARGE_SPIN, State.CAST] or running:
+		_stamina_idle = maxf(_stamina_idle, STAMINA_DELAY if state != State.SHIELD else STAMINA_DELAY * 0.5)
+	else:
+		_stamina_idle -= delta
+		if _stamina_idle <= 0.0:
+			GameState.add_stamina(STAMINA_REGEN * delta)
+
+
+func _buffered(action: StringName) -> bool:
+	return _buffer.has(action)
+
+
+func _take(action: StringName) -> void:
+	_buffer.erase(action)
+
+
+func _can_pay(cost: float) -> bool:
+	return GameState.stamina >= cost
+
+
+## Spends stamina for an action; a dry rasp and a flashing bar when she cannot.
+func _pay(cost: float) -> bool:
+	_stamina_idle = STAMINA_DELAY
+	if GameState.spend_stamina(cost):
+		return true
+	Audio.sfx(&"stamina_empty")
+	return false
+
+
+## A parry or perfect dodge just happened (Healing Bloom heals more inside it).
+func counter_open() -> bool:
+	return _counter_t > 0.0
+
+
+## An unlinked spell: 12 frames standing still, open to hits.
+const CAST_FRAMES := 12
+
+
+func begin_cast() -> void:
+	state = State.CAST
+	_t = 0.0
+	velocity = Vector2.ZERO
+	_play(&"idle", true)
+
+
+func _state_cast(delta: float) -> void:
+	_t += delta
+	velocity = Vector2.ZERO
+	if _t >= CAST_FRAMES * F:
+		state = State.MOVE
+
+
+func _use_counter() -> bool:
+	if _counter_t <= 0.0:
+		return false
+	_counter_t = 0.0
+	return true
+
+
+func _on_counter_landed(_hurt: Area2D) -> void:
+	counters += 1
+	Audio.sfx(&"counter_hit")
+	VFX.hitstop(0.1)
 
 
 func _use_item() -> void:
@@ -683,10 +946,15 @@ func _toast(text: String) -> void:
 		hud.toast(text)
 
 
+const BOW_COST := 10.0
+
+
 func _start_bow() -> void:
 	if GameState.item_count(&"arrows") <= 0:
 		_toast("No arrows")
 		Audio.sfx(&"ui_error")
+		return
+	if not _pay(BOW_COST):
 		return
 	state = State.BOW
 	_t = 0.0

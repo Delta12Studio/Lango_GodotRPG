@@ -51,8 +51,8 @@
 			"speaker": "Pip",
 			"portrait": "res://assets/characters/npcs/pip/rotations/south.png",
 			"lines": [
-				"The woodcutters can't get to the shrine road since the spring rockslide. They say the guardians used to keep blasting powder up in their tower for exactly that.",
-				"And Bram's rams got out again. Don't stand in front of them!"
+				"The woodcutters finally cleared the spring rockslide off the shrine road. Took them all their blasting powder, they say. They keep the leftovers in a chest at the camp.",
+				"And the wolves are bolder this year. Hilda says they hunt in packs now. Watch your back out there!"
 			],
 			"next": "hello"
 		}

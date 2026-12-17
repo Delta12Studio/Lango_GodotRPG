@@ -102,9 +102,9 @@
 			"speaker": "Elder Rowan",
 			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
 			"lines": [
-				"Willowbrook grew up around a guardian post. They kept the forest road open: a training ground by the memorial, a watchtower over the shrine road, a store under the old well, and a root cellar in the far corner of the Old Grove, past the great oak, hidden behind a ring of bushes.",
-				"I was the last guardian's squire. When she left, the post fell quiet. The tower ladder was hauled up and the store was bricked shut.",
-				"You're the first apprentice in a long time, {player}. Whatever they left behind is yours to find."
+				"Willowbrook grew up around a guardian post. They kept the forest road open, and they trained hard for it, in the training ground behind the memorial archway.",
+				"I was the last guardian's squire. When she left, the post fell quiet. But the training ground still stands, and the old trials are still chalked on its board.",
+				"You're the first apprentice in a long time, {player}. Pass their trials, and you'll have earned the name."
 			]
 		}
 	}

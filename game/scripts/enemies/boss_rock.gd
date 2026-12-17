@@ -8,6 +8,14 @@ var life: float = 1.6
 var damage: int = 1
 var _spin: float = 0.0
 var hitbox: Hitbox
+var _reflected := false     ## set by a parry in the same frame as the hit that would break it
+
+
+func _maybe_break() -> void:
+	if _reflected:
+		_reflected = false
+		return
+	_break()
 
 
 static func create(pos: Vector2, vel: Vector2, dmg := 1) -> BossRock:
@@ -32,7 +40,18 @@ func _ready() -> void:
 	cs.shape = circle
 	hitbox.add_child(cs)
 	add_child(hitbox)
-	hitbox.landed.connect(func(_h): _break())
+	hitbox.landed.connect(func(_h): _maybe_break.call_deferred())
+
+
+## Kiana parried it: it flies back the way it came and hurts enemies instead.
+func reflect(_by: Node, _facing: Vector2) -> void:
+	_reflected = true
+	velocity = -velocity * 1.4
+	life = 1.2
+	hitbox.collision_layer = 8          # player_attack
+	hitbox.damage = 4
+	hitbox._hit.clear()
+	hitbox.source = _by as Node2D
 
 
 func _physics_process(delta: float) -> void:

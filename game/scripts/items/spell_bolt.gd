@@ -10,6 +10,8 @@ const MOUTHS := [
 	Vector2(-8, -33), Vector2(0, -35), Vector2(0, -35), Vector2(7, -33)
 ]
 var fire := false
+## Linked into a combo: a wider flame whose first burst hits twice as hard.
+var linked := false
 var direction := Vector2.RIGHT
 var elapsed := 0.0
 var _fx: AnimatedSprite2D
@@ -32,7 +34,9 @@ func _ready() -> void:
 		add_to_group(&"fire_breath")
 		_fx = VFX.attach(&"fire-breath", self)
 		_aim_fire()
-		_set_lane(92, 30)
+		_set_lane(92, 44 if linked else 30)
+		if linked:
+			damage = 2
 	else:
 		add_to_group(&"ice_spikes")
 		var ray := PhysicsRayQueryParameters2D.create(global_position, global_position + direction * _reach, 1 | 32)
@@ -109,6 +113,7 @@ func _physics_process(delta: float) -> void:
 		if pulse != _pulse:
 			_hit.clear()
 			_pulse = pulse
+			damage = 1
 	else:
 		if not is_instance_valid(_fx):
 			queue_free()

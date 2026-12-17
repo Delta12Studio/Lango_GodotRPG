@@ -209,8 +209,26 @@ func _read_json(path: String) -> Dictionary:
 		return {}
 	var json := JSON.new()
 	if json.parse(file.get_as_text()) == OK and json.data is Dictionary:
-		return json.data
+		return _relocate_removed_area(json.data)
 	return {}
+
+
+## Interiors removed with the overworld puzzles (2026-12-17). A save made inside one
+## continues just outside, where its entrance used to be.
+const REMOVED_AREAS := {
+	"res://scenes/levels/well_bottom.tscn": ["res://scenes/levels/village.tscn", "from_well"],
+	"res://scenes/levels/mossy_hollow.tscn": ["res://scenes/levels/overworld.tscn", "start"],
+	"res://scenes/levels/watchtower.tscn": ["res://scenes/levels/overworld.tscn", "from_dungeon"],
+}
+
+
+func _relocate_removed_area(data: Dictionary) -> Dictionary:
+	var state: Variant = data.get("state")
+	if state is Dictionary and REMOVED_AREAS.has(state.get("spawn_area", "")):
+		var to: Array = REMOVED_AREAS[state.spawn_area]
+		state.spawn_area = to[0]
+		state.spawn_point = to[1]
+	return data
 
 
 func _number(value: Variant) -> bool:

@@ -125,6 +125,53 @@ Extend `Enemy` (`scripts/enemies/enemy.gd`), override `_ai(delta)` and set `velo
 Scene needs `Sprite` (AnimatedSprite2D, anim `idle`), `Hurtbox`, `Contact` (Hitbox), body shape.
 Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is in half hearts.
 
+### Combat (2026-12-17 overhaul: demanding but fair)
+Frame data at 60 fps lives in `scripts/player/kiana.gd` (`SLASHES`, `SPIN`, `DODGE`) and the
+enemy contract in `scripts/enemies/enemy.gd`. Test: `tools/combat_test.gd` (COMBAT TEST PASS).
+
+| Move | Startup | Active | Recovery | Stamina | Damage | Cancels |
+| --- | --- | --- | --- | --- | --- | --- |
+| Slash 1 | 5 | 4 | 12 | 12 | 2 | slash 2 from rec 6, dodge from rec 8 |
+| Slash 2 (backhand) | 5 | 4 | 14 | 12 | 2 | slash 3 from rec 6, dodge from rec 10, linked spell from rec 6 |
+| Slash 3 (lunge finisher) | 9 | 5 | 22 | 18 | 4 | linked spell from rec 12 (nothing else) |
+| Charged spin | 4 | 10 | 24 | 30 | 4 | none |
+| Dodge roll | 2 | 10 i-frames | 8 | 25 | - | slash from rec 4 |
+| Bow shot | | | | 10 | 2 | |
+| Unlinked spell | 12 standing frames | | | | | |
+
+- **Input buffer**: attack and dodge pressed up to 9 frames (0.15 s) early still come out at the
+  first legal frame. A press during a swing's startup expires before the chain opens: mashing fails.
+- **Stamina** (`GameState.stamina`, max 100, HUD bar under the mana bar): refills 45/s after 0.4 s
+  without spending; sprinting drains 15/s. Without enough, the action does not start
+  (`stamina_denied`: the bar flashes red, `stamina_empty` rasp).
+- **Shield**: a hit within 8 frames of raising it is a **perfect parry** (free, the attacker reels via
+  `parried(by)`, projectiles fly back, a 0.6 s counter window opens). Lowering it starts a 0.5 s recharge:
+  re-raising at once only blocks. A plain block costs 15 stamina per half heart; without the stamina the
+  **guard breaks** (0.6 s stagger). Red attacks (`Hitbox.unblockable`) ignore the shield.
+- **Perfect dodge**: an attack that touches Kiana in the first 5 i-frames (roll frame <= 7) slows time to
+  0.4x for 0.5 s and gives +40 stamina, +5 mana and the counter window. A later evade still avoids the hit.
+  A swing evaded during the i-frames cannot hit after them while it keeps overlapping (`Hurtbox._evaded`).
+- **Counter**: the first hit inside the counter window deals double damage.
+- **Spells in the combo**: pressing magic in slash 2's or 3's link window casts a linked spell (7 mana,
+  no standing cast; linked fire breath is wider and hits for 2, linked ward bursts and staggers nearby
+  enemies, Bloom heals more inside a counter window). Unlinked casts stand still for 12 frames.
+- **Enemy contract** (`Enemy`): `Contact` is only active during an attack (`strike(on, dmg, knock)`).
+  Every attack starts with `windup(red, time, sound)`: the sprite pulses white (block or parry) or red
+  (dodge only, plays `danger`). `request_attack()` / `release_attack()`: at most 2 enemies attack at
+  once. `poise` = hits absorbed without flinching. `parried(by)` staggers for `parry_stagger` s.
+  Mana +1 per sword hit. Heart drops 15 %.
+- **Enemies**: slime (wind-up 0.45 s squash + gurgle, pounce at the locked spot, stuck 0.6 s), bat (circles,
+  hovers 0.4 s, dives; a parry grounds it 1.5 s), wolf (6 HP, snarl 0.45 s, lunge, skid, flanks behind Kiana),
+  boar (10 HP, poise 2, red charge 0.6 s for 3, white tusk toss up close), scarab (6 HP, rattle 0.5 s, rush;
+  a parry, a heavy hit (finisher, spin) or a bomb flips it; light slashes clang off the shell).
+- **Feel**: every hit given or taken has hitstop (0.05 / 0.1 s heavy, 0.08 s taken, 0.13 s parry), screen
+  shake on heavy hits, knockback, a spark and a sound. VFX owns time scale (`hitstop`, `slowmo`).
+- **Arena**: `scenes/levels/training_ground.tscn` (`tools/gen_caves.py`). The trial board
+  (`scripts/objects/trial_board.gd`, dialogue `trial_board`) runs six trials in `CombatTrials`
+  (`scripts/objects/combat_trials.gd`): the gate shuts, waves spawn, the first win of each pays a Piece of
+  Heart. A readout over Kiana names parries, perfect dodges and how many frames a block or dodge missed by.
+  Debug builds: **F9** warps there.
+
 ### Sword combat (effects are the hitbox)
 - `EffectHitbox` (`scripts/core/effect_hitbox.gd`) plays an effect sheet and traces each frame's
   opaque pixels (alpha >= 0.5) into collision polygons. The drawn effect IS the damage area, frame by frame.
@@ -136,9 +183,9 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
   (spin at close/mid/edge range vs slime, bat, boar, wolf; running speed, animation and dust).
   Draw them facing **east** with `meta.pixelfx.pivot` at Kiana's feet; code rotates them per direction.
   Change the art and the hitbox changes with it. No code edit needed.
-- Timing: wind-up 0.08 s (2 of 6 attack frames), swing 0.24 s, 3-hit combo (2nd hit is the backhand, 3rd lunges further).
+- Timing: see "Combat" above (3-hit combo, 2nd hit is the backhand, 3rd lunges further).
   Hold attack 0.55 s for full charge, release for the spin (damage 4, knockback 320).
-  At full health a slash also fires a sword wave (120 px range).
+  At full health the finisher also fires a sword wave (120 px range).
 - Hit feedback: spark at the contact side, hitstop (0.05 s, 0.09 s on kills or spin), knockback away
   from Kiana. Slashes clang off pushables (layer 32) with a spark and no damage.
 - Debug: **F3** toggles the hitbox view (red = attack, green = hurtbox). On web, add `?hitboxes` to the URL.
@@ -172,10 +219,13 @@ a renderer and pass an existing output directory after `--`. Check for
   the `gate` (a SHUTTER door) slams shut, the boss drops in and `BossBar` (`scenes/ui/boss_bar.gd`)
   slides up. On victory: gate opens, `reveal_on_victory` nodes appear, Glimmers + quest stage, autosave.
   `flag` keeps the boss beaten. If Kiana falls, the area reloads and the fight starts fresh.
-- Mossroot Shrine sanctum: **Gorrak the Goblin Chief** (`scenes/enemies/goblin_boss.tscn`, 60 HP in sword units).
+- Mossroot Shrine sanctum: **Gorrak the Goblin Chief** (`scenes/enemies/goblin_boss.tscn`, 72 HP in sword units).
   Club smash (red circle), charge (red lane; hitting a wall or statue dazes him, +1 damage taken),
   and from half health a leap slam (shadow hunts Kiana, 8 rocks fly out) plus two bats. Every attack
-  shows a `BossTelegraph` on the floor first. Damage: smash/charge/slam 1 heart, rocks and touch half a heart.
+  shows a `BossTelegraph` on the floor first. Damage (half hearts): smash 3, charge 3, slam 4, rocks 2.
+  Smash is white (parry it: he is stunned 1.2 s; phase 2 adds a follow-up with a random 0.45-0.85 s wind-up),
+  charge and leap are red. A parried rock flies back for 4. The Sand Scorpion (56 HP): white snap (a parry flips
+  it), red sting (3) and an unblockable eruption.
 - Test: `xvfb-run godot --path game --script res://tools/boss_test.gd -- /tmp/boss god [hitboxes]`
   (a bot plays the fight and saves screenshots; drop `god` to check that losing restarts it).
 
@@ -204,8 +254,8 @@ a renderer and pass an existing output directory after `--`. Check for
   `item_pickup.tscn` (`ItemPickup`: `item_id`, `count`, `flag`, `lifetime`). Bushes drop arrows/bombs
   once Kiana owns the bow/bombs. Chests: `contents = ITEM` (3) with `item_id`/`item_count`; a bow
   from a chest comes with 15 arrows.
-- The Leaf Shield is at the forest crossroads. The road home stays open.
-  The east pond eye reveals bombs for the optional shortcut (`rock_east_pass`).
+- The Leaf Shield is in the chest at the guardians' memorial. The first bombs are in the
+  woodcutters' camp chest (`chest_bombs`, 5). The rockslide is open on foot.
 - Mossroot Shrine's entrance chest retains `chest_bow` and grants 15 arrows
   with the Starwood Bow. Press the west plate and shoot the revealed eye
   for the key. Each hall eye lights the opposite brazier. Both open the
@@ -237,7 +287,7 @@ a renderer and pass an existing output directory after `--`. Check for
   Pauses the game; Esc / dash / pause closes it.
 - **Glimmers** now drop from enemies (`Enemy.glimmer_drop_chance`, 1 or 5) and bushes (`Bush.glimmer_chance`):
   `GlimmerPickup.drop(parent, pos, value)`.
-- **Side quests**: `lost_satchel` (Mira; `QuestPickup` by the old well; reward Big Wallet = 250 max Glimmers + 30) and
+- **Side quests**: `lost_satchel` (Mira; `QuestPickup` by the hens' nest; reward Big Wallet = 250 max Glimmers + 30) and
   `cabbage_slimes` (Bram; `QuestKillGroup` brings 4 slimes into his field while the quest is on; reward Heart
   Container + 40). Elder Rowan gives / pays out `goblin_king` (50 Glimmers once `shrine_boss_defeated`).
   New dialogue actions: `set_max_glimmers`, `add_heart_container`, `take_item`.
@@ -312,13 +362,13 @@ a renderer and pass an existing output directory after `--`. Check for
   Hurtbox) or bombed (a CrackedRock's `broken`); once found the cover is gone for good), `SecretMarker`
   (`scripts/props/secret_marker.gd`: counts a secret when opened by a switch/eye or when `watch` breaks),
   `ClearRoomTrigger` (`scripts/objects/clear_room_trigger.gd`: open `targets` when all `enemies` die),
-  `scripts/props/secret_well.gd` (a VillageProp you climb down, dialogue `old_well`). Chests: `contents = GLIMMERS` (4),
+  Chests: `contents = GLIMMERS` (4),
   `item_count` = amount.
-- **Where**: Sunleaf Woods: stairs under the bush by the NW oak -> **Mossy Hollow** (push-block puzzle, piece);
-  a stone eye across the NW pond -> hidden chest of 30 Glimmers. Willowbrook: climb down the old well ->
-  **Bottom of the Old Well** (piece; bomb the cracked rock for 40 Glimmers). Sunscar Desert: a sand isle in the
+- **Where**: Willowbrook and Sunleaf Woods have no overworld secrets since 2026-12-17. Their six heart
+  pieces (ids kept for old saves) are the training ground's trial rewards. Sunscar Desert: a sand isle in the
   middle quicksand pit (piece); bomb the cracked boulder at the Scorched Flats' north cliff -> **Sandstone Grotto**
-  (beat the den, the bars open: piece + 50 Glimmers). Tobi hints at the bush and the well.
+  (beat the den, the bars open: piece + 50 Glimmers). Old saves inside a removed interior (well cistern,
+  Mossy Hollow, watchtower) load at the old well or in Sunleaf Woods (`SaveManager.REMOVED_AREAS`).
 - Caves: `tools/gen_caves.py` (dungeon tiles, one screen each); the overworld spots live in `gen_levels.py`,
   `gen_village.py` and `gen_desert.py`. Art: `tools/make_secret_art.py` (heart piece, popup hearts, well rope/light);
   `assets/props/secrets/hidden_stairs.png` (PixelLab object 018fe8f5…) and `cave_mouth.png` (PixelLab map object

@@ -12,6 +12,10 @@ extends Enemy
 ##   Burrow      - (phase 2) dives under the sand, a moving mound hunts Kiana, then
 ##                 it bursts out (red circle) and throws a ring of sand clods.
 ## At half health it hisses into phase 2 (faster, burrows) and BossArena sends scarabs.
+##
+## Combat contract (STUDIO.md "Combat"): its body never hurts on its own. The claw
+## snap flashes white: block it, or parry it to throw Skarrak onto its back. The tail
+## strike and the eruption flash red: dodge them.
 ## The art is one 3/4 view facing south-west; it mirrors to face east.
 
 signal health_changed(hp: int, max_hp: int)
@@ -27,7 +31,7 @@ const CLOD_SPEED := 110.0
 @export var display_name: String = "Skarrak, the Sunscar Stinger"
 @export var walk_speed: float = 38.0
 @export var snap_damage: int = 2
-@export var sting_damage: int = 2
+@export var sting_damage: int = 3
 @export var erupt_damage: int = 2
 @export var clod_damage: int = 1
 
@@ -75,7 +79,7 @@ func is_alive() -> bool:
 
 
 func awaken() -> void:
-	contact.active = true
+	contact.active = false
 	_to_chase(0.8)
 
 
@@ -119,7 +123,6 @@ func _physics_process(delta: float) -> void:
 		S.RIGHTING:
 			velocity = Vector2.ZERO
 			if _t <= 0.0:
-				contact.active = true
 				_to_chase(0.4)
 		S.BURROW_DOWN:
 			velocity = Vector2.ZERO
@@ -201,7 +204,8 @@ func _start_snap() -> void:
 	telegraph.show_circle(pt, 22.0, _t)
 	_play(&"walk")
 	sprite.speed_scale = 2.5
-	Audio.sfx(&"scarab_click", 0.6)
+	attack_box.unblockable = false
+	windup(false, _t, &"scarab_rattle")
 
 
 func _state_snap() -> void:
@@ -227,6 +231,8 @@ func _start_sting() -> void:
 	_hit_done = false
 	_strike = _strike_point()
 	telegraph.show_circle(_strike, 20.0, _t)
+	attack_box.unblockable = true
+	windup(true, _t)
 	_play(&"sting", true)
 	sprite.speed_scale = 0.85 * _speed_mul()
 	Audio.sfx(&"scorpion_hiss", 1.2, -4.0)
@@ -262,6 +268,14 @@ func hook_hit(hook: Node) -> int:
 		return SunHook.STUN
 	_clang_fx((hook as Node2D).global_position)
 	return SunHook.CLANK
+
+
+## Kiana parried the claws: Skarrak is thrown onto its back.
+func parried(by: Node2D) -> void:
+	if state != S.SNAP:
+		return
+	end_windup()
+	_flip_over(by.global_position if by else global_position)
 
 
 func _flip_over(from: Vector2) -> void:
@@ -338,6 +352,8 @@ func _state_under(delta: float) -> void:
 		_hit_done = false
 		velocity = Vector2.ZERO
 		telegraph.show_circle(global_position, 30.0, _t)
+		attack_box.unblockable = true
+		Audio.sfx(&"danger")
 
 
 func _erupt() -> void:
@@ -359,7 +375,6 @@ func _erupt() -> void:
 		get_parent().add_child(BossRock.create(global_position + v * 20.0, v * CLOD_SPEED, clod_damage))
 	await get_tree().create_timer(0.15, false).timeout
 	attack_box.active = false
-	contact.active = true
 	_to_chase(0.7)
 
 
@@ -374,6 +389,8 @@ func _on_hurt(hb: Hitbox) -> void:
 			hb.blocked(self)
 		_clang_fx(hb.source.global_position if is_instance_valid(hb.source) else hb.global_position)
 		return
+	if is_instance_valid(hb.source) and hb.source.is_in_group(&"player"):
+		GameState.gain_mana(1.0)
 	hp = maxi(hp - _spell_damage(hb, 0.5), 0)
 	health_changed.emit(hp, max_hp)
 	var away := hb.knock_dir(global_position)
