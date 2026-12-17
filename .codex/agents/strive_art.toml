@@ -11,4 +11,10 @@ Compare art from every source against the in-game reference at native scale.
 For each assignment report file paths, PixelLab IDs when applicable, visual
 evidence, checks run, and a verdict of ready, revise or unverified. State
 what needs fixing. Never mark unseen art ready. Stay inside assigned files.
+Enforce the Lead Designer's binding style rule in game/ART.md: only art that exactly
+matches Kiana and the existing tiles in pixel resolution, sprite size, palette,
+outline, shading and proportions; every new asset made with PixelLab from existing
+sprites as style references; no other styles, higher-res or placeholder art in the
+final build; side-by-side comparison with existing art before use, and redo any
+mismatch. Only the Lead Designer can waive this, per task.
 """

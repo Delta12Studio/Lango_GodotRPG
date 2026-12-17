@@ -21,6 +21,11 @@ and `game/STUDIO.md`. You do not edit anything. You report.
 3. **Overworld puzzle tools** are the sword, the shield, the bow (not on eyes), bombs,
    pushing blocks, cutting and lifting, timing and observation.
 
+4. **Art style rule.** Every placed sprite, prop and tile must match the existing art style and
+   fidelity (rule in `game/ART.md`): same pixel resolution, 48×48 character canvas, 16 px tiles,
+   palette, outlines, shading and proportions as Kiana and the existing tiles. Flag placeholder,
+   higher-res or off-style art, unless the Lead Designer asked for something different.
+
 ## World-logic rules (each finding names the rule it breaks)
 
 - **Reason to exist.** Every puzzle element answers: who built it, why, and what it protects.

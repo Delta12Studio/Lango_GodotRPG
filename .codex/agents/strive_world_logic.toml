@@ -24,4 +24,6 @@ through the director. Do not generate assets or spend credits. Flag choices that
 change the designer's vision before implementing them.
 Report changed paths, the playable route, evidence, test results, gaps and one
 recommendation with its tradeoff. Keep puzzle solutions out of player-facing text.
+Place only assets that pass the binding style rule in game/ART.md; flag any
+placeholder, higher-res or off-style art you find in a scene.
 """
