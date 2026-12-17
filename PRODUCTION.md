@@ -1,6 +1,23 @@
 # Strive | The Legend of Kiana production board
 
-## Current handoff | 08 Fury monsters
+## Current handoff | 09 Minimal UI and world map
+
+The Lead Designer asked for a modern, minimalist UI with much more readable text and
+approved the mockups. Every screen is restyled: HUD (one stats card, a spell chip and a
+framed item slot), dialogue (inline teal speaker name, framed portrait), pause (menu plus a
+run summary: active quest, heart pieces, play time), quests, collection, settings, shop,
+item get, heart-piece popup, boss bar, title, file select and controls. Fonts are new
+PixelLab fonts: Kiana Clean 12 for text, Kiana Round 16 for titles. Panels are flat navy
+with a 1 px line at 90% opacity. The world map (M / Back) is now an illustrated PixelLab
+map of the woods, Willowbrook, the pass, the desert and the temple, with dimmed unvisited
+screens, area chips and a "you are here" pin. A/B navigation is unchanged. All test suites
+pass; the web build was checked at 1280x720 and 640x360. Details in game/STUDIO.md
+("UI look", "World map").
+
+**Next playtest** — Read a few dialogues and the shop on a laptop and in the browser. Is
+the text comfortable at your usual window size? Does the map make it clear where you are?
+
+## Previous handoff | 08 Fury monsters
 
 Every enemy of the Lead Designer's other game, fury-survivors (MIT, credited in
 game/CREDITS.md), is remade for Kiana: 8 enemies and 4 bosses with new

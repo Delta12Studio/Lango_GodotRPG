@@ -2,6 +2,7 @@
   "regions": [
     {
       "name": "Overworld",
+      "art": {"image": "res://assets/ui/map/overworld.png", "dim": "res://assets/ui/map/overworld_dim.png"},
       "areas": [
         {"id": "woods", "scene": "res://scenes/levels/overworld.tscn", "pos": [0, 0],
           "screens": {"0,0": "Mirewater Stream", "0,1": "Hunter's Hide", "1,0": "Old Grove",

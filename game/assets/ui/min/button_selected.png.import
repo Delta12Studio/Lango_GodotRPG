@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sl6yyx0udfff"
-path="res://.godot/imported/panel_accent.png-7df95021539ed17891c90c46c0c6c2f7.ctex"
+uid="uid://b04thayfj5qps"
+path="res://.godot/imported/button_selected.png-84046a96c79d52f6aeac8c5985e0b29d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/panel_accent.png"
-dest_files=["res://.godot/imported/panel_accent.png-7df95021539ed17891c90c46c0c6c2f7.ctex"]
+source_file="res://assets/ui/min/button_selected.png"
+dest_files=["res://.godot/imported/button_selected.png-84046a96c79d52f6aeac8c5985e0b29d.ctex"]
 
 [params]
 

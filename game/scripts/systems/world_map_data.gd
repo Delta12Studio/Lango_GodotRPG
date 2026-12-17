@@ -26,7 +26,8 @@ static func regions(path: String = PATH) -> Array:
 	var data := _load_json(path)
 	var out: Array = []
 	for r: Dictionary in data.get("regions", []):
-		var region := {"name": String(r.get("name", "")), "areas": [], "places": [], "bounds": Rect2i()}
+		var region := {"name": String(r.get("name", "")), "areas": [], "places": [], "bounds": Rect2i(),
+				"art": r.get("art", {})}
 		var placed: Dictionary = {}   # id -> area
 		for e: Dictionary in r.get("areas", []):
 			var scene := String(e.get("scene", ""))
@@ -70,7 +71,7 @@ static func fallback_region(scene: String, area_name: String) -> Dictionary:
 	var bounds := Rect2i(rooms[0], Vector2i.ONE)
 	for room: Vector2i in rooms:
 		bounds = bounds.expand(room).expand(room + Vector2i.ONE)
-	return {"name": area_name, "areas": [area], "places": [], "bounds": bounds}
+	return {"name": area_name, "areas": [area], "places": [], "bounds": bounds, "art": {}}
 
 
 ## Reads a level scene once: {name, rooms: Array[Vector2i], spawns: {name: room},

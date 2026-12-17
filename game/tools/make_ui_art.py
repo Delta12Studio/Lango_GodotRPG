@@ -162,7 +162,7 @@ CURSOR = [
     "OGOO...",
     "OO.....",
 ]
-save(from_ascii(CURSOR), "cursor.png")
+# retired by the Dec 2026 minimal UI (tools/make_minimal_ui_art.py): save(from_ascii(CURSOR), "cursor.png")
 
 # "next page" arrow for dialogue
 NEXT = [
@@ -172,7 +172,7 @@ NEXT = [
     "..OGO..",
     "...O...",
 ]
-save(from_ascii(NEXT), "dialogue_next.png")
+# retired by the Dec 2026 minimal UI (tools/make_minimal_ui_art.py): save(from_ascii(NEXT), "dialogue_next.png")
 
 
 # ---------------------------------------------------------------- 9-slice panel (24x24, margins 8)
@@ -202,9 +202,9 @@ def panel(size=24, fill_top=NAVY_HI, fill=NAVY, fill_bot=NAVY_LO):
         d.point([(cx, cy)], fill=P["t"])
     return img
 
-save(panel(), "panel.png")
+# retired by the Dec 2026 minimal UI (tools/make_minimal_ui_art.py): save(panel(), "panel.png")
 # lighter panel for speaker name plates / selected buttons
-save(panel(fill_top=(120, 100, 200, 255), fill=(92, 74, 168, 255), fill_bot=(64, 50, 128, 255)), "panel_accent.png")
+# retired by the Dec 2026 minimal UI (tools/make_minimal_ui_art.py): save(panel(fill_top=(120, 100, 200, 255), fill=(92, 74, 168, 255), fill_bot=(64, 50, 128, 255)), "panel_accent.png")
 
 # item slot 26x26 (round-ish frame)
 def slot(size=26):
@@ -219,7 +219,7 @@ def slot(size=26):
     d.ellipse([4, 4, s - 4, s - 4], fill=NAVY)
     d.arc([4, 4, s - 4, s - 4], 200, 290, fill=NAVY_HI)
     return img
-save(slot(), "item_slot.png")
+# retired by the Dec 2026 minimal UI (tools/make_minimal_ui_art.py): save(slot(), "item_slot.png")
 
 
 # ---------------------------------------------------------------- item icons (16x16 incl. outline)

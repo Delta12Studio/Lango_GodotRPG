@@ -46,7 +46,7 @@ func _ready() -> void:
 
 func _build() -> void:
 	var dim := ColorRect.new()
-	dim.color = Color(0.03, 0.02, 0.08, 0.45)
+	dim.color = Color(UIStyle.INK, 0.5)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -54,18 +54,17 @@ func _build() -> void:
 	add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override(&"panel", UIStyle.panel_box(12, 8))
 	panel.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: _close())
 	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 2)
+	box.add_theme_constant_override("separation", 5)
 	panel.add_child(box)
-	var title := Label.new()
-	title.text = "Piece of Heart!"
+	var title := UIStyle.title("Piece of Heart!")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 32)
-	title.add_theme_color_override("font_color", Color(1, 0.84, 0.36))
 	box.add_child(title)
+	box.add_child(UIStyle.divider())
 	_heart = TextureRect.new()
 	var prev := GameState.HEART_PIECES_PER_HEART if _quarters() == 0 else _quarters()
 	_heart.texture = FRAMES[prev - 1]
@@ -78,7 +77,7 @@ func _build() -> void:
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.custom_minimum_size = Vector2(250, 0)
-	_text.add_theme_color_override("font_color", Color(1, 0.96, 0.86))
+	_text.add_theme_color_override("font_color", UIStyle.CREAM)
 	var q := _quarters()
 	if q == 0:
 		_text.text = "Four pieces make a whole heart! Kiana's life grows by one heart."

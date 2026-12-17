@@ -8,9 +8,8 @@ extends Control
 
 const SHOPS_PATH := "res://data/shops.json"
 const GLIMMER := preload("res://assets/ui/glimmer.png")
-const CURSOR := preload("res://assets/ui/cursor.png")
-const GOLD := Color(1, 0.84, 0.36)
-const TEAL := Color(0.3, 0.94, 0.82)
+const GOLD := UIStyle.GOLD
+const TEAL := UIStyle.TEAL
 const RED := Color(1, 0.45, 0.4)
 
 signal opened(shop_id: String)
@@ -183,17 +182,17 @@ func _build() -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(280, 0)
+	panel.add_theme_stylebox_override(&"panel", UIStyle.panel_box(12, 8))
+	panel.custom_minimum_size = Vector2(288, 0)
 	center.add_child(panel)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 2)
+	box.add_theme_constant_override("separation", 5)
 	panel.add_child(box)
 
 	var head := HBoxContainer.new()
 	box.add_child(head)
-	_title = Label.new()
-	_title.add_theme_font_size_override("font_size", 32)
-	_title.add_theme_color_override("font_color", GOLD)
+	head.add_theme_constant_override("separation", 3)
+	_title = UIStyle.title("")
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_title)
 	var gi := TextureRect.new()
@@ -201,16 +200,19 @@ func _build() -> void:
 	gi.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	head.add_child(gi)
 	_wallet = Label.new()
+	_wallet.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_wallet)
+	box.add_child(UIStyle.divider())
 
 	_list = VBoxContainer.new()
-	_list.add_theme_constant_override("separation", 0)
+	_list.add_theme_constant_override("separation", 2)
 	box.add_child(_list)
+	box.add_child(UIStyle.divider())
 
 	_desc = Label.new()
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_desc.custom_minimum_size = Vector2(264, 30)
-	_desc.add_theme_color_override("font_color", Color(0.85, 0.85, 0.95))
+	_desc.custom_minimum_size = Vector2(264, 28)
+	_desc.add_theme_color_override("font_color", UIStyle.MUTED)
 	box.add_child(_desc)
 	_status = Label.new()
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -219,12 +221,18 @@ func _build() -> void:
 
 	_leave = Button.new()
 	_leave.text = "Leave"
-	_leave.icon = CURSOR
 	_leave.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_leave.pressed.connect(close)
 	_leave.mouse_entered.connect(_leave.grab_focus)
-	_leave.focus_entered.connect(func(): _desc.text = ""; _update_cursors())
-	box.add_child(_leave)
+	_leave.focus_entered.connect(func(): _desc.text = "")
+	var foot := HBoxContainer.new()
+	box.add_child(foot)
+	_leave.custom_minimum_size.x = 60
+	foot.add_child(_leave)
+	var hint := UIStyle.label("A  Buy     B  Leave", UIStyle.MUTED)
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	foot.add_child(hint)
 
 
 func _label_for(entry: Dictionary, data: Dictionary) -> String:
@@ -245,7 +253,6 @@ func _fill() -> void:
 		var b := Button.new()
 		b.text = _label_for(entry, data)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.icon = CURSOR
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_on_buy.bind(entry, b))
 		b.mouse_entered.connect(b.grab_focus)
@@ -270,7 +277,6 @@ func _fill() -> void:
 		row.add_child(g)
 	var first := _list.get_child(0).get_child(0) as Button if _list.get_child_count() > 0 else _leave
 	first.grab_focus.call_deferred()
-	_update_cursors.call_deferred()
 
 
 func _on_focus(entry: Dictionary, data: Dictionary) -> void:
@@ -278,17 +284,6 @@ func _on_focus(entry: Dictionary, data: Dictionary) -> void:
 	if data.get("stackable", false):
 		extra = "  (You have %d/%d)" % [GameState.item_count(StringName(entry["item"])), int(data.get("max_count", 99))]
 	_desc.text = String(data.get("description", "")) + extra
-	_update_cursors()
-
-
-func _update_cursors() -> void:
-	var f := get_viewport().gui_get_focus_owner()
-	# Same trick as the dialogue choices: the cursor only on the focused row, the others
-	# indented by the cursor's width so the text doesn't jump.
-	for b: Button in find_children("*", "Button", true, false):
-		b.icon = CURSOR if b == f else null
-		b.add_theme_constant_override("icon_max_width", 7)
-		b.add_theme_constant_override("h_separation", 4 if b == f else 11)
 
 
 func _update_wallet() -> void:

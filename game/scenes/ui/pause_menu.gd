@@ -2,7 +2,6 @@ extends Control
 ## Pause menu: Resume, Quests, Settings, Save, Title screen, Quit (desktop only).
 ## Opens with the "pause" action (or the touch pause button) while a player is in the scene.
 
-const CURSOR := preload("res://assets/ui/cursor.png")
 const TITLE_SCENE := "res://scenes/ui/title_screen.tscn"
 
 signal opened()
@@ -15,6 +14,7 @@ var _collection_box: VBoxContainer
 var _quest_list: VBoxContainer
 var _settings_box: VBoxContainer
 var _status: Label
+var _summary: VBoxContainer
 var _was_paused: bool = false
 
 
@@ -87,70 +87,167 @@ func _build() -> void:
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
+	# Main page: the menu on the left, a summary of the run on the right.
 	var main := _page("main", "Paused", center)
-	_menu_button(main, "Resume", close)
-	_menu_button(main, "Quests", func(): _show_page("quests"))
-	_menu_button(main, "Collection", func(): _show_page("collection"))
-	_menu_button(main, "Settings", func(): _show_page("settings"))
-	_menu_button(main, "Save", _on_save)
-	_menu_button(main, "Title Screen", _on_title)
+	var cols := HBoxContainer.new()
+	cols.add_theme_constant_override("separation", 10)
+	main.add_child(cols)
+	var menu := VBoxContainer.new()
+	menu.custom_minimum_size.x = 108
+	menu.add_theme_constant_override("separation", 3)
+	cols.add_child(menu)
+	_menu_button(menu, "Resume", close)
+	_menu_button(menu, "Quests", func(): _show_page("quests"))
+	_menu_button(menu, "Collection", func(): _show_page("collection"))
+	_menu_button(menu, "Settings", func(): _show_page("settings"))
+	_menu_button(menu, "Save", _on_save)
+	_menu_button(menu, "Title Screen", _on_title)
 	if not OS.has_feature("web") and not OS.has_feature("mobile"):
-		_menu_button(main, "Quit Game", func(): get_tree().quit())
+		_menu_button(menu, "Quit Game", func(): get_tree().quit())
+	var vline := ColorRect.new()
+	vline.color = UIStyle.LINE
+	vline.custom_minimum_size = Vector2(1, 0)
+	cols.add_child(vline)
+	_summary = VBoxContainer.new()
+	_summary.custom_minimum_size.x = 136
+	_summary.add_theme_constant_override("separation", 2)
+	cols.add_child(_summary)
+	_footer(main, "A  Select     B  Back")
 	_status = Label.new()
-	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status.add_theme_color_override("font_color", Color(0.3, 0.94, 0.82))
-	main.add_child(_status)
+	_status.add_theme_color_override("font_color", UIStyle.TEAL)
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_status.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	main.get_child(main.get_child_count() - 1).add_child(_status)
 
 	var quests := _page("quests", "Quests", center)
 	_quest_list = VBoxContainer.new()
 	_quest_list.custom_minimum_size = Vector2(260, 0)
-	_quest_list.add_theme_constant_override("separation", 4)
+	_quest_list.add_theme_constant_override("separation", 3)
 	quests.add_child(_quest_list)
-	_menu_button(quests, "Back", func(): _show_page("main"))
+	_back_row(quests)
 
 	var collection := _page("collection", "Collection", center)
 	_collection_box = VBoxContainer.new()
 	_collection_box.custom_minimum_size = Vector2(280, 0)
-	_collection_box.add_theme_constant_override("separation", 1)
+	_collection_box.add_theme_constant_override("separation", 2)
 	collection.add_child(_collection_box)
-	_menu_button(collection, "Back", func(): _show_page("main"))
+	_back_row(collection)
 
 	var settings := _page("settings", "Settings", center)
 	_settings_box = VBoxContainer.new()
+	_settings_box.add_theme_constant_override("separation", 3)
 	settings.add_child(_settings_box)
-	_menu_button(settings, "Back", func(): _show_page("main"))
+	_back_row(settings)
 
 
 func _page(id: String, title: String, parent: Control) -> VBoxContainer:
 	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override(&"panel", UIStyle.panel_box(12, 8))
 	parent.add_child(panel)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 1)
+	box.add_theme_constant_override("separation", 6)
 	panel.add_child(box)
-	var t := Label.new()
-	t.text = title
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.add_theme_font_size_override("font_size", 32)
-	t.add_theme_color_override("font_color", Color(1, 0.84, 0.36))
-	box.add_child(t)
+	box.add_child(UIStyle.title(title))
+	box.add_child(UIStyle.divider())
 	_pages[id] = panel
 	return box
+
+
+## Divider and a muted hint line at the bottom of a page.
+func _footer(parent: Control, hint: String) -> void:
+	parent.add_child(UIStyle.divider())
+	var row := Control.new()
+	row.custom_minimum_size = Vector2(0, 12)
+	parent.add_child(row)
+	var l := UIStyle.label(hint, UIStyle.MUTED)
+	row.add_child(l)
+
+
+func _back_row(parent: Control) -> void:
+	parent.add_child(UIStyle.divider())
+	var row := HBoxContainer.new()
+	parent.add_child(row)
+	var b := _menu_button(row, "Back", func(): _show_page("main"))
+	b.custom_minimum_size.x = 60
+	var hint := UIStyle.label("B  Back", UIStyle.MUTED)
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(hint)
 
 
 func _menu_button(parent: Control, text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.pressed.connect(cb)
 	b.mouse_entered.connect(b.grab_focus)
 	parent.add_child(b)
 	return b
 
 
+# ------------------------------------------------------------------ main page summary
+func _fill_summary() -> void:
+	for c in _summary.get_children():
+		_summary.remove_child(c)
+		c.queue_free()
+	var active := ""
+	var step := ""
+	for qid in GameState.quests:
+		var q: Dictionary = GameState.quests[qid]
+		if bool(q["completed"]):
+			continue
+		var data := GameState.get_quest(StringName(qid))
+		active = String(data.get("title", qid))
+		var stages: Array = data.get("stages", [])
+		if int(q["stage"]) < stages.size():
+			step = String(stages[int(q["stage"])].get("text", ""))
+		break
+	_summary.add_child(UIStyle.label("Active quest", UIStyle.MUTED))
+	_summary.add_child(_wrapped(active if active != "" else "None yet. Talk to people!",
+			UIStyle.CREAM if active != "" else UIStyle.MUTED))
+	if step != "":
+		_summary.add_child(_wrapped(step, UIStyle.MUTED))
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 4
+	_summary.add_child(gap)
+	var hp: Array = GameState.collection_count("heart_pieces")
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var heart := TextureRect.new()
+	heart.texture = load("res://assets/ui/secrets/heart_frame_%d.png" % GameState.heart_piece_progress())
+	heart.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	row.add_child(heart)
+	var counts := VBoxContainer.new()
+	counts.add_theme_constant_override("separation", 0)
+	counts.add_child(UIStyle.label("Heart pieces", UIStyle.MUTED))
+	counts.add_child(UIStyle.label("%d of %d" % hp))
+	row.add_child(counts)
+	_summary.add_child(row)
+	var t := int(GameState.play_time)
+	var time_row := HBoxContainer.new()
+	time_row.add_child(UIStyle.label("Play time", UIStyle.MUTED))
+	var tl := UIStyle.label("%d:%02d" % [t / 3600, (t / 60) % 60])
+	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	time_row.add_child(tl)
+	_summary.add_child(time_row)
+
+
+func _wrapped(text: String, color: Color) -> Label:
+	var l := UIStyle.label(text, color)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 136
+	return l
+
+
 func _show_page(id: String) -> void:
 	_current_page = id
 	for p in _pages:
 		_pages[p].visible = p == id
-	if id == "quests":
+	if id == "main":
+		_fill_summary()
+	elif id == "quests":
 		_fill_quests()
 	elif id == "settings":
 		_fill_settings()
@@ -176,7 +273,7 @@ func _fill_quests() -> void:
 	for c in _quest_list.get_children():
 		c.queue_free()
 	if GameState.quests.is_empty():
-		_quest_list.add_child(_small_label("No quests yet. Talk to people!", Color(0.7, 0.68, 0.85)))
+		_quest_list.add_child(_small_label("No quests yet. Talk to people!", UIStyle.MUTED))
 		return
 	# Active first, then completed.
 	for want_done in [false, true]:
@@ -187,12 +284,12 @@ func _fill_quests() -> void:
 			var data := GameState.get_quest(StringName(qid))
 			var title := String(data.get("title", qid))
 			_quest_list.add_child(_small_label(("(done) " if want_done else "") + title,
-					Color(0.6, 0.6, 0.7) if want_done else Color(1, 0.96, 0.77)))
+					UIStyle.MUTED if want_done else UIStyle.CREAM))
 			if not want_done:
 				var stages: Array = data.get("stages", [])
 				var stage := int(q["stage"])
 				if stage < stages.size():
-					var l := _small_label(String(stages[stage].get("text", "")), Color(0.86, 0.84, 1))
+					var l := _small_label(String(stages[stage].get("text", "")), UIStyle.MUTED)
 					l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 					l.custom_minimum_size.x = 260
 					_quest_list.add_child(l)
@@ -209,7 +306,7 @@ func _fill_collection() -> void:
 	_collection_box.add_child(top)
 	var heart := TextureRect.new()
 	heart.texture = load("res://assets/ui/secrets/heart_frame_%d.png" % GameState.heart_piece_progress())
-	heart.custom_minimum_size = heart.texture.get_size() * 2
+	heart.custom_minimum_size = heart.texture.get_size() * 2   # exact 2x, stays crisp
 	heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	top.add_child(heart)
@@ -217,8 +314,8 @@ func _fill_collection() -> void:
 	var sc: Array = GameState.collection_count("secrets")
 	var counts := VBoxContainer.new()
 	counts.alignment = BoxContainer.ALIGNMENT_CENTER
-	counts.add_child(_small_label("Pieces of Heart: %d of %d" % hp, Color(1, 0.96, 0.77)))
-	counts.add_child(_small_label("Secrets: %d of %d" % sc, Color(0.31, 0.94, 0.82)))
+	counts.add_child(_small_label("Pieces of Heart: %d of %d" % hp, UIStyle.CREAM))
+	counts.add_child(_small_label("Secrets: %d of %d" % sc, UIStyle.TEAL))
 	top.add_child(counts)
 	var areas: Array[String] = []
 	for kind in ["heart_pieces", "secrets"]:
@@ -238,7 +335,7 @@ func _fill_collection() -> void:
 				k[0] += int(GameState.is_secret_found(StringName(e.get("id", ""))))
 		var done: bool = h[0] == h[1] and k[0] == k[1]
 		_collection_box.add_child(_small_label("%s:  hearts %d/%d,  secrets %d/%d%s" % [area, h[0], h[1], k[0], k[1], "  (all found!)" if done else ""],
-				Color(1, 0.84, 0.36) if done else Color(0.86, 0.84, 1)))
+				UIStyle.GOLD if done else UIStyle.MUTED))
 
 
 func _small_label(text: String, color: Color) -> Label:
