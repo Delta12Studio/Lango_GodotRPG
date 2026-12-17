@@ -226,7 +226,8 @@ def build_overworld():
                 disc(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, width, width, T_DIRT)
 
     # Dirt paths: start glade -> east meadow; start -> north -> shrine entrance.
-    path([(60, 420), (300, 420), (870, 420), (960, 420)])   # east end: cracked rock -> Dunegate Pass
+    path([(60, 420), (300, 420), (870, 420), (960, 420)])   # always open to Willowbrook
+    path([(720, 340), (720, 245)], 12)
     path([(300, 420), (300, 150), (720, 150), (720, 104)])
     disc(300, 420, 40, 34, T_DIRT)              # little crossroads plaza
     disc(720, 118, 34, 26, T_DIRT)              # clearing in front of the shrine
@@ -272,14 +273,14 @@ def build_overworld():
     bands = [
         # outer frame (top band has the shrine in it)
         (0, 0, 664, 30), (776, 0, 960, 30), (0, 514, 960, 544), (0, 0, 22, 544),
-        (938, 0, 960, 408), (938, 438, 960, 544),   # east exit, blocked by a cracked rock
+        (938, 0, 960, 408), (938, 438, 960, 544),
         # (0,0)|(1,0): open where the path crosses (y 150)
         (466, 0, 494, 116), (466, 184, 494, 272),
         # (0,1)|(1,1): open at y 420
         (466, 272, 494, 386), (466, 454, 494, 544),
         # (0,0)/(0,1): open at x 300
         (0, 258, 266, 286), (334, 258, 480, 286),
-        # (1,0)/(1,1): a bush hedge closes x 690..750 (cut it to get through)
+        # (1,0)/(1,1): optional bomb shortcut between meadow and shrine
         (480, 258, 690, 286), (750, 258, 960, 286),
     ]
     add_bounds(sc, bands)
@@ -306,10 +307,8 @@ def build_overworld():
     tree_row(480, 300, 480, 374, 40); tree_row(480, 486, 480, 512, 40)
     tree_row(40, 282, 250, 282); tree_row(350, 282, 470, 282)
     tree_row(500, 282, 676, 282); tree_row(768, 282, 930, 282)
-    # Hedge of bushes in the (1,0)/(1,1) gap.
-    for x in (700, 720, 740):
-        for y in (264, 282):
-            put(P + "bush.tscn", x, y, "Bush")
+    for x in (694, 746):
+        put(O + "boulder.tscn", x, 286, "Rubble")
 
     def free_at(x, y, r=1):
         vx, vy = int(round(x / TILE)), int(round(y / TILE))
@@ -342,21 +341,57 @@ def build_overworld():
     put(P + "sign.tscn", 250, 404, "Sign", {
         "text": '"Sunleaf Woods. The Mossroot Shrine lies north, past the pond."'})
     put(P + "sign.tscn", 690, 178, "Sign", {
-        "text": '"Mossroot Shrine. Those who light the old braziers may pass."'})
+        "text": '"Mossroot Shrine lies north. An old carving shows a guardian breathing fire into two stone bowls."'})
 
-    # Slimes: two meadows + the pond path; heart pickups to keep it cozy.
-    for x, y in [(620, 430), (780, 380), (700, 470), (150, 220), (380, 200), (840, 200)]:
+    # A quiet camp off the entrance road. Keep the pond firing line open.
+    def camp_prop(name, x, y, w, h):
+        put(P + "village_prop.tscn", x, y, "Camp", {
+            "texture": sc.res("Texture2D", "res://assets/props/village/" + name + ".png"),
+            "footprint": v2(w, h)})
+
+    camp_prop("bench", 794, 475, 30, 8)
+    camp_prop("barrel", 872, 475, 16, 8)
+    camp_prop("crates", 891, 482, 22, 10)
+    put("res://scenes/vfx/fx_loop.tscn", 837, 472, "Campfire", {
+        "effect": '&"campfire"', "embers": "true", "scale": v2(0.5, 0.5)})
+    for x, y in [(866, 331), (65, 103), (175, 125)]:
+        put("res://scenes/vfx/fx_loop.tscn", x, y, "Ripple", {
+            "effect": '&"ripples"', "scale": v2(0.25, 0.25), "modulate": "Color(1, 1, 1, 0.6)"})
+
+    sc.node("FrostCrossing", "Node2D", "Entities", {
+        "script": sc.res("Script", "res://scripts/objects/frost_crossing.gd"),
+        "position": v2(120, 110)})
+    put(P + "sign.tscn", 185, 184, "FrostHint", {
+        "text": '"A faded sketch shows ice spreading from this bank to the little island."'})
+    # A stair edge amongst the roots hints at Mossy Hollow.
+    sc.node("Step", "Sprite2D", "Entities", {
+        "position": v2(431, 65), "z_index": -3,
+        "texture": sc.res("Texture2D", "res://assets/props/secrets/hidden_stairs.png"),
+        "region_enabled": "true", "region_rect": "Rect2(4, 8, 14, 4)"})
+    sc.node("Memorial", parent="Entities", instance=O + "guardian_statue.tscn", props={
+        "script": sc.res("Script", "res://scripts/objects/guardian_memorial.gd"),
+        "position": v2(404, 374)})
+    for x, y in [(334, 349), (382, 338), (446, 363), (447, 385), (630, 95), (810, 85)]:
+        put(P + "bush.tscn", x, y, "Briar")
+    for x, side in ((662, "west"), (778, "east")):
+        put(O + "guardian_statue.tscn", x, 87, "Watcher")
+        put(O + "brazier.tscn", x, 127, "Offering", {
+            "light_by_sword": "false", "forest_offering": "true",
+            "flag": '&"sunleaf_flame_' + side + '"'})
+
+    # Keep the first 200 px of the village road outside slime pursuit range.
+    for x, y in [(614, 446), (674, 366), (361, 213)]:
         put(E + "slime.tscn", x, y, "Slime")
+    put(E + "bat.tscn", 262, 94, "OakBat", {"wake_radius": 91})
+    put(E + "wolf.tscn", 827, 177, "ShrineWolf", {"notice_radius": 116})
+    put(E + "bat.tscn", 553, 99, "RuinBat", {"wake_radius": 88})
     put(P + "heart_pickup.tscn", 900, 440, "Heart")
     put(P + "heart_pickup.tscn", 40, 200, "Heart")
 
-    # --- Items: shield near the start, bow by the pond, bombs across the east pond.
+    # Shield on the peaceful route. Return with the shrine bow for optional rewards.
     put(P + "chest.tscn", 360, 372, "ShieldChest", {
         "contents": 3, "item_id": '&"shield"', "flag": '&"chest_shield"',
         "message": '"You got the Leaf Shield! Hold U or V (LB, or the S button) to raise it and block hits from the front."'})
-    put(P + "chest.tscn", 196, 190, "BowChest", {
-        "contents": 3, "item_id": '&"bow"', "flag": '&"chest_bow"',
-        "message": '"You got the Starwood Bow and 15 arrows! Press L or Q (X) to shoot. Tab (RB) switches items."'})
     # Stone eye on the far bank of the east pond: only an arrow reaches it.
     put(P + "eye_target.tscn", 842, 300, "PondEye", {
         "targets": paths(["../BombChest"]), "flag": '&"eye_pond"'})
@@ -365,9 +400,9 @@ def build_overworld():
         "hidden_until_revealed": "true", "flag": '&"chest_bombs"',
         "message": '"You got 5 Bombs! Press L or Q (X) to set one down. Cracked rocks will not stand a chance."'})
     put(P + "sign.tscn", 892, 448, "Sign", {
-        "text": '"East: Willowbrook village, then Dunegate Pass. (Rockslide! Road closed.)"'})
-    put(P + "cracked_rock.tscn", 944, 432, "EastRock", {
-        "flag": '&"rock_east_pass"', "broken_message": '"The way east is open!"'})
+        "text": '"East to Willowbrook. West to the guardian stone and the Leaf Shield. Follow the north trail from there to Mossroot Shrine."'})
+    put(P + "cracked_rock.tscn", 720, 286, "ShortcutRock", {
+        "flag": '&"rock_east_pass"', "broken_message": '"The shortcut to Mossroot Shrine is clear!"'})
     sc.node("ToDunegate", parent=".", instance=P + "warp.tscn", props={
         "position": v2(958, 423), "rotation": "1.5708",
         "target_area": '"res://scenes/levels/village.tscn"', "target_spawn": '&"from_forest"'})
@@ -613,21 +648,39 @@ def build_dungeon():
     put("EntranceBrazierR", O + "brazier.tscn", 1, 2, DX + 56, 76, {"lit": "true"})
     put("EntranceBat1", E + "bat.tscn", 1, 2, 120, 120)
     put("EntranceBat2", E + "bat.tscn", 1, 2, 360, 150)
+    sign = sc.res("Script", "res://scripts/objects/shrine_sign.gd")
+    put("BowChest", P + "chest.tscn", 1, 2, 136, 192, {
+        "contents": 3, "item_id": '&"bow"', "flag": '&"chest_bow"',
+        "message": '"You found the Starwood Bow and 15 arrows! Shoot with L or Q (X). Switch items with Tab (RB). Shrine signs offer spare arrows when you run out."'})
     put("EntranceSign", P + "sign.tscn", 1, 2, DX + 40, 200, {
-        "text": '"Mossroot Shrine. West: the stone that moves. North: the door that waits for a key."'})
+        "script": sign,
+        "text": '"Mossroot Shrine. Take the bow from the chest. Seek the key in the west chamber. The locked door lies north."'})
     put("LockedDoor", P + "locked_door.tscn", 1, 2, DX, 44)
-    # --- Block room (0,2): push the block onto the switch -> chest with the small key.
+    # --- Block room: the pressure plate raises the eye. Shoot it to reveal the key.
     put("PushBlock", P + "push_block.tscn", 0, 2, 192, 160)
     put("BlockSwitch", P + "floor_switch.tscn", 0, 2, 96, 80, {
-        "targets": paths(["../KeyChest"]), "flag": '&"shrine_block_switch"'})
+        "flag": '&"shrine_block_switch"'})
     put("KeyChest", P + "chest.tscn", 0, 2, 296, 96, {
         "contents": 0, "hidden_until_revealed": "true", "flag": '&"shrine_key_chest"'})
+    put("KeyEye", P + "eye_target.tscn", 0, 2, 224, 72, {
+        "targets": paths(["../KeyChest"]), "flag": '&"shrine_key_eye"'})
+    put("BlockSign", P + "sign.tscn", 0, 2, 394, 100, {
+        "script": sign, "block_room": "true",
+        "text": '"Weight wakes the eye. An arrow closes it. Read this sign to reset a misplaced stone."'})
     put("BlockBat", E + "bat.tscn", 0, 2, 380, 190)
     # --- Brazier hall (1,1): light the two cold braziers -> the sanctum shutter opens.
     put("HallBrazier1", O + "brazier.tscn", 1, 1, 72, 76, {"lit": "true"})
     put("HallBrazier2", O + "brazier.tscn", 1, 1, 392, 76, {"lit": "true"})
-    put("HallBrazier3", O + "brazier.tscn", 1, 1, 72, 216, {"flag": '&"shrine_brazier_3"'})
-    put("HallBrazier4", O + "brazier.tscn", 1, 1, 392, 216, {"flag": '&"shrine_brazier_4"'})
+    put("HallBrazier3", O + "brazier.tscn", 1, 1, 72, 216, {"flag": '&"shrine_brazier_3"', "light_by_sword": "false"})
+    put("HallBrazier4", O + "brazier.tscn", 1, 1, 392, 216, {"flag": '&"shrine_brazier_4"', "light_by_sword": "false"})
+    # Statues block straight shots from the entrance. Aim from between the statues instead.
+    put("HallEyeWest", P + "eye_target.tscn", 1, 1, 144, 72, {
+        "targets": paths(["../HallBrazier4"]), "flag": '&"shrine_eye_west"'})
+    put("HallEyeEast", P + "eye_target.tscn", 1, 1, 320, 72, {
+        "targets": paths(["../HallBrazier3"]), "flag": '&"shrine_eye_east"'})
+    put("HallSign", P + "sign.tscn", 1, 1, 276, 206, {
+        "script": sign,
+        "text": '"Two watchers face each other beyond the statues. Close each eye to kindle the opposite flame."'})
     put("HallBat1", E + "bat.tscn", 1, 1, 160, 180)
     put("HallBat2", E + "bat.tscn", 1, 1, 310, 110)
     put("SanctumDoor", O + "boss_door.tscn", 1, 1, DX, 44, {"flag": '&"shrine_sanctum_open"'})
@@ -636,12 +689,13 @@ def build_dungeon():
         put(f"RoostBat{i + 1}", E + "bat.tscn", 2, 1, x, y)
     for i, (x, y) in enumerate([(420, 72), (420, 216), (300, 136)]):
         put(f"RoostHeart{i + 1}", P + "heart_pickup.tscn", 2, 1, x, y)
-    # --- Sanctum (1,0): boss arena; for this milestone the heart container waits on the dais.
+    # --- Sanctum (1,0): preserve the live arena when regenerating the shrine.
     put("SanctumBrazierL", O + "brazier.tscn", 1, 0, 160, 76, {"lit": "true"})
     put("SanctumBrazierR", O + "brazier.tscn", 1, 0, 304, 76, {"lit": "true"})
     put("DemoEndSign", P + "sign.tscn", 1, 0, DX + 48, 176, {
-        "text": '"You reached the heart of Mossroot Shrine! This is the end of the demo. Thank you for playing The Legend of Kiana."'})
+        "text": '"The goblin chief is gone and Mossroot Shrine is at peace. This is the end of the demo. Thank you for playing The Legend of Kiana!"'})
     put("HeartContainer", P + "heart_container.tscn", 1, 0, DX, 104, {"flag": '&"shrine_heart_container"'})
+    put("BossGate", P + "shutter_door.tscn", 1, 0, DX, 250, {"flag": '&"shrine_boss_gate"'})
 
     # Guardian statues: solid decoration (block-room ones stay off the block's route).
     statues = {(0, 2): [(344, 88), (344, 216)], (1, 1): [(144, 152), (320, 152)],
@@ -660,11 +714,20 @@ def build_dungeon():
     sc.node("Spawns", "Node2D")
     sc.node("start", "Marker2D", "Spawns", {"position": R(1, 2, DX, 216)})
     sc.node("Markers", "Node2D")
-    # Where the big goblin boss should stand once it exists (Sanctum centre).
     sc.node("boss_spot", "Marker2D", "Markers", {"position": R(1, 0, DX, 150)})
+    sc.node("minion_spot_1", "Marker2D", "Markers", {"position": R(1, 0, 80, 64)})
+    sc.node("minion_spot_2", "Marker2D", "Markers", {"position": R(1, 0, 384, 64)})
+    sc.node("BossArena", "Node2D", props={
+        "script": sc.res("Script", "res://scripts/objects/boss_arena.gd"),
+        "boss_scene": sc.res("PackedScene", E + "goblin_boss.tscn"),
+        "spawn_marker": 'NodePath("../Markers/boss_spot")', "gate": 'NodePath("../Entities/BossGate")',
+        "reveal_on_victory": paths(["../Entities/HeartContainer", "../Entities/DemoEndSign"]),
+        "minion_scene": sc.res("PackedScene", E + "bat.tscn"),
+        "minion_spots": paths(["../Markers/minion_spot_1", "../Markers/minion_spot_2"])})
     sc.node("ExitWarp", parent=".", instance=P + "warp.tscn", props={
         "position": R(1, 2, DX, 266),
         "target_area": '"res://scenes/levels/overworld.tscn"', "target_spawn": '&"from_dungeon"'})
+    sc.node("Weather", parent=".", instance="res://scenes/vfx/weather.tscn", props={"mode": 7})
     sc.save("scenes/levels/dungeon.tscn")
 
 

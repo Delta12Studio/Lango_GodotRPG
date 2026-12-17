@@ -9,7 +9,7 @@
 			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
 			"actions": [{"set_flag": "met_hilda"}],
 			"lines": [
-				"Halt! ...Ah, you're the one who blasted through the rockslide. I'm Hilda. I keep the east gate.",
+				"Heading out, {player}? I've got the east gate covered.",
 				"Past this gate is [color=#4ef0d0]Dunegate Pass[/color], and past that the Sunscar Desert. Boars, wolves, sand that pulls you under..."
 			],
 			"next": "advice"

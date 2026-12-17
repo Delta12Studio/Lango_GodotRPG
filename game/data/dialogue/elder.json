@@ -10,7 +10,7 @@
 			"speaker": "Elder Rowan",
 			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
 			"lines": [
-				"Welcome to Willowbrook, young one. I am Rowan, elder of this little village.",
+				"There you are, {player}. You've put in many hours at the practice posts. Now Willowbrook needs you.",
 				"Dark days... A goblin chief has made the [color=#4ef0d0]Mossroot Shrine[/color] his den, north of Sunleaf Woods.",
 				"While he sits on the shrine's heart, the forest grows restless. If you are as brave as they say, drive him out."
 			],
@@ -25,7 +25,7 @@
 		"reminder": {
 			"speaker": "Elder Rowan",
 			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
-			"lines": ["The Mossroot Shrine lies north of Sunleaf Woods, past the pond. Light its old braziers and the way will open."]
+			"lines": ["Follow the trail past the pond to Mossroot Shrine. Look for the Starwood Bow just inside. The stone eyes there respond to arrows."]
 		},
 		"victory": {
 			"speaker": "Elder Rowan",
