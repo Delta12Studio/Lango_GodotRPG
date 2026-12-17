@@ -7,22 +7,41 @@ south exit. Villagers still meet the player outdoors.
 | Character | Current interaction | Source under game/data/dialogue |
 | --- | --- | --- |
 | Elder Rowan | Goblin King quest | elder.json |
-| Mira | Lost satchel by the pond near the old well | mira.json |
-| Bram | Field slimes | bram.json |
+| Mira | Lost satchel, pattern-page trail | mira.json |
+| Bram | Field slimes, runaway rams | bram.json |
 | Pip | Pip's Pantry | pip_shop.json |
-| Tobi | Village conversation | tobi.json |
+| Tobi | Feather, drills, well rope | tobi.json |
 | Hilda | Desert rumor | hilda.json |
 
-Willowbrook’s west gate leads past the camp to the Leaf Shield and guardian
-memorial. Go north at the crossroads, then east past the pond to Mossroot
-Shrine. This route works both ways without arrows, bombs or spells.
-The shrine entrance holds the Starwood Bow. Head west for the key and
-north for the paired targets. Return to the woods with the bow to open
-the pond caches. Bombs clear a shortcut from the camp side of the woods.
+Willowbrook grew up around a guardian post that kept the forest road open.
+Elder Rowan was the last guardian's squire; the post left a training ground,
+a watchtower, a store under the old well and a root cellar (Mossy Hollow).
+Villagers keep day and night routines: Pip, Mira and Bram go indoors at
+night, Rowan takes the night air by the practice yard, Tobi waits at the
+old well and Hilda keeps watch in the square.
 
-Healing Bloom revives two plants in Willowbrook. Divine Shield reveals
-the memorial inscription. Ice Spikes opens a crossing from the south
-bank of the northwest pond. Fire Breath lights the two shrine offerings.
+Village side quests tie into the forest. Tobi wants the guardian feather
+from the watchtower. Drill 1 at the practice yard's board earns the well rope
+back from Tobi; drill 2 is timed; drill 3 needs bombs for the hay cover and
+gives the Big Quiver. Bram's two rams charge along the road: daze one with
+the shield, then shove it through the pen gate. Mira's satchel is found by
+following her pattern pages to the hens' nest. A hedge gap behind Kiana's
+cottage leads to the post's old banner. The well cistern has a push-block
+plate, a bombable store and a drain that unbolts the culvert by Bram's farm.
+
+Sunleaf Woods is six screens. Mirewater (west): stream, bog, Hilda's old
+hide with a hanging cache (cut the rope with an arrow), and a wolves' den
+whose stone can only be lifted at night. Old Grove: the pond island and oath
+stone, reached by bombing the scorched dead tree into a bridge; Mossy Hollow
+needs its plate and its counterweight rope. Guardian's Rest: the memorial
+with the Leaf Shield and the training ground's dart lanes (shield). Shrine
+Clearing: Mossroot Shrine and the watchtower (arrow drops the ladder, arrow
+lifts the hatch, bombs inside, bomb the floor to drop to the camp road).
+Woodcutters' Camp: the rockslide shortcut (bombs) and the log store (arrow
+rolls the logs into the pond as a bridge to old Tam's tin on the islet).
+The shrine route needs no gear. Eye switches only appear inside dungeons
+and spells never solve puzzles (see DECISIONS.md). Dunegate Pass's toll post
+nook is sealed by rockfall and opens with a bomb.
 
 From Willowbrook follow the east road to Dunegate Pass,
 then Sunscar Desert and the temple. Check [area contracts](game/STUDIO.md)

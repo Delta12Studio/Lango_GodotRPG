@@ -93,22 +93,6 @@ func _talk(npc_name: String, picks: Array = [], shot := "") -> void:
 	await create_timer(0.3, true).timeout
 
 
-func _bloom(plot: String, key: StringName) -> void:
-	var plant := _ent(plot) as Node2D
-	await _tp(plant.global_position + Vector2(32, 0))
-	_player().facing = Vector2.LEFT
-	_player().facing4 = Vector2.LEFT
-	gs.equipped_spell = 0
-	gs.restore_mana()
-	var before: int = gs.glimmers
-	for i in 2:
-		Input.action_press("magic")
-		await _frames(3)
-		Input.action_release("magic")
-		await _frames(33)
-	_check(gs.is_secret_found(key) and gs.glimmers == before + 10, "bloom rewards once at " + plot)
-
-
 func _run() -> void:
 	await _frames(60)
 	main = get_first_node_in_group(&"main")
@@ -157,12 +141,16 @@ func _run() -> void:
 	await create_timer(0.4, true).timeout
 	await _shot_png("shop")
 	var stock: Array = shop.visible_stock()
-	_check(stock.size() == 2, "no bow yet: the shop shows hearts and bombs (%d)" % stock.size())
+	_check(stock.size() == 1, "no bombs or bow yet: the shop shows only hearts (%d)" % stock.size())
 	var hp: int = gs.health
 	_check(shop.buy(stock[0]) == "" and gs.health == mini(hp + 6, gs.max_health), "Recovery Hearts heal")
 	_check(gs.glimmers == 80, "hearts cost 10 Glimmers (%d left)" % gs.glimmers)
 	_check(shop.buy(stock[0]) == "Your hearts are already full.", "no hearts sold at full health")
-	_check(shop.buy(stock[1]) == "" and gs.item_count(&"bomb") == 5, "bombs: 30 Glimmers for 5")
+	gs.give_item(&"bomb", 1)   # the watchtower's bomb bag
+	shop._fill()
+	stock = shop.visible_stock()
+	_check(stock.size() == 2, "once Kiana carries bombs, Pip sells them")
+	_check(shop.buy(stock[1]) == "" and gs.item_count(&"bomb") == 6, "bombs: 30 Glimmers for 5")
 	gs.give_item(&"bow")
 	shop._fill()
 	stock = shop.visible_stock()
@@ -181,10 +169,11 @@ func _run() -> void:
 	await _tp(Vector2(600, 440))
 	await _talk("Mira", [0], "mira_talk")
 	_check(gs.is_quest_active(&"lost_satchel"), "Mira gives the satchel quest")
-	await _tp(Vector2(749, 156))
-	await _shot_png("old_well")
 	var sat := _ent("Satchel")
-	_check(sat != null and sat.visible, "the satchel lies by the old well")
+	_check(sat != null and sat.visible, "the satchel lies in the hens' nest")
+	_check(_ent("Page1") != null and _ent("Page4") != null, "Mira's pattern pages mark the trail")
+	await _tp(sat.global_position + Vector2(0, 30))
+	await _shot_png("hens_nest")
 	await _tp(sat.global_position)
 	await _frames(10)
 	await create_timer(0.5, true).timeout
@@ -225,8 +214,6 @@ func _run() -> void:
 	await _talk("Bram")
 	_check(gs.is_quest_completed(&"cabbage_slimes"), "telling Bram completes the quest")
 	_check(gs.max_health == mh + 2, "reward: a Heart Container")
-	await _bloom("LastSeedling", &"bram_bloom")
-	await _bloom("GardenPot", &"home_bloom")
 
 	# ---- other villagers + the elder
 	print("TALK")
@@ -255,12 +242,10 @@ func _run() -> void:
 	_player().global_position = Vector2(3, 422)
 	await create_timer(1.5, true).timeout
 	_check(main.area.area_name == "Sunleaf Woods", "west road leads to Sunleaf Woods")
-	await _tp(Vector2(930, 423))
-	_player().global_position = Vector2(957, 423)
+	await _tp(Vector2(1410, 423))
+	_player().global_position = Vector2(1437, 423)
 	await create_timer(1.5, true).timeout
 	_check(main.area.area_name == "Willowbrook", "the forest's east exit leads to the village")
-	_check(not _ent("GardenPot").is_in_group(&"living_bloom") and not _ent("LastSeedling").is_in_group(&"living_bloom"),
-			"restored garden and crop stay restored after leaving the village")
 
 	print("VILLAGE TEST PASS" if _fails.is_empty() else "VILLAGE TEST FAIL: " + ", ".join(_fails))
 	quit(0 if _fails.is_empty() else 1)

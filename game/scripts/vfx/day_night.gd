@@ -13,6 +13,8 @@ signal day_started
 ## 0..24
 @export_range(0.0, 24.0, 0.25) var time_of_day := 8.0
 @export var running := true
+## Follow the shared world clock (GameState.clock_hour) so time carries between areas.
+@export var global_clock := true
 
 ## Key colours through the day: hour -> tint.
 const KEYS := [
@@ -34,18 +36,24 @@ var _was_night := false
 
 func _ready() -> void:
 	add_to_group(&"day_night")
+	if global_clock:
+		time_of_day = GameState.clock_hour
 	_was_night = is_night()
 	_apply()
 
 
 func _process(delta: float) -> void:
-	if running:
+	if global_clock:
+		if running and not get_tree().paused:
+			GameState.set_clock(GameState.clock_hour + delta * 24.0 / day_length_sec)
+		time_of_day = GameState.clock_hour
+	elif running:
 		time_of_day = fposmod(time_of_day + delta * 24.0 / day_length_sec, 24.0)
 	_apply()
 
 
 func is_night() -> bool:
-	return time_of_day >= 19.5 or time_of_day < 6.0
+	return time_of_day >= GameState.NIGHT_START or time_of_day < GameState.DAY_START
 
 
 ## 0 in full daylight, 1 at midnight. Used for light energy.

@@ -188,9 +188,14 @@ E = "res://scenes/enemies/"
 
 
 def build_overworld():
+    """Sunleaf Woods, 3x2 screens. Columns: Mirewater (west), Old Grove over Guardian's Rest
+    (middle), Shrine Clearing and the Ruined Watchtower over the Woodcutters' Camp (east).
+    Every puzzle belongs to someone: the old guardian post built the training ground, the
+    watchtower and the oath stone; a hunter hung the cache; the wolves keep the den."""
     gd = load_meta("grass_dirt")      # lower dirt, upper grass
     wg = load_meta("water_grass")     # lower water, upper grass
-    T_DIRT, T_GRASS, T_WATER = 0, 1, 2
+    bg = load_meta("bog_water")       # lower bog water, upper grass (same grass base tile)
+    T_DIRT, T_GRASS, T_WATER, T_BOG = 0, 1, 2, 3
 
     def tl(tiles, lower_id, upper_id, blocked_lower):
         out, look = [], {}
@@ -203,12 +208,15 @@ def build_overworld():
 
     src0, look0 = tl(gd, T_DIRT, T_GRASS, False)
     src1, look1 = tl(wg, T_WATER, T_GRASS, True)
+    src2, look2 = tl(bg, T_BOG, T_GRASS, True)
     write_tileset("assets/tiles/overworld_tiles.tres",
                   [("res://assets/tiles/pixellab/grass_dirt.png", src0),
-                   ("res://assets/tiles/pixellab/water_grass.png", src1)],
-                  [("Dirt", "0.78, 0.6, 0.35, 1"), ("Grass", "0.3, 0.75, 0.3, 1"), ("Water", "0.2, 0.7, 0.9, 1")])
+                   ("res://assets/tiles/pixellab/water_grass.png", src1),
+                   ("res://assets/tiles/pixellab/bog_water.png", src2)],
+                  [("Dirt", "0.78, 0.6, 0.35, 1"), ("Grass", "0.3, 0.75, 0.3, 1"), ("Water", "0.2, 0.7, 0.9, 1"),
+                   ("Bog", "0.2, 0.4, 0.3, 1")])
 
-    W, H = 2 * RW, 2 * RH                       # 60 x 34 tiles
+    W, H = 3 * RW, 2 * RH                       # 90 x 34 tiles, 1440 x 544 px
     V = [[T_GRASS] * (W + 1) for _ in range(H + 1)]   # vertex grid
 
     def disc(cx, cy, rx, ry, val):
@@ -218,29 +226,42 @@ def build_overworld():
                 if ((px - cx) / rx) ** 2 + ((py - cy) / ry) ** 2 <= 1.0:
                     V[vy][vx] = val
 
-    def path(pts, width=22):
+    def path(pts, width=22, val=T_DIRT):
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             n = int(max(abs(x1 - x0), abs(y1 - y0)) / 4) + 1
             for i in range(n + 1):
                 t = i / n
-                disc(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, width, width, T_DIRT)
+                disc(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, width, width, val)
 
-    # Dirt paths: start glade -> east meadow; start -> north -> shrine entrance.
-    path([(60, 420), (300, 420), (870, 420), (960, 420)])   # always open to Willowbrook
-    path([(720, 340), (720, 245)], 12)
-    path([(300, 420), (300, 150), (720, 150), (720, 104)])
-    disc(300, 420, 40, 34, T_DIRT)              # little crossroads plaza
-    disc(720, 118, 34, 26, T_DIRT)              # clearing in front of the shrine
-    # Ponds (kept a vertex away from dirt).
-    disc(120, 110, 82, 50, T_WATER)
-    disc(842, 322, 50, 30, T_WATER)
+    # --- water and bog first, paths on top
+    path([(240, -10), (236, 90), (248, 180), (240, 290)], 26, T_WATER)   # the Mirewater stream
+    disc(240, 300, 46, 30, T_WATER)                                    # it pools before the bog
+    disc(110, 92, 66, 38, T_BOG); disc(384, 124, 56, 34, T_BOG); disc(130, 196, 44, 24, T_BOG)
+    disc(120, 470, 60, 24, T_BOG)
+    disc(600, 110, 82, 50, T_WATER)             # Old Grove pond
+    disc(600, 94, 26, 18, T_GRASS)              # the oath stone's island
+    disc(1322, 322, 50, 30, T_WATER)            # camp pond
+    disc(1350, 320, 18, 13, T_GRASS)            # the woodcutters' islet in it
+    # dirt: the road from Willowbrook, the north trail, worn paths
+    path([(1440, 420), (780, 420)])
+    path([(780, 420), (300, 420)], 14)
+    path([(1200, 340), (1200, 245)], 12)
+    path([(780, 420), (780, 150), (1200, 150), (1200, 104)])
+    path([(1200, 150), (1076, 150), (1076, 128)], 10)                # worn path to the tower ladder
+    path([(760, 440), (680, 470), (620, 462)], 10)                   # scuffed path to the training ground
+    disc(780, 420, 40, 34, T_DIRT)              # crossroads plaza
+    disc(1200, 118, 34, 26, T_DIRT)             # clearing in front of the shrine
+    # keep a vertex of grass between dirt and water/bog, and between water and bog
     for vy in range(H + 1):
         for vx in range(W + 1):
-            if V[vy][vx] == T_DIRT:
+            if V[vy][vx] in (T_DIRT, T_WATER):
                 for dy in (-1, 0, 1):
                     for dx in (-1, 0, 1):
                         yy, xx = vy + dy, vx + dx
-                        if 0 <= yy <= H and 0 <= xx <= W and V[yy][xx] == T_WATER:
+                        if not (0 <= yy <= H and 0 <= xx <= W):
+                            continue
+                        o = V[yy][xx]
+                        if V[vy][vx] == T_DIRT and o in (T_WATER, T_BOG) or V[vy][vx] == T_WATER and o == T_BOG:
                             V[yy][xx] = T_GRASS
 
     cells, missing = {}, 0
@@ -248,11 +269,11 @@ def build_overworld():
         for tx in range(W):
             key = (V[ty][tx], V[ty][tx + 1], V[ty + 1][tx], V[ty + 1][tx + 1])
             if T_WATER in key:
-                a = look1.get(key)
-                src = 1
+                a, src = look1.get(key), 1
+            elif T_BOG in key:
+                a, src = look2.get(key), 2
             else:
-                a = look0.get(key)
-                src = 0
+                a, src = look0.get(key), 0
             if a is None:
                 missing += 1
                 a, src = look0[(T_GRASS,) * 4], 0
@@ -269,27 +290,33 @@ def build_overworld():
         "tile_map_data": f"PackedByteArray({cells_bytes(cells)})",
         "tile_set": sc.res("TileSet", "res://assets/tiles/overworld_tiles.tres")})
 
-    # Tree walls: collision bands + trees drawn along them. Gaps = screen exits.
+    TX, TY = 1050, 128          # the watchtower's foot
+    LX = TX + 26                # its ladder
+    AX, AY = 620, 470           # training ground archway
     bands = [
-        # outer frame (top band has the shrine in it)
-        (0, 0, 664, 30), (776, 0, 960, 30), (0, 514, 960, 544), (0, 0, 22, 544),
-        (938, 0, 960, 408), (938, 438, 960, 544),
-        # (0,0)|(1,0): open where the path crosses (y 150)
-        (466, 0, 494, 116), (466, 184, 494, 272),
-        # (0,1)|(1,1): open at y 420
-        (466, 272, 494, 386), (466, 454, 494, 544),
-        # (0,0)/(0,1): open at x 300
-        (0, 258, 266, 286), (334, 258, 480, 286),
-        # (1,0)/(1,1): optional bomb shortcut between meadow and shrine
-        (480, 258, 690, 286), (750, 258, 960, 286),
+        # outer frame (the shrine sits in the top band)
+        (0, 0, 1144, 30), (1256, 0, 1440, 30), (0, 514, 1440, 544), (0, 0, 22, 544),
+        (1418, 0, 1440, 408), (1418, 438, 1440, 544),
+        # Mirewater | Old Grove: open at y 204; Mirewater | Guardian's Rest: open at y 420
+        (466, 0, 494, 176), (466, 232, 494, 272), (466, 272, 494, 386), (466, 454, 494, 544),
+        # Old Grove | Shrine Clearing: open at y 150; Guardian's Rest | Camp: open at y 420
+        (946, 0, 974, 116), (946, 184, 974, 272), (946, 272, 974, 386), (946, 454, 974, 544),
+        # Mirewater rows: open west of the stream (x 130) and east of it (x 390)
+        (0, 258, 96, 286), (164, 258, 356, 286), (424, 258, 480, 286),
+        # Old Grove / Guardian's Rest: open at x 780
+        (480, 258, 746, 286), (814, 258, 960, 286),
+        # Shrine Clearing / Camp: the rockslide shortcut at x 1200
+        (960, 258, 1170, 286), (1230, 258, 1440, 286),
+        # the watchtower's foot and the training ground archway's pillars
+        (TX - 22, TY - 20, TX + 16, TY), (AX - 26, AY - 12, AX - 12, AY), (AX + 12, AY - 12, AX + 26, AY),
     ]
     add_bounds(sc, bands)
     sc.node("Entities", "Node2D", props={"y_sort_enabled": "true"})
     n = [0]
 
-    def put(scene, x, y, base="Obj", props=None):
+    def put(scene, x, y, base="Obj", props=None, name=None):
         n[0] += 1
-        sc.node(f"{base}{n[0]}", parent="Entities", instance=scene,
+        sc.node(name or f"{base}{n[0]}", parent="Entities", instance=scene,
                 props={"position": v2(round(x), round(y)), **(props or {})})
 
     def tree_row(x0, y0, x1, y1, step=38):
@@ -300,15 +327,11 @@ def build_overworld():
             put(P + "tree.tscn", x0 + (x1 - x0) * t + rng.randint(-4, 4),
                 y0 + (y1 - y0) * t + rng.randint(-3, 3), "Tree")
 
-    tree_row(10, 24, 650, 24); tree_row(790, 24, 950, 24)
-    tree_row(14, 538, 946, 538)
-    tree_row(10, 70, 10, 500, 40); tree_row(950, 70, 950, 390, 40)
-    tree_row(480, 52, 480, 104, 40); tree_row(480, 214, 480, 270, 40)
-    tree_row(480, 300, 480, 374, 40); tree_row(480, 486, 480, 512, 40)
-    tree_row(40, 282, 250, 282); tree_row(350, 282, 470, 282)
-    tree_row(500, 282, 676, 282); tree_row(768, 282, 930, 282)
-    for x in (694, 746):
-        put(O + "boulder.tscn", x, 286, "Rubble")
+    def tex(path):
+        return sc.res("Texture2D", path)
+
+    def script(path):
+        return sc.res("Script", path)
 
     def free_at(x, y, r=1):
         vx, vy = int(round(x / TILE)), int(round(y / TILE))
@@ -319,123 +342,194 @@ def build_overworld():
                     return False
         return True
 
-    # Interior trees, bushes and boulders (only on grass, off the paths).
-    interior_trees = [(90, 330), (60, 450), (205, 345), (410, 340), (405, 480), (560, 330),
-                      (630, 480), (560, 70), (880, 90), (610, 220), (880, 210),
-                      (380, 80), (250, 230)]
-    for x, y in interior_trees:
+    # --- tree walls
+    tree_row(10, 24, 1130, 24); tree_row(1270, 24, 1430, 24)
+    tree_row(14, 538, 1426, 538)
+    tree_row(10, 70, 10, 500, 40); tree_row(1430, 70, 1430, 390, 40)
+    for x in (480, 960):
+        tree_row(x, 52, x, 104 if x == 960 else 164, 40)
+        tree_row(x, 214 if x == 960 else 246, x, 270, 40)
+        tree_row(x, 300, x, 374, 40); tree_row(x, 486, x, 512, 40)
+    tree_row(40, 282, 80, 282); tree_row(180, 282, 340, 282); tree_row(440, 282, 470, 282)
+    tree_row(500, 282, 730, 282); tree_row(830, 282, 950, 282)
+    tree_row(980, 282, 1156, 282); tree_row(1248, 282, 1410, 282)
+    for x in (1174, 1226):
+        put(O + "boulder.tscn", x, 286, "Rubble")
+
+    # --- scattered cover (only on grass, off the paths)
+    for x, y in [(570, 330), (540, 450), (685, 345), (890, 340), (885, 480), (1040, 330), (1110, 480),
+                 (1360, 90), (1090, 220), (1360, 210), (860, 80), (730, 230), (520, 52),
+                 (60, 330), (40, 420), (420, 470), (440, 60), (190, 60), (60, 240)]:
         if free_at(x, y):
             put(P + "tree.tscn", x, y, "Tree")
-    bushes = [(170, 470), (190, 486), (420, 380), (540, 380), (560, 470), (690, 360),
-              (760, 470), (900, 380), (240, 70), (250, 200), (400, 230), (560, 120),
-              (650, 210), (880, 160), (600, 160), (230, 380)]
-    for x, y in bushes:
-        if free_at(x, y, 0):
+    for x, y in [(900, 380), (1020, 380), (1040, 470), (1170, 360), (1240, 470), (1380, 380),
+                 (720, 70), (730, 200), (880, 230), (1040, 210), (1130, 210), (1360, 160), (1080, 160),
+                 (710, 380), (330, 200), (430, 210), (300, 470), (200, 330), (60, 150)]:
+        if free_at(x, y, 0) and math.hypot(x - AX, y - AY) > 48:
             put(P + "bush.tscn", x, y, "Bush")
-    for x, y in [(620, 380), (590, 488), (920, 120), (420, 200), (110, 230), (780, 230)]:
+    for x, y in [(1100, 380), (1070, 488), (1400, 120), (900, 200), (590, 230), (1260, 230), (340, 60)]:
         if free_at(x, y, 0):
             put(O + "boulder.tscn", x, y, "Boulder")
-
-    put(O + "dungeon_entrance.tscn", 720, 92, "ShrineEntrance", {
-        "target_area": '"res://scenes/levels/dungeon.tscn"', "target_spawn": '&"start"'})
-    put(P + "sign.tscn", 250, 404, "Sign", {
-        "text": '"Sunleaf Woods. The Mossroot Shrine lies north, past the pond."'})
-    put(P + "sign.tscn", 690, 178, "Sign", {
-        "text": '"Mossroot Shrine lies north. An old carving shows a guardian breathing fire into two stone bowls."'})
-
-    # A quiet camp off the entrance road. Keep the pond firing line open.
-    def camp_prop(name, x, y, w, h):
-        put(P + "village_prop.tscn", x, y, "Camp", {
-            "texture": sc.res("Texture2D", "res://assets/props/village/" + name + ".png"),
-            "footprint": v2(w, h)})
-
-    camp_prop("bench", 794, 475, 30, 8)
-    camp_prop("barrel", 872, 475, 16, 8)
-    camp_prop("crates", 891, 482, 22, 10)
-    put("res://scenes/vfx/fx_loop.tscn", 837, 472, "Campfire", {
-        "effect": '&"campfire"', "embers": "true", "scale": v2(0.5, 0.5)})
-    for x, y in [(866, 331), (65, 103), (175, 125)]:
-        put("res://scenes/vfx/fx_loop.tscn", x, y, "Ripple", {
-            "effect": '&"ripples"', "scale": v2(0.25, 0.25), "modulate": "Color(1, 1, 1, 0.6)"})
-
-    sc.node("FrostCrossing", "Node2D", "Entities", {
-        "script": sc.res("Script", "res://scripts/objects/frost_crossing.gd"),
-        "position": v2(120, 110)})
-    put(P + "sign.tscn", 185, 184, "FrostHint", {
-        "text": '"A faded sketch shows ice spreading from this bank to the little island."'})
-    # A stair edge amongst the roots hints at Mossy Hollow.
-    sc.node("Step", "Sprite2D", "Entities", {
-        "position": v2(431, 65), "z_index": -3,
-        "texture": sc.res("Texture2D", "res://assets/props/secrets/hidden_stairs.png"),
-        "region_enabled": "true", "region_rect": "Rect2(4, 8, 14, 4)"})
-    sc.node("Memorial", parent="Entities", instance=O + "guardian_statue.tscn", props={
-        "script": sc.res("Script", "res://scripts/objects/guardian_memorial.gd"),
-        "position": v2(404, 374)})
-    for x, y in [(334, 349), (382, 338), (446, 363), (447, 385), (630, 95), (810, 85)]:
+    for x, y in [(814, 349), (862, 338), (926, 363), (927, 385), (1110, 95), (1290, 85)]:
         put(P + "bush.tscn", x, y, "Briar")
-    for x, side in ((662, "west"), (778, "east")):
-        put(O + "guardian_statue.tscn", x, 87, "Watcher")
-        put(O + "brazier.tscn", x, 127, "Offering", {
-            "light_by_sword": "false", "forest_offering": "true",
-            "flag": '&"sunleaf_flame_' + side + '"'})
 
-    # Keep the first 200 px of the village road outside slime pursuit range.
-    for x, y in [(614, 446), (674, 366), (361, 213)]:
+    def prop(name, x, y, w, h, base="Prop", folder="res://assets/props/village/"):
+        put(P + "village_prop.tscn", x, y, base, {"texture": tex(folder + name + ".png"), "footprint": v2(w, h)})
+
+    # ================================================= Woodcutters' Camp (east, lower)
+    prop("bench", 1274, 475, 30, 8, "Camp"); prop("barrel", 1352, 475, 16, 8, "Camp")
+    prop("crates", 1371, 482, 22, 10, "Camp"); prop("hay_cart", 1396, 372, 38, 14, "Camp")
+    put("res://scenes/vfx/fx_loop.tscn", 1317, 472, "Campfire", {
+        "effect": '&"campfire"', "embers": "true", "scale": v2(0.5, 0.5)})
+    put("res://scenes/vfx/fx_loop.tscn", 1300, 342, "Ripple", {
+        "effect": '&"ripples"', "scale": v2(0.25, 0.25), "modulate": "Color(1, 1, 1, 0.6)"})
+    put(P + "sign.tscn", 1372, 448, "Sign", {
+        "text": '"Woodcutters\' camp. West: Guardian\'s Rest and the old memorial. The shrine trail runs north from the memorial."'})
+    put(P + "sign.tscn", 1226, 352, "Notice", {
+        "text": '"Notice: the spring rockslide buried the short way to the shrine. It\'ll take blasting powder to shift, and nobody\'s had any since the guardians left the watchtower. Also: the log store\'s rope is fraying. If it goes, the whole stack rolls into the pond. Mind, that would make a bridge out to the islet, where old Tam buried his savings before he left for the coast. He never came back for them. - Foreman"'})
+    # The log store: one fraying rope holds the stack. Cut it and the logs roll into the
+    # pond as a bridge to the islet, where the woodcutters hide their pay under a stone.
+    sc.node("LogStore", parent="Entities", props={
+        "script": script("res://scripts/puzzles/fell_tree.gd"), "position": v2(1248, 322),
+        "flag": '&"camp_logs_rolled"', "bombable": "false", "keep_standing": "true",
+        "standing_texture": tex("res://assets/props/forest/log_store.png"),
+        "empty_texture": tex("res://assets/props/forest/log_store_empty.png"),
+        "bridge": "Rect2(20, -8, 74, 16)", "log_rotation": 1.5708,
+        "fallen_message": '"The logs rolled into the pond!"',
+        "hint": '"The woodcutters\' log store. One frayed rope across the front holds the whole stack back."'},
+        kind="StaticBody2D")
+    sc.node("LogRope", "Area2D", parent="Entities", props={
+        "script": script("res://scripts/puzzles/rope_target.gd"), "position": v2(1272, 306), "length": 14,
+        "targets": paths(["../LogStore"]), "flag": '&"camp_log_rope"'})
+    sc.node("PayStone", parent="Entities", props={
+        "script": script("res://scripts/puzzles/loose_stone.gd"), "position": v2(1354, 318),
+        "flag": '&"camp_pay_stone"', "glimmers": 40, "secret_id": '&"camp_stash"',
+        "found_text": '"Under the stone: old Tam\'s savings tin, %d Glimmers! He never did come back for them."',
+        "texture": tex("res://assets/props/forest/loose_stone.png")}, kind="StaticBody2D")
+    put(P + "cracked_rock.tscn", 1200, 286, "ShortcutRock", {
+        "flag": '&"rock_east_pass"', "broken_message": '"The shortcut to Mossroot Shrine is clear!"',
+        "hint": '"Fresh rockfall, cracked right through. The woodcutters tried to dig it out by hand."'})
+    put(P + "heart_pickup.tscn", 1380, 440, "Heart")
+    for x, y in [(1094, 446), (1154, 366)]:
         put(E + "slime.tscn", x, y, "Slime")
-    put(E + "bat.tscn", 262, 94, "OakBat", {"wake_radius": 91})
-    put(E + "wolf.tscn", 827, 177, "ShrineWolf", {"notice_radius": 116})
-    put(E + "bat.tscn", 553, 99, "RuinBat", {"wake_radius": 88})
-    put(P + "heart_pickup.tscn", 900, 440, "Heart")
-    put(P + "heart_pickup.tscn", 40, 200, "Heart")
-
-    # Shield on the peaceful route. Return with the shrine bow for optional rewards.
-    put(P + "chest.tscn", 360, 372, "ShieldChest", {
-        "contents": 3, "item_id": '&"shield"', "flag": '&"chest_shield"',
-        "message": '"You got the Leaf Shield! Hold U or V (LB, or the S button) to raise it and block hits from the front."'})
-    # Stone eye on the far bank of the east pond: only an arrow reaches it.
-    put(P + "eye_target.tscn", 842, 300, "PondEye", {
-        "targets": paths(["../BombChest"]), "flag": '&"eye_pond"'})
-    sc.node("BombChest", parent="Entities", instance=P + "chest.tscn", props={
-        "position": v2(760, 336), "contents": 3, "item_id": '&"bomb"', "item_count": 5,
-        "hidden_until_revealed": "true", "flag": '&"chest_bombs"',
-        "message": '"You got 5 Bombs! Press L or Q (X) to set one down. Cracked rocks will not stand a chance."'})
-    put(P + "sign.tscn", 892, 448, "Sign", {
-        "text": '"East to Willowbrook. West to the guardian stone and the Leaf Shield. Follow the north trail from there to Mossroot Shrine."'})
-    put(P + "cracked_rock.tscn", 720, 286, "ShortcutRock", {
-        "flag": '&"rock_east_pass"', "broken_message": '"The shortcut to Mossroot Shrine is clear!"'})
-    sc.node("ToDunegate", parent=".", instance=P + "warp.tscn", props={
-        "position": v2(958, 423), "rotation": "1.5708",
+    sc.node("ToVillage", parent=".", instance=P + "warp.tscn", props={
+        "position": v2(1438, 423), "rotation": "1.5708",
         "target_area": '"res://scenes/levels/village.tscn"', "target_spawn": '&"from_forest"'})
 
-    # --- Secrets (data/secrets.json). Mossy Hollow: stairs under the bush by the north-west oak.
-    sc.node("HollowBush", parent="Entities", instance=P + "bush.tscn", props={"position": v2(432, 62)})
-    sc.node("HollowBushL", parent="Entities", instance=P + "bush.tscn", props={"position": v2(452, 80)})
-    sc.node("HollowBushR", parent="Entities", instance=P + "bush.tscn", props={"position": v2(414, 90)})
+    # ================================================= Guardian's Rest (middle, lower)
+    put(P + "sign.tscn", 730, 404, "Sign", {
+        "text": '"Guardian\'s Rest. North: Old Grove and the trail to Mossroot Shrine. West: Mirewater. East: Willowbrook."'})
+    sc.node("Memorial", parent="Entities", instance=O + "guardian_statue.tscn", props={
+        "script": script("res://scripts/objects/guardian_memorial.gd"), "position": v2(884, 374)})
+    put(P + "chest.tscn", 840, 372, "ShieldChest", {
+        "contents": 3, "item_id": '&"shield"', "flag": '&"chest_shield"',
+        "message": '"You got the Leaf Shield, left at the memorial for the next apprentice! Hold U or V (LB, or the S button) to raise it and block hits from the front."'},
+        name="ShieldChest")
+    sc.node("TrainingArch", "Sprite2D", parent="Entities", props={
+        "position": v2(AX, AY), "offset": v2(0, -28), "texture": tex("res://assets/props/forest/guardian_archway.png")})
+    sc.node("ToTraining", parent=".", instance=P + "warp.tscn", props={
+        "position": v2(AX, AY - 4),
+        "target_area": '"res://scenes/levels/training_ground.tscn"', "target_spawn": '&"start"'})
+
+    # ================================================= Old Grove (middle, upper)
+    sc.node("OathStone", parent="Entities", instance=O + "guardian_statue.tscn", props={"position": v2(586, 96)})
+    put(P + "heart_piece.tscn", 614, 98, "IslandPiece", {"piece_id": '&"grove_island"'}, name="IslandPiece")
+    sc.node("DeadTree", parent="Entities", props={
+        "script": script("res://scripts/puzzles/fell_tree.gd"), "position": v2(600, 184),
+        "flag": '&"grove_tree_felled"', "bridge": "Rect2(-14, -74, 28, 60)"}, kind="StaticBody2D")
+    sc.node("Oak", parent="Entities", instance=P + "tree.tscn", props={"position": v2(820, 190), "scale": v2(1.4, 1.4)})
+    for x, y in [(870, 210), (900, 240), (850, 236)]:
+        put(E + "slime.tscn", x, y, "GroveSlime")
+    put(E + "bat.tscn", 742, 94, "OakBat", {"wake_radius": 91})
+    put(E + "bat.tscn", 700, 230, "LogBat", {"wake_radius": 70})
+    put(E + "slime.tscn", 841, 213, "Slime")
+    for x, y in [(626, 103), (575, 85)]:
+        put("res://scenes/vfx/fx_loop.tscn", x - 60 if x < 600 else x + 50, y + 20, "Ripple", {
+            "effect": '&"ripples"', "scale": v2(0.25, 0.25), "modulate": "Color(1, 1, 1, 0.6)"})
+    put(P + "heart_pickup.tscn", 520, 200, "Heart")
+    # Mossy Hollow: stairs under the bush by the north-east oak.
+    sc.node("Step", "Sprite2D", "Entities", {
+        "position": v2(911, 65), "z_index": -3,
+        "texture": tex("res://assets/props/secrets/hidden_stairs.png"),
+        "region_enabled": "true", "region_rect": "Rect2(4, 8, 14, 4)"})
+    sc.node("HollowBush", parent="Entities", instance=P + "bush.tscn", props={"position": v2(912, 62)})
+    sc.node("HollowBushL", parent="Entities", instance=P + "bush.tscn", props={"position": v2(932, 80)})
+    sc.node("HollowBushR", parent="Entities", instance=P + "bush.tscn", props={"position": v2(894, 90)})
     sc.node("HollowStairs", parent="Entities", instance="res://scenes/props/secret_entrance.tscn", props={
-        "position": v2(432, 52), "secret_id": '&"mossy_hollow"', "cover": 'NodePath("../HollowBush")',
-        "texture": sc.res("Texture2D", "res://assets/props/secrets/hidden_stairs.png"),
+        "position": v2(912, 52), "secret_id": '&"mossy_hollow"', "cover": 'NodePath("../HollowBush")',
+        "texture": tex("res://assets/props/secrets/hidden_stairs.png"),
         "reveal_message": '"Stairs under the bush! A secret passage!"',
         "target_area": '"res://scenes/levels/mossy_hollow.tscn"', "target_spawn": '&"start"'})
-    # Archer's cache: a stone eye on the far bank of the north-west pond reveals a chest of Glimmers.
-    sc.node("ArcherEye", parent="Entities", instance=P + "eye_target.tscn", props={
-        "position": v2(124, 50), "flag": '&"eye_archer_cache"',
-        "targets": paths(["../ArcherChest", "../ArcherSecret"])})
-    sc.node("ArcherChest", parent="Entities", instance=P + "chest.tscn", props={
-        "position": v2(50, 74), "contents": 4, "item_count": 30, "hidden_until_revealed": "true",
-        "flag": '&"chest_archer_cache"', "message": '"An archer\'s cache: 30 Glimmers!"'})
-    sc.node("ArcherSecret", "Node2D", parent="Entities", props={
-        "script": sc.res("Script", "res://scripts/props/secret_marker.gd"),
-        "position": v2(50, 74), "secret_id": '&"archer_cache"'})
+
+    # ================================================= Shrine Clearing and the Ruined Watchtower
+    put(O + "dungeon_entrance.tscn", 1200, 92, "ShrineEntrance", {
+        "target_area": '"res://scenes/levels/dungeon.tscn"', "target_spawn": '&"start"'})
+    put(P + "sign.tscn", 1170, 178, "Sign", {"text": '"Mossroot Shrine. Its keepers left long ago."'})
+    for x in (1142, 1258):
+        put(O + "guardian_statue.tscn", x, 87, "Watcher")
+        put(O + "brazier.tscn", x, 127, "Offering", {"lit": "true"})
+    sc.node("Watchtower", "Sprite2D", parent="Entities", props={
+        "position": v2(TX, TY), "offset": v2(0, -62), "texture": tex("res://assets/props/forest/watchtower.png")})
+    sc.node("TowerLadder", "Node2D", parent="Entities", props={
+        "script": script("res://scripts/puzzles/rope_ladder.gd"), "position": v2(LX, 40),
+        "flag": '&"tower_ladder"', "drop": 86})
+    sc.node("LadderRope", "Area2D", parent="Entities", props={
+        "script": script("res://scripts/puzzles/rope_target.gd"), "position": v2(LX, 46), "length": 8,
+        "targets": paths(["../TowerLadder"]), "flag": '&"tower_ladder_rope"'})
+    sc.node("ToTower", parent=".", instance=P + "warp.tscn", props={
+        "position": v2(LX, TY - 4), "required_flag": '&"tower_ladder"',
+        "target_area": '"res://scenes/levels/watchtower.tscn"', "target_spawn": '&"start"'})
+    put(P + "sign.tscn", 1112, 170, "TowerSign", {
+        "text": '"The guardians\' watchtower. Its rope ladder is still rolled up at the top, tied off with a single rope."'})
+    put(E + "wolf.tscn", 1307, 177, "ShrineWolf", {"notice_radius": 116})
+    put(E + "wolf.tscn", 1000, 245, "TowerWolf", {"notice_radius": 80})
+    put(E + "bat.tscn", 1010, 70, "RuinBat", {"wake_radius": 88})
+
+    # ================================================= Mirewater (west)
+    put(P + "sign.tscn", 360, 404, "Sign", {"text": '"Mirewater. The old hunters\' grounds. Mind the bog."'})
+    sc.node("HunterHide", "Sprite2D", parent="Entities", props={
+        "position": v2(420, 360), "offset": v2(0, -26), "texture": tex("res://assets/props/forest/hunter_lean_to.png")})
+    sc.node("HuntOak", parent="Entities", instance=P + "tree.tscn", props={"position": v2(356, 304)})
+    sc.node("HunterCache", "Node2D", parent="Entities", props={
+        "script": script("res://scripts/puzzles/hanging_bundle.gd"), "position": v2(330, 352), "hang": 40,
+        "texture": tex("res://assets/props/forest/hunter_bundle.png"), "reveal": paths(["../CacheChest"])})
+    sc.node("CacheRope", "Area2D", parent="Entities", props={
+        "script": script("res://scripts/puzzles/rope_target.gd"), "position": v2(330, 312), "length": 18,
+        "targets": paths(["../HunterCache"]), "flag": '&"hunter_cache_rope"'})
+    sc.node("CacheChest", parent="Entities", instance=P + "chest.tscn", props={
+        "position": v2(330, 356), "contents": 4, "item_count": 30, "hidden_until_revealed": "true",
+        "flag": '&"chest_hunter_cache"', "message": '"Hilda\'s old hunting cache: 30 Glimmers, and a charm that steadies your magic."'})
+    sc.node("CacheMana", "Node2D", parent="Entities", props={
+        "script": script("res://scripts/puzzles/mana_secret.gd"), "position": v2(330, 356),
+        "secret_id": '&"hunter_cache"', "watch": 'NodePath("../CacheChest")'})
+    put(E + "boar.tscn", 150, 420, "BogBoar")
+    for x, y in [(400, 200), (330, 220), (60, 380)]:
+        put(E + "slime.tscn", x, y, "ReedSlime")
+    # The wolves' den: they only sleep here at night. Something is buried under the flat stone.
+    put(E + "wolf.tscn", 96, 66, "DenWolf", {"notice_radius": 70}, name="DenWolf1")
+    put(E + "wolf.tscn", 54, 96, "DenWolf", {"notice_radius": 70}, name="DenWolf2")
+    sc.node("DenStone", parent="Entities", props={
+        "script": script("res://scripts/puzzles/loose_stone.gd"), "position": v2(70, 54),
+        "flag": '&"den_stone"', "glimmers": 50, "secret_id": '&"night_den"',
+        "texture": tex("res://assets/props/forest/loose_stone.png"), "night_only": "true",
+        "guarded_by": paths(["../DenWolf1", "../DenWolf2"])}, kind="StaticBody2D")
+    sc.node("DenNight", "Node", parent=".", props={
+        "script": script("res://scripts/puzzles/night_only.gd"),
+        "nodes": paths(["../Entities/DenWolf1", "../Entities/DenWolf2"])})
 
     sc.node("Spawns", "Node2D")
-    sc.node("start", "Marker2D", "Spawns", {"position": v2(120, 420)})
-    sc.node("from_dungeon", "Marker2D", "Spawns", {"position": v2(720, 128)})
-    sc.node("from_dunegate", "Marker2D", "Spawns", {"position": v2(918, 423)})
-    sc.node("from_hollow", "Marker2D", "Spawns", {"position": v2(432, 84)})
+    sc.node("start", "Marker2D", "Spawns", {"position": v2(600, 420)})
+    sc.node("from_dungeon", "Marker2D", "Spawns", {"position": v2(1200, 128)})
+    sc.node("from_village", "Marker2D", "Spawns", {"position": v2(1398, 423)})
+    sc.node("from_hollow", "Marker2D", "Spawns", {"position": v2(912, 84)})
+    sc.node("from_tower", "Marker2D", "Spawns", {"position": v2(LX, TY + 20)})
+    sc.node("from_tower_drop", "Marker2D", "Spawns", {"position": v2(1110, 400)})
+    sc.node("from_training", "Marker2D", "Spawns", {"position": v2(AX, AY + 26)})
     sc.node("DayNight", parent=".", instance="res://scenes/vfx/day_night.tscn")
     sc.node("Weather", parent=".", instance="res://scenes/vfx/weather.tscn", props={
         "mode": 3, "auto_fireflies": "true"})
     sc.save("scenes/levels/overworld.tscn")
+
 
 
 # =========================================================================== DUNEGATE PASS
@@ -477,7 +571,7 @@ def build_desert_pass():
     add_bounds(sc, [
         (0, 0, 480, 34), (0, 248, 480, 272), (0, 0, 14, 132), (0, 172, 14, 272),
         (462, 0, 480, 132), (462, 176, 480, 272),   # east: gap at y 152 to the Sunscar Desert
-        # walled nook in the north-east, closed by a shutter the eye opens
+        # walled nook in the north-east, sealed by rockfall since the toll post closed (bombs)
         (370, 34, 386, 118), (370, 112, 404, 128), (436, 112, 462, 128),
     ])
     sc.node("Entities", "Node2D", props={"y_sort_enabled": "true"})
@@ -504,16 +598,16 @@ def build_desert_pass():
         put(O + "boulder.tscn", x, 124, "Boulder")
     for x, y in [(150, 90), (300, 210), (210, 200), (330, 70)]:
         put(O + "boulder.tscn", x, y, "Boulder")
-    sc.node("NookShutter", parent="Entities", instance=P + "shutter_door.tscn", props={
-        "position": v2(420, 124), "flag": '&"dunegate_shutter"'})
+    # The old toll-keeper's nook, sealed by a rockfall. A chest glints through the cracks.
+    put(P + "cracked_rock.tscn", 420, 124, "NookRock", {
+        "flag": '&"dunegate_nook_rock"',
+        "hint": '"Rockfall has sealed the old toll-keeper\'s nook. Through the cracks you can see a chest."'})
     sc.node("NookChest", parent="Entities", instance=P + "chest.tscn", props={
         "position": v2(420, 72), "contents": 1, "flag": '&"chest_dunegate_heart"'})
-    put(P + "eye_target.tscn", 250, 42, "Eye", {
-        "targets": paths(["../NookShutter"]), "flag": '&"eye_dunegate"'})
     put(P + "sign.tscn", 420, 180, "Sign", {
         "text": '"Dunegate Pass. Beyond the dunes lies the Sunscar Desert. East: the Sunscar Desert. Mind the quicksand!"'})
     put(P + "sign.tscn", 60, 128, "Sign", {
-        "text": '"An eye of stone watches the pass. They say it blinks for good archers."'})
+        "text": '"Toll post of the old guardians. Closed since the rockfall."'})
     for x, y in [(200, 130), (320, 160)]:
         put(E + "slime.tscn", x, y, "Slime")
     put(P + "item_pickup.tscn", 290, 120, "Arrows", {"item_id": '&"arrows"', "count": 5})

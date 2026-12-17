@@ -18,11 +18,15 @@ signal quest_updated(quest_id: StringName, stage: int, completed: bool)
 # --- Overworld rewards: heart pieces and secrets (data/secrets.json) ---
 signal heart_piece_found(total: int)
 signal secret_found(secret_id: StringName)
+## Day and night: one shared clock for every area (hours, 0-24).
+signal night_changed(night: bool)
 
 const ROOM_SIZE := Vector2i(480, 272)   ## one screen = 30 x 17 tiles of 16 px
 const TILE := 16
 const MAX_MANA := 60.0
-const MANA_SECRETS := [&"frost_isle", &"shrine_embers"]
+## Secrets that raise maximum mana. frost_isle and shrine_embers were spell secrets in
+## earlier builds: kept so slots that found them keep their bonus.
+const MANA_SECRETS := [&"hunter_cache", &"guardian_store", &"frost_isle", &"shrine_embers"]
 const COMBAT_SECONDS := 4.0
 const COMBAT_REGEN := 2.0
 const EXPLORATION_REGEN := 8.0
@@ -56,6 +60,10 @@ var quests: Dictionary = {}
 var play_time: float = 0.0
 ## Pieces of Heart found so far (every HEART_PIECES_PER_HEART of them add a heart).
 var heart_pieces: int = 0
+## The world clock (hours). DayNight nodes read and advance it.
+var clock_hour: float = 8.0
+const DAY_START := 6.0
+const NIGHT_START := 19.5
 const HEART_PIECES_PER_HEART := 4
 
 const ITEMS_PATH := "res://data/items.json"
@@ -83,6 +91,18 @@ func _process(delta: float) -> void:
 	var rate := COMBAT_REGEN if _combat_left > 0.0 else EXPLORATION_REGEN
 	_combat_left = maxf(0.0, _combat_left - delta)
 	mana = minf(mana_capacity(), mana + rate * delta)
+
+
+func is_night() -> bool:
+	return clock_hour >= NIGHT_START or clock_hour < DAY_START
+
+
+## Moves the world clock. Emits night_changed when it crosses dusk or dawn.
+func set_clock(hour: float) -> void:
+	var was := is_night()
+	clock_hour = fposmod(hour, 24.0)
+	if is_night() != was:
+		night_changed.emit(is_night())
 
 
 func mark_combat() -> void:
@@ -135,6 +155,7 @@ func reset_run() -> void:
 	quests.clear()
 	play_time = 0.0
 	heart_pieces = 0
+	clock_hour = 8.0
 	health_changed.emit(health, max_health)
 	keys_changed.emit(keys)
 	glimmers_changed.emit(glimmers)
@@ -198,6 +219,7 @@ func to_dict() -> Dictionary:
 		"owned_items": owned_items.map(func(i): return String(i)),
 		"item_counts": item_counts, "equipped_item": String(equipped_item),
 		"quests": quests, "play_time": play_time, "heart_pieces": heart_pieces,
+		"clock_hour": clock_hour,
 	}
 
 
@@ -232,6 +254,8 @@ func from_dict(d: Dictionary) -> void:
 		quests[String(q)] = {"stage": int(e.get("stage", 0)), "completed": bool(e.get("completed", false))}
 	play_time = float(d.get("play_time", 0.0))
 	heart_pieces = int(d.get("heart_pieces", 0))
+	var saved_clock: Variant = d.get("clock_hour")
+	clock_hour = fposmod(float(saved_clock), 24.0) if saved_clock is float or saved_clock is int else 8.0
 	health_changed.emit(health, max_health)
 	keys_changed.emit(keys)
 	glimmers_changed.emit(glimmers)
@@ -274,10 +298,18 @@ func give_item(item_id: StringName, count: int = 1) -> void:
 	if not owned_items.has(item_id):
 		owned_items.append(item_id)
 	if data.get("stackable", false):
-		item_counts[String(item_id)] = mini(item_count(item_id) + count, int(data.get("max_count", 99)))
+		item_counts[String(item_id)] = mini(item_count(item_id) + count, max_count(item_id))
 	items_changed.emit()
 	if equipped_item == &"" and data.get("equippable", false):
 		equip_item(item_id)
+
+
+## Stack limit. The Big Quiver from the practice yard raises the arrow limit.
+func max_count(item_id: StringName) -> int:
+	var cap := int(get_item(item_id).get("max_count", 99))
+	if item_id == &"arrows" and has_item(&"big_quiver"):
+		cap += 20
+	return cap
 
 
 func item_count(item_id: StringName) -> int:

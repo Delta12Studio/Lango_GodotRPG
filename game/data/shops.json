@@ -6,7 +6,7 @@
 		"stock": [
 			{"item": "hearts", "price": 10},
 			{"item": "arrows", "price": 15, "requires": "item:bow"},
-			{"item": "bomb", "price": 30}
+			{"item": "bomb", "price": 30, "requires": "item:bomb"}
 		]
 	}
 }

@@ -1,52 +1,90 @@
 {
 	"start": [
-		{"if": "quest_done:lost_satchel", "node": "thanks_again"},
-		{"if": "quest:lost_satchel=1", "node": "return_satchel"},
-		{"if": "quest_active:lost_satchel", "node": "reminder"},
-		{"if": "flag:met_mira", "node": "ask_again"},
-		{"node": "hello"}
+		{
+			"if": "quest_done:lost_satchel",
+			"node": "thanks_again"
+		},
+		{
+			"if": "quest:lost_satchel=1",
+			"node": "return_satchel"
+		},
+		{
+			"if": "quest_active:lost_satchel",
+			"node": "reminder"
+		},
+		{
+			"if": "flag:met_mira",
+			"node": "ask_again"
+		},
+		{
+			"node": "hello"
+		}
 	],
 	"nodes": {
 		"hello": {
 			"speaker": "Mira",
 			"portrait": "res://assets/characters/npcs/mira/rotations/south.png",
-			"actions": [{"set_flag": "met_mira"}],
+			"actions": [
+				{
+					"set_flag": "met_mira"
+				}
+			],
 			"lines": [
 				"{player}! Have you seen my sewing satchel? I had it when I left the house.",
-				"I went up to the [color=#4ef0d0]old well[/color] this morning and sat by the pond. It must have slipped off my shoulder."
+				"I walked up to the [color=#4ef0d0]old well[/color] this morning. Somewhere along the way the flap came open... my patterns were falling out, I bet."
 			],
 			"next": "ask"
 		},
 		"ask_again": {
 			"speaker": "Mira",
 			"portrait": "res://assets/characters/npcs/mira/rotations/south.png",
-			"lines": ["Changed your mind? My satchel is still somewhere by the old well..."],
+			"lines": [
+				"Changed your mind? My satchel is still somewhere by the old well..."
+			],
 			"next": "ask"
 		},
 		"ask": {
 			"speaker": "Mira",
 			"portrait": "res://assets/characters/npcs/mira/rotations/south.png",
-			"lines": ["Would you look for it?"],
+			"lines": [
+				"Would you look for it?"
+			],
 			"choices": [
-				{"text": "I'll find it!", "next": "accept"},
-				{"text": "Maybe later.", "next": "decline"}
+				{
+					"text": "I'll find it!",
+					"next": "accept"
+				},
+				{
+					"text": "Maybe later.",
+					"next": "decline"
+				}
 			]
 		},
 		"accept": {
 			"speaker": "Mira",
 			"portrait": "res://assets/characters/npcs/mira/rotations/south.png",
-			"actions": [{"start_quest": "lost_satchel"}],
-			"lines": ["Thank you! It's the blue one with a white star stitched on it. Go up the path north of the square."]
+			"actions": [
+				{
+					"start_quest": "lost_satchel"
+				}
+			],
+			"lines": [
+				"Thank you! It's the blue one with a white star stitched on it. If you find my pattern pages, it can't be far from them."
+			]
 		},
 		"decline": {
 			"speaker": "Mira",
 			"portrait": "res://assets/characters/npcs/mira/rotations/south.png",
-			"lines": ["Alright... I'll be here if you change your mind."]
+			"lines": [
+				"Alright... I'll be here if you change your mind."
+			]
 		},
 		"reminder": {
 			"speaker": "Mira",
 			"portrait": "res://assets/characters/npcs/mira/rotations/south.png",
-			"lines": ["Any luck? The old well is up the path north of the square, by the pond."]
+			"lines": [
+				"Any luck? I went up the path north of the square to the old well. Look for my pattern pages."
+			]
 		},
 		"return_satchel": {
 			"speaker": "Mira",
@@ -56,18 +94,36 @@
 				"Here, I stitched this while I waited. A purse like yours can't hold much, can it?"
 			],
 			"actions": [
-				{"take_item": "satchel"},
-				{"item_get": {"icon": "res://assets/ui/item_get/big_wallet.png", "text": "You got the [color=#ffd65c]Big Wallet[/color]! It holds up to 250 Glimmers. Mira also gave you [color=#4ef0d0]30 Glimmers[/color].", "jingle": "item_fanfare"}},
-				{"give_item": "big_wallet"},
-				{"set_max_glimmers": 250},
-				{"complete_quest": "lost_satchel"},
-				{"save_game": true}
+				{
+					"take_item": "satchel"
+				},
+				{
+					"item_get": {
+						"icon": "res://assets/ui/item_get/big_wallet.png",
+						"text": "You got the [color=#ffd65c]Big Wallet[/color]! It holds up to 250 Glimmers. Mira also gave you [color=#4ef0d0]30 Glimmers[/color].",
+						"jingle": "item_fanfare"
+					}
+				},
+				{
+					"give_item": "big_wallet"
+				},
+				{
+					"set_max_glimmers": 250
+				},
+				{
+					"complete_quest": "lost_satchel"
+				},
+				{
+					"save_game": true
+				}
 			]
 		},
 		"thanks_again": {
 			"speaker": "Mira",
 			"portrait": "res://assets/characters/npcs/mira/rotations/south.png",
-			"lines": ["Thanks again, {player}. Does the wallet fit? Be careful out there!"]
+			"lines": [
+				"Thanks again, {player}. Does the wallet fit? Be careful out there!"
+			]
 		}
 	}
 }

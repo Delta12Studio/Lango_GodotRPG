@@ -113,5 +113,26 @@
 		"kind": "key",
 		"icon": "res://assets/ui/boss_key.png",
 		"equippable": false
+	},
+	"guardian_feather": {
+		"name": "Guardian's Feather",
+		"description": "A blue feather from the top of the old watchtower. Tobi wanted one.",
+		"kind": "quest",
+		"icon": "res://assets/ui/icons/guardian_feather.png",
+		"equippable": false
+	},
+	"big_quiver": {
+		"name": "Big Quiver",
+		"description": "A guardian's quiver from the practice yard. Holds 20 more arrows.",
+		"kind": "gear",
+		"icon": "res://assets/ui/icons/big_quiver.png",
+		"equippable": false
+	},
+	"well_rope": {
+		"name": "Well Rope",
+		"description": "The rope Tobi pulled up out of the old well.",
+		"kind": "quest",
+		"icon": "res://assets/ui/icons/well_rope.png",
+		"equippable": false
 	}
 }

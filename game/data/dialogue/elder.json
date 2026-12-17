@@ -1,9 +1,20 @@
 {
 	"start": [
-		{"if": "quest_done:goblin_king", "node": "after"},
-		{"if": "flag:shrine_boss_defeated", "node": "victory"},
-		{"if": "quest_active:goblin_king", "node": "reminder"},
-		{"node": "hello"}
+		{
+			"if": "quest_done:goblin_king",
+			"node": "after"
+		},
+		{
+			"if": "flag:shrine_boss_defeated",
+			"node": "victory"
+		},
+		{
+			"if": "quest_active:goblin_king",
+			"node": "reminder"
+		},
+		{
+			"node": "hello"
+		}
 	],
 	"nodes": {
 		"hello": {
@@ -14,18 +25,36 @@
 				"Dark days... A goblin chief has made the [color=#4ef0d0]Mossroot Shrine[/color] his den, north of Sunleaf Woods.",
 				"While he sits on the shrine's heart, the forest grows restless. If you are as brave as they say, drive him out."
 			],
-			"actions": [{"start_quest": "goblin_king"}],
+			"actions": [
+				{
+					"start_quest": "goblin_king"
+				}
+			],
 			"next": "east"
 		},
 		"east": {
 			"speaker": "Elder Rowan",
 			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
-			"lines": ["And when that's done, the road east leads through Dunegate Pass to the Sunscar Desert. Hilda at the east gate knows more."]
+			"lines": [
+				"On your way, stop at the guardians' memorial past the woodcutters' camp. The last of our guardians left a shield there for whoever came next.",
+				"And when that's done, the road east leads through Dunegate Pass to the Sunscar Desert. Hilda at the east gate knows more."
+			]
 		},
 		"reminder": {
 			"speaker": "Elder Rowan",
 			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
-			"lines": ["Follow the trail past the pond to Mossroot Shrine. Look for the Starwood Bow just inside. The stone eyes there respond to arrows."]
+			"lines": [
+				"Follow the trail past the pond to Mossroot Shrine. Look for the Starwood Bow just inside. The stone eyes there respond to arrows."
+			],
+			"choices": [
+				{
+					"text": "Tell me about the guardians.",
+					"next": "guardians"
+				},
+				{
+					"text": "I'm going."
+				}
+			]
 		},
 		"victory": {
 			"speaker": "Elder Rowan",
@@ -35,20 +64,48 @@
 				"Willowbrook owes you a great debt. Please, take this."
 			],
 			"actions": [
-				{"start_quest": "goblin_king"},
-				{"complete_quest": "goblin_king"},
-				{"save_game": true}
+				{
+					"start_quest": "goblin_king"
+				},
+				{
+					"complete_quest": "goblin_king"
+				},
+				{
+					"save_game": true
+				}
 			],
 			"next": "reward"
 		},
 		"reward": {
 			"speaker": "",
-			"lines": ["You got [color=#4ef0d0]50 Glimmers[/color]!"]
+			"lines": [
+				"You got [color=#4ef0d0]50 Glimmers[/color]!"
+			]
 		},
 		"after": {
 			"speaker": "Elder Rowan",
 			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
-			"lines": ["The forest is calm thanks to you. May the wind be at your back on the desert road, {player}."]
+			"lines": [
+				"The forest is calm thanks to you. May the wind be at your back on the desert road, {player}."
+			],
+			"choices": [
+				{
+					"text": "Tell me about the guardians.",
+					"next": "guardians"
+				},
+				{
+					"text": "Thank you."
+				}
+			]
+		},
+		"guardians": {
+			"speaker": "Elder Rowan",
+			"portrait": "res://assets/characters/npcs/elder/rotations/south.png",
+			"lines": [
+				"Willowbrook grew up around a guardian post. They kept the forest road open: a training ground by the memorial, a watchtower over the shrine road, a store under the old well, and a root cellar in the far corner of the Old Grove, past the great oak, hidden behind a ring of bushes.",
+				"I was the last guardian's squire. When she left, the post fell quiet. The tower ladder was hauled up and the store was bricked shut.",
+				"You're the first apprentice in a long time, {player}. Whatever they left behind is yours to find."
+			]
 		}
 	}
 }

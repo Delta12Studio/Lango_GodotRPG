@@ -3,6 +3,9 @@ extends StaticBody2D
 ## Treasure chest. Hidden chests appear when reveal() is called (switch target:
 ## open() is an alias). Interact to open; gives `contents`.
 
+## Emitted once the contents are taken (a secret or a mana charm can watch it).
+signal looted
+
 enum Contents { SMALL_KEY, HEART_CONTAINER, NOTHING, ITEM, GLIMMERS }
 
 @export var contents: Contents = Contents.SMALL_KEY
@@ -73,6 +76,7 @@ func interact(_by: Node) -> void:
 	sprite.process_mode = Node.PROCESS_MODE_INHERIT
 	get_tree().paused = was_paused
 	var got := _take_contents()
+	looted.emit()
 	if got.is_empty():
 		if player and player.has_method(&"lock"):
 			player.lock(false)

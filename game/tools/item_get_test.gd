@@ -75,7 +75,7 @@ func _physics_process(_d: float) -> bool:
 	match _step:
 		0:
 			if _t == 60:
-				p.global_position = Vector2(360, 404)   # below the Leaf Shield chest
+				p.global_position = Vector2(840, 394)   # below the Leaf Shield chest by the memorial
 				p.facing = Vector2.UP
 				p.facing4 = Vector2.UP
 			if _t == 100:

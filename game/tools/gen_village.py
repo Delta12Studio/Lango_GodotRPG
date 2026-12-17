@@ -24,6 +24,73 @@ PROP = "res://scenes/props/village_prop.tscn"
 NPC = "res://scenes/npcs/villager.tscn"
 
 
+def build_additions(sc, put, prop):
+    S = lambda path: sc.res("Script", path)
+    T = lambda path: sc.res("Texture2D", path)
+    # --- V2: the archery drills. Board by the road, targets south of it, hay hiding the last one.
+    drill = {1: [(320, 486), (370, 486), (420, 486)],
+             2: [(310, 488, 22, 1.8, 0.0), (370, 488, 26, 2.2, 0.6), (430, 488, 20, 1.6, 1.1)],
+             3: [(370, 490, 0, 2, 0), (310, 488, 22, 1.5, 0.3), (430, 488, 22, 1.7, 0.9)]}
+    names = {}
+    for stage, items in drill.items():
+        names[stage] = []
+        for i, it in enumerate(items):
+            x, y = it[0], it[1]
+            props = {"script": S("res://scripts/puzzles/straw_target.gd"), "position": v2(x, y)}
+            if len(it) > 2 and it[2]:
+                props.update({"swing": it[2], "period": it[3], "phase": it[4]})
+            nm = f"Drill{stage}Target{i + 1}"
+            sc.node(nm, parent="Entities", props=props, kind="StaticBody2D")
+            names[stage].append("../" + nm)
+    sc.node("DrillHay", parent="Entities", props={
+        "script": S("res://scripts/puzzles/hay_wall.gd"), "position": v2(370, 470)}, kind="StaticBody2D")
+    sc.node("DrillBoard", parent="Entities", props={
+        "script": S("res://scripts/puzzles/archery_drill.gd"), "position": v2(276, 446),
+        "texture": T("res://assets/props/signpost.png"),
+        "stage_1": paths(names[1]), "stage_2": paths(names[2]), "stage_3": paths(names[3]),
+        "hay": 'NodePath("../DrillHay")'}, kind="StaticBody2D")
+    # --- V3: Bram's ram pen (south-west corner) and the two runaway rams
+    for x in (40, 104):                 # the pen's north fence, the gate gap at x 57-87
+        prop("fence", x, 452, (34, 6))
+    for y in (468, 484, 498):
+        prop("barrel", 122, y, (16, 10))
+    pen = "Rect2(26, 454, 88, 44)"
+    for i, (x, y, rx) in enumerate([(240, 440, 40), (600, 446, 100)]):
+        sc.node(f"Ram{i + 1}", parent="Entities", instance="res://scenes/npcs/ram.tscn", props={
+            "position": v2(x, y), "pen": pen, "flag": f'&"bram_ram_{i + 1}"', "rest_spot": v2(rx, 484)})
+    put(P + "heart_piece.tscn", 72, 478, "PenPiece", {"piece_id": '&"bram_rams"'}, name="PenPiece")
+    sc.node("PenPieceGate", "Node", parent=".", props={
+        "script": S("res://scripts/puzzles/flag_gate.gd"),
+        "flags": 'Array[StringName]([&"bram_rams_thanked"])', "nodes": paths(["../Entities/PenPiece"])})
+    # --- V1: the culvert grate behind Bram's farm, bolted from the cistern side
+    sc.node("Culvert", parent="Entities", props={
+        "script": S("res://scripts/puzzles/culvert_grate.gd"), "position": v2(240, 300),
+        "texture": T("res://assets/props/village/culvert_grate.png")}, kind="StaticBody2D")
+    sc.node("ToCistern", parent=".", instance=P + "warp.tscn", props={
+        "position": v2(240, 292), "required_flag": '&"culvert_open"',
+        "target_area": '"res://scenes/levels/well_bottom.tscn"', "target_spawn": '&"from_culvert"'})
+    # --- S1: Mira's pattern pages lead from the well path to the hens' nest
+    pages = [(728, 330, "A loose page of sewing patterns, Mira's neat handwriting in the margin."),
+             (735, 196, "Another pattern page, trodden into the dirt. Hen tracks all over it."),
+             (600, 196, "A third page, pecked full of holes. The hen tracks lead west around the pond."),
+             (540, 120, "A page caught on a bush. Something is clucking very proudly nearby.")]
+    for i, (x, y, text) in enumerate(pages):
+        put(P + "page.tscn", x, y, "Page", {"text": '"' + text + '"'}, name=f"Page{i + 1}")
+    prop("hen", 498, 100, (0, 0)); prop("hen", 526, 106, (0, 0), flip=True); prop("hay_bale", 500, 80, (22, 10))
+    sc.node("TrailSecret", parent="Entities", props={
+        "script": S("res://scripts/puzzles/flag_on_enter.gd"), "position": v2(512, 100),
+        "flag": '&"satchel_trail_end"', "secret_id": '&"satchel_trail"', "size": v2(40, 30)}, kind="Area2D")
+    # --- S2: the garden behind Kiana's cottage: the guardian post's old flag
+    prop("guardian_banner", 910, 236, (8, 6))
+    put(P + "heart_piece.tscn", 872, 236, "GardenPiece", {"piece_id": '&"hidden_garden"'}, name="GardenPiece")
+    prop("flower_pot", 856, 226, (10, 6)); prop("flower_pot", 924, 214, (10, 6))
+    put(P + "sign.tscn", 892, 214, "GardenSign", {
+        "text": '"The guardian post\'s old banner, still flying where nobody looks. Somebody waters these flowers."'})
+    sc.node("GardenSecret", parent="Entities", props={
+        "script": S("res://scripts/puzzles/flag_on_enter.gd"), "position": v2(926, 250),
+        "flag": '&"found_hidden_garden"', "secret_id": '&"hidden_garden"', "size": v2(24, 16)}, kind="Area2D")
+
+
 def build_village():
     gd = load_meta("grass_dirt")
     wg = load_meta("water_grass")
@@ -64,6 +131,7 @@ def build_village():
     disc(200, 476, 80, 31, T_DIRT)                        # guardian practice yard
     path([(200, 420), (200, 460)], 12)
     path([(870, 420), (870, 366)], 14)                    # Kiana's garden gate
+    path([(928, 404), (928, 292)], 6)                     # a trail of flattened grass behind her house
     disc(661, 171, 24, 12, T_DIRT)                        # worn bank beside the old well
     disc(620, 110, 64, 44, T_WATER)                        # the pond by the well
     # keep a vertex of grass between dirt and water (no dirt/water transition tiles)
@@ -102,11 +170,12 @@ def build_village():
 
     # Tree walls (collision bands); gaps are the exits and the paths between screens.
     bands = [
-        (0, 0, 960, 30), (0, 514, 960, 544),                    # top, bottom
+        (0, 0, 960, 30), (0, 500, 960, 544),                    # top, bottom
         (0, 0, 22, 404), (0, 438, 22, 544),                     # west, gap = road from the woods
         (938, 0, 960, 404), (938, 438, 960, 544),               # east, gap = road to Dunegate Pass
         (466, 0, 494, 272),                                     # field | well: no way through
-        (0, 258, 100, 286), (160, 258, 690, 286), (750, 258, 960, 286),   # top | bottom rows
+        (0, 258, 100, 286), (160, 258, 690, 286), (750, 258, 916, 286),   # top | bottom rows (gap behind Kiana's)
+        (830, 186, 938, 196), (826, 186, 840, 258),             # the hidden garden's hedge
     ]
     add_bounds(sc, bands)
     sc.node("Entities", "Node2D", props={"y_sort_enabled": "true"})
@@ -143,13 +212,14 @@ def build_village():
 
     # --- frame of trees
     tree_row(10, 24, 950, 24)
-    tree_row(14, 538, 946, 538)
+    tree_row(14, 566, 946, 566)   # trunks below the screen edge, canopy only
     tree_row(10, 64, 10, 380, 40); tree_row(10, 470, 10, 520, 40)
     tree_row(950, 64, 950, 380, 40); tree_row(950, 470, 950, 520, 40)
     tree_row(480, 60, 480, 250, 40)
     # hedge between the top and bottom rows (gaps at the field lane and the well path)
     tree_row(40, 280, 90, 280); tree_row(176, 280, 450, 280, 46)
-    tree_row(510, 280, 680, 280, 46); tree_row(770, 280, 930, 280, 46)
+    tree_row(510, 280, 680, 280, 46); tree_row(770, 280, 900, 280, 46)
+    tree_row(842, 190, 930, 190, 30); tree_row(834, 214, 834, 250, 30)
 
     # =================================================== (0,1) west gate, farm, elder
     put(P + "sign.tscn", 70, 396, "Sign", {
@@ -157,17 +227,15 @@ def build_village():
     prop("farmhouse", 120, 360, (92, 40), "Farmhouse", foot_off=(0, -4),
          text="Bram's farm", home="bram_home", door_offset=-18)
     prop("hay_bale", 186, 352, (24, 12))
-    prop("hay_cart", 60, 470, (38, 14))
+    prop("hay_cart", 150, 490, (38, 14))
     prop("barrel", 176, 368, (18, 10))
-    prop("scarecrow", 92, 300, (10, 6))
+    prop("scarecrow", 92, 318, (10, 6))
     prop("elder_house", 330, 370, (104, 44), "ElderHouse", foot_off=(0, -4),
          text="Rowan's house", home="elder_home", door_offset=18)
     prop("flower_pot", 268, 372, (12, 6)); prop("flower_pot", 392, 372, (12, 6))
-    prop("bench", 410, 470, (30, 10))
     prop("lamp_post", 256, 404, (6, 6)); prop("lamp_post", 450, 446, (6, 6))
     put(P + "tree.tscn", 430, 330, "Tree")   # the old oak
-    for x, y in [(70, 500), (300, 500)]:
-        put(P + "bush.tscn", x, y, "Bush")
+    put(P + "bush.tscn", 300, 492, "Bush")
 
     # =================================================== (1,1) village square, east gate
     prop("shop_stall", 690, 372, (86, 26), "ShopStall", foot_off=(0, -2),
@@ -182,7 +250,7 @@ def build_village():
     prop("bench", 620, 476, (30, 10)); prop("flower_pot", 664, 478, (12, 6))
     prop("lamp_post", 516, 404, (6, 6)); prop("lamp_post", 806, 404, (6, 6))
     prop("hen", 560, 470, (0, 0)); prop("hen", 584, 486, (0, 0), flip=True)
-    for x, y in [(520, 500), (900, 492), (860, 500)]:
+    for x, y in [(520, 492), (900, 488), (860, 494)]:
         put(P + "bush.tscn", x, y, "Bush")
     put(P + "sign.tscn", 910, 396, "Sign", {
         "text": '"West to Elder Rowan by the old oak. North to the pond. East to Dunegate Pass."'})
@@ -210,18 +278,18 @@ def build_village():
         "position": v2(810, 110), "texture": sc.res("Texture2D", VP + "well.png"), "footprint": v2(34, 16),
         "text": '"The old well. Someone carved \\"M + T\\" into the stones."'})
     prop("flower_pot", 860, 140, (12, 6)); prop("barrel", 760, 92, (18, 10))
-    for x, y in [(540, 200), (560, 60), (900, 210), (880, 70), (700, 220), (640, 210)]:
+    for x, y in [(540, 200), (560, 60), (880, 70), (700, 220), (640, 210)]:
         put(P + "bush.tscn", x, y, "Bush")
     put(P + "tree.tscn", 900, 150, "Tree"); put(P + "tree.tscn", 530, 130, "Tree")
     sc.node("Satchel", "Area2D", parent="Entities", props={
-        "position": v2(656, 174),
+        "position": v2(512, 92),
         "script": sc.res("Script", "res://scripts/quests/quest_pickup.gd"),
         "quest_id": '&"lost_satchel"', "stage": 0, "item_id": '&"satchel"', "flag": '&"found_satchel"',
-        "message": '"You found Mira\'s Satchel! A white star is stitched on the flap. Better take it back to her."'})
+        "message": '"You found Mira\'s Satchel in the hens\' nest! A white star is stitched on the flap. Better take it back to her."'})
 
     # Practice targets are props, so strikes here cannot award drops or advance quests.
     for x in (143, 184, 225, 266):
-        prop("fence", x, 504, (34, 6))
+        prop("fence", x, 496, (34, 6))
     for i, x in enumerate((158, 238)):
         sc.node(f"PracticePost{i}", parent="Entities", instance=PROP, props={
             "script": sc.res("Script", "res://scripts/props/practice_post.gd"),
@@ -229,15 +297,14 @@ def build_village():
             "footprint": v2(0, 0)})  # no wall collision, the spell line can hit both
     prop("hay_bale", 110, 498, (22, 10))
     put(P + "sign.tscn", 282, 470, "Sign", {
-        "text": '"Guardian practice yard. Strike both posts with one spin, or line them up for a spell."'})
+        "text": '"Guardian practice yard. Strike both posts with one spin. Archers: read the drill board."'})
     put(P + "sign.tscn", 540, 389, "Sign", {
-        "text": '"Village notices. Elder Rowan is west by the old oak. Guardian practice is open south of the farm."'})
+        "text": '"Village notices. Elder Rowan is west by the old oak. Guardian practice and archery drills south of the farm. Pip\'s Pantry: sunup till dusk. LOST: two rams, ask Bram."'})
     prop("carrots", 764, 375, (0, 0))
     prop("pumpkin", 748, 379, (0, 0))
     prop("flower_pot", 835, 369, (10, 6))
     prop("flower_pot", 910, 369, (10, 6))
     prop("fence", 836, 398, (34, 6))
-    prop("fence", 910, 381, (34, 6))
     prop("scarecrow", 397, 79, (10, 6))
     prop("barrel", 47, 86, (16, 8))
     prop("hay_bale", 396, 208, (24, 10))
@@ -250,29 +317,33 @@ def build_village():
         "texture": sc.res("Texture2D", "res://assets/props/secrets/well_rope.png"),
         "position": v2(819, 111), "offset": v2(0, -13),
         "region_enabled": "true", "region_rect": "Rect2(0, 25, 11, 26)"})
-    for name, pos, secret, tex in [
-            ("LastSeedling", (332, 176), "bram_bloom", "cabbage"),
-            ("GardenPot", (818, 386), "home_bloom", "flower_pot")]:
-        sc.node(name, parent="Entities", instance=PROP, props={
-            "script": sc.res("Script", "res://scripts/props/bloom_plot.gd"),
-            "position": v2(*pos), "texture": sc.res("Texture2D", VP + tex + ".png"),
-            "footprint": v2(10, 5), "secret_id": f'&"{secret}"'})
+    sc.node("WellRopeGate", "Node", parent=".", props={
+        "script": sc.res("Script", "res://scripts/puzzles/flag_gate.gd"),
+        "flags": 'Array[StringName]([&"well_rope_back"])', "nodes": paths(["../Entities/WellRope"])})
+    # =================================================== new: drills, rams, the culvert, the trail, the garden
+    build_additions(sc, put, prop)
 
     # =================================================== villagers
-    def villager(name, char, x, y, dialogue, marker_if="", facing="south"):
+    def villager(name, char, x, y, dialogue, marker_if="", facing="south", night=None, away=False):
         props = {"character": f'"{char}"', "dialogue_id": f'"{dialogue}"', "facing": f'"{facing}"'}
+        if night:
+            props["night_position"] = v2(*night[:2])
+            props["night_facing"] = f'"{night[2]}"'
+        if away:
+            props["night_away"] = "true"
         if marker_if:
             props["marker_if"] = f'"{marker_if}"'
         sc.node(name, parent="Entities", instance=NPC, props={"position": v2(x, y), **props})
 
-    villager("Pip", "pip", 646, 384, "pip_shop")
+    villager("Pip", "pip", 646, 384, "pip_shop", away=True)
     villager("Mira", "mira", 600, 410, "mira",
-             "!quest_active:lost_satchel and !quest_done:lost_satchel or quest:lost_satchel=1")
-    villager("Elder", "elder", 300, 400, "elder", "!quest_active:goblin_king and !quest_done:goblin_king")
+             "!quest_active:lost_satchel and !quest_done:lost_satchel or quest:lost_satchel=1", away=True)
+    villager("Elder", "elder", 300, 400, "elder", "!quest_active:goblin_king and !quest_done:goblin_king",
+             night=(400, 476, "west"))
     villager("Bram", "bram", 236, 372, "bram",
-             "!quest_active:cabbage_slimes and !quest_done:cabbage_slimes or quest:cabbage_slimes=1")
-    villager("Tobi", "tobi", 520, 450, "tobi")
-    villager("Hilda", "hilda", 916, 450, "hilda", "!flag:met_hilda", "west")
+             "!quest_active:cabbage_slimes and !quest_done:cabbage_slimes or quest:cabbage_slimes=1", away=True)
+    villager("Tobi", "tobi", 520, 450, "tobi", night=(840, 140, "west"))
+    villager("Hilda", "hilda", 916, 450, "hilda", "!flag:met_hilda", "west", night=(890, 476, "east"))
 
     # Bram's quest: the field slimes only show up once he asks for help.
     sc.node("CabbageSlimes", "Node", parent=".", props={
@@ -284,7 +355,7 @@ def build_village():
     # --- exits
     sc.node("ToForest", parent=".", instance=P + "warp.tscn", props={
         "position": v2(2, ROAD_Y + 2), "rotation": "1.5708",
-        "target_area": '"res://scenes/levels/overworld.tscn"', "target_spawn": '&"from_dunegate"'})
+        "target_area": '"res://scenes/levels/overworld.tscn"', "target_spawn": '&"from_village"'})
     sc.node("ToDunegate", parent=".", instance=P + "warp.tscn", props={
         "position": v2(958, ROAD_Y + 2), "rotation": "1.5708",
         "target_area": '"res://scenes/levels/desert_pass.tscn"', "target_spawn": '&"from_forest"'})
@@ -294,6 +365,7 @@ def build_village():
     sc.node("from_forest", "Marker2D", "Spawns", {"position": v2(40, ROAD_Y + 2)})
     sc.node("from_dunegate", "Marker2D", "Spawns", {"position": v2(918, ROAD_Y + 2)})
     sc.node("from_well", "Marker2D", "Spawns", {"position": v2(810, 134)})
+    sc.node("from_culvert", "Marker2D", "Spawns", {"position": v2(240, 324)})
     for marker, pos in house_returns.items():
         sc.node(marker, "Marker2D", "Spawns", {"position": pos})
     sc.node("DayNight", parent=".", instance="res://scenes/vfx/day_night.tscn")
