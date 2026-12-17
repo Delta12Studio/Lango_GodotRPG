@@ -10,7 +10,9 @@
 | Secrets reward careful observation | Use subtle environmental clues that players can discover without explicit directions. |
 | The Living World begins in Willowbrook and Sunleaf Woods | Leave the desert for a later pass. |
 | Kiana finds the Starwood Bow inside Mossroot Shrine | Keep the forest route open with the Leaf Shield alone. Teach archery with puzzles inside the shrine. |
-| Magic plays a growing role in puzzles | Teach spell interactions individually before asking players to combine them. |
+| Spells are combat-only for now (replaces "Magic plays a growing role in puzzles", 2026-12-17) | No puzzle, secret, plant, brazier or crossing reacts to a spell. Overworld puzzles use the sword, shield, bow, bombs, pushing, timing and observation. |
+| Eye-switches appear only inside dungeons (2026-12-17) | Remove them from the woods, village and fields. Inside a dungeon, set them into architecture. |
+| Every puzzle and secret has a reason to exist in the world | Review layouts with `.claude/agents/world-logic.md` before and after building. |
 | Peaceful exploration alternates with danger | Leave room between encounters to explore, notice clues and recover. |
 | Studio 2.0 uses focused assignments and milestone handoffs | Keep the current brief on the board and use specialist workflows on demand. |
 
