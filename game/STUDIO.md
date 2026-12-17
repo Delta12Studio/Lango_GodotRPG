@@ -402,6 +402,11 @@ Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` expo
 | Sunscar Temple: quicksand tiles (pro, on shrine floor 4cf1a4a5…) | b0cb39e0-e61a-4cb7-ab84-53dff98e5519 |
 | Temple: sand scarab (+ walk), scorpion boss (+ walk, sting), flipped scorpion, mirror disc, sun crystal, hook post, big key door | 2e145d16…, 5adc9156…, 9e4a6cbe…, b8052ef6…, 0d255475…, f7dfe6ea…, 69e5dedd… |
 | Village props (well, fence, barrel, crates, cabbage, satchel, hay, pots, lamp, bench, crops, cart, hen, pumpkin, scarecrow) | 9911ff3a… … 49cd4c26… (16 objects) |
+| Sunleaf Woods rework: watchtower, dart statue (4 directions), dead tree, log bridge, hunter's lean-to, guardian archway | 09940674…, 02c5717a…, bef95fce…, b07c3785…, e5980552…, 6fb80d96… |
+| Woodcutters' log store (full / `empty` state) | 39bdd7ef…, 216bec28… |
+| Willowbrook rework: straw target, guardian banner, culvert grate | 20041a03…, 33c9320d…, 10be4bad… |
+| Tileset bog water (pro 16px, chained on grass base 6018cb33…) | 0f607388… |
+| Bram's ram (pro quadruped) + `running-4-frames` group | 788f36d9…, e83df10c… |
 
 ## Credits
 See `CREDITS.md`.

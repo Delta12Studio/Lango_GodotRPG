@@ -21,6 +21,7 @@ var _dash_t := -1.0
 func _ready() -> void:
 	effects = VFX.list_effects()
 	auto = "--showcase" in OS.get_cmdline_user_args()
+	day_night.global_clock = false
 	day_night.running = false
 	_refresh()
 	# A few placed loops along the bottom to show lights at night.

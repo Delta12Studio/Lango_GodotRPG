@@ -1,57 +1,148 @@
 {
 	"start": [
-		{"if": "quest_active:cabbage_slimes and quest:cabbage_slimes=0", "node": "slimes"},
-		{"if": "quest_active:lost_satchel and quest:lost_satchel=0", "node": "satchel"},
-		{"if": "!flag:met_tobi", "node": "hello"},
-		{"node": "again"}
+		{
+			"if": "item:guardian_feather and !flag:tobi_got_feather",
+			"node": "feather_give"
+		},
+		{
+			"if": "flag:archery_drill_1 and !flag:well_rope_back",
+			"node": "rope"
+		},
+		{
+			"if": "quest_active:cabbage_slimes and quest:cabbage_slimes=0",
+			"node": "slimes"
+		},
+		{
+			"if": "quest_active:lost_satchel and quest:lost_satchel=0",
+			"node": "satchel"
+		},
+		{
+			"if": "!flag:met_tobi",
+			"node": "hello"
+		},
+		{
+			"node": "again"
+		}
 	],
 	"nodes": {
 		"hello": {
 			"speaker": "Tobi",
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
-			"actions": [{"set_flag": "met_tobi"}],
+			"actions": [
+				{
+					"set_flag": "met_tobi"
+				}
+			],
 			"lines": [
 				"{player}! Can I train at the practice posts with you? I'm gonna be a guardian too!",
 				"I already have a sword. It's made of wood. Mom says it's a [i]stick[/i]."
 			],
 			"choices": [
-				{"text": "Nice sword!", "next": "nice"},
-				{"text": "Any tips for me?", "next": "tips"}
+				{
+					"text": "Nice sword!",
+					"next": "nice"
+				},
+				{
+					"text": "Any tips for me?",
+					"next": "tips"
+				}
 			]
 		},
 		"again": {
 			"speaker": "Tobi",
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
-			"lines": ["Hi again, {player}! Wanna hear a secret?"],
+			"lines": [
+				"Hi again, {player}! Wanna hear a secret?"
+			],
 			"choices": [
-				{"text": "Sure!", "next": "tips"},
-				{"text": "Later, Tobi."}
+				{
+					"text": "Sure!",
+					"next": "tips"
+				},
+				{
+					"text": "Want anything?",
+					"next": "feather_ask"
+				},
+				{
+					"text": "Later, Tobi."
+				}
 			]
 		},
 		"nice": {
 			"speaker": "Tobi",
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
-			"lines": ["Hehe! When I grow up I'll fight the desert worms with Hilda!"]
+			"lines": [
+				"Hehe! When I grow up I'll fight the desert worms with Hilda!"
+			]
 		},
 		"tips": {
 			"speaker": "Tobi",
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
 			"lines": [
 				"Cut the bushes! Sometimes there are [color=#4ef0d0]Glimmers[/color] inside. I found three once!",
-				"And Pip sells hearts. Hearts! In a jar! How do they fit?",
-				"I heard a bush whistle once, by the big oak in the northwest woods. Bushes don't whistle!",
-				"Mira and I have a hiding place. If you see our initials, you're getting warm!"
+				"And grown-ups never look behind houses. Never ever. You can find all kinds of stuff back there."
 			]
 		},
 		"slimes": {
 			"speaker": "Tobi",
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
-			"lines": ["You're fighting Bram's slimes? Hold the sword button for a big spin! That's how I'd do it."]
+			"lines": [
+				"You're fighting Bram's slimes? Hold the sword button for a big spin! That's how I'd do it."
+			]
 		},
 		"satchel": {
 			"speaker": "Tobi",
 			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
-			"lines": ["Mira's satchel? I saw something blue by the old well! Up the path past the square, by the pond."]
+			"lines": [
+				"Mira's satchel? She dropped papers all the way up the well path this morning. Follow the papers!"
+			]
+		},
+		"feather_ask": {
+			"speaker": "Tobi",
+			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
+			"lines": [
+				"A real guardian's feather! From the very top of the old watchtower by the shrine. That's where they kept watch.",
+				"The ladder's all rolled up though. Nobody can get up there. Unless they're a really good shot..."
+			]
+		},
+		"feather_give": {
+			"speaker": "Tobi",
+			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
+			"actions": [
+				{
+					"set_flag": "tobi_got_feather"
+				},
+				{
+					"take_item": "guardian_feather"
+				},
+				{
+					"give_glimmers": 20
+				}
+			],
+			"lines": [
+				"Is that... a GUARDIAN FEATHER?! From the TOWER?!",
+				"I'm gonna wear it every day. Here, take my savings! Twenty whole Glimmers!"
+			]
+		},
+		"rope": {
+			"speaker": "Tobi",
+			"portrait": "res://assets/characters/npcs/tobi/rotations/south.png",
+			"actions": [
+				{
+					"set_flag": "well_rope_back"
+				},
+				{
+					"item_get": {
+						"icon": "res://assets/ui/icons/well_rope.png",
+						"text": "Tobi gave you the [color=#ffd65c]Well Rope[/color]. He tied it back on the old well's crank.",
+						"jingle": "item_fanfare"
+					}
+				}
+			],
+			"lines": [
+				"You passed a guardian drill! A real one! Okay. Okay okay okay. You're a real guardian.",
+				"So... Mira and me pulled the rope out of the old well so grown-ups wouldn't find our hideout. I'll tie it back on. Don't tell Mira I told!"
+			]
 		}
 	}
 }

@@ -4,14 +4,13 @@
 [ext_resource type="TileSet" path="res://assets/tiles/overworld_tiles.tres" id="e2"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree.tscn" id="e3"]
 [ext_resource type="PackedScene" path="res://scenes/objects/boulder.tscn" id="e4"]
-[ext_resource type="PackedScene" path="res://scenes/props/shutter_door.tscn" id="e5"]
+[ext_resource type="PackedScene" path="res://scenes/props/cracked_rock.tscn" id="e5"]
 [ext_resource type="PackedScene" path="res://scenes/props/chest.tscn" id="e6"]
-[ext_resource type="PackedScene" path="res://scenes/props/eye_target.tscn" id="e7"]
-[ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="e8"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/slime.tscn" id="e9"]
-[ext_resource type="PackedScene" path="res://scenes/props/item_pickup.tscn" id="e10"]
-[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e11"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e12"]
+[ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="e7"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/slime.tscn" id="e8"]
+[ext_resource type="PackedScene" path="res://scenes/props/item_pickup.tscn" id="e9"]
+[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e10"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e11"]
 
 [sub_resource type="RectangleShape2D" id="s1"]
 size = Vector2(480, 34)
@@ -28,16 +27,16 @@ size = Vector2(14, 100)
 [sub_resource type="RectangleShape2D" id="s5"]
 size = Vector2(18, 132)
 
-[sub_resource type="RectangleShape2D" id="s9"]
+[sub_resource type="RectangleShape2D" id="s6"]
 size = Vector2(18, 96)
 
-[sub_resource type="RectangleShape2D" id="s6"]
+[sub_resource type="RectangleShape2D" id="s7"]
 size = Vector2(16, 84)
 
-[sub_resource type="RectangleShape2D" id="s7"]
+[sub_resource type="RectangleShape2D" id="s8"]
 size = Vector2(34, 16)
 
-[sub_resource type="RectangleShape2D" id="s8"]
+[sub_resource type="RectangleShape2D" id="s9"]
 size = Vector2(26, 16)
 
 [node name="DunegatePass" type="Node2D"]
@@ -73,21 +72,21 @@ shape = SubResource("s4")
 position = Vector2(471, 66)
 shape = SubResource("s5")
 
-[node name="R4b" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(471, 224)
-shape = SubResource("s9")
-
 [node name="R5" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(378, 76)
+position = Vector2(471, 224)
 shape = SubResource("s6")
 
 [node name="R6" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(387, 120)
+position = Vector2(378, 76)
 shape = SubResource("s7")
 
 [node name="R7" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(449, 120)
+position = Vector2(387, 120)
 shape = SubResource("s8")
+
+[node name="R8" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(449, 120)
+shape = SubResource("s9")
 
 [node name="Entities" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -203,91 +202,87 @@ position = Vector2(470, 94)
 [node name="Boulder37" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(470, 116)
 
-[node name="Boulder40" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder38" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(470, 182)
 
-[node name="Boulder41" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder39" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(470, 204)
 
-[node name="Boulder42" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder40" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(470, 226)
 
-[node name="Boulder43" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder41" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(470, 248)
 
-[node name="Boulder44" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder42" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(378, 44)
 
-[node name="Boulder45" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder43" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(378, 62)
 
-[node name="Boulder46" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder44" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(378, 80)
 
-[node name="Boulder47" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder45" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(378, 98)
 
-[node name="Boulder48" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder46" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(378, 116)
 
-[node name="Boulder49" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder47" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(386, 124)
 
-[node name="Boulder50" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder48" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(450, 124)
 
-[node name="Boulder51" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder49" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(150, 90)
 
-[node name="Boulder52" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder50" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(300, 210)
 
-[node name="Boulder53" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder51" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(210, 200)
 
-[node name="Boulder54" parent="Entities" instance=ExtResource("e4")]
+[node name="Boulder52" parent="Entities" instance=ExtResource("e4")]
 position = Vector2(330, 70)
 
-[node name="NookShutter" parent="Entities" instance=ExtResource("e5")]
+[node name="NookRock53" parent="Entities" instance=ExtResource("e5")]
 position = Vector2(420, 124)
-flag = &"dunegate_shutter"
+flag = &"dunegate_nook_rock"
+hint = "Rockfall has sealed the old toll-keeper's nook. Through the cracks you can see a chest."
 
 [node name="NookChest" parent="Entities" instance=ExtResource("e6")]
 position = Vector2(420, 72)
 contents = 1
 flag = &"chest_dunegate_heart"
 
-[node name="Eye55" parent="Entities" instance=ExtResource("e7")]
-position = Vector2(250, 42)
-targets = Array[NodePath]([NodePath("../NookShutter")])
-flag = &"eye_dunegate"
-
-[node name="Sign56" parent="Entities" instance=ExtResource("e8")]
+[node name="Sign54" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(420, 180)
 text = "Dunegate Pass. Beyond the dunes lies the Sunscar Desert. East: the Sunscar Desert. Mind the quicksand!"
 
-[node name="Sign57" parent="Entities" instance=ExtResource("e8")]
+[node name="Sign55" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(60, 128)
-text = "An eye of stone watches the pass. They say it blinks for good archers."
+text = "Toll post of the old guardians. Closed since the rockfall."
 
-[node name="Slime58" parent="Entities" instance=ExtResource("e9")]
+[node name="Slime56" parent="Entities" instance=ExtResource("e8")]
 position = Vector2(200, 130)
 
-[node name="Slime59" parent="Entities" instance=ExtResource("e9")]
+[node name="Slime57" parent="Entities" instance=ExtResource("e8")]
 position = Vector2(320, 160)
 
-[node name="Arrows60" parent="Entities" instance=ExtResource("e10")]
+[node name="Arrows58" parent="Entities" instance=ExtResource("e9")]
 position = Vector2(290, 120)
 item_id = &"arrows"
 count = 5
 
-[node name="ToForest" parent="." instance=ExtResource("e11")]
+[node name="ToForest" parent="." instance=ExtResource("e10")]
 position = Vector2(2, 152)
 rotation = 1.5708
 target_area = "res://scenes/levels/village.tscn"
 target_spawn = &"from_dunegate"
 
-[node name="ToDesert" parent="." instance=ExtResource("e11")]
+[node name="ToDesert" parent="." instance=ExtResource("e10")]
 position = Vector2(478, 152)
 rotation = 1.5708
 target_area = "res://scenes/levels/desert.tscn"
@@ -304,4 +299,4 @@ position = Vector2(34, 152)
 [node name="from_desert" type="Marker2D" parent="Spawns"]
 position = Vector2(440, 152)
 
-[node name="DayNight" parent="." instance=ExtResource("e12")]
+[node name="DayNight" parent="." instance=ExtResource("e11")]

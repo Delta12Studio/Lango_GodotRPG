@@ -1,15 +1,15 @@
 class_name Brazier
 extends StaticBody2D
 ## Stone brazier for torch puzzles. Cold braziers light when hit by Kiana's sword
-## (Hitbox on layer "player_attack") or by anything in group "fire" (future fire
-## magic / fire arrows). A lit brazier plays the pixelfx "brazier" loop.
+## (Hitbox on layer "player_attack") or by anything in group "fire" (fire arrows,
+## torches). Spells never light braziers: magic is for combat only.
+## A lit brazier plays the pixelfx "brazier" loop.
 ## Persistent via `flag` (lit stays lit after leaving the area).
 
 signal lit_changed(lit: bool)
 
 @export var lit: bool = false
 @export var light_by_sword: bool = true
-@export var forest_offering := false
 @export var flag: StringName = &""
 
 @onready var cold: Sprite2D = $Cold
@@ -30,11 +30,7 @@ func _ready() -> void:
 func _on_area(a: Area2D) -> void:
 	if lit:
 		return
-	if forest_offering:
-		if a.is_in_group(&"fire_breath"):
-			light()
-			if GameState.get_flag(&"sunleaf_flame_west") and GameState.get_flag(&"sunleaf_flame_east"):
-				GameState.award_mana_secret(&"shrine_embers")
+	if a.is_in_group(&"fire_breath") or a.is_in_group(&"ice_spikes"):
 		return
 	if a.is_in_group(&"fire") or (light_by_sword and a is Hitbox and a.collision_layer & 8 and not a.is_in_group(&"arrow")):
 		light()

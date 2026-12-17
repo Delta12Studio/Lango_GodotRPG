@@ -1,35 +1,58 @@
 {
 	"start": [
-		{"if": "!flag:met_pip", "node": "first"},
-		{"node": "hello"}
+		{
+			"if": "!flag:met_pip",
+			"node": "first"
+		},
+		{
+			"node": "hello"
+		}
 	],
 	"nodes": {
 		"first": {
 			"speaker": "Pip",
 			"portrait": "res://assets/characters/npcs/pip/rotations/south.png",
-			"actions": [{"set_flag": "met_pip"}],
+			"actions": [
+				{
+					"set_flag": "met_pip"
+				}
+			],
 			"lines": [
 				"Oh! A customer! Welcome to [color=#ffd65c]Pip's Pantry[/color], the finest stall in Willowbrook!",
-				"Well, the only stall. Hearts, arrows, bombs... if it helps an adventurer, Pip sells it!"
+				"Well, the only stall. Open from sunup till dusk! If it helps an adventurer, Pip sells it!"
 			],
 			"next": "hello"
 		},
 		"hello": {
 			"speaker": "Pip",
 			"portrait": "res://assets/characters/npcs/pip/rotations/south.png",
-			"lines": ["What can Pip get you today? You have [color=#4ef0d0]{glimmers} Glimmers[/color]."],
+			"lines": [
+				"What can Pip get you today? You have [color=#4ef0d0]{glimmers} Glimmers[/color]."
+			],
 			"choices": [
-				{"text": "Let me shop", "actions": [{"open_shop": "village_shop"}]},
-				{"text": "Any gossip?", "next": "gossip"},
-				{"text": "Just looking"}
+				{
+					"text": "Let me shop",
+					"actions": [
+						{
+							"open_shop": "village_shop"
+						}
+					]
+				},
+				{
+					"text": "Any gossip?",
+					"next": "gossip"
+				},
+				{
+					"text": "Just looking"
+				}
 			]
 		},
 		"gossip": {
 			"speaker": "Pip",
 			"portrait": "res://assets/characters/npcs/pip/rotations/south.png",
 			"lines": [
-				"Slimes leave Glimmers behind when you pop them, you know. So do bushes, now and then!",
-				"And they say the Sunscar Desert past Dunegate swallows travellers whole. Better stock up on hearts!"
+				"The woodcutters can't get to the shrine road since the spring rockslide. They say the guardians used to keep blasting powder up in their tower for exactly that.",
+				"And Bram's rams got out again. Don't stand in front of them!"
 			],
 			"next": "hello"
 		}

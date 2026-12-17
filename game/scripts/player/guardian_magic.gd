@@ -96,7 +96,6 @@ func _cast() -> void:
 			flower.speed_scale = 1.6
 			flower.z_index = -1 if player.facing.y < -0.1 else 2
 			GameState.heal(2)
-			get_tree().call_group(&"living_bloom", &"bloom_at", spot)
 			VFX.flash(player.sprite, Color("#93ffb5"), 0.28)
 			Audio.sfx(&"charge_ready", 1.35)
 		Spell.SHIELD:

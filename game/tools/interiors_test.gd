@@ -98,6 +98,9 @@ func _visit(home: String) -> bool:
 	if not _check(marker != null, "village door for " + home):
 		return false
 	var door := marker.global_position
+	for n in main.area.get_node("Entities").get_children():
+		if String(n.name).begins_with("Ram"):
+			n.queue_free()   # Bram's runaway rams charge anyone on the road; this test is about doors
 	if not await _walk(1, 428) or not await _walk(0, door.x) or not await _walk(1, door.y):
 		return false
 	await _interact()

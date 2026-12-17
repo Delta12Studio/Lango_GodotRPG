@@ -1,14 +1,10 @@
 extends StaticBody2D
-## An optional inscription. The shield chest beside it remains freely accessible.
-const OATH := "We kept the road open so every child who left the village could find their way home."
+## The guardians' memorial at Guardian's Rest. Plain lore that points at the places
+## the old guardian post left behind: the watchtower and the oath stone on the island.
+const OATH := "\"We kept the road open so every child who left the village could find their way home. We watched from the tower. We swore our oath on the island stone.\" Below it, newer letters: \"For the next apprentice.\""
 
 
-func interact(by: Node) -> void:
-	if GameState.is_secret_found(&"guardian_echo"):
-		GameState.say(OATH)
-	elif by is Kiana and by.magic.release_ward():
-		GameState.find_secret(&"guardian_echo")
-		Audio.sfx(&"secret")
-		GameState.say("The golden light fills the worn letters. " + OATH)
-	else:
-		GameState.say("A faded inscription. Only a figure inside a circle of golden light is still clear.")
+func interact(_by: Node) -> void:
+	if not GameState.get_flag(&"read_memorial"):
+		GameState.set_flag(&"read_memorial")
+	GameState.say(OATH)

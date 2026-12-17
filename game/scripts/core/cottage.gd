@@ -151,6 +151,8 @@ func _rest() -> void:
 	await main._fade_to(1.0)
 	GameState.heal(GameState.max_health)
 	GameState.restore_mana()
+	if GameState.is_night():
+		GameState.set_clock(7.0)   # sleep through to morning
 	GameState.spawn_point = &"start"
 	Audio.sfx(&"save_chime")
 	if SaveManager.autosave_enabled and SaveManager.current_slot >= 0:

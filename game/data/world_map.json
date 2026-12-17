@@ -3,7 +3,9 @@
     {
       "name": "Overworld",
       "areas": [
-        {"id": "woods", "scene": "res://scenes/levels/overworld.tscn", "pos": [0, 0]},
+        {"id": "woods", "scene": "res://scenes/levels/overworld.tscn", "pos": [0, 0],
+          "screens": {"0,0": "Mirewater Stream", "0,1": "Hunter's Hide", "1,0": "Old Grove",
+                      "1,1": "Guardian's Rest", "2,0": "Shrine Clearing", "2,1": "Woodcutters' Camp"}},
         {"id": "village", "scene": "res://scenes/levels/village.tscn", "east_of": "woods"},
         {"id": "pass", "scene": "res://scenes/levels/desert_pass.tscn", "east_of": "village"},
         {"id": "desert", "scene": "res://scenes/levels/desert.tscn", "east_of": "pass",
@@ -15,6 +17,8 @@
         {"scene": "res://scenes/levels/bram_home.tscn", "inside": "village"},
         {"scene": "res://scenes/levels/well_bottom.tscn", "inside": "village"},
         {"scene": "res://scenes/levels/mossy_hollow.tscn", "inside": "woods"},
+        {"scene": "res://scenes/levels/training_ground.tscn", "inside": "woods"},
+        {"scene": "res://scenes/levels/watchtower.tscn", "inside": "woods"},
         {"scene": "res://scenes/levels/dungeon.tscn", "inside": "woods"},
         {"scene": "res://scenes/levels/sunscar_grotto.tscn", "inside": "desert"},
         {"scene": "res://scenes/levels/sunscar_temple.tscn", "inside": "desert"}

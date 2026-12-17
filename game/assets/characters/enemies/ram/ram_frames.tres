@@ -1,0 +1,161 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/rotations/east.png" id="1_p6gds"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/rotations/north.png" id="2_512rb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/rotations/north-east.png" id="3_p6wls"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/rotations/north-west.png" id="4_bylq7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/rotations/south.png" id="5_e32t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/rotations/south-east.png" id="6_n3q2t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/rotations/south-west.png" id="7_1f3vi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/rotations/west.png" id="8_tnqrc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/east/frame_000.png" id="9_y05ps"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/east/frame_001.png" id="10_7pqly"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/east/frame_002.png" id="11_20byw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/east/frame_003.png" id="12_3hige"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/north/frame_000.png" id="13_wo2g7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/north/frame_001.png" id="14_aotep"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/north/frame_002.png" id="15_pyc2p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/north/frame_003.png" id="16_fieh3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/south/frame_000.png" id="17_lgdtp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/south/frame_001.png" id="18_4hlfm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/south/frame_002.png" id="19_qyijb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/south/frame_003.png" id="20_1dr4v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/west/frame_000.png" id="21_51s5a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/west/frame_001.png" id="22_wctcx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/west/frame_002.png" id="23_31s23"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/ram/animations/run/west/frame_003.png" id="24_5crrq"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p6gds")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_512rb")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_p6wls")
+}],
+"loop": 1,
+"name": &"idle_north_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_bylq7")
+}],
+"loop": 1,
+"name": &"idle_north_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_e32t0")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_n3q2t")
+}],
+"loop": 1,
+"name": &"idle_south_east",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_1f3vi")
+}],
+"loop": 1,
+"name": &"idle_south_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_tnqrc")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_y05ps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_7pqly")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_20byw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_3hige")
+}],
+"loop": 1,
+"name": &"run_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_wo2g7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_aotep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_pyc2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_fieh3")
+}],
+"loop": 1,
+"name": &"run_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_lgdtp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_4hlfm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_qyijb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_1dr4v")
+}],
+"loop": 1,
+"name": &"run_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_51s5a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_wctcx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_31s23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_5crrq")
+}],
+"loop": 1,
+"name": &"run_west",
+"speed": 12.0
+}]

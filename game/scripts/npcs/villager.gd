@@ -13,6 +13,13 @@ const DIRS := ["south", "east", "north", "west"]
 ## Shown above the head when a dialogue condition holds, e.g. "!quest_active:x and !quest_done:x".
 @export var marker_if: String = ""
 
+## Daily routine: where the villager stands after dusk. Leave at (0, 0) to stay put.
+@export var night_position := Vector2.ZERO
+@export_enum("south", "east", "north", "west") var night_facing: String = "south"
+## Indoors at night (hidden outside, talk to them at home instead).
+@export var night_away := false
+
+var _day_position := Vector2.ZERO
 var _sprite: AnimatedSprite2D
 var _marker: Label
 var _talking := false
@@ -37,6 +44,9 @@ func _ready() -> void:
 	_marker.position = Vector2(-3, -66)
 	add_child(_marker)
 	_update_marker()
+	_day_position = position
+	_apply_routine(GameState.is_night())
+	GameState.night_changed.connect(_apply_routine)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	GameState.quest_updated.connect(func(_a, _b, _c): _update_marker())
 	GameState.flag_changed.connect(func(_a, _b): _update_marker())
@@ -101,3 +111,22 @@ func _update_marker() -> void:
 	if _marker:
 		_marker.visible = marker_if != "" and DialogueManager.check_condition(marker_if)
 
+
+
+## Day and night spots. Changes happen off screen in practice: dusk and dawn
+## roll over while Kiana is elsewhere, or on the next visit.
+func _apply_routine(night: bool) -> void:
+	if _talking:
+		return
+	var away := night and night_away
+	visible = not away
+	process_mode = Node.PROCESS_MODE_DISABLED if away else Node.PROCESS_MODE_INHERIT
+	for c in get_children():
+		if c is CollisionShape2D or c is CollisionPolygon2D:
+			c.set_deferred(&"disabled", away)
+	if night and night_position != Vector2.ZERO:
+		position = night_position
+		_face(night_facing)
+	elif not night:
+		position = _day_position
+		_face(facing)

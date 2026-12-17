@@ -8,7 +8,7 @@ const WOODS := "res://scenes/levels/overworld.tscn"
 const SHRINE := "res://scenes/levels/dungeon.tscn"
 const HOME := "res://scenes/levels/kiana_home.tscn"
 ## Screens every listed area has today (the woods may grow; it only has to keep at least 4).
-const MIN_ROOMS := {"overworld": 4, "village": 4, "desert_pass": 1, "desert": 6, "dungeon": 5, "sunscar_temple": 8}
+const MIN_ROOMS := {"overworld": 6, "village": 4, "desert_pass": 1, "desert": 6, "dungeon": 5, "sunscar_temple": 8}
 
 var gs: Node
 var sm: Node
@@ -119,11 +119,12 @@ func _check_data() -> void:
 			_check(a["rooms"].size() >= want and a["name"] != "", "%s: %d screens from the scene" % [a["name"], a["rooms"].size()])
 			for room in a["screen_names"]:
 				_check(a["rooms"].has(room), "%s names a real screen %s" % [a["name"], room])
-	# Roads line the overworld up: woods (1,1) -> village (0,1) -> pass -> desert (0,1).
-	_check(by_id["village"]["origin"] == Vector2i(2, 0) and by_id["pass"]["origin"] == Vector2i(4, 1)
-			and by_id["desert"]["origin"] == Vector2i(5, 0), "areas joined by their roads")
+	# Roads line the overworld up: woods (2,1) -> village (0,1) -> pass -> desert (0,1).
+	_check(by_id["village"]["origin"] == Vector2i(3, 0) and by_id["pass"]["origin"] == Vector2i(5, 1)
+			and by_id["desert"]["origin"] == Vector2i(6, 0), "areas joined by their roads (%s %s %s)" % [
+				by_id["village"]["origin"], by_id["pass"]["origin"], by_id["desert"]["origin"]])
 	var places: Array = regions[0]["places"]
-	_check(places.size() == 9, "homes, caves and dungeons sit on the overworld (%d)" % places.size())
+	_check(places.size() == 11, "homes, caves and dungeons sit on the overworld (%d)" % places.size())
 	# Missing scenes are skipped, unlisted areas get a page of their own.
 	var path := "user://world_map_missing_%d.json" % Time.get_ticks_usec()
 	var f := FileAccess.open(path, FileAccess.WRITE)
@@ -259,7 +260,7 @@ func _check_visits_and_places() -> void:
 				if scene.ends_with("desert.tscn") or x < 2:
 					gs.visit_room(scene, Vector2i(x, y))
 	gs.visit_room("res://scenes/levels/well_bottom.tscn", Vector2i.ZERO)
-	await main.change_area(WOODS, &"from_dunegate", false)
+	await main.change_area(WOODS, &"from_village", false)
 	await _frames(10)
 	await _tap_key(KEY_M)
 	_check(map.is_open() and map.current_room == main.area.current_room, "back in the woods at the east road")

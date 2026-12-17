@@ -1,6 +1,33 @@
 # Strive | The Legend of Kiana production board
 
-## Current handoff | 05 The Living World
+## Current handoff | 06 Deeper Willowbrook and Sunleaf Woods
+
+Rebuilt both starting areas from the approved world-logic audit. Eye switches
+now live only in dungeons and spells no longer touch puzzles (DECISIONS.md).
+Sunleaf Woods is six screens: Mirewater, Old Grove, Guardian's Rest, Shrine
+Clearing with the watchtower, and the Woodcutters' Camp. Each has a landmark,
+its own enemy mix and a multi-step puzzle using the bow, bombs, shield or
+pushing. Willowbrook has a guardian-post backstory, day/night routines, the
+archery drills, Bram's rams, the pattern-page trail, the hidden garden and a
+cistern loop from the old well to the culvert. Bombs now come from the
+watchtower; Pip only stocks them once Kiana has some. New interiors: the
+training ground and the watchtower; Mossy Hollow and the well were rebuilt.
+Change from the audit: the well uses a push-block plate instead of "push
+blocks bridge a gap".
+
+Reviewed with `.claude/agents/world-logic.md` (pass with fixes, all fixed:
+camp log-store puzzle, rams pause during drills, enemies moved off puzzle
+spots, scorch marks on the dead tree, Mossy Hollow rumour, text fixes).
+All `*_test.gd` pass under xvfb, plus the new `world_puzzles_test.gd`,
+`scene_load_check.gd` and `world_capture.gd` (20 shots of the new screens).
+PixelLab: about 120 generations (ids in STUDIO.md).
+
+**Next playtest** — New slot. Take the shield at the memorial, try the dart
+lanes, get the bow in the shrine, then drop the watchtower ladder with an
+arrow. Is each puzzle's hint visible before you need it? Try the drills and
+the rams in Willowbrook, then visit the den at night.
+
+## Previous handoff | 05 The Living World
 
 The first playable pass is local in the main checkout. The director owns
 integration. World Logic reviewed the route, Art reviewed the captures and

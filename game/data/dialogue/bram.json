@@ -1,10 +1,24 @@
 {
 	"start": [
-		{"if": "quest_done:cabbage_slimes and flag:secret_bram_bloom", "node": "harvest"},
-		{"if": "quest_done:cabbage_slimes", "node": "thanks"},
-		{"if": "quest:cabbage_slimes=1", "node": "done"},
-		{"if": "quest_active:cabbage_slimes", "node": "reminder"},
-		{"node": "hello"}
+		{
+			"if": "flag:bram_ram_1 and flag:bram_ram_2 and !flag:bram_rams_thanked",
+			"node": "rams_done"
+		},
+		{
+			"if": "quest_done:cabbage_slimes",
+			"node": "thanks"
+		},
+		{
+			"if": "quest:cabbage_slimes=1",
+			"node": "done"
+		},
+		{
+			"if": "quest_active:cabbage_slimes",
+			"node": "reminder"
+		},
+		{
+			"node": "hello"
+		}
 	],
 	"nodes": {
 		"hello": {
@@ -16,25 +30,41 @@
 				"You've got a sword. Would you chase them out for me?"
 			],
 			"choices": [
-				{"text": "Leave it to me!", "next": "accept"},
-				{"text": "Not right now.", "next": "decline"}
+				{
+					"text": "Leave it to me!",
+					"next": "accept"
+				},
+				{
+					"text": "Not right now.",
+					"next": "decline"
+				}
 			]
 		},
 		"accept": {
 			"speaker": "Bram",
 			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
-			"actions": [{"start_quest": "cabbage_slimes"}],
-			"lines": ["Bless you! The field is through the gap by the scarecrow. There's a fine reward in it for you."]
+			"actions": [
+				{
+					"start_quest": "cabbage_slimes"
+				}
+			],
+			"lines": [
+				"Bless you! The field is through the gap by the scarecrow. There's a fine reward in it for you."
+			]
 		},
 		"decline": {
 			"speaker": "Bram",
 			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
-			"lines": ["Ah well. Those slimes aren't going anywhere. Unfortunately."]
+			"lines": [
+				"Ah well. Those slimes aren't going anywhere. Unfortunately."
+			]
 		},
 		"reminder": {
 			"speaker": "Bram",
 			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
-			"lines": ["I can still hear them squelching about! The field is north of the farmhouse, through the gap by the scarecrow."]
+			"lines": [
+				"I can still hear them squelching about! The field is north of the farmhouse, through the gap by the scarecrow."
+			]
 		},
 		"done": {
 			"speaker": "Bram",
@@ -44,21 +74,63 @@
 				"My grandpa dug this up while ploughing, years ago. It glows when brave folk are near. I reckon it's meant for you."
 			],
 			"actions": [
-				{"item_get": {"icon": "res://assets/ui/item_get/heart_container.png", "text": "You got a [color=#ff6b7a]Heart Container[/color]! Your life grew by one heart. Bram also gave you [color=#4ef0d0]40 Glimmers[/color].", "jingle": "heart_container"}},
-				{"add_heart_container": true},
-				{"complete_quest": "cabbage_slimes"},
-				{"save_game": true}
+				{
+					"item_get": {
+						"icon": "res://assets/ui/item_get/heart_container.png",
+						"text": "You got a [color=#ff6b7a]Heart Container[/color]! Your life grew by one heart. Bram also gave you [color=#4ef0d0]40 Glimmers[/color].",
+						"jingle": "heart_container"
+					}
+				},
+				{
+					"add_heart_container": true
+				},
+				{
+					"complete_quest": "cabbage_slimes"
+				},
+				{
+					"save_game": true
+				}
 			]
-		},
-		"harvest": {
-			"speaker": "Bram",
-			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
-			"lines": ["Even that last little seedling is standing tall again. I'll save you a bowl of soup, {player}."]
 		},
 		"thanks": {
 			"speaker": "Bram",
 			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
-			"lines": ["Cabbage soup tonight! Shame about that wilted seedling. Even a whole bucket of water couldn't perk it up."]
+			"lines": [
+				"Cabbage soup tonight! Now if only my rams would stay in their pen..."
+			],
+			"choices": [
+				{
+					"text": "Your rams?",
+					"next": "rams"
+				},
+				{
+					"text": "Enjoy the soup!"
+				}
+			]
+		},
+		"rams": {
+			"speaker": "Bram",
+			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
+			"lines": [
+				"Two of them, horns like cartwheels. They bash the gate open every morning and go charging up and down the road.",
+				"You can't pull a ram. You have to let it run itself silly first. Then it'll go where it's shoved. The pen's down by the old hay pile."
+			]
+		},
+		"rams_done": {
+			"speaker": "Bram",
+			"portrait": "res://assets/characters/npcs/bram/rotations/south.png",
+			"actions": [
+				{
+					"set_flag": "bram_rams_thanked"
+				},
+				{
+					"give_glimmers": 30
+				}
+			],
+			"lines": [
+				"Both rams in the pen! And you didn't lose a single finger!",
+				"Here's 30 Glimmers. And my wife says there was something shiny in their hay. She left it in the pen for you."
+			]
 		}
 	}
 }

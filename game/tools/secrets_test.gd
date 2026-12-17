@@ -156,7 +156,15 @@ func _run() -> void:
 	await _frames(30)
 	_check(block.global_position.distance_to(sw.global_position) < 4.0,
 			"the block is pushed onto the switch (%s vs %s)" % [block.global_position, sw.global_position])
-	_check(gs.get_flag(&"hollow_bars"), "the bars open")
+	_check(not gs.get_flag(&"hollow_bars"), "the plate alone does not lift the bars")
+	gs.equip_item(&"bow")
+	var rope: Node2D = _ent("Counterweight")
+	await _tp(Vector2(rope.global_position.x, 214))
+	await _press(&"move_up", 2)
+	await _press(&"use_item", 2)
+	await _frames(70)
+	_check(gs.get_flag(&"hollow_rope"), "an arrow cuts the counterweight rope")
+	_check(gs.get_flag(&"hollow_bars"), "plate and rope together lift the bars")
 	if not gs.get_flag(&"hollow_bars"):
 		_ent("Bars").open()
 	await _take_piece(1, "04_hollow_piece")
@@ -164,30 +172,28 @@ func _run() -> void:
 	await _goto("res://scenes/levels/overworld.tscn", &"from_hollow")
 	_check(_ent("HollowBush") == null and _ent("HollowStairs").revealed, "back outside the bush stays cut, the stairs stay open")
 
-	# ---------------------------------------------------------------- forest: archer's cache
-	var eye: Node2D = _ent("ArcherEye")
-	var chest: Node2D = _ent("ArcherChest")
-	_check(not chest.visible, "the archer's chest starts hidden")
-	await _tp(Vector2(124, 190))
-	await _shot_png("05_pond_eye")
+	# ---------------------------------------------------------------- forest: the hunter's hanging cache
+	var chest: Node2D = _ent("CacheChest")
+	_check(not chest.visible, "the hunter's cache starts up in the oak")
+	await _tp(Vector2(330, 392))
+	await _shot_png("05_hunt_oak")
 	gs.equip_item(&"bow")
 	await _press(&"move_up", 2)
 	await _press(&"use_item", 2)
 	await _frames(90)
-	if not gs.get_flag(&"eye_archer_cache"):
-		print("  (arrow missed; hitting the eye directly)")
-		eye.arrow_hit(null)
-		await _frames(10)
-	_check(chest.visible and gs.is_secret_found(&"archer_cache"), "an arrow in the eye reveals the archer's chest")
+	_check(gs.get_flag(&"hunter_cache_rope"), "an arrow cuts the cache's rope")
+	_check(chest.visible, "the bundle drops and the chest lands below the oak")
 	await _close_popups()
 	var g0: int = gs.glimmers
+	var m0: float = gs.mana_capacity()
 	await _tp(chest.global_position + Vector2(0, 22))
 	await _press(&"move_up", 2)
 	await _press(&"interact", 2)
 	await _frames(80)
-	await _shot_png("06_archer_chest")
+	await _shot_png("06_hunter_chest")
 	await _close_popups()
-	_check(gs.glimmers == g0 + 30, "the chest holds 30 Glimmers (%d -> %d)" % [g0, gs.glimmers])
+	_check(gs.glimmers == g0 + 30, "the cache holds 30 Glimmers (%d -> %d)" % [g0, gs.glimmers])
+	_check(gs.is_secret_found(&"hunter_cache") and gs.mana_capacity() == m0 + 10.0, "the cache's charm adds 10 mana")
 
 	# ---------------------------------------------------------------- village: down the old well
 	gs.heal(99)
@@ -197,12 +203,18 @@ func _run() -> void:
 		if String(n.name).begins_with("OldWell"):
 			well = n
 	_check(well != null and well.has_method(&"interact"), "the old well is there")
+	var dm: Node = root.get_node("DialogueManager")
 	await _tp(well.global_position + Vector2(0, 26))
 	await _press(&"move_up", 2)
 	await _press(&"interact", 2)
 	await create_timer(0.6, true).timeout
+	_check(dm._visible_choices.is_empty(), "without its rope the well cannot be climbed")
+	await _close_popups()
+	gs.set_flag(&"well_rope_back")   # Tobi hands the rope back after the first drill
+	await _frames(5)
+	await _press(&"interact", 2)
+	await create_timer(0.6, true).timeout
 	await _shot_png("07_well_dialogue")
-	var dm: Node = root.get_node("DialogueManager")
 	for i in 4:   # page through to the choice
 		if not dm._visible_choices.is_empty():
 			break
@@ -215,13 +227,29 @@ func _run() -> void:
 	await _shot_png("08_well_bottom")
 	for e in get_nodes_in_group(&"enemies"):
 		e.queue_free()
+	# push the heavy stone east four steps, then one north onto the plate
+	var wblock: Node2D = _ent("PushBlock")
+	var plate: Node2D = _ent("Plate")
+	for i in 4:
+		await _tp(wblock.global_position + Vector2(-26, 6))
+		await _press(&"move_right", 50)
+		await _frames(10)
+	for i in 1:
+		await _tp(wblock.global_position + Vector2(0, 22))
+		await _press(&"move_up", 50)
+		await _frames(10)
+	_check(wblock.global_position.distance_to(plate.global_position) < 4.0,
+			"the stone sits on the plate (%s vs %s)" % [wblock.global_position, plate.global_position])
+	_check(gs.get_flag(&"well_bars"), "the plate lifts the bars")
+	if not gs.get_flag(&"well_bars"):
+		_ent("Bars").open()
 	await _take_piece(2, "09_well_piece")
 	var wall: Node2D = _ent("CrackedWall")
-	await _tp(wall.global_position + Vector2(0, 30))
+	await _tp(wall.global_position + Vector2(-30, 0))
 	gs.equip_item(&"bomb")
-	await _press(&"move_up", 2)
+	await _press(&"move_right", 2)
 	await _press(&"use_item", 2)
-	await _press(&"move_down", 25)
+	await _press(&"move_left", 25)
 	await _frames(130)
 	_check(not is_instance_valid(wall) or wall.is_queued_for_deletion() or _ent("CrackedWall") == null, "a bomb breaks the cracked wall")
 	_check(gs.is_secret_found(&"well_wall"), "the cracked wall counts as a secret")
@@ -232,14 +260,15 @@ func _run() -> void:
 	await _press(&"interact", 2)
 	await _frames(80)
 	await _close_popups()
-	_check(gs.glimmers > g1, "the stash has Glimmers (%d -> %d)" % [g1, gs.glimmers])
-	# back up the rope
-	await _tp(Vector2(232, 210))
-	await _press(&"move_up", 40)
-	await _frames(60)
-	_check(main.area.area_name == "Willowbrook", "the rope leads back up (%s)" % main.area.area_name)
+	_check(gs.glimmers > g1, "the guardians' store has Glimmers (%d -> %d)" % [g1, gs.glimmers])
+	_check(gs.is_secret_found(&"guardian_store"), "the store's charm counts as a secret")
+	# out through the drain: unbolt the culvert and come up behind Bram's farm
+	await _tp(Vector2(432, 214))
+	await _press(&"move_down", 40)
+	await _frames(80)
+	_check(main.area.area_name == "Willowbrook", "the drain leads out to the village (%s)" % main.area.area_name)
+	_check(gs.get_flag(&"culvert_open"), "sliding the bolt opens the culvert grate")
 	if OS.get_cmdline_user_args().has("forest_only"):
-		_check(gs.collection_count("secrets")[0] == 4, "four original village and woods secrets")
 		print("LOCAL SECRETS TEST PASS" if _fails.is_empty() else "LOCAL SECRETS TEST FAIL")
 		quit(0 if _fails.is_empty() else 1)
 		return
@@ -316,8 +345,8 @@ func _run() -> void:
 	gs.from_dict(d)
 	_check(gs.heart_pieces == 4 and gs.has_heart_piece(&"old_well") and gs.is_secret_found(&"well_wall"),
 			"heart pieces and secrets survive a save round trip")
-	_check(gs.collection_count("heart_pieces") == [4, 4], "4 of 4 pieces counted")
-	_check(gs.collection_count("secrets") == [5, gs.secret_db.secrets.size()], "five original secrets counted")
+	_check(gs.collection_count("heart_pieces") == [4, 8], "4 of 8 pieces counted (%s)" % [gs.collection_count("heart_pieces")])
+	_check(gs.collection_count("secrets")[0] == 6, "six secrets counted (%s)" % [gs.collection_count("secrets")])
 	gs.heal(99)
 	await _goto("res://scenes/levels/overworld.tscn", &"from_hollow")
 	var pm := get_first_node_in_group(&"pause_menu")

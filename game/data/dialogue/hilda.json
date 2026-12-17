@@ -1,13 +1,22 @@
 {
 	"start": [
-		{"if": "flag:met_hilda", "node": "again"},
-		{"node": "hello"}
+		{
+			"if": "flag:met_hilda",
+			"node": "again"
+		},
+		{
+			"node": "hello"
+		}
 	],
 	"nodes": {
 		"hello": {
 			"speaker": "Hilda",
 			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
-			"actions": [{"set_flag": "met_hilda"}],
+			"actions": [
+				{
+					"set_flag": "met_hilda"
+				}
+			],
 			"lines": [
 				"Heading out, {player}? I've got the east gate covered.",
 				"Past this gate is [color=#4ef0d0]Dunegate Pass[/color], and past that the Sunscar Desert. Boars, wolves, sand that pulls you under..."
@@ -17,17 +26,33 @@
 		"again": {
 			"speaker": "Hilda",
 			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
-			"lines": ["Heading out, {player}?"],
+			"lines": [
+				"Heading out, {player}?"
+			],
 			"next": "advice"
 		},
 		"advice": {
 			"speaker": "Hilda",
 			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
-			"lines": ["What do you want to know?"],
+			"lines": [
+				"What do you want to know?"
+			],
 			"choices": [
-				{"text": "The desert?", "next": "desert"},
-				{"text": "Supplies?", "next": "supplies"},
-				{"text": "Nothing, thanks."}
+				{
+					"text": "The desert?",
+					"next": "desert"
+				},
+				{
+					"text": "The woods?",
+					"next": "woods"
+				},
+				{
+					"text": "Supplies?",
+					"next": "supplies"
+				},
+				{
+					"text": "Nothing, thanks."
+				}
 			]
 		},
 		"desert": {
@@ -42,8 +67,19 @@
 		"supplies": {
 			"speaker": "Hilda",
 			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
-			"lines": ["Pip's stall in the square sells hearts, arrows and bombs. Don't go east with an empty bag."],
+			"lines": [
+				"Pip's stall in the square sells hearts, and arrows once you've got a bow. Bombs too, if you can find the old guardians' powder. Don't go east with an empty bag."
+			],
 			"next": "advice"
+		},
+		"woods": {
+			"speaker": "Hilda",
+			"portrait": "res://assets/characters/npcs/hilda/rotations/south.png",
+			"lines": [
+				"I hunted Mirewater for twenty years before I took this gate. Hung my supplies high in the oak by my old hide, where the boars couldn't reach.",
+				"Never did cut that last bundle down. If it's still up there, it's yours. Bring a bow.",
+				"And mind the wolves at night. They drag anything shiny back to the flat stone in their den, out in the bog."
+			]
 		}
 	}
 }

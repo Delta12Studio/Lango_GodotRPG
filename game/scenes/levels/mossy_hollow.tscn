@@ -7,11 +7,15 @@
 [ext_resource type="PackedScene" path="res://scenes/props/shutter_door.tscn" id="e5"]
 [ext_resource type="PackedScene" path="res://scenes/props/push_block.tscn" id="e6"]
 [ext_resource type="PackedScene" path="res://scenes/props/floor_switch.tscn" id="e7"]
-[ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="e8"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/bat.tscn" id="e9"]
-[ext_resource type="PackedScene" path="res://scenes/objects/boulder.tscn" id="e10"]
-[ext_resource type="PackedScene" path="res://scenes/props/heart_pickup.tscn" id="e11"]
-[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e12"]
+[ext_resource type="Script" path="res://scripts/puzzles/rope_target.gd" id="e8"]
+[ext_resource type="Script" path="res://scripts/puzzles/reset_sign.gd" id="e9"]
+[ext_resource type="PackedScene" path="res://scenes/props/sign.tscn" id="e10"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bat.tscn" id="e11"]
+[ext_resource type="PackedScene" path="res://scenes/objects/boulder.tscn" id="e12"]
+[ext_resource type="PackedScene" path="res://scenes/props/heart_pickup.tscn" id="e13"]
+[ext_resource type="Script" path="res://scripts/puzzles/all_of.gd" id="e14"]
+[ext_resource type="Script" path="res://scripts/puzzles/relay.gd" id="e15"]
+[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e16"]
 
 [node name="MossyHollow" type="Node2D"]
 script = ExtResource("e1")
@@ -48,37 +52,59 @@ position = Vector2(336, 192)
 
 [node name="Switch" parent="Entities" instance=ExtResource("e7")]
 position = Vector2(272, 208)
-targets = Array[NodePath]([NodePath("../Bars")])
+targets = Array[NodePath]([NodePath("../../BarsLock/Plate")])
 flag = &"hollow_switch"
 
-[node name="Sign" parent="Entities" instance=ExtResource("e8")]
-position = Vector2(120, 200)
-text = "Carved in the moss: THE STONE KNOWS THE WAY. THE BARS KNOW THE STONE."
+[node name="Counterweight" type="Area2D" parent="Entities"]
+script = ExtResource("e8")
+position = Vector2(330, 166)
+length = 14
+targets = Array[NodePath]([NodePath("../../BarsLock/Rope")])
+flag = &"hollow_rope"
 
-[node name="Bat1" parent="Entities" instance=ExtResource("e9")]
+[node name="Sign" parent="Entities" instance=ExtResource("e10")]
+position = Vector2(120, 200)
+script = ExtResource("e9")
+block = NodePath("../PushBlock")
+plate = NodePath("../Switch")
+text = "Carved in the moss: THE STONE TAKES THE WEIGHT. THE ROPE HOLDS IT UP."
+
+[node name="Bat1" parent="Entities" instance=ExtResource("e11")]
 position = Vector2(120, 180)
 
-[node name="Bat2" parent="Entities" instance=ExtResource("e9")]
+[node name="Bat2" parent="Entities" instance=ExtResource("e11")]
 position = Vector2(380, 230)
 
-[node name="Rock1" parent="Entities" instance=ExtResource("e10")]
+[node name="Rock1" parent="Entities" instance=ExtResource("e12")]
 position = Vector2(56, 176)
 
-[node name="Rock2" parent="Entities" instance=ExtResource("e10")]
+[node name="Rock2" parent="Entities" instance=ExtResource("e12")]
 position = Vector2(408, 176)
 
-[node name="Rock3" parent="Entities" instance=ExtResource("e10")]
+[node name="Rock3" parent="Entities" instance=ExtResource("e12")]
 position = Vector2(72, 232)
 
-[node name="Heart" parent="Entities" instance=ExtResource("e11")]
+[node name="Heart" parent="Entities" instance=ExtResource("e13")]
 position = Vector2(410, 230)
+
+[node name="BarsLock" type="Node" parent="."]
+script = ExtResource("e14")
+inputs = 2
+targets = Array[NodePath]([NodePath("../Entities/Bars")])
+flag = &"hollow_bars_lifted"
+
+[node name="Plate" type="Node" parent="BarsLock"]
+script = ExtResource("e15")
+
+[node name="Rope" type="Node" parent="BarsLock"]
+script = ExtResource("e15")
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="start" type="Marker2D" parent="Spawns"]
 position = Vector2(232, 226)
 
-[node name="ExitWarp" parent="." instance=ExtResource("e12")]
+[node name="ExitWarp" parent="." instance=ExtResource("e16")]
 position = Vector2(232, 266)
 target_area = "res://scenes/levels/overworld.tscn"
 target_spawn = &"from_hollow"
