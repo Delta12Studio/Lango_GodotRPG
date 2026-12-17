@@ -48,6 +48,14 @@ func _run() -> void:
 	_test_recovery()
 	_test_legacy()
 	_test_delete()
+	state.reset_run()
+	_check(state.award_mana_secret(&"frost_isle") and not state.award_mana_secret(&"frost_isle"), "unique frost reward")
+	_check(state.award_mana_secret(&"shrine_embers") and state.mana == 80, "both mana rewards")
+	var upgraded: Dictionary = state.to_dict().duplicate(true)
+	state.reset_run()
+	_check(state.mana == 60 and state.mana_capacity() == 60, "new run clears upgrades")
+	state.from_dict(upgraded)
+	_check(state.mana == 80 and state.mana_capacity() == 80, "reload upgraded capacity before clamping")
 	if failures.is_empty():
 		print("SAVE TEST PASS")
 	else:
@@ -57,6 +65,11 @@ func _run() -> void:
 
 func _test_writes() -> void:
 	saves.new_game(0)
+	_check(state.mana == 60.0 and state.equipped_spell == 0, "new spellblade defaults")
+	_check(state.spend_mana(10.0) and state.mana == 50.0, "cast")
+	_check(not state.spend_mana(60.0) and state.mana == 50.0, "insufficient mana")
+	state.mana = 47.25
+	state.equipped_spell = 3
 	state.spawn_area = "res://scenes/levels/village.tscn"
 	state.spawn_point = &"well"
 	state.glimmers = 13
@@ -102,6 +115,7 @@ func _test_recovery() -> void:
 	_write(path, '{"state":')
 	_check(saves.slot_summary(0).get("recovered", false), "show recovery in picker")
 	_check(saves.latest_slot() == 0 and saves.load_game(0), "recover truncated JSON")
+	_check(state.mana == 47.25 and state.equipped_spell == 3, "recover mana and spell")
 	_check(state.spawn_area.ends_with("village.tscn") and state.spawn_point == &"well", "checkpoint")
 	_check(state.has_item(&"bow") and state.item_counts.get("arrows") == 6, "inventory")
 	_check(state.get_flag(&"met_mira") and state.quests.get("lost_satchel", {}).get("stage") == 1, "quest")
@@ -113,6 +127,7 @@ func _test_recovery() -> void:
 	_write(path + ".tmp", '{"state":{"health":2}}')
 	_check(saves.load_game(0) and state.glimmers == 13, "backup beats uncommitted temp")
 	saves.new_game(1)
+	_check(state.mana == 60.0 and state.equipped_spell == 0, "reset between slots")
 	state.glimmers = 77
 	saves.autosave()
 	_check(saves.slot_summary(1).get("glimmers") == 77, "new run can immediately autosave")
@@ -121,9 +136,12 @@ func _test_recovery() -> void:
 
 func _test_legacy() -> void:
 	var path: String = saves.slot_path(2)
+	state.mana = 0.0
+	state.equipped_spell = 2
 	state.spawn_area = "res://scenes/levels/village.tscn"
 	_write(path, '{"state":{"health":3,"keys":2}}')
 	_check(saves.load_game(2) and state.health == 3 and state.keys == 2, "legacy checkpoint")
+	_check(state.mana == 60.0 and state.equipped_spell == 0, "legacy magic defaults")
 	_check(state.spawn_area == state.START_AREA, "legacy spawn defaults to start")
 	_check(state.owned_items.is_empty() and state.quests.is_empty(), "legacy defaults")
 	for malformed in ['{}', '[]', '{"state":null}', '{"state":{"health":[]}}',
