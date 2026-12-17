@@ -20,10 +20,6 @@ signal heart_piece_found(total: int)
 signal secret_found(secret_id: StringName)
 ## Day and night: one shared clock for every area (hours, 0-24).
 signal night_changed(night: bool)
-## Combat stamina (not saved: it refills within a second or two). Kiana drives regen.
-signal stamina_changed(value: float, max_value: float)
-## Kiana tried an action she could not pay for (the HUD flashes the bar).
-signal stamina_denied
 
 const ROOM_SIZE := Vector2i(480, 272)   ## one screen = 30 x 17 tiles of 16 px
 const TILE := 16
@@ -149,36 +145,6 @@ func award_mana_secret(id: StringName) -> bool:
 ## Sword hits, parries and perfect dodges feed magic.
 func gain_mana(amount: float) -> void:
 	mana = minf(mana_capacity(), mana + maxf(amount, 0.0))
-
-
-# --- stamina ---------------------------------------------------------------------
-const MAX_STAMINA := 100.0
-var stamina := MAX_STAMINA
-
-
-## Pays for an attack or a dodge. False (and stamina_denied) when there is not enough.
-func spend_stamina(cost: float) -> bool:
-	if stamina < cost:
-		stamina_denied.emit()
-		return false
-	stamina -= cost
-	stamina_changed.emit(stamina, MAX_STAMINA)
-	return true
-
-
-## Blocking and sprinting drain what is there; returns how much was missing.
-func drain_stamina(amount: float) -> float:
-	var missing := maxf(amount - stamina, 0.0)
-	stamina = maxf(stamina - amount, 0.0)
-	stamina_changed.emit(stamina, MAX_STAMINA)
-	return missing
-
-
-func add_stamina(amount: float) -> void:
-	var before := stamina
-	stamina = clampf(stamina + amount, 0.0, MAX_STAMINA)
-	if stamina != before:
-		stamina_changed.emit(stamina, MAX_STAMINA)
 
 
 func restore_mana() -> void:

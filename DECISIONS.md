@@ -14,7 +14,7 @@
 | Eye-switches appear only inside dungeons (2026-12-17) | Remove them from the woods, village and fields. Inside a dungeon, set them into architecture. |
 | Every puzzle and secret has a reason to exist in the world | Review layouts with `.claude/agents/world-logic.md` before and after building. |
 | No overworld puzzles or secrets in Willowbrook and Sunleaf Woods (2026-12-17, replaces the 06 puzzle pass) | Dungeons keep theirs. Shield (memorial chest), bow (Mossroot Shrine) and bombs (camp chest) are found directly. The six forest and village heart pieces are training-ground trial rewards. |
-| Combat is the focus: very demanding but fair (2026-12-17) | Every enemy attack has a wind-up (white = block or parry, red = dodge only). No unavoidable hits. At most two enemies attack at once. Every action costs stamina or commits Kiana to a recovery. Frame data and the contract live in game/STUDIO.md ("Combat"). |
+| Combat is the focus: very demanding but fair (2026-12-17) | Every enemy attack has a wind-up (white = block or parry, red = dodge only). No unavoidable hits. At most two enemies attack at once. Every action commits Kiana to a recovery. No stamina (removed 2026-12-17: too restrictive, not more fun); blocks always hold. Frame data and the contract live in game/STUDIO.md ("Combat"). |
 | Peaceful exploration alternates with danger | Leave room between encounters to explore, notice clues and recover. |
 | Studio 2.0 uses focused assignments and milestone handoffs | Keep the current brief on the board and use specialist workflows on demand. |
 

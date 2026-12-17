@@ -119,7 +119,6 @@ func start_trial(index: int) -> void:
 	if g and g.has_method(&"close"):
 		g.close()
 	GameState.heal(GameState.max_health)
-	GameState.add_stamina(GameState.MAX_STAMINA)
 	_toast("Trial %d: %s" % [index + 1, TRIALS[index].name])
 	trial_started.emit(index)
 	await get_tree().create_timer(1.0, false).timeout
@@ -237,5 +236,3 @@ func _on_kiana(kind: StringName) -> void:
 		&"evade":
 			var e: int = k.last_evade_frame if k else 0
 			_show("Dodge: %d frames early" % (e - 7), Color("#aea8bd"))
-		&"guard_break":
-			_show("GUARD BREAK", Color("#ff4d6d"))

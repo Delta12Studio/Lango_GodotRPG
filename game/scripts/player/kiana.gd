@@ -2,7 +2,7 @@ class_name Kiana
 extends CharacterBody2D
 ## Kiana, the player. Top-down 8-way movement, a three-hit sword combo with fixed
 ## startup and recovery, a charged spin, a dodge roll with i-frames, the Leaf Shield
-## with perfect parry, stamina, input buffering, block pushing and interaction.
+## with perfect parry, input buffering, block pushing and interaction.
 ## Frame data and the combat contract: STUDIO.md "Combat".
 ##
 ## Animation contract (see STUDIO.md): $Sprite.sprite_frames has animations named
@@ -92,7 +92,7 @@ func _input_dir() -> Vector2:
 func _state_move(delta: float) -> void:
 	var dir := _input_dir()
 	if magic.breathing():
-		if _buffered(&"dash") and _can_pay(DODGE_COST):
+		if _buffered(&"dash"):
 			magic.stop_breath()
 			_take(&"dash")
 			_start_dash(dir)
@@ -115,15 +115,13 @@ func _state_move(delta: float) -> void:
 	if dir.length() > 0.1:
 		# B starts a dodge on press. Only use its held state after the dodge.
 		running = GameState.action_pressed(&"run") and not GameState.action_just_pressed(&"dash") \
-				and dir.length() > 0.5 and GameState.stamina > 0.0
+				and dir.length() > 0.5
 		var mult := run_multiplier if running else 1.0
 		velocity = dir.normalized() * speed * mult * minf(dir.length() * 1.2, 1.0)
 		if running:
 			_play(&"run" if _has_action(&"run") else &"walk")
 			sprite.speed_scale = 1.0 if _has_action(&"run") else run_multiplier
 			_run_dust(delta)
-			GameState.drain_stamina(SPRINT_DRAIN * delta)
-			_stamina_idle = STAMINA_DELAY
 		else:
 			sprite.speed_scale = 1.0
 			_play(&"walk")
@@ -168,15 +166,15 @@ func _run_dust(delta: float) -> void:
 # the damage area (EffectHitbox). Timing is in frames at 60 fps (STUDIO.md "Combat").
 
 const F := 1.0 / 60.0
-## startup, active, recovery (frames); stamina; damage; knockback; lunge speed;
+## startup, active, recovery (frames); damage; knockback; lunge speed;
 ## chain = recovery frame from which the next slash may start (-1: never), dodge =
 ## the same for a dodge, spell = the same for a linked spell.
 const SLASHES := [
-	{start = 5, active = 4, rec = 12, cost = 12.0, dmg = 2, knock = 170.0, lunge = 30.0, chain = 6, dodge = 8, spell = -1},
-	{start = 5, active = 4, rec = 14, cost = 12.0, dmg = 2, knock = 170.0, lunge = 30.0, chain = 6, dodge = 10, spell = 6},
-	{start = 9, active = 5, rec = 22, cost = 18.0, dmg = 4, knock = 260.0, lunge = 80.0, chain = -1, dodge = -1, spell = 12},
+	{start = 5, active = 4, rec = 12, dmg = 2, knock = 170.0, lunge = 30.0, chain = 6, dodge = 8, spell = -1},
+	{start = 5, active = 4, rec = 14, dmg = 2, knock = 170.0, lunge = 30.0, chain = 6, dodge = 10, spell = 6},
+	{start = 9, active = 5, rec = 22, dmg = 4, knock = 260.0, lunge = 80.0, chain = -1, dodge = -1, spell = 12},
 ]
-const SPIN := {start = 4, active = 10, rec = 24, cost = 30.0, dmg = 4, knock = 320.0}
+const SPIN := {start = 4, active = 10, rec = 24, dmg = 4, knock = 320.0}
 const COMBO_GRACE := 0.2         ## after a swing ends, a tap still continues the combo
 const CHEST := Vector2(0, -14)
 
@@ -204,10 +202,7 @@ func recovery_frame() -> float:
 func _start_attack() -> void:
 	if _grace <= 0.0:
 		combo = 0
-	var next := combo % 3 + 1
-	if not _pay(SLASHES[next - 1].cost):
-		return
-	combo = next
+	combo = combo % 3 + 1
 	_grace = 0.0
 	state = State.ATTACK
 	_t = 0.0
@@ -235,13 +230,12 @@ func _state_attack(delta: float) -> void:
 		state = State.MOVE
 		return
 	if not _spinning:
-		if _move.chain >= 0 and r >= _move.chain and _buffered(&"attack") and combo < 3 \
-				and _can_pay(SLASHES[combo].cost):
+		if _move.chain >= 0 and r >= _move.chain and _buffered(&"attack") and combo < 3:
 			_take(&"attack")
 			_grace = 1.0
 			_start_attack()
 			return
-		if _move.dodge >= 0 and r >= _move.dodge and _buffered(&"dash") and _can_pay(DODGE_COST):
+		if _move.dodge >= 0 and r >= _move.dodge and _buffered(&"dash"):
 			_take(&"dash")
 			sprite.speed_scale = 1.0
 			_start_dash(_input_dir())
@@ -311,7 +305,6 @@ func _state_charge(delta: float) -> void:
 	var dir := _input_dir()
 	velocity = dir.normalized() * speed * 0.45 if dir.length() > 0.1 else Vector2.ZERO
 	move_and_slide()
-	_stamina_idle = STAMINA_DELAY
 	_play(&"charge" if _has_action(&"charge") else (&"walk" if velocity != Vector2.ZERO else &"idle"))
 	if not _charged and _charge >= spin_charge_time:
 		_charged = true
@@ -329,14 +322,14 @@ func _state_charge(delta: float) -> void:
 			_charge_fx = g
 	# full-charge glow pulse (works with or without the glow sheet)
 	sprite.modulate = Color(1.5, 1.6, 2.0) if _charged and fmod(_anim_time, 0.14) < 0.07 else Color.WHITE
-	if _buffered(&"dash") and _can_pay(DODGE_COST):
+	if _buffered(&"dash"):
 		_take(&"dash")
 		_end_charge()
 		_start_dash(dir)
 		return
 	if not Input.is_action_pressed(&"attack"):
 		_end_charge()
-		if _charged and _pay(SPIN.cost):
+		if _charged:
 			_start_spin()
 		else:
 			state = State.MOVE
@@ -405,14 +398,11 @@ func _has_action(action: StringName) -> bool:
 # An attack that would have hit in the first 5 invulnerable frames is a perfect dodge.
 
 const DODGE := {start = 2, iframes = 10, rec = 8}
-const DODGE_COST := 25.0
 const PERFECT_DODGE_FRAMES := 5
 const DODGE_CANCEL := 4            ## recovery frame from which a slash may start
 
 
 func _start_dash(dir: Vector2) -> void:
-	if not _pay(DODGE_COST):
-		return
 	running = false
 	state = State.DASH
 	_t = 0.0
@@ -465,7 +455,6 @@ func _on_evaded(_hb: Hitbox) -> void:
 		return
 	perfect_dodges += 1
 	_counter_t = COUNTER_WINDOW
-	GameState.add_stamina(40.0)
 	GameState.gain_mana(5.0)
 	hurtbox.set_invulnerable(0.25)
 	VFX.slowmo(0.4, 0.5)
@@ -691,8 +680,6 @@ const SHIELD_SPEED := 0.45          ## of normal speed while guarding
 const SHIELD_ARC := 0.25            ## dot(facing, to attacker) above this is blocked
 const PARRY_FRAMES := 8             ## a hit this soon after raising the shield is parried
 const PARRY_RECHARGE := 0.5         ## after lowering, the next raise only blocks until this passes
-const BLOCK_COST := 15.0            ## stamina per half heart of a blocked hit
-const GUARD_BREAK_TIME := 0.6
 const BOW_TIME := 0.36
 const BOW_RELEASE := 0.2
 const ARROW_SCRIPT := "res://scripts/items/arrow.gd"
@@ -730,7 +717,6 @@ func _strafe_velocity(dir: Vector2) -> Vector2:
 
 func _state_shield(delta: float) -> void:
 	_shield_t += delta
-	_stamina_idle = STAMINA_DELAY * 0.5
 	if not _wants_shield():
 		_parry_cd = PARRY_RECHARGE
 		state = State.MOVE
@@ -779,9 +765,6 @@ func _block(hb: Hitbox) -> void:
 		_parry(hb, attacker, front)
 		return
 	_fx(&"hit-spark", front, facing4.angle() + PI)
-	if GameState.drain_stamina(BLOCK_COST * hb.damage) > 0.0:
-		_guard_break(hb)
-		return
 	Audio.sfx(&"shield_block")
 	if facing4.x != 0.0:
 		var dome: Node2D = VFX.spawn_dir(&"shield-block", global_position, facing4)
@@ -797,7 +780,7 @@ func _block(hb: Hitbox) -> void:
 	attacked.emit(&"block")
 
 
-## Perfect parry: no stamina, the attacker reels, projectiles fly back, riposte opens.
+## Perfect parry: the attacker reels, projectiles fly back, riposte opens.
 func _parry(hb: Hitbox, attacker: Node, front: Vector2) -> void:
 	parries += 1
 	_counter_t = COUNTER_WINDOW
@@ -823,22 +806,8 @@ func _parry(hb: Hitbox, attacker: Node, front: Vector2) -> void:
 	attacked.emit(&"parry")
 
 
-func _guard_break(hb: Hitbox) -> void:
-	guard_breaks += 1
-	_parry_cd = PARRY_RECHARGE
-	Audio.sfx(&"guard_break")
-	_fx(&"blunt-hit", global_position + CHEST + facing4 * 10.0, 0.0)
-	VFX.hitstop(0.1)
-	VFX.shake(3.0, 0.2)
-	_stagger(hb, GUARD_BREAK_TIME, 1.0)
-	attacked.emit(&"guard_break")
+# --- input buffer, counters ------------------------------------------------------
 
-
-# --- stamina, input buffer, counters ---------------------------------------------
-
-const STAMINA_REGEN := 45.0        ## per second, once Kiana has rested for STAMINA_DELAY
-const STAMINA_DELAY := 0.4
-const SPRINT_DRAIN := 15.0
 const BUFFER_TIME := 0.15          ## 9 frames: inputs pressed this early still count
 const BUFFERED: Array[StringName] = [&"attack", &"dash"]
 const COUNTER_WINDOW := 0.6        ## after a parry or perfect dodge, the next hit deals double
@@ -846,14 +815,12 @@ const COUNTER_WINDOW := 0.6        ## after a parry or perfect dodge, the next h
 ## Counters for tests and the arena's practice post.
 var parries := 0
 var perfect_dodges := 0
-var guard_breaks := 0
 var counters := 0
 ## Frames between raising the shield and the last blocked hit (-1: parry not armed),
 ## and the roll frame of the last evaded hit. The arena's readout shows them.
 var last_guard_frame := 0
 var last_evade_frame := 0
 
-var _stamina_idle := 0.0
 var _buffer: Dictionary = {}
 var _counter_t := 0.0
 
@@ -868,12 +835,6 @@ func _tick_combat(delta: float) -> void:
 				_buffer.erase(a)
 	_parry_cd = maxf(_parry_cd - delta, 0.0)
 	_counter_t = maxf(_counter_t - delta, 0.0)
-	if state in [State.ATTACK, State.DASH, State.SHIELD, State.CHARGE_SPIN, State.CAST] or running:
-		_stamina_idle = maxf(_stamina_idle, STAMINA_DELAY if state != State.SHIELD else STAMINA_DELAY * 0.5)
-	else:
-		_stamina_idle -= delta
-		if _stamina_idle <= 0.0:
-			GameState.add_stamina(STAMINA_REGEN * delta)
 
 
 func _buffered(action: StringName) -> bool:
@@ -882,19 +843,6 @@ func _buffered(action: StringName) -> bool:
 
 func _take(action: StringName) -> void:
 	_buffer.erase(action)
-
-
-func _can_pay(cost: float) -> bool:
-	return GameState.stamina >= cost
-
-
-## Spends stamina for an action; a dry rasp and a flashing bar when she cannot.
-func _pay(cost: float) -> bool:
-	_stamina_idle = STAMINA_DELAY
-	if GameState.spend_stamina(cost):
-		return true
-	Audio.sfx(&"stamina_empty")
-	return false
 
 
 ## A parry or perfect dodge just happened (Healing Bloom heals more inside it).
@@ -946,15 +894,10 @@ func _toast(text: String) -> void:
 		hud.toast(text)
 
 
-const BOW_COST := 10.0
-
-
 func _start_bow() -> void:
 	if GameState.item_count(&"arrows") <= 0:
 		_toast("No arrows")
 		Audio.sfx(&"ui_error")
-		return
-	if not _pay(BOW_COST):
 		return
 	state = State.BOW
 	_t = 0.0

@@ -129,27 +129,25 @@ Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is i
 Frame data at 60 fps lives in `scripts/player/kiana.gd` (`SLASHES`, `SPIN`, `DODGE`) and the
 enemy contract in `scripts/enemies/enemy.gd`. Test: `tools/combat_test.gd` (COMBAT TEST PASS).
 
-| Move | Startup | Active | Recovery | Stamina | Damage | Cancels |
-| --- | --- | --- | --- | --- | --- | --- |
-| Slash 1 | 5 | 4 | 12 | 12 | 2 | slash 2 from rec 6, dodge from rec 8 |
-| Slash 2 (backhand) | 5 | 4 | 14 | 12 | 2 | slash 3 from rec 6, dodge from rec 10, linked spell from rec 6 |
-| Slash 3 (lunge finisher) | 9 | 5 | 22 | 18 | 4 | linked spell from rec 12 (nothing else) |
-| Charged spin | 4 | 10 | 24 | 30 | 4 | none |
-| Dodge roll | 2 | 10 i-frames | 8 | 25 | - | slash from rec 4 |
-| Bow shot | | | | 10 | 2 | |
-| Unlinked spell | 12 standing frames | | | | | |
+| Move | Startup | Active | Recovery | Damage | Cancels |
+| --- | --- | --- | --- | --- | --- |
+| Slash 1 | 5 | 4 | 12 | 2 | slash 2 from rec 6, dodge from rec 8 |
+| Slash 2 (backhand) | 5 | 4 | 14 | 2 | slash 3 from rec 6, dodge from rec 10, linked spell from rec 6 |
+| Slash 3 (lunge finisher) | 9 | 5 | 22 | 4 | linked spell from rec 12 (nothing else) |
+| Charged spin | 4 | 10 | 24 | 4 | none |
+| Dodge roll | 2 | 10 i-frames | 8 | - | slash from rec 4 |
+| Bow shot | | | | 2 | |
+| Unlinked spell | 12 standing frames | | | | |
 
 - **Input buffer**: attack and dodge pressed up to 9 frames (0.15 s) early still come out at the
   first legal frame. A press during a swing's startup expires before the chain opens: mashing fails.
-- **Stamina** (`GameState.stamina`, max 100, HUD bar under the mana bar): refills 45/s after 0.4 s
-  without spending; sprinting drains 15/s. Without enough, the action does not start
-  (`stamina_denied`: the bar flashes red, `stamina_empty` rasp).
+- **No stamina** (removed 2026-12-17 by the Lead Designer: too restrictive). Attacks, dodges, blocks,
+  the bow and sprinting are free; the cost of an action is its recovery.
 - **Shield**: a hit within 8 frames of raising it is a **perfect parry** (free, the attacker reels via
   `parried(by)`, projectiles fly back, a 0.6 s counter window opens). Lowering it starts a 0.5 s recharge:
-  re-raising at once only blocks. A plain block costs 15 stamina per half heart; without the stamina the
-  **guard breaks** (0.6 s stagger). Red attacks (`Hitbox.unblockable`) ignore the shield.
+  re-raising at once only blocks. A plain block always holds (no guard break). Red attacks (`Hitbox.unblockable`) ignore the shield.
 - **Perfect dodge**: an attack that touches Kiana in the first 5 i-frames (roll frame <= 7) slows time to
-  0.4x for 0.5 s and gives +40 stamina, +5 mana and the counter window. A later evade still avoids the hit.
+  0.4x for 0.5 s and gives +5 mana and the counter window. A later evade still avoids the hit.
   A swing evaded during the i-frames cannot hit after them while it keeps overlapping (`Hurtbox._evaded`).
 - **Counter**: the first hit inside the counter window deals double damage.
 - **Spells in the combo**: pressing magic in slash 2's or 3's link window casts a linked spell (7 mana,

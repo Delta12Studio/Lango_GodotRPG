@@ -146,7 +146,6 @@ func _run() -> void:
 	Input.action_release(&"shield")
 	_check(gs.health < hp0, "an attack from behind is not blocked")
 	gs.heal(99)
-	gs.add_stamina(100.0)
 	await _frames(70)
 	# ---- bow chest + arrow vs slime
 	print("BOW")

@@ -38,8 +38,6 @@ var _max_hp: int = 6
 var _toast: Label
 var _shield_icon: TextureRect
 var _mana_bar: Control
-var _stamina_bar: Control
-var _stamina_flash := 0.0
 var _spell_label: Label
 var _wheel: Control
 var _selected := -1
@@ -72,9 +70,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_refresh_magic()
-	if _stamina_flash > 0.0:
-		_stamina_flash -= delta
-		_stamina_bar.queue_redraw()
 	# Count the money up/down like a till.
 	if int(_shown_glimmers) != _target_glimmers:
 		var step := maxf(30.0 * delta, absf(_target_glimmers - _shown_glimmers) * 6.0 * delta)
@@ -154,16 +149,6 @@ func _build() -> void:
 	_mana_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mana_bar.draw.connect(_draw_mana)
 	left.add_child(_mana_bar)
-	# Stamina: drawn like the mana bar, in the grass greens of the tiles (no extra art).
-	_stamina_bar = Control.new()
-	_stamina_bar.custom_minimum_size = Vector2(52, 6)
-	_stamina_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stamina_bar.draw.connect(_draw_stamina)
-	left.add_child(_stamina_bar)
-	GameState.stamina_changed.connect(func(_v, _m): _stamina_bar.queue_redraw())
-	GameState.stamina_denied.connect(func():
-		_stamina_flash = 0.4
-		_stamina_bar.queue_redraw())
 	_spell_label = _label("")
 	_magic_key = _action_key_name(&"magic")
 	left.add_child(_spell_label)
@@ -252,18 +237,6 @@ func _refresh_magic() -> void:
 		_selected = selection
 		_wheel.visible = selection >= 0
 		_wheel.queue_redraw()
-
-
-func _draw_stamina() -> void:
-	var bg := Color("#ff4d6d") if _stamina_flash > 0.0 and fmod(_stamina_flash, 0.13) > 0.06 else Color("#18152e")
-	_stamina_bar.draw_rect(Rect2(0, 0, 52, 6), bg)
-	for i in 5:
-		var x := 2 + i * 10
-		_stamina_bar.draw_rect(Rect2(x, 1, 8, 4), Color("#39395d"))
-		var fill := floori(clampf((GameState.stamina - i * 20.0) * 0.4, 0, 8))
-		if fill > 0:
-			_stamina_bar.draw_rect(Rect2(x, 1, fill, 4), Color("#178e48"))
-			_stamina_bar.draw_rect(Rect2(x, 1, fill, 1), Color("#33bc53"))
 
 
 func _draw_mana() -> void:

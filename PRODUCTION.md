@@ -17,6 +17,21 @@ placements in game/STUDIO.md ("Fury monsters").
 each monster. Is every wind-up readable? Are the bosses too long or too
 short? Which boss should get a world arena first?
 
+## Change | Stamina removed (2026-12-17)
+
+The Lead Designer removed the stamina system: it was too restrictive and did
+not make the game more fun. Attacks, dodges, blocks, the bow and sprinting no
+longer cost anything, the HUD stamina bar is gone, a held shield always holds
+(no guard break) and a perfect dodge gives mana and the counter window only.
+Recovery frames, the input buffer, parry and red attacks are unchanged.
+Godot 4.8 import and 300 startup frames are clean; combat, items, spin-run and
+magic tests pass. The `stamina_empty` and `guard_break` sounds stay in the
+assets folder unused.
+
+**Next playtest** — Run trials 1 to 3 in the training ground. Does combat
+still feel demanding without stamina, or does holding the shield make fights
+too safe?
+
 ## Previous handoff | 07 Combat overhaul
 
 The Lead Designer removed every overworld puzzle and secret in Willowbrook and
