@@ -33,6 +33,7 @@ var _stick_knob: TextureRect
 var _buttons: Array = []           # {action, node, radius}
 var _button_touches: Dictionary = {}  # touch index -> action
 var _pause_button: Button
+var _map_button: Button
 ## Run is a toggle on touch (tap to run, tap again to walk), so one thumb stays on the stick
 ## and the other is free for the sword. While it is on, the run action is held.
 var _run_on := false
@@ -49,8 +50,11 @@ func _ready() -> void:
 
 
 func _pause_menu_open() -> bool:
-	var m := get_tree().get_first_node_in_group(&"pause_menu")
-	return m != null and m.is_open()
+	for group in [&"pause_menu", &"world_map"]:
+		var m := get_tree().get_first_node_in_group(group)
+		if m != null and m.is_open():
+			return true
+	return false
 
 
 func _pause_menu_call(method: StringName) -> void:
@@ -89,6 +93,16 @@ func _build() -> void:
 	_pause_button.focus_mode = Control.FOCUS_NONE
 	_pause_button.pressed.connect(func(): _pause_menu_call(&"toggle"))
 	add_child(_pause_button)
+	_map_button = Button.new()
+	_map_button.text = "Map"
+	_map_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_map_button.position = Vector2(-108, 6)   # left of the pause button
+	_map_button.focus_mode = Control.FOCUS_NONE
+	_map_button.pressed.connect(func():
+		var m := get_tree().get_first_node_in_group(&"world_map")
+		if m:
+			m.toggle())
+	add_child(_map_button)
 
 
 func _tex(t: Texture2D) -> TextureRect:
@@ -105,6 +119,8 @@ func _process(_delta: float) -> void:
 	for b in _buttons:
 		b["node"].visible = not hide_buttons and _button_available(b["action"])
 	_pause_button.visible = in_game and not DialogueManager.is_active()
+	var m := get_tree().get_first_node_in_group(&"pause_menu")
+	_map_button.visible = _pause_button.visible and not (m != null and m.is_open())
 	if hide_buttons and (_stick_touch != -1 or not _button_touches.is_empty()):
 		_release_all()
 	_sync_run(not hide_buttons and visible)

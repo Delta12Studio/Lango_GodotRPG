@@ -65,6 +65,12 @@ var clock_hour: float = 8.0
 const DAY_START := 6.0
 const NIGHT_START := 19.5
 const HEART_PIECES_PER_HEART := 4
+## Screens Kiana has stood in, for the world map: area scene path -> ["x,y", ...].
+var visited_rooms: Dictionary = {}
+## Gameplay actions on menu buttons (A, B, Enter). Held when a menu closes, they stay
+## ignored until released, so closing a menu never swings, dodges or sprints.
+const MENU_GUARDED: Array[StringName] = [&"attack", &"dash", &"run", &"interact"]
+var _menu_held: Dictionary = {}
 
 const ITEMS_PATH := "res://data/items.json"
 const QUESTS_PATH := "res://data/quests.json"
@@ -83,6 +89,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	for a: StringName in _menu_held.keys():
+		if not Input.is_action_pressed(a) and not Input.is_action_just_pressed(a):
+			_menu_held.erase(a)
 	if get_tree().paused:
 		return
 	play_time += delta
@@ -156,6 +165,7 @@ func reset_run() -> void:
 	play_time = 0.0
 	heart_pieces = 0
 	clock_hour = 8.0
+	visited_rooms.clear()
 	health_changed.emit(health, max_health)
 	keys_changed.emit(keys)
 	glimmers_changed.emit(glimmers)
@@ -220,6 +230,7 @@ func to_dict() -> Dictionary:
 		"item_counts": item_counts, "equipped_item": String(equipped_item),
 		"quests": quests, "play_time": play_time, "heart_pieces": heart_pieces,
 		"clock_hour": clock_hour,
+		"visited_rooms": visited_rooms.duplicate(true),
 	}
 
 
@@ -256,6 +267,12 @@ func from_dict(d: Dictionary) -> void:
 	heart_pieces = int(d.get("heart_pieces", 0))
 	var saved_clock: Variant = d.get("clock_hour")
 	clock_hour = fposmod(float(saved_clock), 24.0) if saved_clock is float or saved_clock is int else 8.0
+	visited_rooms.clear()
+	var visited: Variant = d.get("visited_rooms", {})
+	if visited is Dictionary:
+		for area in visited:
+			if visited[area] is Array:
+				visited_rooms[String(area)] = visited[area].map(func(r): return String(r))
 	health_changed.emit(health, max_health)
 	keys_changed.emit(keys)
 	glimmers_changed.emit(glimmers)
@@ -457,6 +474,25 @@ func _load_json_dict(path: String) -> Dictionary:
 	return {}
 
 
+# --- World map: visited screens ------------------------------------------------
+
+## Called by GameArea whenever Kiana settles in a screen (saved with the run).
+func visit_room(area_path: String, room: Vector2i) -> void:
+	if area_path == "":
+		return
+	var key := "%d,%d" % [room.x, room.y]
+	var list: Array = visited_rooms.get(area_path, [])
+	if not list.has(key):
+		list.append(key)
+		visited_rooms[area_path] = list
+
+
+func has_visited(area_path: String, room: Variant = null) -> bool:
+	if not visited_rooms.has(area_path):
+		return false
+	return room == null or (visited_rooms[area_path] as Array).has("%d,%d" % [room.x, room.y])
+
+
 # --- Input --------------------------------------------------------------------
 # Actions are registered in code so they exist on every platform without editing
 # project.godot by hand. Touch controls fire the same actions (Input.action_press).
@@ -481,6 +517,42 @@ func _setup_input() -> void:
 	_bind(&"spell_down", [], [], [[JOY_AXIS_RIGHT_Y, 1.0]])
 	# Hold to raise the shield (needs the Leaf Shield).
 	_bind(&"shield", [KEY_U, KEY_V], [JOY_BUTTON_LEFT_SHOULDER], [[JOY_AXIS_TRIGGER_LEFT, 1.0]])
+	# World map overlay (scenes/ui/world_map.gd): M or Select/Back/View.
+	_bind(&"world_map", [KEY_M], [JOY_BUTTON_BACK], [])
+	# Menus: A confirms and B goes back (Godot's defaults only map keys).
+	_add_joy_button(&"ui_accept", JOY_BUTTON_A)
+	_add_joy_button(&"ui_cancel", JOY_BUTTON_B)
+
+
+func _add_joy_button(action: StringName, button: JoyButton) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action)
+	for e in InputMap.action_get_events(action):
+		if e is InputEventJoypadButton and e.button_index == button:
+			return
+	var ev := InputEventJoypadButton.new()
+	ev.button_index = button
+	InputMap.action_add_event(action, ev)
+
+
+## Call when a menu closes (and the game resumes): menu buttons still held are ignored
+## by gameplay until released. Use action_pressed / action_just_pressed in gameplay code.
+func guard_menu_input() -> void:
+	for a in MENU_GUARDED:
+		if InputMap.has_action(a) and (Input.is_action_pressed(a) or Input.is_action_just_pressed(a)):
+			_menu_held[a] = true
+
+
+func is_menu_held(action: StringName) -> bool:
+	return _menu_held.has(action)
+
+
+func action_pressed(action: StringName) -> bool:
+	return Input.is_action_pressed(action) and not _menu_held.has(action)
+
+
+func action_just_pressed(action: StringName) -> bool:
+	return Input.is_action_just_pressed(action) and not _menu_held.has(action)
 
 
 func _bind(action: StringName, keys_: Array, buttons: Array, axes: Array) -> void:

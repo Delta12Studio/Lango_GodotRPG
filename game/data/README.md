@@ -25,6 +25,18 @@ The pause menu's Quests page lists them with the current stage text.
 `heal` half hearts on the spot instead of going into the bag. A dialogue opens a shop with the
 action `{"open_shop": "forest_shop"}`, which emits `DialogueManager.shop_requested`.
 
+## world_map.json (world map: `scenes/ui/world_map.tscn`)
+`{ regions: [{ name, areas: [{ scene, id?, name?, pos? | east_of? | west_of? | north_of? | south_of? | inside?, screens? }] }] }`
+- Each region is one map page. `id` defaults to the scene's file name (`overworld`, `village`, ...).
+- Screens are read from the scene, never listed here: every 480x272 room with a walkable tile counts.
+- Place an area with `pos: [x, y]` (in screens) or next to an earlier one, e.g. `"east_of": "village"`;
+  the road (Warp `target_area` + `target_spawn`) between them lines the screens up.
+- `inside: "<id>"` puts a small entrance mark (home, cave, dungeon door) on that area's screen; the
+  screen comes from the parent's Warp or door `interior`, or give `screen: [x, y]`.
+- `screens: {"x,y": "Oasis"}` optionally names screens (shown as "You are here").
+- **Add a screen**: extend the level; the map picks it up. **Add an area**: add one line with its scene
+  and `east_of`/`inside`. A dungeon also gets its own region so its rooms have a page.
+
 ## dialogue/<id>.json
 ```json
 {

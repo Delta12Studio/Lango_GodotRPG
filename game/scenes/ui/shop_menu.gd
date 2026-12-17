@@ -77,6 +77,7 @@ func close() -> void:
 		return
 	visible = false
 	get_tree().paused = _was_paused
+	GameState.guard_menu_input()
 	var id := _shop_id
 	closed.emit(id)
 	var keeper := String(_shop.get("keeper", ""))
