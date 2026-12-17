@@ -48,6 +48,7 @@ func begin(p: Node2D, cam: RoomCamera) -> void:
 	current_room = room_of(p.global_position)
 	cam.snap_to(current_room)
 	_apply_room_activity()
+	GameState.visit_room(scene_file_path, current_room)
 	room_changed.emit(current_room)
 
 
@@ -83,6 +84,7 @@ func _transition(r: Vector2i) -> void:
 	_reset_room(old)
 	_apply_room_activity()
 	_transitioning = false
+	GameState.visit_room(scene_file_path, r)
 	room_changed.emit(r)
 
 

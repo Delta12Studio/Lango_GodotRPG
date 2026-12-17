@@ -1,0 +1,40 @@
+{
+  "regions": [
+    {
+      "name": "Overworld",
+      "areas": [
+        {"id": "woods", "scene": "res://scenes/levels/overworld.tscn", "pos": [0, 0]},
+        {"id": "village", "scene": "res://scenes/levels/village.tscn", "east_of": "woods"},
+        {"id": "pass", "scene": "res://scenes/levels/desert_pass.tscn", "east_of": "village"},
+        {"id": "desert", "scene": "res://scenes/levels/desert.tscn", "east_of": "pass",
+          "screens": {"0,1": "Dune Gate", "0,0": "Boar Flats", "1,0": "Oasis", "1,1": "Quicksand Sea",
+                      "2,0": "Scorched Flats", "2,1": "Temple Court"}},
+        {"scene": "res://scenes/levels/kiana_home.tscn", "inside": "village"},
+        {"scene": "res://scenes/levels/mira_home.tscn", "inside": "village"},
+        {"scene": "res://scenes/levels/elder_home.tscn", "inside": "village"},
+        {"scene": "res://scenes/levels/bram_home.tscn", "inside": "village"},
+        {"scene": "res://scenes/levels/well_bottom.tscn", "inside": "village"},
+        {"scene": "res://scenes/levels/mossy_hollow.tscn", "inside": "woods"},
+        {"scene": "res://scenes/levels/dungeon.tscn", "inside": "woods"},
+        {"scene": "res://scenes/levels/sunscar_grotto.tscn", "inside": "desert"},
+        {"scene": "res://scenes/levels/sunscar_temple.tscn", "inside": "desert"}
+      ]
+    },
+    {
+      "name": "Mossroot Shrine",
+      "areas": [
+        {"scene": "res://scenes/levels/dungeon.tscn", "pos": [0, 0],
+          "screens": {"1,2": "Entrance", "0,2": "Block Room", "1,1": "Brazier Hall",
+                      "2,1": "Bat Roost", "1,0": "Sanctum"}}
+      ]
+    },
+    {
+      "name": "Sunscar Temple",
+      "areas": [
+        {"scene": "res://scenes/levels/sunscar_temple.tscn", "pos": [0, 0],
+          "screens": {"1,3": "Foyer", "1,2": "Sun Court", "0,2": "Sand Hall", "2,2": "Scarab Hall",
+                      "2,1": "Mirror Gallery", "0,1": "Sun Well", "1,1": "Antechamber", "1,0": "Sanctum"}}
+      ]
+    }
+  ]
+}

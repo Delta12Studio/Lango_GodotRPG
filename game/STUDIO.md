@@ -51,7 +51,7 @@ QA independently verifies routes, regressions and local builds with isolated sav
   (`max_health = 6` = 3 hearts), `keys`, `flags` dictionary, `spawn_area/spawn_point`.
   Signals: `health_changed(health, max)`, `keys_changed(keys)`, `flag_changed`,
   `player_died`, `message(text)`. Save system: `to_dict()` / `from_dict()`.
-  Input actions are registered in code: `move_up/down/left/right, attack, dash, run, interact, pause`.
+  Input actions are registered in code: `move_up/down/left/right, attack, dash, run, interact, pause, world_map`.
   `run` (hold Shift or keep B held after a dodge, tap to toggle on touch) moves Kiana at 1.6x walking
   speed with the `run` animation and `run-dust` puffs; not while guarding or charging. Dash is K/X/B.
   The title screen's Controls panel lists every binding.
@@ -81,6 +81,10 @@ Dialogue: listen to `GameState.message`; while a box is open, lock the player wi
   while a box is open. Data formats: `data/README.md`.
 - Extra input actions: `use_item` (L/Q, X button) and `item_cycle` (Tab, RB). The HUD shows the
   equipped item; using it is gameplay code (`GameState.equipped_item`, `consume_item`).
+- Menus: controller A confirms (`ui_accept`) and B goes back (`ui_cancel`); `_setup_input()` adds those
+  joypad buttons to Godot's key defaults. A and B are also attack and dash/run, so every menu that resumes
+  the game calls `GameState.guard_menu_input()` on close, and Kiana reads `GameState.action_pressed()` /
+  `action_just_pressed()`: a menu button still held is ignored until released (no dodge, sprint or swing).
 - Pause menu (`pause` action): Resume, Quests, Settings, Save, Title. Touch controls appear on
   touchscreens (setting: Auto/On/Off) and press the same input actions.
 - UI look: `scenes/ui/theme/kiana_theme.tres` (Jersey 15 font at 16 px, gold-trim navy panels),
@@ -91,6 +95,22 @@ Dialogue: listen to `GameState.message`; while a box is open, lock the player wi
   for good, since it retires the caching worker one Dec 2026 deploy installed.
 - Kiana's bow (north/south) and Leaf Shield frames come from `tools/make_bow_shield_frames.py`
   (one 14 px shield in every direction); check them in game with `tools/bow_shield_capture.gd`.
+
+### World map
+
+- `world_map` action (M, controller Back/Select, touch "Map") opens `scenes/ui/world_map.tscn`, which
+  pauses like the pause menu. M/Back again, Esc/Start or B close it; left/right flips between visited pages.
+- Data: `data/world_map.json` lists only which level scenes go on which page and how they join
+  (`pos`, `east_of`/`west_of`/`north_of`/`south_of`, or `inside` for a home, cave or dungeon door).
+  `scripts/systems/world_map_data.gd` reads the rest from the scenes, once per session: screens are rooms
+  with at least one collision-free tile, the name is `area_name`, and neighbours line up on the Warp
+  (`target_area`/`target_spawn`) or door (`interior`) that joins them. A level that grows screens shows
+  them with no data change; a new area scene needs one JSON line. Missing scenes are skipped, and an
+  unlisted area gets a page of its own.
+- Visits: `GameArea` calls `GameState.visit_room()` on every room change; `visited_rooms` is in the save.
+  Unvisited screens are dim, unvisited areas are "?", and home/cave entrances appear once entered.
+- Test: `godot --headless --path game --fixed-fps 60 --quit-after 6000 --script res://tools/world_map_test.gd`
+  (isolated save folder; prints WORLD MAP TEST PASS). Run under xvfb with `-- <dir>` for captures.
 
 ### Kiana animations
 `assets/characters/kiana/kiana_frames.tres` is built by `tools/build_sprite_frames.gd`

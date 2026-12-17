@@ -34,6 +34,8 @@ const CONTROLS := [
 	["Switch item", "Tab", "RB"],
 	["Cast (hold for wheel)", "F", "RT"],
 	["Pause", "Esc / P", "Start"],
+	["World map", "M", "Back / Select"],
+	["Menus: confirm / back", "Enter / Esc", "A / B"],
 ]
 
 

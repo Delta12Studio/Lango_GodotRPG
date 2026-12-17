@@ -92,7 +92,7 @@ func _input_dir() -> Vector2:
 func _state_move(delta: float) -> void:
 	var dir := _input_dir()
 	if magic.breathing():
-		if Input.is_action_just_pressed(&"dash") and _dash_cd <= 0.0:
+		if GameState.action_just_pressed(&"dash") and _dash_cd <= 0.0:
 			magic.stop_breath()
 			_start_dash(dir)
 			return
@@ -113,7 +113,7 @@ func _state_move(delta: float) -> void:
 		return
 	if dir.length() > 0.1:
 		# B starts a dodge on press. Only use its held state after the dodge.
-		running = Input.is_action_pressed(&"run") and not Input.is_action_just_pressed(&"dash") and dir.length() > 0.5
+		running = GameState.action_pressed(&"run") and not GameState.action_just_pressed(&"dash") and dir.length() > 0.5
 		var mult := run_multiplier if running else 1.0
 		velocity = dir.normalized() * speed * mult * minf(dir.length() * 1.2, 1.0)
 		if running:
@@ -134,11 +134,11 @@ func _state_move(delta: float) -> void:
 	_try_push(dir, delta)
 	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
 
-	if Input.is_action_just_pressed(&"attack"):
+	if GameState.action_just_pressed(&"attack"):
 		_start_attack()
-	elif Input.is_action_just_pressed(&"dash") and _dash_cd <= 0.0:
+	elif GameState.action_just_pressed(&"dash") and _dash_cd <= 0.0:
 		_start_dash(dir)
-	elif Input.is_action_just_pressed(&"interact"):
+	elif GameState.action_just_pressed(&"interact"):
 		_interact()
 	elif _wants_shield():
 		_start_shield()
@@ -204,7 +204,7 @@ func _state_attack(delta: float) -> void:
 	if not _swung and _t >= SWING_WINDUP:
 		_swung = true
 		_swing()
-	if _t >= COMBO_OPEN and Input.is_action_just_pressed(&"attack") and combo < 3:
+	if _t >= COMBO_OPEN and GameState.action_just_pressed(&"attack") and combo < 3:
 		_queued = true
 	if _t >= SWING_TIME:
 		sprite.speed_scale = 1.0
@@ -631,7 +631,7 @@ func _state_shield(delta: float) -> void:
 	else:
 		_play(&"shield" if _has_action(&"shield") else &"idle")
 	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
-	if Input.is_action_just_pressed(&"attack"):
+	if GameState.action_just_pressed(&"attack"):
 		_start_attack()
 
 
