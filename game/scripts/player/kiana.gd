@@ -490,8 +490,7 @@ func _on_hurt(hb: Hitbox) -> void:
 		return
 	magic.cancel()
 	magic.stop_breath()
-	if state == State.SHIELD and _blocks(hb):
-		_block(hb)
+	if state == State.SHIELD and _blocks(hb) and _block(hb):
 		return
 	_end_charge()
 	cancel_hook()
@@ -757,13 +756,24 @@ func _blocks(hb: Hitbox) -> bool:
 	return to.normalized().dot(facing4) > SHIELD_ARC
 
 
-func _block(hb: Hitbox) -> void:
+## Projectiles (bolts, thrown rocks) are the only hits a held shield blocks.
+static func is_projectile(hb: Hitbox) -> bool:
+	var p := hb.get_parent()
+	return p is EnemyBolt or p is BossRock
+
+
+## A hit on the raised shield. Parried inside the window; after it, only projectiles
+## are blocked. Returns false when the hit gets through (a late melee hit).
+func _block(hb: Hitbox) -> bool:
 	var front := global_position + CHEST + facing4 * 12.0
 	var attacker := hb.source if is_instance_valid(hb.source) else hb.get_parent()
 	last_guard_frame = int(_shield_t / F) if _parry_armed else -1
 	if _parry_armed and _shield_t <= PARRY_FRAMES * F:
 		_parry(hb, attacker, front)
-		return
+		return true
+	if not is_projectile(hb):
+		attacked.emit(&"late_parry")
+		return false
 	_fx(&"hit-spark", front, facing4.angle() + PI)
 	Audio.sfx(&"shield_block")
 	if facing4.x != 0.0:
@@ -778,6 +788,7 @@ func _block(hb: Hitbox) -> void:
 	elif attacker and attacker.has_method(&"blocked"):
 		attacker.blocked(self)
 	attacked.emit(&"block")
+	return true
 
 
 ## Perfect parry: the attacker reels, projectiles fly back, riposte opens.

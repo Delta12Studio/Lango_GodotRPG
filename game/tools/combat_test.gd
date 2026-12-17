@@ -1,7 +1,7 @@
 extends SceneTree
 ## Combat contract test (2026-12-17 combat overhaul), run in the Guardian Training Ground:
 ## input buffer, no stamina (actions never run dry), recovery, perfect parry and its recharge,
-## blocks that always hold, unblockable (red) attacks, perfect / late dodge, the counter hit,
+## melee only stopped by a parry (a held shield blocks projectiles only), unblockable (red) attacks, perfect / late dodge, the counter hit,
 ## a spell linked out of a combo, wind-up before every enemy attack, the two-attacker
 ## token, an old save from a removed interior, and the arena trial board.
 ##   xvfb-run -a godot --path game --fixed-fps 60 --script res://tools/combat_test.gd -- out_dir
@@ -224,24 +224,29 @@ func _shield() -> void:
 	_check(gs.health == health, "a parry costs nothing")
 	_check(foe.staggered > 0.0, "the parried attacker reels")
 	await _shot("03_parry")
-	# held: a late hit is only a block
+	# held: a late melee hit is not parried and is not blocked either
 	await _frames(30)
 	await _attack(main.area.entities(), foe, 2)
 	_check(player.parries == parries + 1, "a late hit is not parried (%d frames)" % player.last_guard_frame)
-	_check(gs.health == health, "a late hit is blocked without damage")
-	# lower and raise at once: the parry has not recharged
+	_check(gs.health < health, "a late melee hit goes through the shield (hp %d -> %d)" % [health, gs.health])
+	await _settle()
+	# held: projectiles are blocked hit after hit, at any time
+	Input.action_press(&"shield")
+	await _frames(30)
+	health = gs.health
+	for i in 3:
+		var rock: Node2D = load("res://scripts/enemies/boss_rock.gd").create(player.global_position + Vector2(40, 0), Vector2(-160, 0), 2)
+		main.area.entities().add_child(rock)
+		await _frames(40)
+	_check(gs.health == health and player.state == player.State.SHIELD, "a held shield blocks projectiles, hit after hit")
+	await _shot("04_projectiles_blocked")
+	# lower and raise at once: the parry has not recharged, the melee hit lands
 	Input.action_release(&"shield")
 	await _frames(2)
 	Input.action_press(&"shield")
 	await _frames(2)
 	await _attack(main.area.entities(), foe)
-	_check(player.parries == parries + 1 and player.last_guard_frame == -1, "re-raising at once only blocks")
-	# no guard break: a held shield keeps blocking hit after hit
-	for i in 3:
-		await _frames(40)
-		await _attack(main.area.entities(), foe, 2)
-	_check(gs.health == health and player.state == player.State.SHIELD, "repeated blocks never break the guard")
-	await _shot("04_blocks_hold")
+	_check(player.parries == parries + 1 and player.last_guard_frame == -1 and gs.health < health, "re-raising at once cannot parry")
 	Input.action_release(&"shield")
 	await _settle()
 	# red: unblockable, even a fresh raise does not stop it

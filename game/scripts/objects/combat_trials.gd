@@ -231,8 +231,10 @@ func _on_kiana(kind: StringName) -> void:
 		&"perfect_dodge":
 			_show("PERFECT DODGE!", Color("#84eeff"))
 		&"block":
-			var f: int = k.last_guard_frame if k else -1
-			_show("Block (parry not ready)" if f < 0 else "Block: %d frames late" % (f - 8), Color("#aea8bd"))
+			_show("Blocked", Color("#aea8bd"))
+		&"late_parry":
+			var g: int = k.last_guard_frame if k else -1
+			_show("Parry not ready" if g < 0 else "Parry: %d frames late" % (g - 8), Color("#ff4d6d"))
 		&"evade":
 			var e: int = k.last_evade_frame if k else 0
 			_show("Dodge: %d frames early" % (e - 7), Color("#aea8bd"))

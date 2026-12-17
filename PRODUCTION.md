@@ -21,16 +21,18 @@ short? Which boss should get a world arena first?
 
 The Lead Designer removed the stamina system: it was too restrictive and did
 not make the game more fun. Attacks, dodges, blocks, the bow and sprinting no
-longer cost anything, the HUD stamina bar is gone, a held shield always holds
-(no guard break) and a perfect dodge gives mana and the counter window only.
-Recovery frames, the input buffer, parry and red attacks are unchanged.
-Godot 4.8 import and 300 startup frames are clean; combat, items, spin-run and
-magic tests pass. The `stamina_empty` and `guard_break` sounds stay in the
+longer cost anything, the HUD stamina bar is gone and a perfect dodge gives
+mana and the counter window only. The shield now only parries melee (the
+8-frame window) and blocks projectiles (bolts, thrown rocks); holding it no
+longer stops a melee hit, and there is no guard break. Recovery frames, the
+input buffer and red attacks are unchanged. Godot 4.8 import and 300 startup
+frames are clean; combat, items, spin-run, magic, polish, fury, temple and
+desert tests pass. The `stamina_empty` and `guard_break` sounds stay in the
 assets folder unused.
 
 **Next playtest** — Run trials 1 to 3 in the training ground. Does combat
-still feel demanding without stamina, or does holding the shield make fights
-too safe?
+still feel demanding without stamina? Is the 8-frame parry window fair now
+that it is the only way to stop a melee hit with the shield?
 
 ## Previous handoff | 07 Combat overhaul
 

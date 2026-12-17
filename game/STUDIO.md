@@ -145,7 +145,9 @@ enemy contract in `scripts/enemies/enemy.gd`. Test: `tools/combat_test.gd` (COMB
   the bow and sprinting are free; the cost of an action is its recovery.
 - **Shield**: a hit within 8 frames of raising it is a **perfect parry** (free, the attacker reels via
   `parried(by)`, projectiles fly back, a 0.6 s counter window opens). Lowering it starts a 0.5 s recharge:
-  re-raising at once only blocks. A plain block always holds (no guard break). Red attacks (`Hitbox.unblockable`) ignore the shield.
+  re-raising at once cannot parry. **Past the parry window the shield blocks projectiles only**
+  (`Kiana.is_projectile`: `EnemyBolt`, `BossRock`), hit after hit with no guard break; a late melee hit gets
+  through and does full damage (readout "Parry: N frames late"). Red attacks (`Hitbox.unblockable`) ignore the shield.
 - **Perfect dodge**: an attack that touches Kiana in the first 5 i-frames (roll frame <= 7) slows time to
   0.4x for 0.5 s and gives +5 mana and the counter window. A later evade still avoids the hit.
   A swing evaded during the i-frames cannot hit after them while it keeps overlapping (`Hurtbox._evaded`).
@@ -258,8 +260,8 @@ one shared 48-colour palette per character, no partial alpha), imported by
 ### Items: shield, bow, bombs
 - **Shield** (`shield` item, not equippable): hold the `shield` action (U / V, LB or left trigger, touch "S").
   Kiana strafes at 45 % speed with her facing locked, playing `shield_walk_<dir>` (the raised shield
-  pose on top, walking legs below; same shield size and spot as the idle block); hits whose source is in front of her
-  (dot > 0.25) are blocked: no damage, `parry` + `hit-spark` (+ `shield-block` dome east/west),
+  pose on top, walking legs below; same shield size and spot as the idle block); melee hits from the front are
+  only stopped by a parry (see "Combat"); projectiles whose source is in front of her (dot > 0.25) are blocked: no damage, `parry` + `hit-spark` (+ `shield-block` dome east/west),
   she slides back a little and the attacker gets `knock_back(dir, force)` (added to `Enemy`).
   A hitbox with a `blocked(by)` method is told (arrows use it; enemy projectiles can too).
   `Kiana.is_shielding()` for other code.
@@ -366,7 +368,7 @@ one shared 48-colour palette per character, no partial alpha), imported by
 - **Doors**: `Door.Kind.BIG_KEY` (`scenes/props/big_key_door.tscn`) opens once Kiana owns `big_key` (item `sunscar_big_key`);
   the HUD shows the Big Key next to the small keys until that dungeon's boss flag is set (`hud.gd` `BIG_KEYS`).
 - **Sand Scarab** (`scenes/enemies/scarab.tscn`, 4 HP): top-down art turned in 90 degree steps. Shell clangs swords and arrows;
-  rushes when Kiana lines up. Flip it (shield block during the rush, Sunhook, spin or bomb) and hit the belly for 3 s.
+  rushes when Kiana lines up. Flip it (parry during the rush, Sunhook, spin or bomb) and hit the belly for 3 s.
 - **Skarrak, the Sunscar Stinger** (`scenes/enemies/sand_scorpion.tscn`, 48 HP): armour turns everything until it is flipped.
   Claw snap (close, red circle), tail strike (red circle in front, then the stinger is stuck 1.7 s: hook it -> on its back 2.6 s),
   phase 2 at half: burrows, a dust mound hunts Kiana, erupts with a ring of sand clods; BossArena sends 2 scarabs.
