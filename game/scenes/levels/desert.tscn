@@ -31,9 +31,11 @@
 [ext_resource type="PackedScene" path="res://scenes/props/heart_piece.tscn" id="e29"]
 [ext_resource type="Texture2D" path="res://assets/props/secrets/cave_mouth.png" id="e30"]
 [ext_resource type="PackedScene" path="res://scenes/props/secret_entrance.tscn" id="e31"]
-[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e32"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e33"]
-[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e34"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fury/lamia.tscn" id="e32"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fury/bunny_girl.tscn" id="e33"]
+[ext_resource type="PackedScene" path="res://scenes/props/warp.tscn" id="e34"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/day_night.tscn" id="e35"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/weather.tscn" id="e36"]
 
 [sub_resource type="RectangleShape2D" id="s1"]
 size = Vector2(44, 16)
@@ -641,7 +643,13 @@ reveal_message = "A hidden cave in the cliffs!"
 target_area = "res://scenes/levels/sunscar_grotto.tscn"
 target_spawn = &"start"
 
-[node name="ToDunegate" parent="." instance=ExtResource("e32")]
+[node name="OasisLamia" parent="Entities" instance=ExtResource("e32")]
+position = Vector2(868, 160)
+
+[node name="DuneBunnyGirl" parent="Entities" instance=ExtResource("e33")]
+position = Vector2(390, 468)
+
+[node name="ToDunegate" parent="." instance=ExtResource("e34")]
 position = Vector2(2, 424)
 rotation = 1.5708
 target_area = "res://scenes/levels/desert_pass.tscn"
@@ -661,9 +669,9 @@ position = Vector2(1261, 412)
 [node name="from_grotto" type="Marker2D" parent="Spawns"]
 position = Vector2(1290, 76)
 
-[node name="DayNight" parent="." instance=ExtResource("e33")]
+[node name="DayNight" parent="." instance=ExtResource("e35")]
 
-[node name="Weather" parent="." instance=ExtResource("e34")]
+[node name="Weather" parent="." instance=ExtResource("e36")]
 mode = 6
 wind = 0.5
 density = 0.5

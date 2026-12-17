@@ -233,6 +233,7 @@ def build():
         put(f"CourtStatue{i + 1}", O + "guardian_statue.tscn", 1, 2, x, y)
     put("CourtWolf1", E + "wolf.tscn", 1, 2, 200, 150)
     put("CourtWolf2", E + "wolf.tscn", 1, 2, 280, 120)
+    put("CourtDuskImp", "res://scenes/enemies/fury/dusk_imp.tscn", 1, 2, 360, 200)   # fury-survivors, MIT
     put("CourtSign", P + "sign.tscn", 1, 2, DX + 40, 210, {
         "text": '"The great sun lock answers only to the temple\'s Big Key. West: the sand that flows. East: the shells that turn steel."'})
     pot(1, 2, 60, 70); pot(1, 2, 420, 210)

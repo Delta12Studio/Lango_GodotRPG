@@ -1,0 +1,861 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/east/frame_000.png" id="1_dt651"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/east/frame_001.png" id="2_s00so"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/east/frame_002.png" id="3_5w110"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/east/frame_003.png" id="4_u1u4q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/east/frame_004.png" id="5_08j64"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/east/frame_005.png" id="6_svr8d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/east/frame_006.png" id="7_7wkei"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/east/frame_007.png" id="8_7h2c7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/east/frame_008.png" id="9_qnfs7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/north/frame_000.png" id="10_nrhys"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/north/frame_001.png" id="11_nit8l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/north/frame_002.png" id="12_vrf3v"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/north/frame_003.png" id="13_bcpuy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/north/frame_004.png" id="14_k842q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/north/frame_005.png" id="15_41gbb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/north/frame_006.png" id="16_2ifcm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/north/frame_007.png" id="17_2j8v3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/north/frame_008.png" id="18_l2iyx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/south/frame_000.png" id="19_ww8ef"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/south/frame_001.png" id="20_a6usg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/south/frame_002.png" id="21_i4tt0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/south/frame_003.png" id="22_w6kvp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/south/frame_004.png" id="23_accjj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/south/frame_005.png" id="24_g5b0w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/south/frame_006.png" id="25_lep6x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/south/frame_007.png" id="26_upxes"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/south/frame_008.png" id="27_62jmo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/west/frame_000.png" id="28_xjnfp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/west/frame_001.png" id="29_n2sin"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/west/frame_002.png" id="30_7pg42"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/west/frame_003.png" id="31_uliti"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/west/frame_004.png" id="32_dm7ev"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/west/frame_005.png" id="33_h0e2r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/west/frame_006.png" id="34_5abhd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/west/frame_007.png" id="35_c15g2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/attack/west/frame_008.png" id="36_31fau"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/east/frame_000.png" id="37_cvcdb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/east/frame_001.png" id="38_us3lu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/east/frame_002.png" id="39_t3d1s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/east/frame_003.png" id="40_odrqs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/east/frame_004.png" id="41_ie0in"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/east/frame_005.png" id="42_iy80f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/east/frame_006.png" id="43_tr5xb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/east/frame_007.png" id="44_tl6sx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/east/frame_008.png" id="45_gj6j8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/north/frame_000.png" id="46_6674j"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/north/frame_001.png" id="47_pedfr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/north/frame_002.png" id="48_421pv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/north/frame_003.png" id="49_4h3an"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/north/frame_004.png" id="50_hjbho"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/north/frame_005.png" id="51_r42xq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/north/frame_006.png" id="52_fkgep"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/north/frame_007.png" id="53_lkk2s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/north/frame_008.png" id="54_14tmr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/south/frame_000.png" id="55_yp66f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/south/frame_001.png" id="56_44kvk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/south/frame_002.png" id="57_ncxud"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/south/frame_003.png" id="58_yhqgk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/south/frame_004.png" id="59_hwaqm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/south/frame_005.png" id="60_uauxq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/south/frame_006.png" id="61_5kwqh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/south/frame_007.png" id="62_cvvuw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/south/frame_008.png" id="63_7c5wg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/west/frame_000.png" id="64_2o6x6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/west/frame_001.png" id="65_03n0k"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/west/frame_002.png" id="66_5gec7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/west/frame_003.png" id="67_uwxak"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/west/frame_004.png" id="68_wxm16"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/west/frame_005.png" id="69_1fboj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/west/frame_006.png" id="70_pgl0m"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/west/frame_007.png" id="71_wgswu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/death/west/frame_008.png" id="72_sp1ev"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/east/frame_000.png" id="73_jiqgf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/east/frame_001.png" id="74_x1k53"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/east/frame_002.png" id="75_n1g83"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/east/frame_003.png" id="76_7b77p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/east/frame_004.png" id="77_fcoks"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/north/frame_000.png" id="78_ci13s"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/north/frame_001.png" id="79_m2b53"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/north/frame_002.png" id="80_0bjgd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/north/frame_003.png" id="81_q5k58"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/north/frame_004.png" id="82_42kv1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/south/frame_000.png" id="83_o2xcw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/south/frame_001.png" id="84_eq3ft"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/south/frame_002.png" id="85_wqavv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/south/frame_003.png" id="86_g6hgo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/south/frame_004.png" id="87_qi1i1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/west/frame_000.png" id="88_yivgv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/west/frame_001.png" id="89_ymmvo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/west/frame_002.png" id="90_pgdfo"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/west/frame_003.png" id="91_t8nud"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/hit/west/frame_004.png" id="92_gv8vn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/east/frame_000.png" id="93_6cfoq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/east/frame_001.png" id="94_efrl3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/east/frame_002.png" id="95_utwsk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/east/frame_003.png" id="96_3w3fx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/east/frame_004.png" id="97_stpo3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/east/frame_005.png" id="98_1vgs2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/east/frame_006.png" id="99_c70lq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/east/frame_007.png" id="100_gyiqj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/east/frame_008.png" id="101_5k7jm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/north/frame_000.png" id="102_0tgs5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/north/frame_001.png" id="103_tqs0r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/north/frame_002.png" id="104_kyhsj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/north/frame_003.png" id="105_wi8d3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/north/frame_004.png" id="106_tbaah"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/north/frame_005.png" id="107_hkrju"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/north/frame_006.png" id="108_xuvwe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/north/frame_007.png" id="109_hoyk0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/north/frame_008.png" id="110_7378b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/south/frame_000.png" id="111_8tytj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/south/frame_001.png" id="112_osqdp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/south/frame_002.png" id="113_f0ily"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/south/frame_003.png" id="114_26eyc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/south/frame_004.png" id="115_f5w22"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/south/frame_005.png" id="116_l37qi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/south/frame_006.png" id="117_dffj5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/south/frame_007.png" id="118_pnodp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/south/frame_008.png" id="119_3c8hv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/west/frame_000.png" id="120_ugfg1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/west/frame_001.png" id="121_pm72e"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/west/frame_002.png" id="122_r6b4c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/west/frame_003.png" id="123_2vu1a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/west/frame_004.png" id="124_sxl7q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/west/frame_005.png" id="125_vwsn2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/west/frame_006.png" id="126_av61f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/west/frame_007.png" id="127_1idok"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/idle/west/frame_008.png" id="128_sdncn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/east/frame_000.png" id="129_u7fy5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/east/frame_001.png" id="130_eximm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/east/frame_002.png" id="131_m7cnk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/east/frame_003.png" id="132_sjsik"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/east/frame_004.png" id="133_5pqdq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/east/frame_005.png" id="134_orvmb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/east/frame_006.png" id="135_6tcf7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/east/frame_007.png" id="136_rg8xp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/east/frame_008.png" id="137_oduv0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/north/frame_000.png" id="138_o71c8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/north/frame_001.png" id="139_tb23o"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/north/frame_002.png" id="140_cj6xc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/north/frame_003.png" id="141_u0gwi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/north/frame_004.png" id="142_mbym3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/north/frame_005.png" id="143_kp2uv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/north/frame_006.png" id="144_acqns"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/north/frame_007.png" id="145_cdw8b"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/north/frame_008.png" id="146_7nooc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/south/frame_000.png" id="147_wi184"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/south/frame_001.png" id="148_rg487"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/south/frame_002.png" id="149_8oy1x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/south/frame_003.png" id="150_dsmrl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/south/frame_004.png" id="151_fytov"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/south/frame_005.png" id="152_6pyyh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/south/frame_006.png" id="153_dugb4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/south/frame_007.png" id="154_0huof"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/south/frame_008.png" id="155_gtv7r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/west/frame_000.png" id="156_m3fvd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/west/frame_001.png" id="157_asmes"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/west/frame_002.png" id="158_i1qcb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/west/frame_003.png" id="159_wlee5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/west/frame_004.png" id="160_6jmgj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/west/frame_005.png" id="161_r2gsa"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/west/frame_006.png" id="162_kagwu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/west/frame_007.png" id="163_4v5wq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/move/west/frame_008.png" id="164_rl6fm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/east/frame_000.png" id="165_uufqx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/east/frame_001.png" id="166_cl0va"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/east/frame_002.png" id="167_ri4pf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/east/frame_003.png" id="168_j576d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/east/frame_004.png" id="169_bfd1w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/north/frame_000.png" id="170_mqy4a"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/north/frame_001.png" id="171_bpvfb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/north/frame_002.png" id="172_4vnco"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/north/frame_003.png" id="173_kjyqu"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/north/frame_004.png" id="174_gvkhf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/south/frame_000.png" id="175_803sv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/south/frame_001.png" id="176_ko6u3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/south/frame_002.png" id="177_amxyq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/south/frame_003.png" id="178_7f5mj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/south/frame_004.png" id="179_6xrny"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/west/frame_000.png" id="180_4irou"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/west/frame_001.png" id="181_60sqs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/west/frame_002.png" id="182_40jlj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/west/frame_003.png" id="183_6p1dp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/harpy_queen/animations/windup/west/frame_004.png" id="184_o7sw2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dt651")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_s00so")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5w110")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_u1u4q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_08j64")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_svr8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_7wkei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_7h2c7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qnfs7")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_nrhys")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_nit8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vrf3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_bcpuy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_k842q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_41gbb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2ifcm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2j8v3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_l2iyx")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_ww8ef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_a6usg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_i4tt0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_w6kvp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_accjj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_g5b0w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_lep6x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_upxes")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_62jmo")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_xjnfp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_n2sin")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_7pg42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_uliti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_dm7ev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_h0e2r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_5abhd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_c15g2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_31fau")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_cvcdb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_us3lu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_t3d1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_odrqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_ie0in")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_iy80f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_tr5xb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_tl6sx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_gj6j8")
+}],
+"loop": 0,
+"name": &"death_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_6674j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_pedfr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_421pv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_4h3an")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_hjbho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_r42xq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_fkgep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_lkk2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_14tmr")
+}],
+"loop": 0,
+"name": &"death_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_yp66f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_44kvk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_ncxud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_yhqgk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_hwaqm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_uauxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_5kwqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_cvvuw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_7c5wg")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_2o6x6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_03n0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_5gec7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_uwxak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_wxm16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_1fboj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_pgl0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_wgswu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_sp1ev")
+}],
+"loop": 0,
+"name": &"death_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_jiqgf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_x1k53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_n1g83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_7b77p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_fcoks")
+}],
+"loop": 0,
+"name": &"hit_east",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("78_ci13s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_m2b53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_0bjgd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_q5k58")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_42kv1")
+}],
+"loop": 0,
+"name": &"hit_north",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("83_o2xcw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_eq3ft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_wqavv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_g6hgo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_qi1i1")
+}],
+"loop": 0,
+"name": &"hit_south",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_yivgv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_ymmvo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_pgdfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_t8nud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_gv8vn")
+}],
+"loop": 0,
+"name": &"hit_west",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_6cfoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_efrl3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_utwsk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_3w3fx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_stpo3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_1vgs2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_c70lq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_gyiqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_5k7jm")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_0tgs5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_tqs0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_kyhsj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_wi8d3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_tbaah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_hkrju")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_xuvwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_hoyk0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_7378b")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("111_8tytj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_osqdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_f0ily")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_26eyc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_f5w22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_l37qi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_dffj5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_pnodp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_3c8hv")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("120_ugfg1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_pm72e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_r6b4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_2vu1a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_sxl7q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_vwsn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_av61f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_1idok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_sdncn")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("129_u7fy5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_eximm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_m7cnk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_sjsik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_5pqdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_orvmb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_6tcf7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_rg8xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_oduv0")
+}],
+"loop": 1,
+"name": &"move_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("138_o71c8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_tb23o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_cj6xc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_u0gwi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_mbym3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_kp2uv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_acqns")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_cdw8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_7nooc")
+}],
+"loop": 1,
+"name": &"move_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("147_wi184")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_rg487")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_8oy1x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_dsmrl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_fytov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_6pyyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_dugb4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_0huof")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_gtv7r")
+}],
+"loop": 1,
+"name": &"move_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("156_m3fvd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_asmes")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_i1qcb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_wlee5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_6jmgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_r2gsa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_kagwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_4v5wq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_rl6fm")
+}],
+"loop": 1,
+"name": &"move_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("165_uufqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_cl0va")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_ri4pf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_j576d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_bfd1w")
+}],
+"loop": 0,
+"name": &"windup_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("170_mqy4a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_bpvfb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_4vnco")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_kjyqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_gvkhf")
+}],
+"loop": 0,
+"name": &"windup_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("175_803sv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_ko6u3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_amxyq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_7f5mj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_6xrny")
+}],
+"loop": 0,
+"name": &"windup_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("180_4irou")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_60sqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_40jlj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_6p1dp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_o7sw2")
+}],
+"loop": 0,
+"name": &"windup_west",
+"speed": 12.0
+}]

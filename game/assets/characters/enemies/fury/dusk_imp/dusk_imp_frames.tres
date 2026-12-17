@@ -1,0 +1,861 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/east/frame_000.png" id="1_n0h5p"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/east/frame_001.png" id="2_8q0pj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/east/frame_002.png" id="3_qbhpx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/east/frame_003.png" id="4_kytex"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/east/frame_004.png" id="5_oc4bp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/east/frame_005.png" id="6_0ovv3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/east/frame_006.png" id="7_yubin"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/east/frame_007.png" id="8_02bry"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/east/frame_008.png" id="9_eb0bw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/north/frame_000.png" id="10_ir3jh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/north/frame_001.png" id="11_cw3xe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/north/frame_002.png" id="12_6dfsv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/north/frame_003.png" id="13_0x3uf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/north/frame_004.png" id="14_alh60"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/north/frame_005.png" id="15_cx5dj"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/north/frame_006.png" id="16_40s06"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/north/frame_007.png" id="17_h8yci"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/north/frame_008.png" id="18_siabc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/south/frame_000.png" id="19_de4rn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/south/frame_001.png" id="20_sfymq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/south/frame_002.png" id="21_55p1x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/south/frame_003.png" id="22_rf3gr"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/south/frame_004.png" id="23_2qhfq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/south/frame_005.png" id="24_c8cbg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/south/frame_006.png" id="25_x85ge"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/south/frame_007.png" id="26_67f04"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/south/frame_008.png" id="27_mghtd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/west/frame_000.png" id="28_fnift"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/west/frame_001.png" id="29_eg03x"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/west/frame_002.png" id="30_57dq2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/west/frame_003.png" id="31_y366l"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/west/frame_004.png" id="32_7h3wc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/west/frame_005.png" id="33_t2mt5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/west/frame_006.png" id="34_vf1vt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/west/frame_007.png" id="35_jtxpl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/attack/west/frame_008.png" id="36_npw86"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/east/frame_000.png" id="37_kcufl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/east/frame_001.png" id="38_alsgv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/east/frame_002.png" id="39_ygyn2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/east/frame_003.png" id="40_1k6it"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/east/frame_004.png" id="41_ukxrp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/east/frame_005.png" id="42_wp4sg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/east/frame_006.png" id="43_ntmk2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/east/frame_007.png" id="44_61df6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/east/frame_008.png" id="45_d3xge"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/north/frame_000.png" id="46_uhq6e"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/north/frame_001.png" id="47_p1kym"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/north/frame_002.png" id="48_7xjjl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/north/frame_003.png" id="49_brhxe"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/north/frame_004.png" id="50_bhxrx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/north/frame_005.png" id="51_ys1ge"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/north/frame_006.png" id="52_uj0vm"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/north/frame_007.png" id="53_r0krx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/north/frame_008.png" id="54_a2orw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/south/frame_000.png" id="55_suneb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/south/frame_001.png" id="56_64t33"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/south/frame_002.png" id="57_ec7vs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/south/frame_003.png" id="58_c7d1c"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/south/frame_004.png" id="59_aho4u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/south/frame_005.png" id="60_cff36"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/south/frame_006.png" id="61_g04sg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/south/frame_007.png" id="62_hqxie"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/south/frame_008.png" id="63_i44y7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/west/frame_000.png" id="64_4d3r5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/west/frame_001.png" id="65_el13i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/west/frame_002.png" id="66_7ifhf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/west/frame_003.png" id="67_6tal7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/west/frame_004.png" id="68_paqvv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/west/frame_005.png" id="69_m610w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/west/frame_006.png" id="70_ypfsi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/west/frame_007.png" id="71_ah2qw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/death/west/frame_008.png" id="72_bh8i7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/east/frame_000.png" id="73_bguli"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/east/frame_001.png" id="74_nfcrq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/east/frame_002.png" id="75_1livw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/east/frame_003.png" id="76_g8lv1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/east/frame_004.png" id="77_3rjuy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/north/frame_000.png" id="78_xf2ui"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/north/frame_001.png" id="79_4wfql"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/north/frame_002.png" id="80_3yf84"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/north/frame_003.png" id="81_4wmtw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/north/frame_004.png" id="82_benj4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/south/frame_000.png" id="83_rvlui"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/south/frame_001.png" id="84_itgjf"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/south/frame_002.png" id="85_mrjy8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/south/frame_003.png" id="86_h11v4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/south/frame_004.png" id="87_ykmk3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/west/frame_000.png" id="88_lyf0u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/west/frame_001.png" id="89_664xp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/west/frame_002.png" id="90_plud5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/west/frame_003.png" id="91_xfu71"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/hit/west/frame_004.png" id="92_at06y"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/east/frame_000.png" id="93_bnu7n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/east/frame_001.png" id="94_8osmx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/east/frame_002.png" id="95_61pon"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/east/frame_003.png" id="96_6jfch"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/east/frame_004.png" id="97_h7pby"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/east/frame_005.png" id="98_ooh8d"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/east/frame_006.png" id="99_b40l7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/east/frame_007.png" id="100_17jll"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/east/frame_008.png" id="101_f75t1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/north/frame_000.png" id="102_lf403"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/north/frame_001.png" id="103_j80ak"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/north/frame_002.png" id="104_l8fe7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/north/frame_003.png" id="105_ijwdy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/north/frame_004.png" id="106_7hp45"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/north/frame_005.png" id="107_4jeli"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/north/frame_006.png" id="108_jcja7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/north/frame_007.png" id="109_dnknb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/north/frame_008.png" id="110_afcfw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/south/frame_000.png" id="111_u05dp"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/south/frame_001.png" id="112_akpnd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/south/frame_002.png" id="113_tcu64"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/south/frame_003.png" id="114_aif5i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/south/frame_004.png" id="115_g84ui"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/south/frame_005.png" id="116_7x3kq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/south/frame_006.png" id="117_r6s85"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/south/frame_007.png" id="118_qnbqq"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/south/frame_008.png" id="119_tfkw7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/west/frame_000.png" id="120_iso2u"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/west/frame_001.png" id="121_3wtwx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/west/frame_002.png" id="122_h7iro"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/west/frame_003.png" id="123_3xedk"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/west/frame_004.png" id="124_mg3yb"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/west/frame_005.png" id="125_3hng6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/west/frame_006.png" id="126_p3bwi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/west/frame_007.png" id="127_fw7gy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/idle/west/frame_008.png" id="128_o5se8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/east/frame_000.png" id="129_uxkfx"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/east/frame_001.png" id="130_bbesw"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/east/frame_002.png" id="131_6m2ds"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/east/frame_003.png" id="132_33xe3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/east/frame_004.png" id="133_mjsuc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/east/frame_005.png" id="134_yuytc"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/east/frame_006.png" id="135_q0scg"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/east/frame_007.png" id="136_8dt5i"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/east/frame_008.png" id="137_1n2nt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/north/frame_000.png" id="138_dmm6q"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/north/frame_001.png" id="139_qudku"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/north/frame_002.png" id="140_1th23"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/north/frame_003.png" id="141_0bo3f"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/north/frame_004.png" id="142_dsoa3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/north/frame_005.png" id="143_fia24"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/north/frame_006.png" id="144_7itik"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/north/frame_007.png" id="145_tc7h5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/north/frame_008.png" id="146_gt5xi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/south/frame_000.png" id="147_oq6du"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/south/frame_001.png" id="148_27aq0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/south/frame_002.png" id="149_4pt20"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/south/frame_003.png" id="150_gu7c5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/south/frame_004.png" id="151_p828t"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/south/frame_005.png" id="152_xalo7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/south/frame_006.png" id="153_subq0"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/south/frame_007.png" id="154_nctxs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/south/frame_008.png" id="155_6mdgt"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/west/frame_000.png" id="156_r7aig"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/west/frame_001.png" id="157_8vwmi"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/west/frame_002.png" id="158_uy7og"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/west/frame_003.png" id="159_0htal"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/west/frame_004.png" id="160_wpybv"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/west/frame_005.png" id="161_hwfsn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/west/frame_006.png" id="162_2mnqn"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/west/frame_007.png" id="163_lv2hy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/move/west/frame_008.png" id="164_s5nqh"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/east/frame_000.png" id="165_f3nrs"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/east/frame_001.png" id="166_pk2v3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/east/frame_002.png" id="167_ulrti"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/east/frame_003.png" id="168_04na2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/east/frame_004.png" id="169_5lf3h"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/north/frame_000.png" id="170_0j722"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/north/frame_001.png" id="171_s3y5n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/north/frame_002.png" id="172_dr7xy"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/north/frame_003.png" id="173_7h6hd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/north/frame_004.png" id="174_32htd"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/south/frame_000.png" id="175_4mlhl"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/south/frame_001.png" id="176_swqn4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/south/frame_002.png" id="177_ph03w"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/south/frame_003.png" id="178_bejr1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/south/frame_004.png" id="179_q2h17"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/west/frame_000.png" id="180_lgkc6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/west/frame_001.png" id="181_pyb13"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/west/frame_002.png" id="182_aa8u4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/west/frame_003.png" id="183_8kf1n"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/fury/dusk_imp/animations/windup/west/frame_004.png" id="184_2a1mv"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_n0h5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8q0pj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qbhpx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kytex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_oc4bp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0ovv3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yubin")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_02bry")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_eb0bw")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_ir3jh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cw3xe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_6dfsv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_0x3uf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_alh60")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_cx5dj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_40s06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_h8yci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_siabc")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_de4rn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_sfymq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_55p1x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_rf3gr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_2qhfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_c8cbg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_x85ge")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_67f04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_mghtd")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_fnift")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_eg03x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_57dq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_y366l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_7h3wc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_t2mt5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_vf1vt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_jtxpl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_npw86")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_kcufl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_alsgv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_ygyn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_1k6it")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_ukxrp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_wp4sg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_ntmk2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_61df6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_d3xge")
+}],
+"loop": 0,
+"name": &"death_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_uhq6e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_p1kym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_7xjjl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_brhxe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_bhxrx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_ys1ge")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_uj0vm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_r0krx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_a2orw")
+}],
+"loop": 0,
+"name": &"death_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_suneb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_64t33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_ec7vs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_c7d1c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_aho4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_cff36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_g04sg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_hqxie")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_i44y7")
+}],
+"loop": 0,
+"name": &"death_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("64_4d3r5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_el13i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_7ifhf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_6tal7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_paqvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_m610w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_ypfsi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_ah2qw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_bh8i7")
+}],
+"loop": 0,
+"name": &"death_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("73_bguli")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_nfcrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_1livw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_g8lv1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_3rjuy")
+}],
+"loop": 0,
+"name": &"hit_east",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("78_xf2ui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_4wfql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_3yf84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_4wmtw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_benj4")
+}],
+"loop": 0,
+"name": &"hit_north",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("83_rvlui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_itgjf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_mrjy8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_h11v4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_ykmk3")
+}],
+"loop": 0,
+"name": &"hit_south",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("88_lyf0u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_664xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_plud5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_xfu71")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_at06y")
+}],
+"loop": 0,
+"name": &"hit_west",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_bnu7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_8osmx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_61pon")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_6jfch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_h7pby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_ooh8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_b40l7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_17jll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_f75t1")
+}],
+"loop": 1,
+"name": &"idle_east",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_lf403")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_j80ak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_l8fe7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_ijwdy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_7hp45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_4jeli")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_jcja7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_dnknb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_afcfw")
+}],
+"loop": 1,
+"name": &"idle_north",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("111_u05dp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_akpnd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_tcu64")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_aif5i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_g84ui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_7x3kq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_r6s85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_qnbqq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_tfkw7")
+}],
+"loop": 1,
+"name": &"idle_south",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("120_iso2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_3wtwx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_h7iro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_3xedk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_mg3yb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_3hng6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_p3bwi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_fw7gy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_o5se8")
+}],
+"loop": 1,
+"name": &"idle_west",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("129_uxkfx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_bbesw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_6m2ds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_33xe3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_mjsuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_yuytc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_q0scg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_8dt5i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_1n2nt")
+}],
+"loop": 1,
+"name": &"move_east",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("138_dmm6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_qudku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_1th23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_0bo3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_dsoa3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_fia24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_7itik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_tc7h5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_gt5xi")
+}],
+"loop": 1,
+"name": &"move_north",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("147_oq6du")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_27aq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_4pt20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_gu7c5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_p828t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_xalo7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_subq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_nctxs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_6mdgt")
+}],
+"loop": 1,
+"name": &"move_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("156_r7aig")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_8vwmi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_uy7og")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_0htal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_wpybv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_hwfsn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_2mnqn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_lv2hy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_s5nqh")
+}],
+"loop": 1,
+"name": &"move_west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("165_f3nrs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_pk2v3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_ulrti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_04na2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_5lf3h")
+}],
+"loop": 0,
+"name": &"windup_east",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("170_0j722")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_s3y5n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_dr7xy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_7h6hd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_32htd")
+}],
+"loop": 0,
+"name": &"windup_north",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("175_4mlhl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_swqn4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_ph03w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_bejr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_q2h17")
+}],
+"loop": 0,
+"name": &"windup_south",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("180_lgkc6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_pyb13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_aa8u4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_8kf1n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_2a1mv")
+}],
+"loop": 0,
+"name": &"windup_west",
+"speed": 12.0
+}]

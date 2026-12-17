@@ -734,6 +734,37 @@ def scarab_rattle():
     return out
 
 
+# ----------------------------------------------------------------------------- fury-survivors monster folk
+
+def fury_claw():
+    """Cat Girl / Kitsune: a quick hiss before the claws."""
+    return fade(noise_burst(0.18, 7000, 2500, 0.06) * 0.7)
+
+
+def fury_hiss():
+    """Lamia rears up: a long snake hiss."""
+    n = seconds(0.55)
+    return fade(bandpass(RNG.uniform(-1, 1, n), 3500, 9000) * env_adsr(n, 0.05, 0.1, 0.8, 0.15, gate=seconds(0.4)) * 0.6)
+
+
+def fury_wail():
+    """Ghost Girl / Banshee lock on: a thin falling wail."""
+    n = seconds(0.6)
+    t = np.arange(n) / SR
+    f = np.interp(t, [0, 0.6], [900, 620]) * (1 + 0.02 * np.sin(2 * np.pi * 6 * t))
+    return reverb(fade(osc("sine", f) * env_adsr(n, 0.08, 0.1, 0.7, 0.2, gate=seconds(0.4)) * 0.6), 0.6, 0.3)
+
+
+def fury_kiss():
+    """Dusk Imp blows a heart: two soft rising blips."""
+    return mix((tone("sine", 700, 1100, 0.08, 0.03), 0, 0.6), (tone("sine", 900, 1500, 0.1, 0.04), 0.09, 0.6))
+
+
+def fury_foxfire():
+    """Foxfire flung: a breathy whoosh with a bright tail."""
+    return mix((noise_burst(0.25, 1500, 5000, 0.08), 0, 0.5), (tone("tri", 600, 1200, 0.18, 0.06), 0.02, 0.25))
+
+
 SOUNDS = {name: fn for name, fn in globals().items()
           if callable(fn) and fn.__module__ == __name__ and not name.startswith("_")
           and name not in {"sweep", "tone", "noise_burst", "note", "seq", "pluck", "metal", "mix", "main"}}
