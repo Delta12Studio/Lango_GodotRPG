@@ -1,2 +1,28 @@
-/export/
+# Godot caches and local builds
+.godot/
+.import/
+export/
+exports/
+build/
+builds/
+*.pck
+*.exe
+*.apk
+*.aab
+*.ipa
+*.app/
+export_credentials.cfg
+
+# Local environment and signing credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+
 __pycache__/
