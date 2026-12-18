@@ -27,6 +27,7 @@ SUITES = {
     "collision": ("COLLISION TEST PASS", False, []),
     "combat": ("COMBAT TEST PASS", True, []),
     "desert": ("DESERT TEST PASS", True, []),
+    "element_magic": ("ELEMENT MAGIC TEST PASS", True, []),
     "fury": ("FURY TEST PASS", False, []),
     "infusion": ("INFUSION TEST PASS", True, []),
     "interiors": ("INTERIORS TEST PASS", False, []),

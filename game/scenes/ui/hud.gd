@@ -51,6 +51,8 @@ var _wheel: Control
 var _selected := -1
 var _mana_shown := -1
 var _magic_key := ""
+## Training ground element queue and cooldowns (replaces the mana bar and spell chip there).
+var _element_hud: Control
 ## True once the player last pressed a gamepad button or moved a stick, false after a key
 ## or mouse press; the HUD's button hints follow the device in use.
 var _using_pad := false
@@ -124,7 +126,7 @@ func _physics_process(_delta: float) -> void:
 	# Polled (not _unhandled_input) so the touch button's Input.action_press works too.
 	if get_tree().paused:
 		return
-	if InputMap.has_action(&"item_cycle") and Input.is_action_just_pressed(&"item_cycle"):
+	if InputMap.has_action(&"item_cycle") and GameState.action_just_pressed(&"item_cycle") and not ElementMagic.holding:
 		GameState.cycle_item(1)
 		_pop(_slot)
 	if _shield_icon and _shield_icon.visible:
@@ -234,6 +236,11 @@ func _build() -> void:
 	_infusion_chip.size = Vector2(METER_WIDTH + 8, 20)
 	_infusion_chip.draw.connect(_draw_infusion)
 
+	_element_hud = preload("res://scenes/ui/element_hud.gd").new()
+	_element_hud.visible = false
+	add_child(_element_hud)
+	_stats.resized.connect(func(): _element_hud.position = MARGIN + Vector2(_stats.size.x + 3, 0))
+
 	_wheel = Control.new()
 	_wheel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wheel.visible = false
@@ -296,6 +303,15 @@ func _build() -> void:
 
 
 func _refresh_magic() -> void:
+	var arena := ElementMagic.arena_active(get_tree())
+	_element_hud.visible = arena
+	_mana_bar.visible = not arena
+	_spell_chip.visible = not arena
+	if arena:
+		_infusion_chip.visible = false
+		_wheel.visible = false
+		_selected = -1
+		return
 	var mana := floori(GameState.mana)
 	var width := GameState.mana_capacity() + 2.0
 	if _mana_shown != mana or _mana_bar.custom_minimum_size.x != width:

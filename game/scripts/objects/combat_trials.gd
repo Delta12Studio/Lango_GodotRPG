@@ -51,6 +51,17 @@ const TRIALS := [
 ]
 ## Bosses spar in the middle of the floor, under a health bar.
 const BOSS_SPOT := Vector2(240, 96)
+## Element magic practice (pause menu "Arena tools"): any foe or boss on demand.
+const PRACTICE := [
+	["Slime", SLIME], ["Bat", BAT], ["Wolf", WOLF], ["Boar", BOAR], ["Scarab", SCARAB],
+	["Harpy", FURY % "harpy"], ["Slime Girl", FURY % "slime_girl"], ["Cat Girl", FURY % "cat_girl"],
+	["Ghost Girl", FURY % "ghost_girl"], ["Fox Girl", FURY % "fox_girl"], ["Dusk Imp", FURY % "dusk_imp"],
+	["Bunny Girl", FURY % "bunny_girl"], ["Lamia", FURY % "lamia"],
+	["Gorrak (boss)", "res://scenes/enemies/goblin_boss.tscn"],
+	["Sand Scorpion (boss)", "res://scenes/enemies/sand_scorpion.tscn"],
+	["Kitsune Empress (boss)", FURY % "kitsune_empress"], ["Harpy Queen (boss)", FURY % "harpy_queen"],
+	["Dryad Queen (boss)", FURY % "dryad_queen"], ["Banshee Reaper (boss)", FURY % "banshee_reaper"],
+]
 
 @export var gate: NodePath
 ## Where enemies appear (local positions, cycled through).
@@ -73,6 +84,9 @@ static func won_flag(index: int) -> StringName:
 
 func _ready() -> void:
 	add_to_group(&"combat_trials")
+	# Element magic replaces Guardian magic here, with damage numbers on (ElementMagic).
+	add_to_group(&"element_arena")
+	DamageNumbers.enabled = SaveManager.settings.get("arena_damage_numbers", true)
 	DialogueManager.dialogue_event.connect(_on_dialogue_event)
 	_readout = Label.new()
 	_readout.add_theme_font_size_override("font_size", 8)
@@ -97,6 +111,7 @@ func _hook_player() -> void:
 
 
 func _exit_tree() -> void:
+	DamageNumbers.enabled = false
 	if DialogueManager.dialogue_event.is_connected(_on_dialogue_event):
 		DialogueManager.dialogue_event.disconnect(_on_dialogue_event)
 
@@ -148,6 +163,36 @@ func _next_wave() -> void:
 			_show_boss_bar(e)
 		VFX.spawn(&"poof", e.global_position + Vector2(0, -6))
 	Audio.sfx(&"alert")
+
+
+## Spawns PRACTICE[index] in the arena (outside any trial). Bosses get the boss bar.
+func spawn_practice(index: int) -> Node2D:
+	if index < 0 or index >= PRACTICE.size() or is_running():
+		return null
+	var entities := get_parent().get_node_or_null(^"Entities")
+	var parent: Node = entities if entities else get_parent()
+	var e: Node2D = load(PRACTICE[index][1]).instantiate()
+	var boss := e.has_signal(&"defeated")
+	var n := get_tree().get_nodes_in_group(&"practice_enemy").size()
+	e.position = position + (BOSS_SPOT if boss else spawn_points[n % spawn_points.size()])
+	e.add_to_group(&"practice_enemy")
+	parent.add_child(e)
+	if boss:
+		_show_boss_bar(e)
+		e.died.connect(func(_x): if is_instance_valid(_bar): _bar.queue_free(), CONNECT_ONE_SHOT)
+	VFX.spawn(&"poof", e.global_position + Vector2(0, -6))
+	return e
+
+
+## Removes every practice foe (and their summons) from the arena.
+func clear_practice() -> void:
+	if is_running():
+		return
+	for e in get_tree().get_nodes_in_group(&"enemies"):
+		if e is Enemy and not e.is_in_group(&"trial_enemy"):
+			e.queue_free()
+	if is_instance_valid(_bar):
+		_bar.queue_free()
 
 
 func _track_enemy(e: Node) -> void:

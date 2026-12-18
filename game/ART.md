@@ -28,6 +28,15 @@ The reference style, as measured in the repo:
 | Shading | Low top-down view, compact shadow shapes, two to four ramp steps per material, small crisp highlights. No gradients, dithering noise or painterly blending. |
 | Proportions | Match the [reference lineup](#reference-lineup): Kiana, Hilda and Tobi. |
 
+## Element magic effects
+
+Lead Designer decision (2026-12-18): the training ground's element magic uses pixelfx effects
+exactly as downloaded, with their soft glow and partial alpha, so the magic looks flashy and
+vibrant. This is an exception to the pixel-only rule above for these effects only.
+`scripts/vfx/vfx_plus.gd` plays them with smooth filtering at a fraction of their size and
+adds an additive glow copy for fire, lightning, ice and water. Do not recolour or redraw them.
+The five HUD element icons (`assets/ui/elements/`, PixelLab pixen 16x16) follow the normal rule.
+
 ## Reference lineup
 
 | Kiana v2 | Hilda | Tobi |

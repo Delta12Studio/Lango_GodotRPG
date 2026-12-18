@@ -36,6 +36,8 @@ var _anim_time: float = 0.0
 var running := false                      ## true while Kiana is actually running (moving + run held)
 var _dust_t: float = 0.0
 var magic := preload("res://scripts/player/guardian_magic.gd").new()
+## Element magic, which replaces `magic` in the training ground (ElementMagic.active()).
+var elements := ElementMagic.new()
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -44,6 +46,7 @@ var magic := preload("res://scripts/player/guardian_magic.gd").new()
 
 func _ready() -> void:
 	add_child(magic)
+	add_child(elements)
 	add_to_group(&"player")
 	hurtbox.hurt.connect(_on_hurt)
 	hurtbox.evaded.connect(_on_evaded)
@@ -54,6 +57,8 @@ func _ready() -> void:
 func lock(locked: bool) -> void:
 	magic.cancel()
 	magic.stop_breath()
+	elements.cancel()
+	elements.stop_spray()
 	## Cutscenes, room transitions and dialogue lock the player.
 	if state == State.DEAD:
 		return
@@ -111,13 +116,21 @@ func _state_move(delta: float) -> void:
 		move_and_slide()
 		_play(&"walk" if dir.length() > 0.1 else &"idle")
 		return
+	if elements.spraying():
+		# A spray is held in front of her: strafe slowly, facing locked.
+		velocity = _strafe_velocity(dir)
+		move_and_slide()
+		_play(&"walk" if dir.length() > 0.1 else &"idle")
+		elements.handle_input()
+		return
 	if not magic.wheel_open and dir.length() > 0.1:
 		facing = _snap8(dir)
 		if absf(dir.x) > absf(dir.y) + 0.05:
 			facing4 = Vector2(signf(dir.x), 0)
 		elif absf(dir.y) > 0.0:
 			facing4 = Vector2(0, signf(dir.y))
-	if magic.handle_input(delta, dir):
+	var casting_elements := elements.handle_input()
+	if not casting_elements and not elements.active() and magic.handle_input(delta, dir):
 		velocity = Vector2.ZERO
 		running = false
 		_play(&"idle")
@@ -145,6 +158,9 @@ func _state_move(delta: float) -> void:
 		running = false
 	_try_push(dir, delta)
 	interact_probe.position = facing4 * 14.0 + Vector2(0, -8)
+	if casting_elements:
+		_buffer.clear()
+		return
 
 	if _buffered(&"attack"):
 		_take(&"attack")
@@ -156,7 +172,7 @@ func _state_move(delta: float) -> void:
 		_interact()
 	elif _wants_shield():
 		_start_shield()
-	elif InputMap.has_action(&"use_item") and Input.is_action_just_pressed(&"use_item"):
+	elif InputMap.has_action(&"use_item") and GameState.action_just_pressed(&"use_item"):
 		_use_item()
 
 
@@ -235,7 +251,7 @@ func _state_attack(delta: float) -> void:
 		else:
 			_swing()
 	var r := recovery_frame()
-	if spell_link_open() and Input.is_action_just_pressed(&"magic") and magic.cast_linked():
+	if spell_link_open() and not elements.active() and Input.is_action_just_pressed(&"magic") and magic.cast_linked():
 		sprite.speed_scale = 1.0
 		state = State.MOVE
 		return
@@ -252,7 +268,8 @@ func _state_attack(delta: float) -> void:
 			return
 	if r >= _move.rec:
 		sprite.speed_scale = 1.0
-		if not _spinning and Input.is_action_pressed(&"attack"):
+		if not _spinning and Input.is_action_pressed(&"attack") \
+				and not (elements.active() and Input.is_action_pressed(&"element_hold")):
 			_start_charge()
 		else:
 			_grace = COMBO_GRACE if combo < 3 and not _spinning else 0.0
@@ -507,6 +524,7 @@ func _on_hurt(hb: Hitbox) -> void:
 		return
 	magic.cancel()
 	magic.stop_breath()
+	elements.stop_spray()
 	if state == State.SHIELD and _blocks(hb) and _block(hb):
 		return
 	_end_charge()
@@ -551,6 +569,8 @@ func _state_hurt(delta: float) -> void:
 func _on_died() -> void:
 	magic.cancel()
 	magic.stop_breath()
+	elements.cancel()
+	elements.stop_spray()
 	state = State.DEAD
 	velocity = Vector2.ZERO
 	_play(&"hurt", true)
@@ -713,7 +733,7 @@ func is_shielding() -> bool:
 
 
 func _wants_shield() -> bool:
-	return InputMap.has_action(&"shield") and Input.is_action_pressed(&"shield") \
+	return InputMap.has_action(&"shield") and GameState.action_pressed(&"shield") \
 		and GameState.has_item(&"shield")
 
 
@@ -854,8 +874,10 @@ var _counter_t := 0.0
 
 
 func _tick_combat(delta: float) -> void:
+	# While the element hold is down its buttons mean elements, not sword or dodge.
+	var element_hold := elements.active() and Input.is_action_pressed(&"element_hold")
 	for a in BUFFERED:
-		if GameState.action_just_pressed(a):
+		if GameState.action_just_pressed(a) and not element_hold:
 			_buffer[a] = BUFFER_TIME
 		elif _buffer.has(a):
 			_buffer[a] -= delta
@@ -882,8 +904,12 @@ func counter_open() -> bool:
 const CAST_FRAMES := 12
 
 
-func begin_cast() -> void:
+var _cast_frames := CAST_FRAMES
+
+
+func begin_cast(frames := CAST_FRAMES) -> void:
 	state = State.CAST
+	_cast_frames = frames
 	_t = 0.0
 	velocity = Vector2.ZERO
 	_play(&"idle", true)
@@ -892,7 +918,7 @@ func begin_cast() -> void:
 func _state_cast(delta: float) -> void:
 	_t += delta
 	velocity = Vector2.ZERO
-	if _t >= CAST_FRAMES * F:
+	if _t >= _cast_frames * F:
 		state = State.MOVE
 
 

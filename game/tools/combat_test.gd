@@ -116,6 +116,8 @@ func _attack(parent: Node2D, source: Node2D, dmg := 2, unblockable := false, fra
 
 
 func _run() -> void:
+	# Guardian magic is tested in the arena with the training-ground element magic switched off.
+	load("res://scripts/player/element_magic.gd").disabled = true
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty():
 		out_dir = args[0]

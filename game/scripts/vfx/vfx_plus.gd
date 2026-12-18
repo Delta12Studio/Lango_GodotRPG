@@ -1,0 +1,43 @@
+class_name VfxPlus
+extends RefCounted
+## Element magic effects: pixelfx sheets played as downloaded, shrunk to Kiana's scale with
+## smooth filtering so their soft glow survives, plus an optional additive copy on top that
+## makes fire, lightning, ice and water brighter. The Lead Designer approved this look for
+## element magic (ART.md "Element magic effects"); everything else keeps VFX's nearest filter.
+
+
+## One-shot or looping effect at a world position. Returns the node (or null).
+static func spawn(effect: StringName, pos: Vector2, scale := 0.5, glow := 0.0, rotation := 0.0, parent: Node = null) -> AnimatedSprite2D:
+	var node := VFX.spawn(effect, pos, rotation, parent) as AnimatedSprite2D
+	if node:
+		_style(node, scale, glow)
+	return node
+
+
+## Effect that follows `target` (status effects on a foe).
+static func attach(effect: StringName, target: Node2D, offset := Vector2.ZERO, scale := 0.5, glow := 0.0) -> AnimatedSprite2D:
+	var node := VFX.attach(effect, target, offset) as AnimatedSprite2D
+	if node:
+		_style(node, scale, glow)
+		node.z_index = 2
+	return node
+
+
+static func _style(node: AnimatedSprite2D, scale: float, glow: float) -> void:
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	node.scale = Vector2(scale, scale) * signf(node.scale.x) if node.scale.x != 0.0 else Vector2(scale, scale)
+	if glow <= 0.0:
+		return
+	var add := AnimatedSprite2D.new()
+	add.sprite_frames = node.sprite_frames
+	add.centered = node.centered
+	add.offset = node.offset
+	add.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	add.speed_scale = node.speed_scale
+	add.modulate = Color(1, 1, 1, glow)
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	add.material = mat
+	node.add_child(add)
+	add.play(node.animation)
+	node.frame_changed.connect(func(): if is_instance_valid(add): add.frame = node.frame)

@@ -43,6 +43,8 @@ var thorn_left := 0.0
 var burn_left := 0.0
 var _ember: Node2D
 var frozen := false
+## Movement multiplier from element statuses (chilled foes are slower). ElementStatus sets it.
+var speed_mult := 1.0
 var _ice: Sprite2D
 var _before_ice_tint: Color
 var _before_ice_speed: float
@@ -126,6 +128,8 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	_ai(delta)
+	if speed_mult != 1.0:
+		velocity *= speed_mult
 	move_and_slide()
 	if auto_flip and absf(velocity.x) > 1.0:
 		sprite.flip_h = velocity.x < 0.0
@@ -323,6 +327,8 @@ func _spell_damage(hb: Hitbox, crystal_scale := 0.45) -> int:
 		damage += 2
 	if hb.infusion:
 		damage += hb.infusion.on_hit(self, hb, crystal_scale)
+	if DamageNumbers.enabled:
+		DamageNumbers.show(self, damage)
 	return damage
 
 
