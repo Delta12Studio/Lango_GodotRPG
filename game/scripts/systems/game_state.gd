@@ -522,6 +522,17 @@ func _setup_input() -> void:
 	_bind(&"spell_down", [], [], [[JOY_AXIS_RIGHT_Y, 1.0]])
 	# Hold to raise the shield (needs the Leaf Shield).
 	_bind(&"shield", [KEY_U, KEY_V], [JOY_BUTTON_LEFT_SHOULDER], [[JOY_AXIS_TRIGGER_LEFT, 1.0]])
+	# Element magic (training ground, scripts/player/element_magic.gd): hold Space / F / RT and
+	# tap elements. These keys and buttons only mean elements while the hold is down.
+	_bind(&"element_hold", [KEY_SPACE, KEY_F], [], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]])
+	_bind(&"element_earth", [KEY_K], [JOY_BUTTON_A], [])
+	_bind(&"element_fire", [KEY_L], [JOY_BUTTON_B], [])
+	_bind(&"element_water", [KEY_J], [JOY_BUTTON_X], [])
+	_bind(&"element_lightning", [KEY_I], [JOY_BUTTON_Y], [])
+	_bind(&"element_ice", [KEY_O], [JOY_BUTTON_RIGHT_SHOULDER], [])
+	_bind(&"element_area", [KEY_U], [JOY_BUTTON_LEFT_SHOULDER], [])
+	_bind(&"element_imbue", [KEY_H], [], [[JOY_AXIS_TRIGGER_LEFT, 1.0]])
+	_bind(&"element_clear", [KEY_N], [JOY_BUTTON_RIGHT_STICK], [])
 	# World map overlay (scenes/ui/world_map.gd): M or Select/Back/View.
 	_bind(&"world_map", [KEY_M], [JOY_BUTTON_BACK], [])
 	# Menus: A confirms and B goes back (Godot's defaults only map keys).
@@ -545,6 +556,14 @@ func _add_joy_button(action: StringName, button: JoyButton) -> void:
 func guard_menu_input() -> void:
 	for a in MENU_GUARDED:
 		if InputMap.has_action(a) and (Input.is_action_pressed(a) or Input.is_action_just_pressed(a)):
+			_menu_held[a] = true
+
+
+## Ignores these actions in gameplay until each is released (element buttons that are
+## still down when the element hold ends).
+func guard_actions(actions: Array[StringName]) -> void:
+	for a in actions:
+		if InputMap.has_action(a) and Input.is_action_pressed(a):
 			_menu_held[a] = true
 
 

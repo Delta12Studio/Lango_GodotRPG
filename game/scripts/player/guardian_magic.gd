@@ -69,6 +69,9 @@ func breathing() -> bool:
 
 
 func infuse(weapon: Hitbox) -> void:
+	if player.elements.active():
+		player.elements.infuse(weapon)
+		return
 	if _charge:
 		_charge.apply_to(weapon)
 

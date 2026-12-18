@@ -68,6 +68,8 @@ func _cast(index: int) -> void:
 
 
 func _run() -> void:
+	# Guardian magic is tested in the arena with the training-ground element magic switched off.
+	load("res://scripts/player/element_magic.gd").disabled = true
 	gs = root.get_node("GameState")
 	root.get_node("SaveManager").autosave_enabled = false
 	gs.reset_run()

@@ -14,7 +14,11 @@
   chest-open, coin-spin, collect-burst, crit-hit, dirt-explosion, divine-shield, double-slash, exclamation,
   fireball, heart-lost, heart-pickup, hit-flash, hit-spark, key-glint, leaf-storm, level-up, lightning-strike,
   magic-missile, mana-burst, parry, poison-cloud, poof, quest-complete, ripples, shield-block, small-explosion,
-  smoke-bomb, spell-charge, spin-slash, splash, stunned, sword-slash, thorns, torch, vine-whip.
+  smoke-bomb, spell-charge, spin-slash, splash, stunned, sword-slash, thorns, torch, vine-whip,
+  and for element magic: boulder, burning, chain-lightning, earth-spike, electrified, fire-ring,
+  frost-breath, frost-nova, frozen, geyser, ice-lance, ice-shatter, quake, thunderclap, water-jet,
+  wave-crash, zap-hit.
+- Element icons (`assets/ui/elements/`): generated with PixelLab for this project.
 - Weather and particle textures (`assets/vfx/particles/`), Kiana sword effects (`assets/vfx/kiana/`,
   `tools/make_kiana_vfx.py`), flash shader: made for this project.
 - UI fonts: **Kiana Clean 12** (body) and **Kiana Round 16** (titles), made for this project

@@ -255,6 +255,39 @@ Use `tools/magic_test.gd` with an isolated profile. For captures, run with
 a renderer and pass an existing output directory after `--`. Check for
 `MAGIC TEST PASS`. PixelFX sheets are reused under the existing MIT notices.
 
+### Element magic (training ground only, for now)
+
+Magicka-style element queue that replaces Guardian magic, the mana bar and the Arsenal
+power-up inside the training ground only. `ElementMagic.arena_active()` is true when a node
+in the group `element_arena` exists (`CombatTrials` joins it). Everywhere else nothing
+changed. Tests of the old magic in the arena set `ElementMagic.disabled = true`.
+
+- Controls: hold `element_hold` (Space / F, RT), tap `element_fire` (L, B), `element_ice`
+  (O, RB), `element_lightning` (I, Y), `element_earth` (K, A), `element_water` (J, X), release to
+  cast forward. While holding, `element_area` (U, LB) casts around Kiana and `element_imbue`
+  (H, LT) imbues sword and bow; `element_clear` (N, R3) empties the queue. While the hold is
+  down Kiana walks but never swings, dodges, uses items or cycles them; buttons still down
+  after the release are guarded (`GameState.guard_actions`). The right stick aims.
+- Queue (`scripts/player/element_magic.gd`): up to 3. Fire/Ice and Lightning/Earth cancel;
+  Water with Lightning zaps Kiana for half a heart. No mana: each combo key (sorted F I L E W,
+  e.g. "FEW") has its own cooldown, shared by its three cast types.
+- Table (`scripts/items/element_spells.gd`): 38 combos, names, damage, cooldowns. Shape by
+  rule: Earth = thrown rock, else Lightning = instant arc that jumps, else Ice without Water =
+  shards, else a spray cone (fire, water, steam, frost). Casting: `scripts/player/element_caster.gd`.
+- Statuses (`scripts/enemies/element_status.gd`, one node per enemy, made on first hit; payload
+  `scripts/items/element_hit.gd` resolved in `Enemy._spell_damage`): wet 6 s (lightning x2 and
+  dries it, chill freezes at once, fire dries it), burning 1 dmg/s, chilled 3 s (40 % slower,
+  a second chill freezes), frozen 2 s (bosses 1.2 s, then 5 s freeze immunity), shocked 0.4 s
+  stun (bosses only flinch). Fire thaws ice and ignites; water or ice put out burning.
+- HUD: `scenes/ui/element_hud.gd` (3 slots, combo name, cooldown chips, imbue meter) replaces
+  the mana bar, spell chip and infusion meter in the arena. Icons: `assets/ui/elements/`.
+- Pause menu (arena only): "Combos" (5 pages) and "Arena Tools" (reset cooldowns, no
+  cooldowns, damage numbers, spawn any of 19 foes and bosses via `CombatTrials.PRACTICE`,
+  clear the arena). Damage numbers: `scripts/vfx/damage_numbers.gd`.
+- Effects: pixelfx sheets as downloaded, played by `VfxPlus` (smooth filter, optional additive
+  glow copy). See ART.md "Element magic effects".
+- Test: `tools/element_magic_test.gd` (suite `element_magic`), prints `ELEMENT MAGIC TEST PASS`.
+
 ### Bosses
 - `BossArena` (`scripts/objects/boss_arena.gd`) runs a fight in one room: Kiana crosses `trigger_line`,
   the `gate` (a SHUTTER door) slams shut, the boss drops in and `BossBar` (`scenes/ui/boss_bar.gd`)

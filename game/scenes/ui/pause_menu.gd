@@ -16,6 +16,12 @@ var _settings_box: VBoxContainer
 var _status: Label
 var _summary: VBoxContainer
 var _was_paused: bool = false
+## Training ground only: the element combo list and practice tools.
+var _arena_buttons: Array[Button] = []
+var _combo_box: VBoxContainer
+var _combo_group := 0
+var _arena_box: VBoxContainer
+var _spawn_index := 0
 
 
 func _ready() -> void:
@@ -44,6 +50,9 @@ func open() -> void:
 	visible = true
 	Audio.sfx(&"pause_open")
 	_status.text = ""
+	var in_arena := ElementMagic.arena_active(get_tree())
+	for b in _arena_buttons:
+		b.visible = in_arena
 	_show_page("main")
 	opened.emit()
 
@@ -108,6 +117,8 @@ func _build() -> void:
 	_menu_button(menu, "Quests", func(): _show_page("quests"))
 	_menu_button(menu, "Collection", func(): _show_page("collection"))
 	_menu_button(menu, "Settings", func(): _show_page("settings"))
+	_arena_buttons = [_menu_button(menu, "Combos", func(): _show_page("combos")),
+			_menu_button(menu, "Arena Tools", func(): _show_page("arena"))]
 	_menu_button(menu, "Save", _on_save)
 	_menu_button(menu, "Title Screen", _on_title)
 	if not OS.has_feature("web") and not OS.has_feature("mobile"):
@@ -141,6 +152,18 @@ func _build() -> void:
 	_collection_box.add_theme_constant_override("separation", 2)
 	collection.add_child(_collection_box)
 	_back_row(collection)
+
+	var combos := _page("combos", "Combos", center)
+	_combo_box = VBoxContainer.new()
+	_combo_box.add_theme_constant_override("separation", 1)
+	combos.add_child(_combo_box)
+	_back_row(combos)
+
+	var arena := _page("arena", "Arena Tools", center)
+	_arena_box = VBoxContainer.new()
+	_arena_box.add_theme_constant_override("separation", 3)
+	arena.add_child(_arena_box)
+	_back_row(arena)
 
 	var settings := _page("settings", "Settings", center)
 	_settings_box = VBoxContainer.new()
@@ -261,6 +284,10 @@ func _show_page(id: String) -> void:
 		_fill_settings()
 	elif id == "collection":
 		_fill_collection()
+	elif id == "combos":
+		_fill_combos()
+	elif id == "arena":
+		_fill_arena()
 	var first := _first_button(_pages[id])
 	if first:
 		first.grab_focus()
@@ -279,6 +306,7 @@ func _first_button(node: Node) -> Control:
 # ------------------------------------------------------------------ quests page
 func _fill_quests() -> void:
 	for c in _quest_list.get_children():
+		_quest_list.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	if GameState.quests.is_empty():
 		_quest_list.add_child(_small_label("No quests yet. Talk to people!", UIStyle.MUTED))
@@ -307,6 +335,7 @@ func _fill_quests() -> void:
 # Pieces of Heart and secrets (data/secrets.json): the next heart's quarters, totals, and per area.
 func _fill_collection() -> void:
 	for c in _collection_box.get_children():
+		_collection_box.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 8)
@@ -356,6 +385,7 @@ func _small_label(text: String, color: Color) -> Label:
 # ------------------------------------------------------------------ settings page
 func _fill_settings() -> void:
 	for c in _settings_box.get_children():
+		_settings_box.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	var s: Dictionary = SaveManager.settings
 	_toggle_row("Autosave", s.get("autosave", true), func(v): SaveManager.set_setting("autosave", v))
@@ -442,3 +472,151 @@ func _on_title() -> void:
 	close()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(TITLE_SCENE)
+
+
+# ------------------------------------------------------------------ element combos (training ground)
+const ELEMENT_ICONS := [
+	preload("res://assets/ui/elements/fire.png"), preload("res://assets/ui/elements/ice.png"),
+	preload("res://assets/ui/elements/lightning.png"), preload("res://assets/ui/elements/earth.png"),
+	preload("res://assets/ui/elements/water.png"),
+]
+
+
+## Five pages that fit the 480x270 screen: singles, pairs (two pages), triples (two pages).
+func _combo_pages() -> Array:
+	var by_size := [[], [], []]
+	for k in ElementSpells.all_keys():
+		by_size[k.length() - 1].append(k)
+	return [by_size[0], by_size[1].slice(0, 6), by_size[1].slice(6), by_size[2].slice(0, 12), by_size[2].slice(12)]
+
+
+func _fill_combos() -> void:
+	for c in _combo_box.get_children():
+		_combo_box.remove_child(c)   # now, so focus lands on the new buttons
+		c.queue_free()
+	var pages := _combo_pages()
+	_combo_group = clampi(_combo_group, 0, pages.size() - 1)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	_combo_box.add_child(top)
+	var titles := ["1 element", "2 elements", "2 elements", "3 elements", "3 elements"]
+	var group := _menu_button(top, "%s  %d/%d  >" % [titles[_combo_group], _combo_group + 1, pages.size()], func():
+		_combo_group = (_combo_group + 1) % pages.size()
+		_fill_combos()
+		_first_button(_combo_box).grab_focus())
+	group.custom_minimum_size.x = 110
+	top.add_child(_small_label("* = cast at least once", UIStyle.MUTED))
+	var keys: Array = pages[_combo_group]
+	var wide := _combo_group < 3
+	var grid := GridContainer.new()
+	grid.columns = 1 if wide else 2
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 1)
+	_combo_box.add_child(grid)
+	for k: String in keys:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 3)
+		grid.add_child(row)
+		var icons := HBoxContainer.new()
+		icons.add_theme_constant_override("separation", 0)
+		icons.custom_minimum_size.x = 48
+		row.add_child(icons)
+		for e in ElementSpells.elements_of(k):
+			var t := TextureRect.new()
+			t.texture = ELEMENT_ICONS[e]
+			t.stretch_mode = TextureRect.STRETCH_KEEP
+			icons.add_child(t)
+		var name := _small_label(("* " if ElementMagic.tried.has(k) else "") + ElementSpells.spell_name(k),
+				ElementSpells.COLORS[ElementSpells.dominant(k)])
+		name.custom_minimum_size.x = 104
+		name.clip_text = true
+		row.add_child(name)
+		var cd := _small_label("%s s" % str(ElementSpells.cooldown(k)), UIStyle.CREAM)
+		cd.custom_minimum_size.x = 28
+		row.add_child(cd)
+		if wide:
+			row.add_child(_small_label(ElementSpells.describe(k), UIStyle.MUTED))
+	_combo_box.add_child(_small_label("Hold Space/F/RT, tap elements, release. U/LB: around, H/LT: imbue.", UIStyle.MUTED))
+
+
+func _arena_magic() -> ElementMagic:
+	var p := get_tree().get_first_node_in_group(&"player")
+	return p.get(&"elements") if p else null
+
+
+func _fill_arena() -> void:
+	for c in _arena_box.get_children():
+		_arena_box.remove_child(c)   # now, so focus lands on the new buttons
+		c.queue_free()
+	var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
+	var reset := _menu_button(_arena_box, "Reset all cooldowns", func():
+		var m := _arena_magic()
+		if m:
+			m.reset_cooldowns()
+		_status_note("Cooldowns reset"))
+	reset.custom_minimum_size.x = 220
+	_settings_box_target(_arena_box)
+	_toggle_row("No cooldowns", ElementMagic.no_cooldowns, func(v):
+		ElementMagic.no_cooldowns = v
+		var m := _arena_magic()
+		if m and v:
+			m.reset_cooldowns())
+	_toggle_row("Damage numbers", DamageNumbers.enabled, func(v):
+		DamageNumbers.enabled = v
+		SaveManager.set_setting("arena_damage_numbers", v))
+	_settings_box_target(null)
+	if trials == null:
+		return
+	# Picker and Spawn on rows of their own, so d-pad / arrow focus reaches both.
+	var pick := _menu_button(_arena_box, "", func(): pass)
+	pick.custom_minimum_size.x = 220
+	var label := func(): pick.text = "< %s >" % CombatTrials.PRACTICE[_spawn_index][0]
+	label.call()
+	pick.pressed.connect(func():
+		_spawn_index = (_spawn_index + 1) % CombatTrials.PRACTICE.size()
+		label.call())
+	pick.gui_input.connect(func(ev: InputEvent):
+		var step := 0
+		if ev.is_action_pressed(&"ui_left"):
+			step = -1
+		elif ev.is_action_pressed(&"ui_right"):
+			step = 1
+		if step != 0:
+			_spawn_index = wrapi(_spawn_index + step, 0, CombatTrials.PRACTICE.size())
+			label.call()
+			pick.accept_event())
+	var spawn := _menu_button(_arena_box, "Spawn it", func():
+		if trials.is_running():
+			_status_note("Finish the trial first")
+			return
+		trials.spawn_practice(_spawn_index)
+		close())
+	spawn.custom_minimum_size.x = 220
+	_menu_button(_arena_box, "Clear the arena", func():
+		trials.clear_practice()
+		_status_note("Arena cleared"))
+	_arena_box.add_child(_small_label("Left / right on the foe picks it. Spawning resumes the game.", UIStyle.MUTED))
+	_arena_note = _small_label("", UIStyle.TEAL)
+	_arena_box.add_child(_arena_note)
+
+
+var _arena_note: Label
+
+
+func _status_note(text: String) -> void:
+	Audio.sfx(&"ui_select")
+	if is_instance_valid(_arena_note):
+		_arena_note.text = text
+
+
+## _toggle_row() adds rows to the settings box; point it at another box for a moment.
+var _row_target: VBoxContainer
+
+
+func _settings_box_target(box: VBoxContainer) -> void:
+	if box == null:
+		_settings_box = _row_target if _row_target else _settings_box
+		_row_target = null
+		return
+	_row_target = _settings_box
+	_settings_box = box
