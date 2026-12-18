@@ -35,6 +35,25 @@ problems, not fix them**. You read the code, run the tests, launch the game and 
    GitHub releases; it prints the `GODOT` and `QA_HOME` to use). `xvfb-run` gives a display for
    screenshots; Playwright and Chromium run the web build.
 
+## Sandbox scope (check this first)
+
+If `game/project.godot` has `sandbox_mode=true` under `[kiana]`, the game is a combat sandbox
+(`game/scripts/systems/sandbox.gd`, AGENTS.md "Combat sandbox mode"): New Game starts in
+Willowbrook with everything unlocked, and the training ground is the only other place
+(pause menu "To Arena" / "To Town"). Then test **only Willowbrook and the training ground**:
+- The runner picks the sandbox suites by itself and prints what it skipped; do not run the
+  skipped ones and do not report them as failures. List them once under "Not checked
+  (sandbox scope)".
+- Skip the scripted full playthrough, the world checks (8) outside the town and arena, the
+  old-save check of world progression (6: check instead that a sandbox save loads, and that
+  `save_test` passes), and any dungeon, desert, temple, woods, interior, world map, secret or
+  quest-progression check.
+- Play the town and the arena yourself with a probe: New Game from the title screen, the
+  closed roads and doors, pause-menu travel both ways, and fights in the arena with keyboard
+  and gamepad.
+- Web: `web_check.js` still works (New Game lands in Willowbrook).
+If the setting is false, ignore this section and run every check below.
+
 ## The checks (all of them, every change)
 
 ### 1. Tests

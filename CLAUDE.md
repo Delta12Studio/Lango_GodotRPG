@@ -2,6 +2,12 @@
 
 Follow [AGENTS.md](AGENTS.md): it is the project's agent handbook and applies to Claude too.
 
+## Combat sandbox mode (Lead Designer, binding while on)
+
+While `kiana/sandbox_mode=true` in `game/project.godot`, tasks and the `qa-tester` only check
+Willowbrook and the training ground and skip world, dungeon and progression checks. Never
+delete out-of-scope content. Details: [AGENTS.md](AGENTS.md#combat-sandbox-mode-lead-designer-binding-while-it-is-on).
+
 ## QA gate (Lead Designer, binding)
 
 Before opening a pull request, and again before merging one, run the `qa-tester` subagent
