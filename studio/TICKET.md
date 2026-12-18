@@ -1,7 +1,7 @@
 # Specialist ticket
 
 Send only the fields needed for this job. Include any designer constraints the
-specialist would otherwise miss. Choose from the [five native agents](../AGENTS.md#staffing).
+specialist would otherwise miss. Choose from the [five native agents](../.codex/STUDIO.md#staffing).
 Give each file one owner. For a generated scene, assign the scene and generator
 together. World handles travel and quest progression. World Logic handles room
 layouts, placements, puzzles, secrets and exploration rewards.
