@@ -1,21 +1,15 @@
 # The Legend of Kiana
 
-Follow [AGENTS.md](AGENTS.md): it is the project's agent handbook and applies to Claude too.
+[AGENTS.md](AGENTS.md) is the handbook for every agent here: the Lead Designer, where decisions
+live, what "done" means, the art rule, the QA gate and the boundaries. Read it first.
 
-## QA gate (Lead Designer, binding)
+For Claude in particular:
 
-Before opening a pull request, and again before merging one, run the `qa-tester` subagent
-([definition](.claude/agents/qa-tester.md)) on the change and put its report in the pull
-request. Do not merge while it reports a blocker. Details: [AGENTS.md](AGENTS.md#qa-gate-lead-designer-binding).
-
-## Art style rule (Lead Designer, binding)
-
-Only create or use art that exactly matches the current art style and fidelity of the
-game: same pixel resolution, sprite size, palette, outline style, shading and proportions
-as Kiana and the existing tiles (48×48 character canvas, 16 px tiles, 480×270 viewport,
-limited palette with no partial alpha, selective dark navy outlines). Create every new
-asset with PixelLab using existing sprites as style references. Never mix in other
-styles, higher-resolution art or placeholder art in the final build. Compare each new
-asset side by side with existing art before using it, and redo anything that doesn't
-match. Full rule and measured reference: [the art guide](game/ART.md#style-rule-lead-designer-binding).
-This applies to every task unless the Lead Designer states that they want something different.
+- Check a change with `bash scripts/check.sh` (`--quick` while iterating) and play it with the
+  [verify skill](.claude/skills/verify/SKILL.md). Put the summary and screenshots in the PR.
+- Run the `qa-tester` subagent once before opening a pull request, and put its report in the
+  PR description. Run it again only if game code, scenes or art changed after that report.
+- Ask the `world-logic` subagent to review new or changed puzzles, secrets and routes.
+- New art follows [game/ART.md](game/ART.md#style-rule-lead-designer-binding), made with PixelLab
+  from existing sprites as references; the Lead Designer can waive it for a task.
+- Pull requests are reviewed against [REVIEW.md](REVIEW.md).

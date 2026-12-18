@@ -5,15 +5,8 @@ Godot **4.8** project (this `game/` folder). The repo root still holds the old G
 `game/project.godot` in Godot 4.8.
 
 ## Branches
-- Use `main` as the baseline for new work. Follow the [studio charter](../AGENTS.md)
-  and [production board](../PRODUCTION.md). Keep PRs focused on your area.
-- Before opening a PR: `godot --headless --path game --import` then
-  `godot --headless --path game --quit-after 300` must print no SCRIPT ERROR.
-- QA gate: run the [QA tester](../.claude/agents/qa-tester.md) before opening a PR and before
-  merging it (see [AGENTS.md](../AGENTS.md#qa-gate-lead-designer-binding)). A blocker stops the merge.
-  Its tools: `python3 tools/qa/run_suites.py` (every suite + startup, from the repo root as
-  `game/tools/qa/run_suites.py`), `tools/qa_playthrough.gd` (key + pad playthrough with screenshots),
-  `node tools/qa/web_check.js` (web startup and frame rate), `tools/qa/setup_godot.sh`.
+- Branch from `main` and keep PRs focused. "Done", the QA gate and the boundaries are in
+  [AGENTS.md](../AGENTS.md); `bash scripts/check.sh` runs every check.
 
 ## Display & scale
 
@@ -26,28 +19,11 @@ The [Art Lead](ART.md) handles PixelLab and checks all incoming art against Kian
 
 ## Folders (all under `game/`)
 
-Use the [five native agents](../AGENTS.md#staffing) for specialist work.
-The director owns shared files and assigns one editor per scene and its generator.
-World owns travel between areas, story, dialogue and quest progression.
-World Logic owns room layouts, environmental design, asset and enemy placement,
-puzzles, secrets and exploration rewards. Art reviews all visual changes.
-QA independently verifies routes, regressions and local builds with isolated saves.
-
-| Path | Owner | What |
-|---|---|---|
-| `assets/characters/<name>/` | Art | `rotations/<dir>.png`, `animations/<action>/<dir>/frame_NNN.png` (PixelLab zip layout) |
-| `assets/characters/enemies/<name>/` | Art | same layout, or flat `frame_NNN.png` for 1-direction loops |
-| `assets/tiles/`, `assets/props/`, `assets/ui/` | Art | tilesets, prop sprites, interface art |
-| `assets/vfx/pixelfx/<effect>/sheet.png+sheet.json` | Art | pixelfx sheets, untouched; LICENSE + NOTICE.md alongside |
-| `scenes/core/`, `scripts/core/` | Engineering | main scene, room camera, area base, hit/hurtboxes, warp mechanics |
-| `scenes/player/`, `scripts/player/` | Engineering | Kiana |
-| `scenes/enemies/`, `scripts/enemies/` | Engineering | enemy behavior and AI |
-| `scenes/props/`, `scripts/props/` | Engineering | push block, floor switch, doors, chest, pickups, bush, sign, tree |
-| `scenes/levels/` and matching generators | World or World Logic | assign by task as above. The director uses `sandbox.tscn` for testing |
-| `scenes/ui/`, `scripts/systems/` | Engineering | HUD, dialogue system, saves, touch controls, menus |
-| `data/` | World or Engineering | World handles quests and dialogue. Engineering handles item mechanics |
-| `scenes/vfx/`, `scripts/vfx/` | Engineering | `VFX` autoload, loop scene, weather, day/night |
-| `tools/` | Assigned specialist | development scripts and tests. QA edits only assigned tests |
+`assets/` (art; PixelLab layout `rotations/<dir>.png`, `animations/<action>/<dir>/frame_NNN.png`;
+pixelfx sheets untouched with their LICENSE), `scenes/` and `scripts/` by system (core, player,
+enemies, props, objects, levels, ui, systems, vfx), `data/` (dialogue, quests, world map; formats in
+`data/README.md`), `tools/` (generators `gen_*.py`, art scripts `make_*.py`, tests `*_test.gd`,
+QA runner in `tools/qa/`). Levels are generated: edit `tools/gen_<area>.py` together with its scene.
 
 ## Contracts between areas
 

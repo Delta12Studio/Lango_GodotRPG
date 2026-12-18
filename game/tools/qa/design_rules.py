@@ -14,10 +14,10 @@ from pathlib import Path
 LEVELS = Path("game/scenes/levels")
 # Scenes that are dungeons: the only places an eye-switch may appear.
 DUNGEONS = {"dungeon.tscn", "sunscar_temple.tscn", "sunscar_grotto.tscn"}
-# Known, accepted exceptions, each with the reason. Remove an entry when its reason expires.
+# Open exceptions, each with its reason. Remove an entry when the Lead Designer decides it.
 EYE_EXCEPTIONS = {
-    "desert.tscn": "the two Sunscar sun eyes predate the 2026-12-17 decision; "
-                   "the desert waits for its later pass (DECISIONS.md)",
+    "desert.tscn": "pending a Lead Designer decision: the two Sunscar sun eyes predate the "
+                   "2026-12-17 eye-switch decision, and the desert waits for a later pass",
 }
 PUZZLE_SCRIPTS = [Path("game/scripts/props"), Path("game/scripts/objects")]
 # A line that mentions a spell only to exclude it carries "# design-rules: ok (<why>)".

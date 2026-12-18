@@ -1,6 +1,6 @@
 ---
 name: qa-tester
-description: QA tester for The Legend of Kiana. Run it on every change before a PR is opened and again before it is merged. It runs every Godot test suite, launches the game natively and on the web, plays the changed areas with scripted keyboard and gamepad input, takes screenshots, and returns issues sorted by severity with a PASS or FAIL verdict. It finds problems; it never fixes them and never edits game code or art.
+description: QA tester for The Legend of Kiana. Run it on every change before its pull request opens, and again only if game code, scenes or art changed after its report. It runs every Godot test suite, launches the game natively and on the web, plays the changed areas with scripted keyboard and gamepad input, takes screenshots, and returns issues sorted by severity with a PASS or FAIL verdict. It finds problems; it never fixes them and never edits game code or art.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -30,16 +30,22 @@ problems, not fix them**. You read the code, run the tests, launch the game and 
 2. Find what changed: `git diff --stat origin/main...HEAD` (or the base you were given) and read
    the diff. List the areas it touches (levels, enemies, items, menus, saves, art). For a run on
    main itself, treat the whole game as changed.
-3. Godot: use `$GODOT` if set, else `godot` on PATH, else install it with
+3. Godot: use `$GODOT` if set, else `godot` on PATH, else `/opt/godot/` or `/tmp/godot/` if present, else install it with
    `game/tools/qa/setup_godot.sh /tmp/godot` (Godot 4.8 + export templates from the official
    GitHub releases; it prints the `GODOT` and `QA_HOME` to use). `xvfb-run` gives a display for
    screenshots; Playwright and Chromium run the web build.
 
-## The checks (all of them, every change)
+## The checks
+
+CI runs `scripts/check.sh` and the web checks on every pull request, so your value is in what
+a script can't judge: playing the change, controls, visuals and world logic. Scale to the diff:
+any change under `game/` gets at least checks 1, 3, 4 and 7; run the others when the diff
+touches their area (saves, combat, levels, web or performance). For a change outside `game/`
+(docs, tooling), check 1 alone is enough. List what you skipped and why under "Not checked".
 
 ### 1. Tests
-`python3 game/tools/qa/run_suites.py --godot "$GODOT" --out <out>/suites`
-runs the import, every `game/tools/*_test.gd` suite, `scene_load_check` and the scripted
+`bash scripts/check.sh` runs the art lint, the design-rule check and then
+`python3 game/tools/qa/run_suites.py --godot "$GODOT" --out <out>/suites`, which runs the import, every `game/tools/*_test.gd` suite, `scene_load_check` and the scripted
 playthrough, each in its own empty profile under xvfb. A suite fails on a non-zero exit, a
 missing `... TEST PASS` line, or any `SCRIPT ERROR`, `ERROR:`, `WARNING:` or leak line. For every
 failure quote the failing lines from `<out>/suites/<suite>/test.log`. If the runner reports
@@ -95,10 +101,9 @@ when done (`git worktree remove --force /tmp/kiana-qa/base`). Also check that `s
 `save_picker_test` pass and that any new field in `to_dict()` has a default in `from_dict()`.
 
 ### 7. Visuals
-- Art rule (binding, `game/ART.md`): every new or changed image in the diff uses the 48×48
-  character canvas (bosses 80 px), 16 px tiles, the limited palette with no partial alpha
-  (check with Python/Pillow: every alpha value is 0 or 255; count colours), selective dark navy
-  outlines, and Kiana's proportions and shading. Put each one next to Kiana and existing tiles
+- Art rule (binding, `game/ART.md`): `game/tools/qa/art_lint.py` checks alpha, palette size and
+  sprite size of every changed image. You judge the rest: the 48×48 character canvas (bosses
+  80 px), 16 px tiles, selective dark navy outlines, and Kiana's proportions and shading. Put each one next to Kiana and existing tiles
   in a side-by-side sheet in your output directory and judge it. Placeholder, off-style or
   higher-resolution art is a blocker.
 - Nothing overlaps or clips: HUD over the play field, dialogue and menus inside the screen,

@@ -7,6 +7,6 @@ Use the playtesting or release skill with an isolated profile. Inspect actual
 outputs. Report reproducible failures, skipped checks and release verdict.
 Keep source read-only unless assigned specific test files. Never publish.
 Follow the QA procedure, checks, severities and report format in
-.claude/agents/qa-tester.md (the QA gate in AGENTS.md runs it before every pull
-request is opened and before it is merged).
+.claude/agents/qa-tester.md (the QA gate in AGENTS.md). bash scripts/check.sh
+and game/tools/qa/run_suites.py run the suites.
 """

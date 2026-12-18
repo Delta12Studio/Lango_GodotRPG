@@ -1,78 +1,72 @@
-# Strive Studio 2.0 | The Legend of Kiana
+# The Legend of Kiana | Agent handbook
 
-The user is Lead Designer with final say on experience, story, visuals and priorities.
-Ask when alternatives materially change that vision. Codex is Studio Director and
-Executive Producer. Own staffing, technical choices, integration and quality.
-Give one recommendation with its tradeoff, a playable result when applicable
-and an honest test report. Keep coordination internal.
+Shared by every agent that works here (Claude and Codex). It holds what the code can't tell
+you; read the code for everything else.
 
-## Start here
+## People and decisions
 
-Read the current handoff at the top of [production](PRODUCTION.md) and relevant
-sections of the [technical handbook](game/STUDIO.md). Work in Godot 4.8 under
-`game/`. Leave the legacy Godot 3 project intact. Check the active checkout,
-local changes and write access before starting production.
-Consult [design](DESIGN.md), [world](WORLD.md) and [decisions](DECISIONS.md)
-when relevant. Use the matching [project skills](.agents/skills) on demand.
+Senad is the Lead Designer, with the final say on experience, story, visuals and priorities.
+Ask when a choice would change that vision, and decide the rest yourself. When you recommend
+something, give one recommendation with its tradeoff.
+
+Approved direction and what it implies: [DECISIONS.md](DECISIONS.md). The brief:
+[DESIGN.md](DESIGN.md). What exists in the world: [WORLD.md](WORLD.md). The current goal and
+next playtest: the top of [PRODUCTION.md](PRODUCTION.md). Contracts the code relies on
+(combat frame data, physics layers, room maths, autoloads, PixelLab inventory):
+[game/STUDIO.md](game/STUDIO.md). Record new design decisions in DECISIONS.md with their scope
+and what they replace.
+
+## The project
+
+The game is the Godot 4.8 project under `game/`. The repo root is the old Godot 3 "Lango" base
+it grew from: leave it untouched (`game/.gdignore` keeps the two apart).
+
+## Done means
+
+- `bash scripts/check.sh` passes: art lint, design rules, import, startup, every Godot suite
+  and the scripted playthrough. CI runs the same on every pull request.
+- You played the changed area the way the [verify skill](.claude/skills/verify/SKILL.md)
+  describes and kept the screenshots.
+- The QA tester found no blocker (below).
+- If the current goal changed, the handoff at the top of PRODUCTION.md says so.
 
 ## Art style rule (Lead Designer, binding)
 
-Only create or use art that exactly matches the current art style and fidelity of the
-game: same pixel resolution, sprite size, palette, outline style, shading and proportions
-as Kiana and the existing tiles (48×48 character canvas, 16 px tiles, 480×270 viewport,
-limited palette with no partial alpha, selective dark navy outlines). Create every new
-asset with PixelLab using existing sprites as style references. Never mix in other
-styles, higher-resolution art or placeholder art in the final build. Compare each new
-asset side by side with existing art before using it, and redo anything that doesn't
-match. Full rule and measured reference: [the art guide](game/ART.md#style-rule-lead-designer-binding).
-This applies to every task unless the Lead Designer states that they want something different.
-
-## Staffing
-
-All five native agents are registered and verified. Use the linked definitions
-in `.codex/agents/` for their current responsibilities.
-
-Handle small fixes, dialogue edits and sequential tasks directly. Delegate
-independent work or specialist review when useful, up to three concurrent
-specialists. The director owns shared files. Agents report directly and never
-delegate further. Use a focused brief with a fresh context when sufficient.
-Assign each scene and its generator to one owner per ticket. If a native role
-is unavailable, give its linked instructions to an available specialist.
-
-- [Art](.codex/agents/strive_art.toml) handles PixelLab and reviews every new or
-  changed visual asset under [the art guide](game/ART.md). Always assign this role for visuals.
-- [Engineering](.codex/agents/strive_engineering.toml) owns mechanics, systems and saves.
-- [World](.codex/agents/strive_world.toml) owns travel between areas, story, dialogue and quest progression.
-- [World Logic](.codex/agents/strive_world_logic.toml) owns room layouts, environmental
-  design, asset and enemy placement, puzzles, secrets and exploration rewards.
-- [QA](.codex/agents/strive_qa.toml) checks regressions and builds independently.
-  Schedule QA after integration when all slots are occupied.
-
-## Delivery
-
-1. Define a playable goal, owners, scope and observable checks. For delegated work
-   use [the ticket](studio/TICKET.md). Keep open design questions separate.
-2. Build the smallest playable version, integrate it and inspect the diff for
-   unrelated changes and generated imports. Review changed visuals in game.
-3. Test the changed route and relevant regressions with isolated saves. Require
-   zero exit, expected pass text and no failures or errors. Report skipped checks.
-   Then run the QA gate below.
-4. Update the current handoff, record resource use and request playtest feedback.
-   Start a fresh thread in the same project at a milestone boundary when useful.
-   Keep the work local unless the user authorizes publication.
+New art must match Kiana and the existing tiles in pixel resolution, sprite size, palette,
+outlines, shading and proportions, and is made with PixelLab using existing sprites as style
+references. Mixed fidelity is the most visible flaw a pixel-art game can have, so nothing
+placeholder, higher-resolution or off-style ships. The measured reference, the review steps and
+the only approved exception (element magic effects) are in
+[game/ART.md](game/ART.md#style-rule-lead-designer-binding). The Lead Designer can waive the rule
+for a task. `game/tools/qa/art_lint.py` checks the measurable part (alpha, palette, size); the
+side-by-side look still needs an eye.
 
 ## QA gate (Lead Designer, binding)
 
-Every task runs the [QA tester](.claude/agents/qa-tester.md) on its change before it opens
-a pull request, and again on the final revision before the pull request is merged. Claude
-runs it as the `qa-tester` subagent; Codex gives the same file to the
-[QA](.codex/agents/strive_qa.toml) role. The tester only reads, runs and plays the game: it
-never changes game code or art, and its fixes are made by whoever owns the change.
+Two independent checks stand between a change and `main`:
 
-- Paste its report (verdict and the issue list) into the pull request description, and
-  update it after the pre-merge run.
-- A **blocker** means the pull request must not be merged. Fix it and run the tester again.
-- Fix or explain each major issue in the pull request. Minor issues may be left as notes.
-- Its tools live in `game/tools/qa/` (suite runner, web check, Godot setup) and
-  `game/tools/qa_playthrough.gd`. When a task adds a test suite, add it to
-  `game/tools/qa/run_suites.py` in the same change.
+1. **CI** (`.github/workflows/qa.yml`) runs `scripts/check.sh` and the web export checks on every
+   push to a pull request. It is the required check: don't merge while it is red.
+2. **The QA tester** ([definition](.claude/agents/qa-tester.md)) plays the change before the pull
+   request opens and judges what CI can't: feel, controls, visuals, world logic. Claude runs it
+   as the `qa-tester` subagent; Codex gives the same file to its QA role. Put its report in the
+   pull request. Run it again only if game code, scenes or art changed after its report.
+
+A blocker from either stops the merge: fix it and run that check again. Fix or explain each major
+issue in the pull request; minor ones may stay as notes. The tester only reads, runs and plays,
+so its findings are fixed by whoever owns the change. When you add a test suite, register it in
+`game/tools/qa/run_suites.py` (an unregistered suite fails the run).
+
+## Boundaries
+
+- Work on a branch and open a pull request. Merging to `main`, deploying the web build
+  (`game/tools/deploy_web.sh`, which publishes to GitHub Pages), PixelLab spending beyond the
+  task's allowance, and anything else public need the Lead Designer's OK.
+- The tests, `game/tools/qa/`, `scripts/check.sh` and `.github/` decide what passes. Don't change
+  them to make a failure go away; if one looks wrong, say so in the pull request.
+- Keep old saves loading: a new field in `GameState.to_dict()` needs a default in `from_dict()`.
+
+## Codex
+
+Codex also runs the studio roles in [.codex/STUDIO.md](.codex/STUDIO.md) (staffing, tickets and the
+resource log). Claude works through Project threads instead and doesn't use that file.

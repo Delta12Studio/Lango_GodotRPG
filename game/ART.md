@@ -70,7 +70,9 @@ character a distinct silhouette and palette. Reserve Kiana's costume for her.
 | Props and terrain | Compare with local scenery such as the Willowbrook cottage. Align to the 16 px grid, inspect repeated tiles for seams and walk Kiana behind tall props to check overlap. |
 | UI and effects | Compare with the HUD and nearby effects at 480×270. Verify text and silhouettes stay legible on light and dark terrain, including during motion. |
 
-Use nearest filtering and integer display scaling. Inspect the asset in Godot
+Run `python3 game/tools/qa/art_lint.py <files>` from the repo root
+first: it rejects partial alpha, more than 128 colours and sprites over 128 px (CI runs it on
+every changed image). Use nearest filtering and integer display scaling. Inspect the asset in Godot
 at gameplay scale alongside Kiana. A magnified preview can help diagnose pixels.
 If the in-game check is unavailable, mark it **unverified**.
 

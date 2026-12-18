@@ -3,16 +3,15 @@ name: playtesting
 description: "Run isolated Strive Godot tests and verify playable routes, logs and visual evidence."
 ---
 
-Use a temporary profile. On Windows run the bundled Python helper from the
-project root with an absolute Godot 4.8 console executable, for example
+The full procedure is the verify skill (.claude/skills/verify/SKILL.md); this is the short form.
 
-    python .agents/skills/playtesting/scripts/check.py GODOT_EXE interiors save save_picker
+Run every suite with isolated profiles from the repo root:
 
-The helper covers selected headless suites and keeps logs in a fresh temporary
-directory. Import a fresh project first. For screenshot suites such as village
-or secrets, use a renderer and pass a writable output directory after --.
-Inspect the actual images with Kiana visible at 480×270.
+    bash scripts/check.sh                                       # Linux, cloud, CI
+    python game/tools/qa/run_suites.py --godot GODOT_EXE --out OUT_DIR   # Windows, any OS
 
-Check the exact pass message, exit code and full output for failures, script
-errors or leaks. Follow the player's route using inputs, including the return
-trip and reload when relevant. Report untested devices or build targets.
+`--only interiors,save` narrows it while iterating. A suite passes on exit code 0, its exact
+`... TEST PASS` line and no error, warning or leak lines; read its test.log when it doesn't.
+Then play the changed route with key and pad input, including the return trip and a reload,
+look at the screenshots with Kiana visible at 480x270, and report untested devices or targets.
+The older `.agents/skills/playtesting/scripts/check.py` helper still works for the five headless suites it knows.
