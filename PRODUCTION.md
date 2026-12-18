@@ -1,6 +1,51 @@
 # Strive | The Legend of Kiana production board
 
-## Current handoff | 09 Minimal UI and world map
+## Current handoff | 11 Guardian Arsenal
+
+The local checkout includes the previous combat fixes and eight weapon
+infusions. Both the sword and bow inherit the last successful cast for
+five seconds. The training ground tablet explains the meter. Full effects
+and starting balance values are in [Guardian Arsenal](game/STUDIO.md#guardian-arsenal).
+
+Godot 4.8 import, 300 startup frames, scene loading, the UI capture pass
+and 21 isolated test scripts passed. Infusions passed both headless and
+rendered. A connected controller sent continuous movement during early
+rendered tests, so the final automated runs disabled hardware input for
+their processes only. The world map test intentionally skips two missing fixtures.
+
+**Next playtest** — Take the Starwood Bow to the training ground. Try Fire
+Breath into a shot at a pack, two Ice cuts into a shatter and a Radiance
+shot at two targets. Check whether the time to switch weapons feels fair
+and whether the extra healing makes Verdant too forgiving.
+
+F9 opens the training ground in a debug build. Physical controller feel,
+encounter balance and exported builds still need hands-on playtesting.
+Element-to-element reactions and additional weapon classes remain future work.
+
+## Previous handoff | 10 Combat and arena fixes
+
+Local main was fast-forwarded to 9b93c4b. The pre-sync stash matches the
+already merged PR #22. Keep it as a backup. The fixes are local.
+
+The training ground restores unclaimed trial pieces on entry, including
+older wins. Trial 8 waits for both smaller slimes. Rolls have two vulnerable
+frames, five perfect frames and five more protected frames. Fury bosses
+share the attack limit with summons. Reentering a room resets enemy moves.
+
+Older forest checkpoints use the village entrance. Mira's journal points
+to the hens' nest. Ghost Girl is easier to see on sand. Menus hide the HUD
+and defer notifications. The shop restores focus after stock refreshes.
+Removed unused guard break and stamina sounds from the game and generator.
+
+Godot 4.8 import, 300 startup frames, scene loading and all 20 test scripts
+passed with isolated profiles. The map test deliberately skips two missing
+fixture scenes. Reviewed native-size UI and ghost captures. Boss tests use
+assisted combat. Physical controls, exports and manual balance remain open.
+
+**Next playtest** — Try trials 1 and 8. Leave a piece behind and return,
+then check whether the new dodge timing feels fair against a pack.
+
+## Previous handoff | 09 Minimal UI and world map
 
 The Lead Designer asked for a modern, minimalist UI with much more readable text and
 approved the mockups. Every screen is restyled: HUD (one stats card, a spell chip and a
@@ -44,8 +89,7 @@ mana and the counter window only. The shield now only parries melee (the
 longer stops a melee hit, and there is no guard break. Recovery frames, the
 input buffer and red attacks are unchanged. Godot 4.8 import and 300 startup
 frames are clean; combat, items, spin-run, magic, polish, fury, temple and
-desert tests pass. The `stamina_empty` and `guard_break` sounds stay in the
-assets folder unused.
+desert tests pass. The unused sounds were retired in pass 10.
 
 **Next playtest** — Run trials 1 to 3 in the training ground. Does combat
 still feel demanding without stamina? Is the 8-frame parry window fair now
@@ -61,19 +105,17 @@ rockslide is open. Mossy Hollow, the well cistern and the watchtower interior
 are gone; saves made inside them load nearby. The six heart pieces moved to
 the six trials of the Guardian Training Ground arena.
 
-Combat: frame data with startup and recovery on every move, a 9-frame input
-buffer, stamina (attacks, dodges, blocks, bow, sprint), perfect parry
-(8 frames, 0.5 s recharge), guard break, perfect dodge (slowmo, stamina back,
-counter for double damage), spells linked out of the combo. Enemies wind up
+Combat introduced startup and recovery on every move, a 9-frame input
+buffer, perfect parry (8 frames, 0.5 s recharge), perfect dodge with slow
+motion and a double-damage counter, and spell links. Enemies wind up
 before every attack (white = parry, red = dodge), at most two attack at once,
 and each has its own pattern; HP, damage and the two bosses were retuned.
 Hitstop, shake, knockback, sparks and sound on every hit. The full contract
 and table are in game/STUDIO.md ("Combat"). New sounds from tools/make_sfx.py.
-No new art: the stamina bar is drawn in code from existing palette colours and
-the trial board reuses the signpost.
+The trial board reuses the signpost.
 
 All `*_test.gd` suites pass under xvfb, plus the new `combat_test.gd`
-(buffer, stamina, parry and recharge, guard break, red attacks, perfect and
+(buffer, parry and recharge, red attacks, perfect and
 late dodge, counter, linked spell, wind-up before every enemy attack, the
 two-attacker token, an old save from the removed cistern, the trial board).
 

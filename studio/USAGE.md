@@ -14,6 +14,8 @@ the pass allowance until their status is known.
 | World Logic setup | World Logic | 0 | 0 | Unmeasured | Read-only overworld placement review |
 | Native roster documentation | Director only | 0 | 0 | Unmeasured | Checked the five native definitions against the charter and handbook |
 | Living World first pass | Art, Engineering, World, World Logic, QA | 0 | 0 | Unmeasured | Existing art, rendered route and shrine tests, isolated save checks |
+| Combat and arena fixes | Art, Engineering, World, QA | 0 | 0 | Unmeasured | Existing sprites, native-size captures and 20 isolated Godot tests |
+| Guardian Arsenal infusions | Art, QA | 0 | 0 | Unmeasured | Reused weapon and effect sheets, reviewed native-size HUD and combat captures |
 
 For a new art pass record the allowance before submission. Estimate it from
 the requested deliverables and current tool quotes. Start with one representative
