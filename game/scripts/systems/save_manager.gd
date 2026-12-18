@@ -46,6 +46,8 @@ var _save_dir := SAVE_DIR
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if Sandbox.enabled():
+		_save_dir = Sandbox.SAVE_DIR   # sandbox runs never touch the real slots
 	DirAccess.make_dir_recursive_absolute(_save_dir)
 	settings = SETTINGS_DEFAULTS.duplicate()
 	settings.merge(_read_settings(), true)
@@ -317,6 +319,8 @@ func new_game(slot: int) -> void:
 	_loaded_nodes = {}
 	GameState.reset_run()
 	GameState.spawn_area = "res://scenes/levels/kiana_home.tscn"
+	if Sandbox.enabled():
+		Sandbox.start_run()
 
 
 func delete_save(slot: int) -> void:

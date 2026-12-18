@@ -2,6 +2,13 @@
 """QA runner for The Legend of Kiana: every Godot test suite plus a native startup check.
 
     python3 game/tools/qa/run_suites.py --godot /path/to/godot --out /tmp/qa [--only combat,items]
+                                        [--scope sandbox|full]
+
+Scope: while the combat sandbox is on (game/project.godot, kiana/sandbox_mode=true) only the
+suites for Willowbrook, the training ground and combat systems run (SANDBOX_SUITES); world,
+dungeon and progression suites are skipped and listed as such. --scope full runs them all.
+Every suite except "sandbox" runs with KIANA_SANDBOX=0, the full game, as it always has;
+"sandbox" runs with KIANA_SANDBOX=1.
 
 Run from the repository root. Each suite gets its own empty HOME (so saves and settings
 never touch a real profile), runs under xvfb with a renderer when xvfb-run exists (so
@@ -34,6 +41,7 @@ SUITES = {
     "item_get": ("ITEM GET TEST PASS", True, []),
     "items": ("ITEMS TEST PASS", True, []),
     "magic": ("MAGIC TEST PASS", True, []),
+    "sandbox": ("SANDBOX TEST PASS", True, []),
     "save_picker": ("PICKER TEST PASS", False, []),
     "save": ("SAVE TEST PASS", False, []),
     "secrets": ("SECRETS TEST PASS", True, []),
@@ -47,6 +55,10 @@ SUITES = {
     "scene_load_check": ("SCENE LOAD CHECK PASS", False, []),
     "qa_playthrough": ("QA PLAYTHROUGH PASS", True, []),   # tools/qa_playthrough.gd, real key + pad events
 }
+# The combat sandbox scope: the town, the arena, combat systems, saves and UI basics.
+SANDBOX_SUITES = {"audio_shutdown", "collision", "combat", "element_magic", "fury", "infusion",
+                  "item_get", "magic", "sandbox", "save", "save_picker", "spin_run",
+                  "trial_rewards", "village", "scene_load_check"}
 NOT_TESTS = {"scene_load_check", "qa_playthrough"}      # scripts named without the _test suffix
 ERROR = re.compile(r"SCRIPT ERROR|^\s*ERROR:|USER ERROR|^\s*WARNING:|USER WARNING|"
                    r"\bLEAKED\b|resources still in use|\bFAIL\b", re.M)
@@ -57,6 +69,13 @@ IGNORE = re.compile(r"ALSA|pulse|PulseAudio|Xlib|XInput|libdecor|V-Sync|"
 EXPECTED = {
     "world_map": re.compile(r"WorldMapData: skipping missing scene 'res://scenes/levels/no_such_"),
 }
+
+
+def sandbox_mode():
+    """kiana/sandbox_mode in game/project.godot (scripts/systems/sandbox.gd)."""
+    text = Path("game/project.godot").read_text(errors="replace")
+    section = re.search(r"^\[kiana\]$(.*?)(?=^\[|\Z)", text, re.M | re.S)
+    return bool(section and re.search(r"^sandbox_mode\s*=\s*true\s*$", section.group(1), re.M))
 
 
 def problems(text, suite=""):
@@ -100,6 +119,8 @@ def main():
     ap.add_argument("--only", default="", help="comma-separated suite names")
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--headless", action="store_true", help="never use xvfb (no screenshots)")
+    ap.add_argument("--scope", choices=["sandbox", "full"], default=None,
+                    help="default: sandbox while kiana/sandbox_mode=true in game/project.godot")
     args = ap.parse_args()
     if not Path("game/project.godot").is_file():
         ap.error("run from the repository root")
@@ -111,7 +132,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     found = sorted(p.stem for p in Path("game/tools").glob("*_test.gd"))
     unknown = [s for s in found if s.removesuffix("_test") not in SUITES]
+    scope = args.scope or ("sandbox" if sandbox_mode() else "full")
     names = [n for n in SUITES if not args.only or n in args.only.split(",")]
+    skipped = [n for n in names if scope == "sandbox" and n not in SANDBOX_SUITES and not args.only]
+    names = [n for n in names if n not in skipped]
+    print(f"scope: {scope}" + (f" (skipped: {', '.join(skipped)})" if skipped else ""), flush=True)
     results = {}
     if unknown:
         results["_new_suites"] = {"ok": False, "note": "add to run_suites.py SUITES: " + ", ".join(unknown)}
@@ -138,6 +163,7 @@ def main():
         script = f"res://tools/{name}.gd" if name in NOT_TESTS else f"res://tools/{name}_test.gd"
         d = out / name
         env = profile_env(d / "home")
+        env["KIANA_SANDBOX"] = "1" if name == "sandbox" else "0"
         cmd = [godot, "--path", "game", "--fixed-fps", "60", "--script", script]
         if name == "audio_shutdown":
             cmd.insert(1, "--verbose")
@@ -169,6 +195,8 @@ def main():
     for k in ("import", "startup_headless", "startup_window"):
         if k in results:
             print(f"{k:18} {'PASS' if results[k]['ok'] else 'FAIL'}  exit={results[k]['exit']}")
+    if skipped:
+        results["_scope"] = {"ok": True, "scope": scope, "skipped": skipped}
     (out / "summary.json").write_text(json.dumps(results, indent=2))
     bad = [k for k, v in results.items() if not v["ok"]]
     print("QA SUITES", "PASS" if not bad else "FAIL: " + ", ".join(bad))
