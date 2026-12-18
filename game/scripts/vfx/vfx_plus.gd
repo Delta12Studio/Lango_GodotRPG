@@ -1,5 +1,7 @@
 class_name VfxPlus
 extends RefCounted
+## Element magic effects never carry a night light: they spawn on every tap and swing, and a
+## PointLight2D entering the tree stalls the web build for about 0.6 s each time.
 ## Element magic effects: pixelfx sheets played as downloaded, shrunk to Kiana's scale with
 ## smooth filtering so their soft glow survives, plus an optional additive copy on top that
 ## makes fire, lightning, ice and water brighter. The Lead Designer approved this look for
@@ -12,7 +14,7 @@ static func spawn(effect: StringName, pos: Vector2, scale := 0.5, glow := 0.0, r
 	var tree := VFX.get_tree()
 	if tree.get_node_count_in_group(&"mayhem_effect") >= 144 and tree.has_group(&"element_arena"):
 		return null
-	var node := VFX.spawn(effect, pos, rotation, parent) as AnimatedSprite2D
+	var node := VFX.spawn(effect, pos, rotation, parent, false) as AnimatedSprite2D
 	if node:
 		if node.is_inside_tree() and node.get_tree().has_group(&"element_arena"):
 			node.add_to_group(&"mayhem_effect")
@@ -23,7 +25,7 @@ static func spawn(effect: StringName, pos: Vector2, scale := 0.5, glow := 0.0, r
 
 ## Effect that follows `target` (status effects on a foe).
 static func attach(effect: StringName, target: Node2D, offset := Vector2.ZERO, scale := 0.5, glow := 0.0) -> AnimatedSprite2D:
-	var node := VFX.attach(effect, target, offset) as AnimatedSprite2D
+	var node := VFX.attach(effect, target, offset, false) as AnimatedSprite2D
 	if node:
 		_style(node, scale, glow)
 		node.z_index = 2
