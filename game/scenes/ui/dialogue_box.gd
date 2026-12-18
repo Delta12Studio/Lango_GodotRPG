@@ -127,6 +127,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_confirm()
 			return
+	if _has_choices and _choices_panel.visible and event.is_action_pressed(&"ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_cancel_choice()
+
+
+## B on a choice list moves the cursor to the last choice (the "leave" or "not now"
+## option in every dialogue); B again on that choice picks it.
+func _cancel_choice() -> void:
+	var count := _choices_box.get_child_count()
+	if count == 0:
+		return
+	var last := _choices_box.get_child(count - 1) as Button
+	if get_viewport().gui_get_focus_owner() == last:
+		last.pressed.emit()
+	else:
+		last.grab_focus()
+		Audio.sfx(&"ui_move")
 
 
 func _on_panel_input(event: InputEvent) -> void:

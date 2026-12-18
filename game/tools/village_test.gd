@@ -93,6 +93,44 @@ func _talk(npc_name: String, picks: Array = [], shot := "") -> void:
 	await create_timer(0.3, true).timeout
 
 
+## B on a dialogue choice list: the first press moves the cursor to the last choice
+## ("Nothing, thanks."), the second picks it and the talk ends.
+func _cancel_choice_check() -> void:
+	var box: Node = null
+	for n in root.find_children("*", "Control", true, false):
+		if n.get(&"_choices_box") != null:
+			box = n
+			break
+	_check(box != null, "dialogue box found")
+	if box == null:
+		return
+	_ent("Hilda").interact(_player())
+	await create_timer(0.3, true).timeout
+	for i in 20:
+		if box._choices_panel.visible:
+			break
+		_push(&"ui_accept")
+		await create_timer(0.2, true).timeout
+	_check(box._choices_panel.visible, "Hilda offers choices")
+	_push(&"ui_cancel")
+	await _frames(2)
+	var choices: Node = box._choices_box
+	var last: Node = choices.get_child(choices.get_child_count() - 1)
+	_check(dm.is_active() and root.gui_get_focus_owner() == last, "B moves the cursor to the last choice")
+	_push(&"ui_cancel")
+	await _frames(4)
+	_check(not dm.is_active(), "B again picks it and the talk ends")
+	await create_timer(0.3, true).timeout
+
+
+func _push(action: StringName) -> void:
+	for pressed in [true, false]:
+		var e := InputEventAction.new()
+		e.action = action
+		e.pressed = pressed
+		root.push_input(e)
+
+
 func _run() -> void:
 	await _frames(60)
 	main = get_first_node_in_group(&"main")
@@ -226,6 +264,7 @@ func _run() -> void:
 	await _tp(Vector2(880, 452))
 	await _talk("Hilda", [0], "hilda_talk")
 	await _shot_png("square")
+	await _cancel_choice_check()
 
 	# ---- warps
 	print("WARPS")

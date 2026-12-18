@@ -453,9 +453,10 @@ def build_overworld():
     put(E + "boar.tscn", 150, 420, "BogBoar")
     for x, y in [(400, 200), (330, 220), (60, 380)]:
         put(E + "slime.tscn", x, y, "ReedSlime")
-    # The wolves' den in the north-west corner.
-    put(E + "wolf.tscn", 96, 66, "DenWolf", {"notice_radius": 70}, name="DenWolf1")
-    put(E + "wolf.tscn", 54, 96, "DenWolf", {"notice_radius": 70}, name="DenWolf2")
+    # The wolves' den in the north-west corner, on the dry ground south of the bog pool
+    # (the pool's tiles are solid, so a wolf placed on them could never move).
+    put(E + "wolf.tscn", 168, 150, "DenWolf", {"notice_radius": 70}, name="DenWolf1")
+    put(E + "wolf.tscn", 40, 150, "DenWolf", {"notice_radius": 70}, name="DenWolf2")
     # Monsters remade from fury-survivors (MIT, see CREDITS.md). Appended last with fixed
     # names so the auto-numbered nodes above keep their names.
     F = "res://scenes/enemies/fury/"

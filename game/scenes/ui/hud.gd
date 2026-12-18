@@ -51,6 +51,15 @@ var _wheel: Control
 var _selected := -1
 var _mana_shown := -1
 var _magic_key := ""
+## True once the player last pressed a gamepad button or moved a stick, false after a key
+## or mouse press; the HUD's button hints follow the device in use.
+var _using_pad := false
+const PAD_BUTTON_NAMES := {
+	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
+	JOY_BUTTON_LEFT_SHOULDER: "LB", JOY_BUTTON_RIGHT_SHOULDER: "RB",
+	JOY_BUTTON_BACK: "Back", JOY_BUTTON_START: "Start",
+	JOY_BUTTON_LEFT_STICK: "L3", JOY_BUTTON_RIGHT_STICK: "R3",
+}
 const SPELL_NAMES := ["Healing Bloom", "Fire Breath", "Ice Spikes", "Divine Shield"]
 const SPELL_COLORS := [Color("#80f5ac"), Color("#ff9a68"), Color("#87e6ff"), Color("#ffda70")]
 const INFUSION := preload("res://scripts/items/weapon_infusion.gd")
@@ -74,9 +83,28 @@ func _ready() -> void:
 	GameState.items_changed.connect(_refresh_item)
 	SaveManager.saved.connect(func(_slot): toast("Saved"))
 	SaveManager.save_failed.connect(func(_slot, _reason): toast("Could not save. Try again from Pause."))
+	_using_pad = not Input.get_connected_joypads().is_empty()
 	_refresh_all()
 	_hp = GameState.health
 	set_health(GameState.health, GameState.max_health)
+
+
+func _input(event: InputEvent) -> void:
+	var pad := _using_pad
+	if event is InputEventJoypadButton and event.pressed:
+		pad = true
+	elif event is InputEventJoypadMotion and absf(event.axis_value) > 0.5:
+		pad = true
+	elif (event is InputEventKey and event.pressed) or (event is InputEventMouseButton and event.pressed):
+		pad = false
+	if pad != _using_pad:
+		_using_pad = pad
+		_refresh_hints()
+
+
+func _refresh_hints() -> void:
+	_magic_key = _action_hint(&"magic")
+	_item_hint.text = _action_hint(item_action)
 
 
 func _process(delta: float) -> void:
@@ -194,7 +222,7 @@ func _build() -> void:
 	_spell_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_spell_chip)
 	_spell_label = _label("")
-	_magic_key = _action_key_name(&"magic")
+	_magic_key = _action_hint(&"magic")
 	_spell_chip.add_child(_spell_label)
 	_stats.resized.connect(func(): _spell_chip.position = MARGIN + Vector2(0, _stats.size.y + 2))
 
@@ -237,7 +265,7 @@ func _build() -> void:
 	_item_hint_chip.position = Vector2(-MARGIN.x - SLOT_SIZE.x - 13, MARGIN.y)
 	_item_hint_chip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	add_child(_item_hint_chip)
-	_item_hint = _label(_action_key_name(item_action))
+	_item_hint = _label(_action_hint(item_action))
 	_item_hint.add_theme_color_override("font_color", UIStyle.GOLD)
 	_item_hint_chip.add_child(_item_hint)
 	for c in [_slot, _item_icon, _item_count, _item_hint, _item_hint_chip]:
@@ -368,6 +396,30 @@ func _spacer(w: int) -> Control:
 	return c
 
 
+## The button to show for an action on the device in use (keyboard key or pad button).
+func _action_hint(action: StringName) -> String:
+	if _using_pad:
+		var pad_name := _action_pad_name(action)
+		if pad_name != "":
+			return pad_name
+	return _action_key_name(action)
+
+
+func _action_pad_name(action: StringName) -> String:
+	if not InputMap.has_action(action):
+		return ""
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventJoypadButton and PAD_BUTTON_NAMES.has(ev.button_index):
+			return PAD_BUTTON_NAMES[ev.button_index]
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventJoypadMotion:
+			if ev.axis == JOY_AXIS_TRIGGER_RIGHT:
+				return "RT"
+			if ev.axis == JOY_AXIS_TRIGGER_LEFT:
+				return "LT"
+	return ""
+
+
 func _action_key_name(action: StringName) -> String:
 	if not InputMap.has_action(action):
 		return ""
@@ -383,6 +435,7 @@ func _refresh_all() -> void:
 	_target_glimmers = GameState.glimmers
 	_shown_glimmers = GameState.glimmers
 	_glimmer_label.text = str(GameState.glimmers)
+	_refresh_hints()
 	_refresh_keys()
 	_refresh_item()
 
