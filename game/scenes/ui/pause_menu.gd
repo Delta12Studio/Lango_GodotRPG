@@ -66,7 +66,9 @@ func toggle() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if InputMap.has_action(&"pause") and event.is_action_pressed(&"pause"):
+	if InputMap.has_action(&"pause") and event.is_action_pressed(&"pause") and (visible or can_open()):
+		# Only take the key when the menu can really open or close: during a dialogue
+		# Esc (pause and ui_cancel) must reach the dialogue box's choice list.
 		get_viewport().set_input_as_handled()
 		toggle()
 	elif visible and event.is_action_pressed(&"ui_cancel"):
