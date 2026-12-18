@@ -21,6 +21,11 @@ func _ready() -> void:
 	parry_stagger = 1.5
 
 
+func reset_enemy() -> void:
+	super()
+	state = S.IDLE
+
+
 func _interrupted() -> void:
 	state = S.GLIDE
 	_t = 0.5

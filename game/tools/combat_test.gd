@@ -68,7 +68,7 @@ func _settle() -> void:
 	player._buffer.clear()
 	player._counter_t = 0.0
 	player._parry_cd = 0.0
-	player.hurtbox.set_invulnerable(0.0)
+	player.hurtbox._invuln = 0.0  # set_invulnerable only extends protection
 	await _frames(2)
 
 
@@ -154,6 +154,7 @@ func _run() -> void:
 	await _counter_and_link()
 	await _telegraphs()
 	await _token()
+	await _fury_reset()
 	await _old_save()
 	await _trial_board()
 	_finish()
@@ -287,16 +288,28 @@ func _dodge_at(frame: int, live := 4) -> void:
 func _dodge() -> void:
 	var health: int = gs.health
 	var perfect: int = player.perfect_dodges
-	await _dodge_at(2)
-	_check(player.perfect_dodges == perfect + 1, "an attack in the first invulnerable frames is a perfect dodge (frame %d)" % player.last_evade_frame)
+	await _tap(&"dash")
+	for i in 10:
+		if player.state == player.State.DASH:
+			break
+		await physics_frame
+	_check(player.state == player.State.DASH and is_zero_approx(player._t), "roll starts on frame one")
+	for frame in range(1, 14):
+		var protected_now: bool = player.hurtbox.is_invulnerable()
+		_check(protected_now == (frame >= 3 and frame <= 12), "roll protection on frame %d is %s" % [frame, protected_now])
+		await physics_frame
+	await _settle()
+	# The hitbox overlaps two physics ticks after spawning, and _t starts at zero.
+	await _dodge_at(4)
+	_check(player.perfect_dodges == perfect + 1 and player.last_evade_frame == 7, "the fifth invulnerable frame is perfect (frame %d)" % player.last_evade_frame)
 	_check(gs.health == health, "a dodged attack does no damage")
 	_check(Engine.time_scale < 1.0, "a perfect dodge slows time")
 	_check(player.counter_open(), "a perfect dodge opens a counter")
 	await _shot("05_perfect_dodge")
 	await _settle()
 	perfect = player.perfect_dodges
-	await _dodge_at(9, 2)
-	_check(player.perfect_dodges == perfect and gs.health == health, "a late dodge still evades, without the reward (frame %d, perfect %d->%d, hp %d->%d)" % [player.last_evade_frame, perfect, player.perfect_dodges, health, gs.health])
+	await _dodge_at(5, 2)
+	_check(player.last_evade_frame == 8 and player.perfect_dodges == perfect and gs.health == health, "the sixth invulnerable frame evades without the reward (frame %d)" % player.last_evade_frame)
 	await _settle()
 	# after the i-frames the roll's recovery can be hit
 	await _dodge_at(14)
@@ -423,6 +436,40 @@ func _token() -> void:
 		if is_instance_valid(w):
 			w.queue_free()
 	await _settle()
+
+
+func _fury_reset() -> void:
+	for kind in ["bunny_girl", "cat_girl", "dusk_imp", "fox_girl", "ghost_girl", "harpy", "lamia", "slime_girl"]:
+		var foe: Node2D = load("res://scenes/enemies/fury/%s.tscn" % kind).instantiate()
+		main.area.entities().add_child(foe)
+		foe.state = foe.S.SWEEP if kind == "lamia" else (foe.S.FIRE_WINDUP if kind == "fox_girl" else foe.S.WINDUP)
+		if kind == "lamia":
+			foe._sweep.active = true
+		foe.request_attack()
+		foe.begin_windup(Vector2.LEFT, false, 0.5)
+		foe.reset_enemy()
+		_check(foe.state == foe.S.IDLE and not _winding(foe) and not foe.contact.active
+				and (kind != "lamia" or not foe._sweep.active) and EnemyScript.attackers() == 0,
+				"%s cancels pending attacks on room exit" % kind)
+		foe.queue_free()
+	await _frames(2)
+	var a := _dummy(Vector2.LEFT * 40)
+	var b := _dummy(Vector2.RIGHT * 40)
+	var boss: Node2D = load("res://scenes/enemies/fury/harpy_queen.tscn").instantiate()
+	main.area.entities().add_child(boss)
+	boss.global_position = player.global_position + Vector2.UP * 60
+	a.request_attack()
+	b.request_attack()
+	boss._run("flock")
+	_check(not boss.busy, "a Fury boss waits while both slots are taken")
+	a.release_attack()
+	boss._run("flock")
+	_check(boss.busy and not a.request_attack(), "the boss reserves the open slot during wind-up")
+	boss.reset_enemy()
+	boss.set_room_active(false)
+	await _frames(40)
+	_check(not boss.busy and boss._minions.is_empty() and a.request_attack(), "room exit cancels summons and frees the boss slot")
+	await _clear_enemies()
 
 
 # --- old save, trial board ---------------------------------------------------------------

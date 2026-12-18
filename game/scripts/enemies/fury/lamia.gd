@@ -36,6 +36,12 @@ func _ready() -> void:
 	add_child(_sweep)
 
 
+func reset_enemy() -> void:
+	super()
+	state = S.IDLE
+	_sweep.active = false
+
+
 func _interrupted() -> void:
 	_sweep.active = false
 	state = S.RECOVER

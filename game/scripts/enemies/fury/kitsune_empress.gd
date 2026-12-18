@@ -28,6 +28,8 @@ func _attack(n: String, gen: int) -> void:
 					return
 				bolt_fan(FOXFIRE, 3, 0.6, 95.0, 2)
 				await _wait(0.3)
+				if not _alive(gen):
+					return
 		"vanish":
 			if not await blink(0.6, 60.0, true, gen):
 				return
@@ -38,7 +40,8 @@ func _attack(n: String, gen: int) -> void:
 			strike(true, 3, 200.0)
 			move_vel = d.normalized() * 160.0
 			await _wait(0.25)
-			strike(false)
+			if _alive(gen):
+				strike(false)
 		"summon":
 			if not await tell(false, 0.5, &"", gen):
 				return

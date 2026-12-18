@@ -18,6 +18,12 @@ var _side := 1.0
 var _fires := 0
 
 
+func reset_enemy() -> void:
+	super()
+	state = S.IDLE
+	_fires = 0
+
+
 func _interrupted() -> void:
 	state = S.LANDED
 	_t = 0.4

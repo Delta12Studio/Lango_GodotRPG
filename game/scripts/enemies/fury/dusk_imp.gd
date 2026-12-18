@@ -18,6 +18,14 @@ var _hits := 0
 var _hit_t := 0.0
 
 
+func reset_enemy() -> void:
+	super()
+	state = S.IDLE
+	_casts = 0
+	_hits = 0
+	_hit_t = 0.0
+
+
 func _interrupted() -> void:
 	state = S.HOVER
 	_t = 0.8

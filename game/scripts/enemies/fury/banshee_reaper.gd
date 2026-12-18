@@ -59,6 +59,8 @@ func _reap(gen: int, time: float) -> void:
 	Audio.sfx(&"sword_swing_heavy")
 	VFX.spawn_dir(&"spin-slash", global_position + facing * 20.0 + Vector2(0, -10), facing)
 	await _wait(0.2)
+	if not _alive(gen):
+		return
 	_scythe.active = false
 	await _wait(0.5)
 

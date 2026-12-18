@@ -30,6 +30,7 @@ var _gen := 0
 var _cd: Dictionary = {}
 var _air_height := 0.0
 var _minions: Array = []
+var _fade_tween: Tween
 var telegraph: BossTelegraph
 @onready var shadow: Node2D = get_node_or_null(^"Shadow")
 
@@ -38,8 +39,21 @@ func _ready() -> void:
 	super()
 	telegraph = BossTelegraph.new()
 	add_child(telegraph)
+	_reset_cooldowns()
+
+
+func _reset_cooldowns() -> void:
 	for a in attacks:
 		_cd[a.name] = randf_range(0.5, 1.5) + a.cooldown * 0.3
+
+
+func reset_enemy() -> void:
+	_interrupted()
+	super()
+	if phase == 2:
+		move_speed /= 1.2
+	phase = 1
+	_reset_cooldowns()
 
 
 func awaken() -> void:
@@ -63,6 +77,10 @@ func _wait(t: float) -> void:
 
 func _interrupted() -> void:
 	_gen += 1
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
+	sprite.modulate.a = 1.0
+	hurtbox.set_deferred(&"monitoring", true)
 	busy = false
 	move_vel = Vector2.ZERO
 	telegraph.clear()
@@ -131,6 +149,8 @@ func _pick(dist: float) -> String:
 
 
 func _run(attack_name: String) -> void:
+	if busy or not request_attack():
+		return
 	for a in attacks:
 		if a.name == attack_name:
 			_cd[attack_name] = a.cooldown
@@ -279,12 +299,10 @@ func open_spot(from: Vector2, spot: Vector2) -> bool:
 ## Fades out and reappears `distance` px from Kiana (behind her if `behind`).
 func blink(time: float, distance: float, behind: bool, gen: int) -> bool:
 	hurtbox.set_deferred(&"monitoring", false)
-	var tw := create_tween()
-	tw.tween_property(sprite, "modulate:a", 0.0, time)
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(sprite, "modulate:a", 0.0, time)
 	await _wait(time)
 	if not _alive(gen):
-		sprite.modulate.a = 1.0
-		hurtbox.set_deferred(&"monitoring", true)
 		return false
 	var p := player()
 	if p:
@@ -296,8 +314,8 @@ func blink(time: float, distance: float, behind: bool, gen: int) -> bool:
 				global_position = spot
 				break
 	face(to_player())
-	var tw2 := create_tween()
-	tw2.tween_property(sprite, "modulate:a", 1.0, 0.3)
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(sprite, "modulate:a", 1.0, 0.3)
 	hurtbox.set_deferred(&"monitoring", true)
 	await _wait(0.3)
 	return _alive(gen)

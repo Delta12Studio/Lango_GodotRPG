@@ -7,16 +7,19 @@ extends FuryFoe
 
 enum S { IDLE, DRIFT, WINDUP, RUSH, SOLID }
 
+const FADED_ALPHA := 0.60
+
 @export var rush_speed := 230.0
 @export var windup_time := 0.6
 
 var state: S = S.IDLE
 var _dir := Vector2.DOWN
+var _fade_tween: Tween
 
 
 func _ready() -> void:
 	super()
-	_fade(true)
+	_fade(true, true)
 
 
 func _interrupted() -> void:
@@ -27,13 +30,19 @@ func _interrupted() -> void:
 func reset_enemy() -> void:
 	super()
 	state = S.IDLE
-	_fade(true)
+	_fade(true, true)
 
 
-func _fade(on: bool) -> void:
+func _fade(on: bool, immediate := false) -> void:
 	hurtbox.set_deferred(&"monitoring", not on)
-	var tw := create_tween()
-	tw.tween_property(sprite, "self_modulate:a", 0.35 if on else 1.0, 0.25)
+	if _fade_tween:
+		_fade_tween.kill()
+	var alpha := FADED_ALPHA if on else 1.0
+	if immediate:
+		sprite.self_modulate.a = alpha
+		return
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(sprite, "self_modulate:a", alpha, 0.25)
 
 
 func _ai(delta: float) -> void:
