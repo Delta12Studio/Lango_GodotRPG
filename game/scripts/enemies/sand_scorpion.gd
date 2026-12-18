@@ -89,14 +89,14 @@ func set_room_active(on: bool) -> void:
 
 
 func reset_enemy() -> void:
-	_clear_binding()
+	_clear_elements()
 
 
 # ------------------------------------------------------------------ loop
 
 func _physics_process(delta: float) -> void:
-	if _tick_freeze(delta):
-		if not frozen and phase == 1 and hp <= max_hp / 2:
+	if _tick_elements(delta):
+		if hp > 0 and not frozen and phase == 1 and hp <= max_hp / 2:
 			_enter_phase_two()
 		return
 	_t -= delta
@@ -403,7 +403,7 @@ func _on_hurt(hb: Hitbox) -> void:
 	if vfx and vfx.has_method(&"hitstop"):
 		vfx.hitstop(0.12 if hp <= 0 else (0.09 if hb.damage >= 4 else 0.05))
 	if hp <= 0:
-		_clear_binding()
+		_clear_elements()
 		_start_dying()
 	elif not frozen and phase == 1 and hp <= max_hp / 2:
 		_enter_phase_two()

@@ -306,6 +306,13 @@ func _go_to_game() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if (_slots_panel.visible or _controls_panel.visible) and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
+		if _slots_panel.visible and _confirm_slot >= 0:
+			# B on "Overwrite File N?" cancels just the prompt and keeps the cursor on that file.
+			var slot := _confirm_slot
+			_confirm_slot = -1
+			_fill_slots()
+			(_slots_box.get_child(slot) as Button).grab_focus()
+			return
 		_show_menu()
 
 

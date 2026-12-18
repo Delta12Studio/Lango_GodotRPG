@@ -55,6 +55,7 @@ func _ready() -> void:
 	if monitoring:
 		body_entered.connect(_on_clang)
 	sprite = AnimatedSprite2D.new()
+	sprite.use_parent_material = infusion != null
 	sprite.name = "Sprite"
 	sprite.sprite_frames = SheetFrames.get_frames(effect, root)
 	if sprite.sprite_frames == null:
@@ -66,6 +67,7 @@ func _ready() -> void:
 	add_child(sprite)
 	if visual != &"" and available(visual, visual_root):
 		visual_sprite = AnimatedSprite2D.new()
+		visual_sprite.use_parent_material = infusion != null
 		visual_sprite.name = "Visual"
 		visual_sprite.sprite_frames = SheetFrames.get_frames(visual, visual_root)
 		visual_sprite.offset = SheetFrames.pivot(visual, visual_root)

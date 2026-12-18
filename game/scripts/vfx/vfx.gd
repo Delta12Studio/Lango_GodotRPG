@@ -234,6 +234,8 @@ func hitstop(time := 0.06, slow := 0.02) -> void:
 	_hitstop_active = false
 
 
+var _ghost_material: CanvasItemMaterial
+
 ## Leaves a fading ghost copy of a sprite (dash trail). Call every ~0.03 s while dashing.
 func afterimage(source: Node2D, color := Color(0.55, 0.85, 1.0, 0.7), fade := 0.25) -> void:
 	var tex: Texture2D
@@ -263,9 +265,12 @@ func afterimage(source: Node2D, color := Color(0.55, 0.85, 1.0, 0.7), fade := 0.
 	ghost.texture = tex
 	ghost.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	ghost.modulate = color
-	var mat := CanvasItemMaterial.new()
-	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	ghost.material = mat
+	# One shared additive material for every ghost: a new material per ghost broke 2D
+	# batching and caused frame spikes on dash in the web build.
+	if _ghost_material == null:
+		_ghost_material = CanvasItemMaterial.new()
+		_ghost_material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	ghost.material = _ghost_material
 	ghost.z_index = source.z_index - 1
 	_default_parent().add_child(ghost)
 	ghost.global_transform = source.global_transform

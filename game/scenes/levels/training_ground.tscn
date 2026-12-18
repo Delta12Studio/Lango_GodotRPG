@@ -46,7 +46,7 @@ footprint = Vector2(14, 6)
 
 [node name="Tablet" parent="Entities" instance=ExtResource("e8")]
 position = Vector2(192, 222)
-text = "Carved over the entrance: WHITE, GUARD IT. RED, ROLL AWAY. A guardian loses only to her own mistakes."
+text = "White, parry. Red, roll. Cast a spell to infuse your sword and bow for five seconds. Watch the bar below your spell."
 
 [node name="Gate" parent="Entities" instance=ExtResource("e9")]
 position = Vector2(232, 244)

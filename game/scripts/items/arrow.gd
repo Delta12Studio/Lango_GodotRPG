@@ -12,6 +12,8 @@ var direction := Vector2.RIGHT
 var shooter: Node2D
 var _travelled := 0.0
 var _done := false
+var _bounce_from := 0
+var _trail_left := 0.0
 
 
 func _init() -> void:
@@ -35,6 +37,7 @@ func _ready() -> void:
 	shape.shape = c
 	add_child(shape)
 	var spr := AnimatedSprite2D.new()
+	spr.use_parent_material = material != null
 	spr.sprite_frames = SheetFrames.get_frames(&"arrow")
 	if spr.sprite_frames:
 		spr.offset = SheetFrames.pivot(&"arrow")
@@ -50,9 +53,40 @@ func _physics_process(delta: float) -> void:
 		return
 	var step := SPEED * delta
 	global_position += direction * step
+	if infusion or _bounce_from:
+		_trail_left -= delta
+		if _trail_left <= 0.0:
+			_trail_left = 0.05
+			var spark := VFX.spawn(&"hit-spark", global_position - direction * 6, rotation + PI)
+			spark.material = material
+			spark.scale = Vector2.ONE * 0.12
+			spark.speed_scale = 3.0
 	_travelled += step
-	if _travelled >= RANGE:
+	if _travelled >= (110.0 if _bounce_from else RANGE):
 		_stop(false, true)
+
+
+func bounce(foe: Enemy, target: Enemy) -> void:
+	# A single new projectile. It can miss and does not inherit the charge.
+	var next := Arrow.new()
+	next.shooter = shooter
+	next._bounce_from = foe.get_instance_id()
+	next.material = material
+	next.position = position
+	next.direction = global_position.direction_to(target.hurtbox.global_position)
+	next.collision_mask = 1 | 32
+	get_parent().add_child(next)
+	VFX.spawn(&"parry", global_position).scale *= 0.35
+
+
+func can_hit(hurtbox: Area2D) -> bool:
+	if _done:
+		return false
+	if _bounce_from:
+		var foe := hurtbox.get_parent()
+		if not foe is Enemy or foe.get_instance_id() == _bounce_from:
+			return false
+	return super(hurtbox)
 
 
 func _on_body_shape(body_rid: RID, body: Node, _body_shape: int, _local_shape: int) -> void:
@@ -60,7 +94,7 @@ func _on_body_shape(body_rid: RID, body: Node, _body_shape: int, _local_shape: i
 		return
 	if body is TileMapLayer and _is_water(body, body_rid):
 		return
-	if body.has_method(&"arrow_hit"):
+	if not _bounce_from and body.has_method(&"arrow_hit"):
 		body.arrow_hit(self)
 	_stop(true)
 
@@ -76,7 +110,7 @@ func _is_water(layer: TileMapLayer, _rid: RID) -> bool:
 
 
 func _on_area(a: Area2D) -> void:
-	if _done:
+	if _done or _bounce_from:
 		return
 	var t: Node = a
 	while t != null and not t.has_method(&"arrow_hit"):

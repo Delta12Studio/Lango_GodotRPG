@@ -127,6 +127,26 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_confirm()
 			return
+	if _has_choices and _choices_panel.visible and event.is_action_pressed(&"ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_cancel_choice()
+
+
+## B on a choice list moves the cursor to the choice marked "cancel" in the dialogue
+## data ("Back", "Leave", "Not now"); B again on it picks it. A list without such a
+## choice (every option is a topic) ignores B.
+func _cancel_choice() -> void:
+	var target: Button = null
+	for b in _choices_box.get_children():
+		if b.get_meta(&"cancel", false):
+			target = b
+	if target == null:
+		return
+	if get_viewport().gui_get_focus_owner() == target:
+		target.pressed.emit()
+	else:
+		target.grab_focus()
+		Audio.sfx(&"ui_move")
 
 
 func _on_panel_input(event: InputEvent) -> void:
@@ -191,6 +211,7 @@ func _on_choices(choices: Array) -> void:
 		b.text = c["text"]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.pressed.connect(_on_choice_pressed.bind(int(c["index"])))
+		b.set_meta(&"cancel", bool(c.get("cancel", false)))
 		b.mouse_entered.connect(b.grab_focus)
 		_choices_box.add_child(b)
 	# A node with no lines shows its choices at once.

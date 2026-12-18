@@ -16,6 +16,12 @@ var _dir := Vector2.DOWN
 var _side := 1.0
 
 
+func reset_enemy() -> void:
+	super()
+	state = S.IDLE
+	_swipe = 0
+
+
 func _interrupted() -> void:
 	state = S.HOP
 	_t = 0.3

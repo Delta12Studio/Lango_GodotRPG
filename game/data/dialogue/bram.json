@@ -32,6 +32,7 @@
 				},
 				{
 					"text": "Not right now.",
+					"cancel": true,
 					"next": "decline"
 				}
 			]

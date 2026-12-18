@@ -52,6 +52,20 @@ func _run() -> void:
 	_check("Overwrite" in box.get_child(1).text, "damaged save requires confirmation")
 	title._on_slot_pressed(0)
 	_check("Overwrite" in box.get_child(0).text, "backup requires confirmation")
+	# B on the prompt cancels only the prompt: the picker stays open on that file.
+	var cancel := InputEventAction.new()
+	cancel.action = &"ui_cancel"
+	cancel.pressed = true
+	root.push_input(cancel)
+	await process_frame
+	_check(title._slots_panel.visible and not "Overwrite" in box.get_child(0).text, "B cancels the overwrite prompt")
+	_check(root.gui_get_focus_owner() == box.get_child(0), "B keeps the cursor on the file")
+	root.push_input(cancel)
+	await process_frame
+	_check(not title._slots_panel.visible and title._menu.visible, "B again goes back to the title menu")
+	title._open_slots(title.PickMode.NEW)
+	title._on_slot_pressed(0)
+	_check("Overwrite" in box.get_child(0).text, "prompt shows again")
 	sm.autosave_enabled = false
 	title._on_slot_pressed(0)
 	_check(sm.read_slot(0).state.glimmers == 47, "confirmation preserves backup")

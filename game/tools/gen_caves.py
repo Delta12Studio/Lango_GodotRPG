@@ -142,7 +142,7 @@ def build_training_ground():
         "position": v2(DX + 40, 222), "texture": sc.res("Texture2D", "res://assets/props/signpost.png"),
         "footprint": v2(14, 6)})
     put("Tablet", P + "sign.tscn", DX - 40, 222, {
-        "text": '"Carved over the entrance: WHITE, GUARD IT. RED, ROLL AWAY. A guardian loses only to her own mistakes."'})
+        "text": '"White, parry. Red, roll. Cast a spell to infuse your sword and bow for five seconds. Watch the bar below your spell."'})
     put("Gate", P + "shutter_door.tscn", DX, 244, {"kind": 1, "flag": '&"arena_gate_open"'})
     sc.node("Trials", "Node2D", parent=".", props={
         "script": sc.res("Script", "res://scripts/objects/combat_trials.gd"), "gate": 'NodePath("../Entities/Gate")'})

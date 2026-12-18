@@ -14,6 +14,12 @@ var _hops := 0
 var _dir := Vector2.DOWN
 
 
+func reset_enemy() -> void:
+	super()
+	state = S.IDLE
+	_hops = 0
+
+
 func _interrupted() -> void:
 	state = S.LANDED
 	_t = 0.5

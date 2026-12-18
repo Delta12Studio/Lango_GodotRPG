@@ -38,6 +38,10 @@ var _knock: Vector2 = Vector2.ZERO
 var _stun: float = 0.0
 const ICE_SHEET := preload("res://assets/vfx/pixelfx/ice-spikes/sheet.png")
 var bound_left := 0.0
+var chill_left := 0.0
+var thorn_left := 0.0
+var burn_left := 0.0
+var _ember: Node2D
 var frozen := false
 var _ice: Sprite2D
 var _before_ice_tint: Color
@@ -84,7 +88,7 @@ func set_room_active(on: bool) -> void:
 
 
 func reset_enemy() -> void:
-	_clear_binding()
+	_clear_elements()
 	release_attack()
 	end_windup()
 	strike(false)
@@ -98,7 +102,7 @@ func reset_enemy() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _tick_freeze(delta):
+	if _tick_elements(delta):
 		return
 	_poise_t -= delta
 	if _poise_t <= 0.0:
@@ -111,6 +115,9 @@ func _physics_process(delta: float) -> void:
 		sprite.rotation = sin(staggered * 30.0) * 0.06
 		if staggered <= 0.0:
 			_end_stagger()
+		return
+	if thorn_left > 0.0:
+		velocity = Vector2.ZERO
 		return
 	if _stun > 0.0:
 		_stun -= delta
@@ -222,6 +229,7 @@ func knock_back(dir: Vector2, force: float) -> void:
 
 
 func _freeze(crystal_scale: float) -> void:
+	chill_left = 0.0
 	bound_left = 2.0
 	if frozen:
 		return
@@ -247,7 +255,41 @@ func _freeze(crystal_scale: float) -> void:
 	add_child(_ice)
 
 
-func _tick_freeze(delta: float) -> bool:
+func ignite() -> void:
+	if burn_left > 0.0:
+		return
+	burn_left = 0.60
+	_ember = VFX.attach(&"campfire", self, Vector2(0, -5))
+	_ember.scale = Vector2.ONE * 0.38
+	_ember.z_index = 2
+
+
+func _clear_elements() -> void:
+	_clear_binding()
+	chill_left = 0.0
+	thorn_left = 0.0
+	burn_left = 0.0
+	if is_instance_valid(_ember):
+		_ember.queue_free()
+		_ember = null
+
+
+func _tick_elements(delta: float) -> bool:
+	chill_left = maxf(0.0, chill_left - delta)
+	thorn_left = maxf(0.0, thorn_left - delta)
+	if burn_left > 0.0:
+		# A follow-up hit can overlap the due tick. Keep one pending tick
+		# until ordinary damage immunity ends, without stacking more burns.
+		burn_left = maxf(0.0, burn_left - delta)
+		if burn_left == 0.0 and hurtbox.is_invulnerable():
+			burn_left = delta
+		if burn_left == 0.0:
+			_ember.queue_free()
+			_ember = null
+			if hp > 0 and hurtbox.monitoring:
+				preload("res://scripts/items/weapon_infusion.gd").secondary_hit(self, global_position, 1)
+				if hp <= 0:
+					return true
 	if not frozen:
 		return false
 	bound_left -= delta
@@ -271,14 +313,17 @@ func _clear_binding() -> void:
 ## Only called after armour and invulnerability checks.
 func _spell_damage(hb: Hitbox, crystal_scale := 0.45) -> int:
 	GameState.mark_combat()
+	var damage := hb.damage
 	if hb.is_in_group(&"ice_spikes"):
 		_freeze(crystal_scale)
 	# At full health the sword wave can reach a foe before the blade.
 	elif frozen and hb is EffectHitbox and is_instance_valid(hb.source) and hb.source.is_in_group(&"player"):
 		_clear_binding()
 		VFX.spawn(&"crit-hit", global_position + Vector2.UP * 8).modulate = Color.SKY_BLUE
-		return hb.damage + 2
-	return hb.damage
+		damage += 2
+	if hb.infusion:
+		damage += hb.infusion.on_hit(self, hb, crystal_scale)
+	return damage
 
 
 func _on_hurt(hb: Hitbox) -> void:
@@ -291,7 +336,7 @@ func _on_hurt(hb: Hitbox) -> void:
 	# Poise: big enemies shrug off the first hits, then flinch (and drop their attack).
 	_poise_t = 2.0
 	_poise_hits += 1
-	var flinch := poise <= 0 or _poise_hits > poise or staggered > 0.0
+	var flinch := poise <= 0 or _poise_hits > poise or staggered > 0.0 or thorn_left > 0.0
 	if flinch:
 		_poise_hits = 0
 		_knock = away * hb.knockback * (1.0 - knockback_resist)
@@ -325,7 +370,7 @@ func _flash() -> void:
 
 
 func _die() -> void:
-	_clear_binding()
+	_clear_elements()
 	release_attack()
 	_end_stagger()
 	_fx(death_effect, global_position + Vector2(0, -6), 0.0)

@@ -1010,11 +1010,11 @@ position = Vector2(330, 220)
 position = Vector2(60, 380)
 
 [node name="DenWolf1" parent="Entities" instance=ExtResource("e26")]
-position = Vector2(96, 66)
+position = Vector2(168, 150)
 notice_radius = 70
 
 [node name="DenWolf2" parent="Entities" instance=ExtResource("e26")]
-position = Vector2(54, 96)
+position = Vector2(40, 150)
 notice_radius = 70
 
 [node name="BogSlimeGirl" parent="Entities" instance=ExtResource("e29")]

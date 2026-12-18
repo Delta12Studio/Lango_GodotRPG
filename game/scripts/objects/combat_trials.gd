@@ -4,8 +4,8 @@ extends Node2D
 ##
 ## Talk to the trial board (data/dialogue/trial_board.json) to pick one of six trials.
 ## The gate closes, the waves come in at the spawn markers, and the gate opens again
-## once the last enemy falls. A first win leaves a Piece of Heart in the middle of the
-## floor. Falling in a trial reloads the arena at its entrance with full health (the
+## once the last enemy falls. Won heart pieces stay available until collected.
+## Falling in a trial reloads the arena at its entrance with full health (the
 ## normal fall in main.gd), so there is no other penalty.
 ##
 ## The six heart pieces reuse the ids of the overworld secrets removed on 2026-12-17,
@@ -84,6 +84,7 @@ func _ready() -> void:
 	_readout.visible = false
 	add_child(_readout)
 	_hook_player.call_deferred()
+	_restore_rewards.call_deferred()
 	var g := get_node_or_null(gate)
 	if g and g.has_method(&"open"):
 		g.open.call_deferred(true)
@@ -142,14 +143,19 @@ func _next_wave() -> void:
 		var boss := e.has_signal(&"defeated")
 		e.position = position + (BOSS_SPOT if boss else spawn_points[i % spawn_points.size()])
 		parent.add_child(e)
-		e.add_to_group(&"trial_enemy")
+		_track_enemy(e)
 		if boss:
 			_show_boss_bar(e)
 		VFX.spawn(&"poof", e.global_position + Vector2(0, -6))
-		if e.has_signal(&"died"):
-			_alive += 1
-			e.died.connect(_on_enemy_died, CONNECT_ONE_SHOT)
 	Audio.sfx(&"alert")
+
+
+func _track_enemy(e: Node) -> void:
+	e.add_to_group(&"trial_enemy")
+	_alive += 1
+	e.died.connect(_on_enemy_died, CONNECT_ONE_SHOT)
+	if e.has_signal(&"split_spawned"):
+		e.split_spawned.connect(_track_enemy)
 
 
 func _on_enemy_died(_e: Node) -> void:
@@ -179,18 +185,37 @@ func _win() -> void:
 	var g := get_node_or_null(gate)
 	if g and g.has_method(&"open"):
 		g.open()
-	var first: bool = not GameState.get_flag(won_flag(index))
 	GameState.set_flag(won_flag(index))
 	Audio.sfx(&"secret")
 	_toast("Trial %d cleared!" % (index + 1))
-	var piece: StringName = TRIALS[index].piece
-	if piece != &"" and first and not GameState.has_heart_piece(piece) and ResourceLoader.exists(HEART_PIECE):
-		var hp: Node2D = load(HEART_PIECE).instantiate()
-		hp.set(&"piece_id", piece)
-		hp.position = position + reward_spot
-		var entities := get_parent().get_node_or_null(^"Entities")
-		(entities if entities else get_parent()).add_child(hp)
+	_restore_rewards()
 	trial_won.emit(index)
+
+
+func _restore_rewards() -> void:
+	# Older saves can have the win flag without the pickup. Keep live drops
+	# separate too, in case the player starts another trial before collecting.
+	var entities := get_parent().get_node(^"Entities")
+	var placed := {}
+	var occupied := []
+	for child in entities.get_children():
+		if child is HeartPiece and not child.is_queued_for_deletion():
+			placed[child.piece_id] = true
+			occupied.append(child.position)
+	for index in TRIALS.size():
+		var piece: StringName = TRIALS[index].piece
+		if piece == &"" or placed.has(piece) or GameState.has_heart_piece(piece):
+			continue
+		if not GameState.get_flag(won_flag(index)):
+			continue
+		var hp: HeartPiece = load(HEART_PIECE).instantiate()
+		hp.piece_id = piece
+		for offset in [0, -24, 24, -48, 48, 72]:
+			hp.position = position + reward_spot + Vector2(offset, 0)
+			if not occupied.has(hp.position):
+				break
+		occupied.append(hp.position)
+		entities.add_child(hp)
 
 
 func _toast(text: String) -> void:

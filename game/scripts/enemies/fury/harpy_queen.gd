@@ -25,6 +25,8 @@ func _attack(n: String, gen: int) -> void:
 				if not await dash(0.55 if i == 0 else 0.4, 300.0, 0.45, 3, gen):
 					return
 				await _wait(0.35)
+				if not _alive(gen):
+					return
 		"storm":
 			if not await tell(false, 0.7, &"bat_screech", gen):
 				return

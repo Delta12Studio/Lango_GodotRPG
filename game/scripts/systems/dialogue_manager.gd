@@ -11,6 +11,7 @@ extends Node
 ##       "lines": ["Hello, {player}!", "..."],
 ##       "actions": [{"set_flag": "met_mira"}],          # run when the node starts
 ##       "choices": [{"text": "Yes", "next": "yes", "if": "glimmers>=10"}, ...],
+##                  ("cancel": true marks the choice that B / Esc goes to: "Back", "Leave")
 ##       "next": "bye"                                     # when there are no choices; omit to end
 ##     }
 ##   }
@@ -184,7 +185,8 @@ func _offer_choices() -> void:
 	if not _visible_choices.is_empty():
 		var out := []
 		for i in _visible_choices.size():
-			out.append({"text": _format(String(_visible_choices[i].get("text", ""))), "index": i})
+			out.append({"text": _format(String(_visible_choices[i].get("text", ""))), "index": i,
+					"cancel": bool(_visible_choices[i].get("cancel", false))})
 		choices_shown.emit(out)
 
 

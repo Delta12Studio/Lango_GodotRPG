@@ -4,6 +4,8 @@ extends FuryFoe
 ## puddle that slows Kiana while she stands in it. Splits into two slimes on death.
 ##   creep -> rear up 0.5 s (white) -> grab 0.22 s (1 heart) -> stuck 0.7 s
 
+signal split_spawned(slime: Node2D)
+
 enum S { IDLE, CREEP, WINDUP, GRAB, STUCK }
 
 const SLIME := "res://scenes/enemies/slime.tscn"
@@ -14,6 +16,11 @@ const PUDDLE := preload("res://scripts/enemies/fury/slime_puddle.gd")
 
 var state: S = S.IDLE
 var _dir := Vector2.DOWN
+
+
+func reset_enemy() -> void:
+	super()
+	state = S.IDLE
 
 
 func _interrupted() -> void:
@@ -69,10 +76,11 @@ func _ai(delta: float) -> void:
 func _die() -> void:
 	var parent := get_parent()
 	var at := position
+	if parent != null and ResourceLoader.exists(SLIME):
+		for side in [-1.0, 1.0]:
+			var s: Node2D = load(SLIME).instantiate()
+			s.position = at + Vector2(10.0 * side, 2.0)
+			# Count both children before the parent's death can end the wave.
+			split_spawned.emit(s)
+			parent.call_deferred(&"add_child", s)
 	super()
-	if parent == null or not ResourceLoader.exists(SLIME):
-		return
-	for side in [-1.0, 1.0]:
-		var s: Node2D = load(SLIME).instantiate()
-		s.position = at + Vector2(10.0 * side, 2.0)
-		parent.call_deferred(&"add_child", s)

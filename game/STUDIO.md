@@ -165,7 +165,7 @@ enemy contract in `scripts/enemies/enemy.gd`. Test: `tools/combat_test.gd` (COMB
   re-raising at once cannot parry. **Past the parry window the shield blocks projectiles only**
   (`Kiana.is_projectile`: `EnemyBolt`, `BossRock`), hit after hit with no guard break; a late melee hit gets
   through and does full damage (readout "Parry: N frames late"). Red attacks (`Hitbox.unblockable`) ignore the shield.
-- **Perfect dodge**: an attack that touches Kiana in the first 5 i-frames (roll frame <= 7) slows time to
+- **Perfect dodge** triggers on roll frames 3–7 after two vulnerable startup frames. It slows time to
   0.4x for 0.5 s and gives +5 mana and the counter window. A later evade still avoids the hit.
   A swing evaded during the i-frames cannot hit after them while it keeps overlapping (`Hurtbox._evaded`).
 - **Counter**: the first hit inside the counter window deals double damage.
@@ -186,7 +186,10 @@ enemy contract in `scripts/enemies/enemy.gd`. Test: `tools/combat_test.gd` (COMB
 - **Arena**: `scenes/levels/training_ground.tscn` (`tools/gen_caves.py`). The trial board
   (`scripts/objects/trial_board.gd`, dialogue `trial_board`) runs six trials in `CombatTrials`
   (`scripts/objects/combat_trials.gd`): the gate shuts, waves spawn, the first win of each pays a Piece of
-  Heart. A readout over Kiana names parries, perfect dodges and how many frames a block or dodge missed by.
+  Heart. The win flag and pickup flag are independent. Unclaimed rewards return on entry.
+  Slime Girl's two children count toward wave completion. Run `tools/trial_rewards_test.gd`
+  for missed pickups, save recovery, duplicate prevention and the split encounter.
+  A readout over Kiana names parries, perfect dodges and how many frames a block or dodge missed by.
   Debug builds: **F9** warps there.
 
 ### Sword combat (effects are the hitbox)
@@ -213,19 +216,40 @@ enemy contract in `scripts/enemies/enemy.gd`. Test: `tools/combat_test.gd` (COMB
 Tap `magic` (F, RT, touch M) to cast. Hold for 0.23 s to slow time and
 select with movement or right stick. Release equips without casting.
 Up, right, down and left are saved as indices 0 through 3 respectively.
-Each cast costs 10 mana. Capacity starts at 60. The frost_isle and
-shrine_embers secrets add 10 each through GameState.mana_capacity().
+Standalone casts cost 10 mana and linked casts cost 7. Capacity starts at 60.
+GameState.mana_capacity() preserves +10 per legacy mana secret on older slots.
 Restore flags before clamping saved mana. Rest refills it. Old saves default to full
 mana and Healing Bloom. VFX owns time scaling for both focus and hitstop.
 
 - Healing Bloom grows in front of Kiana and restores one heart.
-- Fire Breath holds its cast direction for 3 s. Strafe at shield speed (45%)
-  or dodge to cancel.
+- Fire Breath holds its cast direction for 3 s. Strafe at shield speed (45%).
+  A dodge, sword attack or bow draw with ammunition ends the channel early.
 - Ice Spikes rises upright along the cast direction in all eight directions.
   It deals 1 damage and freezes vulnerable targets for 2 s. A sword
   hit or wave breaks the freeze for 2 additional damage.
 - Divine Shield absorbs one hit within 5 s and pushes the attacker away
   using its own knockback resistance. Active effects are transient.
+
+### Guardian Arsenal
+
+A successful cast starts five seconds of game time for both weapons.
+The element and remaining time appear under the selected spell. Changing
+selection leaves the current charge intact. A new cast replaces it. Pausing
+suspends it. The charge lives on Kiana and is intentionally absent from saves.
+
+| Spell | Sword and spin | Bow |
+| --- | --- | --- |
+| Healing Bloom | Restore one half-heart on a damaging strike, once per cast | +1 damage and pin ordinary enemies for 0.85 s |
+| Fire Breath | One non-stacking burn tick for 1 damage after 0.6 s | +1 direct damage and 2 splash damage within 40 px |
+| Ice Spikes | Two cuts within 2 s freeze the target. A blade hit shatters ice for +2 | Freeze on hit for 2 s |
+| Divine Shield | Slashes launch a wave even below full health, one wave in flight | Bounce once toward the nearest eligible foe within 100 px |
+
+`guardian_magic.gd` grants a shared charge from `items/weapon_infusion.gd`.
+Kiana stamps the swing or shot when released. Enemies resolve it after
+armour checks. Secondary effects cannot activate eye switches. Direct arrows
+retain normal puzzle behavior. Run `tools/infusion_test.gd` at 60 fixed fps.
+Pass a capture directory after `--` with a renderer to inspect the weapon
+shader, meter, spell selection, impacts and spin at native resolution.
 
 Use `tools/magic_test.gd` with an isolated profile. For captures, run with
 a renderer and pass an existing output directory after `--`. Check for

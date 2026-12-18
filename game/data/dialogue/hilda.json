@@ -51,7 +51,8 @@
 					"next": "supplies"
 				},
 				{
-					"text": "Nothing, thanks."
+					"text": "Nothing, thanks.",
+					"cancel": true
 				}
 			]
 		},

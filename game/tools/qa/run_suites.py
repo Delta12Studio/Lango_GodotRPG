@@ -28,6 +28,7 @@ SUITES = {
     "combat": ("COMBAT TEST PASS", True, []),
     "desert": ("DESERT TEST PASS", True, []),
     "fury": ("FURY TEST PASS", False, []),
+    "infusion": ("INFUSION TEST PASS", True, []),
     "interiors": ("INTERIORS TEST PASS", False, []),
     "item_get": ("ITEM GET TEST PASS", True, []),
     "items": ("ITEMS TEST PASS", True, []),
@@ -38,6 +39,7 @@ SUITES = {
     "shrine_bow": ("SHRINE BOW TEST PASS", True, []),
     "spin_run": ("SPINRUN TEST PASS", True, []),
     "temple": ("TEMPLE TEST PASS", True, []),
+    "trial_rewards": ("TRIAL REWARDS TEST PASS", False, []),
     "village": ("VILLAGE TEST PASS", True, []),
     "woods": ("WOODS TEST PASS", False, []),
     "world_map": ("WORLD MAP TEST PASS", True, []),
@@ -78,8 +80,15 @@ def profile_env(home):
     home.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     for key in ("HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME",
-                "APPDATA", "LOCALAPPDATA", "USERPROFILE"):
+                "APPDATA", "LOCALAPPDATA"):
         env[key] = str(home)
+    if os.name == "nt":
+        # Keep Windows shell folders resolvable. Godot stores saves under APPDATA.
+        for driver in ("XINPUT_ENABLED", "DIRECTINPUT_ENABLED", "JOYSTICK_RAWINPUT",
+                       "JOYSTICK_HIDAPI", "JOYSTICK_WGI", "JOYSTICK_GAMEINPUT"):
+            env["SDL_" + driver] = "0"
+    else:
+        env["USERPROFILE"] = str(home)
     return env
 
 
@@ -95,6 +104,8 @@ def main():
         ap.error("run from the repository root")
     godot = shutil.which(args.godot) or args.godot
     xvfb = None if args.headless else shutil.which("xvfb-run")
+    rendered = bool(xvfb) or (os.name == "nt" and not args.headless)
+    display = [xvfb, "-a", "-s", "-screen 0 1280x720x24"] if xvfb else []
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     found = sorted(p.stem for p in Path("game/tools").glob("*_test.gd"))
@@ -113,8 +124,8 @@ def main():
                      out / "_startup" / "startup_headless.log", 120)
     pr = problems((out / "_startup" / "startup_headless.log").read_text(errors="replace"))
     results["startup_headless"] = {"ok": code == 0 and not pr, "exit": code, "secs": secs, "problems": pr[:20]}
-    if xvfb:
-        cmd = [xvfb, "-a", "-s", "-screen 0 1280x720x24", godot, "--path", "game",
+    if rendered:
+        cmd = display + [godot, "--path", "game",
                "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--quit-after", "600"]
         code, secs = run(cmd, env, out / "_startup" / "startup_window.log", 180)
         pr = problems((out / "_startup" / "startup_window.log").read_text(errors="replace"))
@@ -129,8 +140,8 @@ def main():
         cmd = [godot, "--path", "game", "--fixed-fps", "60", "--script", script]
         if name == "audio_shutdown":
             cmd.insert(1, "--verbose")
-        if xvfb:
-            cmd = [xvfb, "-a", "-s", "-screen 0 1280x720x24"] + cmd[:1] + ["--rendering-driver", "opengl3", "--audio-driver", "Dummy"] + cmd[1:]
+        if rendered:
+            cmd = display + cmd[:1] + ["--rendering-driver", "opengl3", "--audio-driver", "Dummy"] + cmd[1:]
             if wants_dir:
                 (d / "shots").mkdir(parents=True, exist_ok=True)
                 cmd += ["--", str(d / "shots")] + extra

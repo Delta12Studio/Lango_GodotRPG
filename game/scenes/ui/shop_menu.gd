@@ -161,15 +161,7 @@ func _on_buy(entry: Dictionary, button: Button) -> void:
 	else:
 		_status.text = err
 		_status.add_theme_color_override("font_color", RED)
-	var idx := button.get_index()
-	_fill()
-	# Keep the cursor on the same row after the list is rebuilt.
-	var rows := _list.get_children()
-	if not rows.is_empty():
-		var row: Node = rows[mini(idx, rows.size() - 1)]
-		var b := row.get_child(0) as Button
-		if b:
-			b.grab_focus.call_deferred()
+	_fill(button.get_parent().get_index())
 
 
 # ------------------------------------------------------------------ UI
@@ -242,7 +234,7 @@ func _label_for(entry: Dictionary, data: Dictionary) -> String:
 	return name
 
 
-func _fill() -> void:
+func _fill(selected_row := 0) -> void:
 	for c in _list.get_children():
 		_list.remove_child(c)
 		c.queue_free()
@@ -275,8 +267,18 @@ func _fill() -> void:
 		g.texture = GLIMMER
 		g.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		row.add_child(g)
-	var first := _list.get_child(0).get_child(0) as Button if _list.get_child_count() > 0 else _leave
-	first.grab_focus.call_deferred()
+	# Resolve the row after layout. Several stock updates can replace these buttons in one frame.
+	_focus_row.call_deferred(selected_row)
+
+
+func _focus_row(index: int) -> void:
+	if not is_visible_in_tree():
+		return
+	var count := _list.get_child_count()
+	if count == 0:
+		_leave.grab_focus()
+	else:
+		_list.get_child(mini(index, count - 1)).get_child(0).grab_focus()
 
 
 func _on_focus(entry: Dictionary, data: Dictionary) -> void:
