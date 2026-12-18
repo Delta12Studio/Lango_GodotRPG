@@ -389,6 +389,9 @@ func _migrate(data: Dictionary) -> Dictionary:
 	# Don't inherit the previous run's location when loading an older file.
 	if not data.state.has("spawn_area"):
 		data.state.spawn_area = GameState.START_AREA
+	# Willowbrook now connects the woods to Dunegate. Its own from_dunegate is still valid.
+	if data.state.spawn_area == "res://scenes/levels/overworld.tscn" and data.state.get("spawn_point") == "from_dunegate":
+		data.state.spawn_point = "from_village"
 	return data
 
 

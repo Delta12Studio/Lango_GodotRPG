@@ -144,6 +144,12 @@ func _test_legacy() -> void:
 	_check(state.mana == 60.0 and state.equipped_spell == 0, "legacy magic defaults")
 	_check(state.spawn_area == state.START_AREA, "legacy spawn defaults to start")
 	_check(state.owned_items.is_empty() and state.quests.is_empty(), "legacy defaults")
+	_write(path, '{"state":{"health":3,"spawn_area":"res://scenes/levels/overworld.tscn","spawn_point":"from_dunegate"}}')
+	_check(saves.load_game(2) and state.spawn_area == "res://scenes/levels/overworld.tscn"
+			and state.spawn_point == &"from_village", "legacy woods entrance follows village road")
+	_write(path, '{"state":{"health":3,"spawn_area":"res://scenes/levels/village.tscn","spawn_point":"from_dunegate"}}')
+	_check(saves.load_game(2) and state.spawn_area == "res://scenes/levels/village.tscn"
+			and state.spawn_point == &"from_dunegate", "village keeps Dunegate entrance")
 	for malformed in ['{}', '[]', '{"state":null}', '{"state":{"health":[]}}',
 			'{"state":{"health":-1}}', '{"state":{"health":5,"max_health":0}}',
 			'{"state":{"spawn_area":"res://scenes/levels/missing.tscn"}}',
