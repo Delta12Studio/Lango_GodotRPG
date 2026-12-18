@@ -6,20 +6,17 @@ PixelLab IDs are in [docs/history/handoffs.md](docs/history/handoffs.md).
 At a milestone change, move the current handoff to the top of that file and write the new
 one here: goal, approved scope, what was verified, gaps, and the next thing to playtest.
 
-## Current handoff | 12 Element magic (training ground)
+## Current handoff | 13 Combat sandbox mode
 
-The Lead Designer asked for a Magicka-style element queue in place of Guardian magic, in
-the training ground only until the combat feel is approved. Hold Space, F or RT, tap Fire (L/B),
-Ice (O/RB), Lightning (I/Y), Earth (K/A) or Water (J/X), release to cast. U/LB casts around
-Kiana, H/LT imbues sword and bow. 38 combos, per-combo cooldowns, no mana, statuses with
-reactions and a boss freeze immunity. The pause menu has Combos and Arena Tools pages.
-Effects are the pixelfx originals with their glow (Lead Designer exception, ART.md).
-Outside the arena, magic, mana, HUD and controls are unchanged. Details: STUDIO.md
-"Element magic". Approved proposal: the "Element magic: audit and design proposal" doc.
+The Lead Designer asked for a combat sandbox for focused combat work, keeping all content.
+`kiana/sandbox_mode=true` in game/project.godot: New Game starts in Willowbrook with every
+weapon, item and upgrade, 8 full hearts and full ammo. Roads out of town and house doors are
+closed; the pause menu travels "To Arena" / "To Town" and refills. Sandbox saves are separate.
+Set it to false for the full game, which plays and saves exactly as before. While it is on,
+tasks and QA check only the town and the arena (AGENTS.md "Combat sandbox mode").
 
-**Next playtest** — F9 to the training ground. Pause, Arena Tools, spawn a few Wolves and a
-boss. Try Water then Lightning on a pack, Ice + Water to freeze, Earth x3 around you. Does
-queuing while moving feel quick? Are the cooldowns too long?
+**Next playtest** — New Game, walk to both closed roads, pause and pick To Arena, fight with
+bombs, bow and elements, then To Town. Is anything missing from the loadout?
 
 ## Next design review
 

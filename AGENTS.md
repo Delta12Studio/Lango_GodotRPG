@@ -30,6 +30,24 @@ it grew from: leave it untouched (`game/.gdignore` keeps the two apart).
 - The QA tester found no blocker (below).
 - If the current goal changed, the handoff at the top of PRODUCTION.md says so.
 
+## Combat sandbox mode (Lead Designer, binding while it is on)
+
+The game is set up as a combat sandbox for focused combat work: `kiana/sandbox_mode=true` in
+[game/project.godot](game/project.godot) (code: `game/scripts/systems/sandbox.gd`). New Game
+starts in Willowbrook with every weapon, item and upgrade, full hearts and ammo; the only other
+reachable place is the training ground (pause menu "To Arena" / "To Town"). The rest of the
+world stays in the project untouched for later. Sandbox saves live in `user://saves_sandbox`.
+
+While it is on:
+- Tasks build, test and review only Willowbrook and the training ground. Do not build, review
+  or test the woods, desert, dungeons, temple, interiors, world map, secrets or story and
+  quest progression unless the Lead Designer asks for it.
+- The QA tester checks only the town and the arena and skips world, dungeon and progression
+  checks. `game/tools/qa/run_suites.py` does this by itself (scope `sandbox`: it lists the
+  suites it skipped); `--scope full` runs everything.
+- Do not delete or rework out-of-scope content. Turning the setting off must give back the
+  full game, its progression and its saves exactly as before.
+
 ## Art style rule (Lead Designer, binding)
 
 New art must match Kiana and the existing tiles in pixel resolution, sprite size, palette,

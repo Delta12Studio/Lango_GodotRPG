@@ -1,5 +1,5 @@
 extends Control
-## Pause menu: Resume, Quests, Settings, Save, Title screen, Quit (desktop only).
+## Pause menu: Resume, Travel (sandbox mode), Quests, Settings, Save, Title screen, Quit (desktop only).
 ## Opens with the "pause" action (or the touch pause button) while a player is in the scene.
 
 const TITLE_SCENE := "res://scenes/ui/title_screen.tscn"
@@ -22,6 +22,8 @@ var _combo_box: VBoxContainer
 var _combo_group := 0
 var _arena_box: VBoxContainer
 var _spawn_index := 0
+## Sandbox mode only (scripts/systems/sandbox.gd): Willowbrook <-> training ground.
+var _travel_button: Button
 
 
 func _ready() -> void:
@@ -53,6 +55,10 @@ func open() -> void:
 	var in_arena := ElementMagic.arena_active(get_tree())
 	for b in _arena_buttons:
 		b.visible = in_arena
+	var target := Sandbox.travel_target(_area_path())
+	# Not mid screen-scroll: the area cannot change until the slide ends.
+	_travel_button.visible = target != "" and not _area_busy()
+	_travel_button.text = Sandbox.travel_label(_area_path())
 	_show_page("main")
 	opened.emit()
 
@@ -114,6 +120,7 @@ func _build() -> void:
 	menu.add_theme_constant_override("separation", 3)
 	cols.add_child(menu)
 	_menu_button(menu, "Resume", close)
+	_travel_button = _menu_button(menu, "Travel", _on_travel)
 	_menu_button(menu, "Quests", func(): _show_page("quests"))
 	_menu_button(menu, "Collection", func(): _show_page("collection"))
 	_menu_button(menu, "Settings", func(): _show_page("settings"))
@@ -205,6 +212,28 @@ func _back_row(parent: Control) -> void:
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(hint)
+
+
+func _area_path() -> String:
+	var main := get_tree().get_first_node_in_group(&"main")
+	return main.area.scene_file_path if main and main.area else ""
+
+
+func _area_busy() -> bool:
+	var main := get_tree().get_first_node_in_group(&"main")
+	return main == null or main.area == null or main.area.is_transitioning()
+
+
+## Sandbox travel: refills hearts, mana and ammo, then changes area.
+func _on_travel() -> void:
+	var main := get_tree().get_first_node_in_group(&"main")
+	var target := Sandbox.travel_target(_area_path())
+	if target == "" or main == null or main.area.is_transitioning():
+		return
+	close()
+	Sandbox.refill()
+	Audio.sfx(&"stairs")
+	main.change_area(target, Sandbox.TOWN_SPAWN if target == Sandbox.TOWN else &"start")
 
 
 func _menu_button(parent: Control, text: String, cb: Callable) -> Button:

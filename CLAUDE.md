@@ -5,6 +5,10 @@ live, what "done" means, the art rule, the QA gate and the boundaries. Read it f
 
 For Claude in particular:
 
+- While the combat sandbox is on (`kiana/sandbox_mode=true` in `game/project.godot`), build, test
+  and review only Willowbrook and the training ground, and never delete out-of-scope content
+  (AGENTS.md "Combat sandbox mode"). `scripts/check.sh` and the `qa-tester` follow that scope.
+
 - Check a change with `bash scripts/check.sh` (`--quick` while iterating) and play it with the
   [verify skill](.claude/skills/verify/SKILL.md). Put the summary and screenshots in the PR.
 - Run the `qa-tester` subagent once before opening a pull request, and put its report in the

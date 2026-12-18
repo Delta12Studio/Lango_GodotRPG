@@ -124,6 +124,9 @@ func _build() -> void:
 	_subtitle = Label.new()
 	_subtitle.text = "~ a tale of hidden treasures ~"
 	_subtitle.add_theme_color_override("font_color", UIStyle.CREAM)
+	if Sandbox.enabled():   # scripts/systems/sandbox.gd: town and arena only, all unlocked
+		_subtitle.text = "~ combat sandbox ~"
+		_subtitle.add_theme_color_override("font_color", UIStyle.TEAL)
 	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_subtitle.size = Vector2(480, 14)
 	_subtitle.position = Vector2(0, 88)

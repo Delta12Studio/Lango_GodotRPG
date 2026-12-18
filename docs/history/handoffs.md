@@ -3,6 +3,21 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
+## Previous handoff | 12 Element magic (training ground)
+
+The Lead Designer asked for a Magicka-style element queue in place of Guardian magic, in
+the training ground only until the combat feel is approved. Hold Space, F or RT, tap Fire (L/B),
+Ice (O/RB), Lightning (I/Y), Earth (K/A) or Water (J/X), release to cast. U/LB casts around
+Kiana, H/LT imbues sword and bow. 38 combos, per-combo cooldowns, no mana, statuses with
+reactions and a boss freeze immunity. The pause menu has Combos and Arena Tools pages.
+Effects are the pixelfx originals with their glow (Lead Designer exception, ART.md).
+Outside the arena, magic, mana, HUD and controls are unchanged. Details: STUDIO.md
+"Element magic". Approved proposal: the "Element magic: audit and design proposal" doc.
+
+**Next playtest** — F9 to the training ground. Pause, Arena Tools, spawn a few Wolves and a
+boss. Try Water then Lightning on a pack, Ice + Water to freeze, Earth x3 around you. Does
+queuing while moving feel quick? Are the cooldowns too long?
+
 ## Previous handoff | 11 Guardian Arsenal
 
 The local checkout includes the previous combat fixes and eight weapon
