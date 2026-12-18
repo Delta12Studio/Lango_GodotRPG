@@ -40,6 +40,7 @@ func change_area(path: String, spawn: StringName, with_fade := true) -> void:
 		area.queue_free()
 		await get_tree().process_frame
 	area = load(path).instantiate()
+	Sandbox.prepare_area(area, path)
 	world.add_child(area)
 	if player == null:
 		player = PLAYER_SCENE.instantiate()

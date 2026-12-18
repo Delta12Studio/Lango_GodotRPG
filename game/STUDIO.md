@@ -142,6 +142,24 @@ Extend `Enemy` (`scripts/enemies/enemy.gd`), override `_ai(delta)` and set `velo
 Scene needs `Sprite` (AnimatedSprite2D, anim `idle`), `Hurtbox`, `Contact` (Hitbox), body shape.
 Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is in half hearts.
 
+### Combat sandbox mode (2026-12-18)
+
+`kiana/sandbox_mode` in `project.godot` (on for now) turns the game into a combat sandbox;
+`scripts/systems/sandbox.gd` holds everything, and with the setting off none of it runs.
+`KIANA_SANDBOX=0|1` overrides it for one process (the QA runner uses 0 for the full-game suites
+and 1 for `sandbox_test.gd`).
+- New Game (`SaveManager.new_game` -> `Sandbox.start_run`): Willowbrook spawn `sandbox` on the
+  main road, every weapon/tool/upgrade in `Sandbox.LOADOUT` (no quest items or keys), all 8
+  hearts, Big Wallet and Big Quiver, the four mana secrets marked found, everything full.
+  Element magic needs no unlock (all five elements in the training ground).
+- `Main.change_area` calls `Sandbox.prepare_area` before an area enters the tree: in
+  Willowbrook the warps to the woods and the desert pass are switched off behind a column of
+  village crates, barrels and hay with a sign, and house doors stay shut; in the training
+  ground the exit leads back to town. No scene file is changed.
+- Pause menu: "To Arena" / "To Town" travels and refills hearts, mana and ammo.
+- Saves go to `user://saves_sandbox`, so real slots are never shown or overwritten.
+- The title screen subtitle reads "~ combat sandbox ~".
+
 ### Combat (2026-12-17 overhaul: demanding but fair)
 Frame data at 60 fps lives in `scripts/player/kiana.gd` (`SLASHES`, `SPIN`, `DODGE`) and the
 enemy contract in `scripts/enemies/enemy.gd`. Test: `tools/combat_test.gd` (COMBAT TEST PASS).

@@ -11,6 +11,12 @@ run/main_scene="res://scenes/ui/title_screen.tscn"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
+[kiana]
+
+; Combat sandbox (scripts/systems/sandbox.gd): New Game starts in Willowbrook with everything
+; unlocked, and only the town and the training ground are reachable. false = the full game.
+sandbox_mode=true
+
 [autoload]
 
 GameState="*res://scripts/systems/game_state.gd"
