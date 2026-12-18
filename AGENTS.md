@@ -56,6 +56,23 @@ is unavailable, give its linked instructions to an available specialist.
    unrelated changes and generated imports. Review changed visuals in game.
 3. Test the changed route and relevant regressions with isolated saves. Require
    zero exit, expected pass text and no failures or errors. Report skipped checks.
+   Then run the QA gate below.
 4. Update the current handoff, record resource use and request playtest feedback.
    Start a fresh thread in the same project at a milestone boundary when useful.
    Keep the work local unless the user authorizes publication.
+
+## QA gate (Lead Designer, binding)
+
+Every task runs the [QA tester](.claude/agents/qa-tester.md) on its change before it opens
+a pull request, and again on the final revision before the pull request is merged. Claude
+runs it as the `qa-tester` subagent; Codex gives the same file to the
+[QA](.codex/agents/strive_qa.toml) role. The tester only reads, runs and plays the game: it
+never changes game code or art, and its fixes are made by whoever owns the change.
+
+- Paste its report (verdict and the issue list) into the pull request description, and
+  update it after the pre-merge run.
+- A **blocker** means the pull request must not be merged. Fix it and run the tester again.
+- Fix or explain each major issue in the pull request. Minor issues may be left as notes.
+- Its tools live in `game/tools/qa/` (suite runner, web check, Godot setup) and
+  `game/tools/qa_playthrough.gd`. When a task adds a test suite, add it to
+  `game/tools/qa/run_suites.py` in the same change.

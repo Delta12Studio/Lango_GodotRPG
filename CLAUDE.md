@@ -2,6 +2,12 @@
 
 Follow [AGENTS.md](AGENTS.md): it is the project's agent handbook and applies to Claude too.
 
+## QA gate (Lead Designer, binding)
+
+Before opening a pull request, and again before merging one, run the `qa-tester` subagent
+([definition](.claude/agents/qa-tester.md)) on the change and put its report in the pull
+request. Do not merge while it reports a blocker. Details: [AGENTS.md](AGENTS.md#qa-gate-lead-designer-binding).
+
 ## Art style rule (Lead Designer, binding)
 
 Only create or use art that exactly matches the current art style and fidelity of the

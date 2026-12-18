@@ -9,6 +9,11 @@ Godot **4.8** project (this `game/` folder). The repo root still holds the old G
   and [production board](../PRODUCTION.md). Keep PRs focused on your area.
 - Before opening a PR: `godot --headless --path game --import` then
   `godot --headless --path game --quit-after 300` must print no SCRIPT ERROR.
+- QA gate: run the [QA tester](../.claude/agents/qa-tester.md) before opening a PR and before
+  merging it (see [AGENTS.md](../AGENTS.md#qa-gate-lead-designer-binding)). A blocker stops the merge.
+  Its tools: `python3 tools/qa/run_suites.py` (every suite + startup, from the repo root as
+  `game/tools/qa/run_suites.py`), `tools/qa_playthrough.gd` (key + pad playthrough with screenshots),
+  `node tools/qa/web_check.js` (web startup and frame rate), `tools/qa/setup_godot.sh`.
 
 ## Display & scale
 
