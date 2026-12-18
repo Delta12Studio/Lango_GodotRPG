@@ -314,10 +314,20 @@ func _clear_binding() -> void:
 	_ice = null
 
 
+func _arena_bonus() -> int:
+	return 0
+
+
 ## Only called after armour and invulnerability checks.
 func _spell_damage(hb: Hitbox, crystal_scale := 0.45) -> int:
 	GameState.mark_combat()
 	var damage := hb.damage
+	var arena := get_tree().get_first_node_in_group(&"element_arena")
+	if arena:
+		damage += _arena_bonus()
+		if frozen and not hb.infusion and hb.damage >= 4:
+			preload("res://scripts/items/mayhem_field.gd").shatter(self, false)
+			damage += 3
 	if hb.is_in_group(&"ice_spikes"):
 		_freeze(crystal_scale)
 	# At full health the sword wave can reach a foe before the blade.
@@ -329,6 +339,10 @@ func _spell_damage(hb: Hitbox, crystal_scale := 0.45) -> int:
 		damage += hb.infusion.on_hit(self, hb, crystal_scale)
 	if DamageNumbers.enabled:
 		DamageNumbers.show(self, damage)
+	if arena:
+		arena.record_damage(damage)
+		if arena.infinite_enemy or is_in_group(&"practice_dummy"):
+			return 0
 	return damage
 
 

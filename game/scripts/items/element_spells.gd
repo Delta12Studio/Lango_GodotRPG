@@ -30,7 +30,7 @@ const FORWARD := {
 	"F": 4, "I": 3, "L": 3, "E": 5, "W": 1,
 	"FF": 8, "II": 3, "LL": 5, "EE": 9, "WW": 2, "FW": 6, "IW": 4, "FL": 4, "IL": 4,
 	"FE": 5, "IE": 5, "EW": 4,
-	"FFF": 12, "III": 3, "LLL": 9, "EEE": 14, "WWW": 3, "FWW": 9, "IWW": 6, "FEE": 10,
+	"FFF": 12, "III": 9, "LLL": 9, "EEE": 14, "WWW": 3, "FWW": 9, "IWW": 6, "FEE": 10,
 	"IEE": 10, "FEW": 8,
 }
 const AREA := {
@@ -49,7 +49,7 @@ const COOLDOWN := {
 }
 const TRIPLE_COOLDOWN := 7.0
 const IMBUE_TIME := [6.0, 8.0, 10.0]
-const AREA_RADIUS := [40.0, 40.0, 64.0]
+const AREA_RADIUS := [40.0, 66.0, 104.0]
 const SPRAY_TIME := [0.8, 1.2, 1.5]
 
 
@@ -171,6 +171,15 @@ static func chains(key: String) -> int:
 
 ## Short line for the combo list.
 static func describe(key: String) -> String:
+	var special := {
+		"FFF":"growing fire cone", "III":"spike wave", "LLL":"storm pulses", "EEE":"rolling quake",
+		"WWW":"tidal push", "FWW":"pressure geysers", "IWW":"freezing surge", "FEE":"lava fragments",
+		"IEE":"ice trail", "FEW":"steam burst", "FFL":"fire arc blasts", "FFE":"falling meteor",
+		"FFW":"steam vents", "FLL":"fire storm", "IIL":"freezing blasts", "IIE":"icicle shards",
+		"IIW":"ice vents", "ILL":"shatter storm", "IEW":"avalanche", "EEW":"mud roller", "EWW":"swamp trap",
+	}
+	if special.has(key):
+		return "%s %d" % [special[key], forward_damage(key)]
 	var c := counts(key)
 	var bits: PackedStringArray = []
 	match kind(key):

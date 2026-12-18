@@ -445,6 +445,10 @@ func _sprite_base_y() -> float:
 
 # ------------------------------------------------------------------ damage & phases
 
+func _arena_bonus() -> int:
+	return 1 if state == S.STUNNED else 0
+
+
 func _on_hurt(hb: Hitbox) -> void:
 	if state in [S.DORMANT, S.DYING, S.ROAR, S.LEAP_AIR, S.LEAP_DOWN]:
 		return
@@ -453,7 +457,7 @@ func _on_hurt(hb: Hitbox) -> void:
 		GameState.gain_mana(1.0)
 	if frozen:
 		smash_box.active = false
-	if state == S.STUNNED:
+	if state == S.STUNNED and not get_tree().has_group(&"element_arena"):
 		dmg += 1   # a dazed chief takes a little more
 	hp = maxi(hp - dmg, 0)
 	health_changed.emit(hp, max_hp)

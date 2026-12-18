@@ -206,6 +206,11 @@ func flash(target: CanvasItem, color := Color.WHITE, time := 0.12) -> void:
 
 ## Shakes the active Camera2D. strength in pixels. Uses RoomCamera.shake() when available.
 func shake(strength := 3.0, time := 0.2) -> void:
+	var arena := get_tree().get_first_node_in_group(&"combat_trials")
+	if arena:
+		strength *= arena.shake_scale
+		if strength <= 0.0:
+			return
 	var cam := get_viewport().get_camera_2d()
 	if cam == null:
 		return

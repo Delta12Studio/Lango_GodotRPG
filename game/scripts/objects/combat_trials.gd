@@ -76,6 +76,19 @@ var _readout_t := 0.0
 var _combo := 0
 var _combo_t := 0.0
 var _bar: BossBar
+var infinite_player := false
+var infinite_enemy := false
+var shake_scale := 1.0
+var show_dps := true
+var dps := 0
+var _elapsed := 0.0
+var _hits: Array[Vector2] = []
+
+
+func record_damage(amount: int) -> void:
+	if amount > 0:
+		_hits.append(Vector2(_elapsed, amount))
+		dps += amount
 
 
 static func won_flag(index: int) -> StringName:
@@ -129,6 +142,8 @@ func start_trial(index: int) -> void:
 	if is_running() or index < 0 or index >= TRIALS.size():
 		return
 	clear_practice()   # a trial starts on an empty arena, so no practice foe outlives it
+	infinite_enemy = false
+	infinite_player = false
 	_close_for_practice = false
 	_hook_player()
 	current = index
@@ -168,15 +183,21 @@ func _next_wave() -> void:
 
 
 ## Spawns PRACTICE[index] in the arena (outside any trial). Bosses get the boss bar.
-func spawn_practice(index: int) -> Node2D:
+func spawn_practice(index: int, spot := Vector2.ZERO, dummy := false) -> Node2D:
 	if index < 0 or index >= PRACTICE.size() or is_running():
 		return null
 	var entities := get_parent().get_node_or_null(^"Entities")
 	var parent: Node = entities if entities else get_parent()
 	var e: Node2D = load(PRACTICE[index][1]).instantiate()
+	if dummy:
+		e.set_script(preload("res://scripts/objects/practice_dummy.gd"))
+		e.name = "PracticeDummy"
+		e.add_to_group(&"practice_dummy")
 	var boss := e.has_signal(&"defeated")
 	var n := get_tree().get_nodes_in_group(&"practice_enemy").size()
 	e.position = position + (BOSS_SPOT if boss else spawn_points[n % spawn_points.size()])
+	if spot != Vector2.ZERO:
+		e.position = position + spot
 	e.add_to_group(&"practice_enemy")
 	parent.add_child(e)
 	# Keep practice foes (and Kiana) in the arena: the gate stays shut while any are left.
@@ -187,14 +208,52 @@ func spawn_practice(index: int) -> Node2D:
 	if boss:
 		_show_boss_bar(e)
 		e.died.connect(func(_x): if is_instance_valid(_bar): _bar.queue_free(), CONNECT_ONE_SHOT)
-	VFX.spawn(&"poof", e.global_position + Vector2(0, -6))
+	# A simultaneous burst over every slot obscures attack cues for the first half-second.
+	if spot == Vector2.ZERO:
+		VFX.spawn(&"poof", e.global_position + Vector2(0, -6)).add_to_group(&"mayhem_effect")
 	return e
+
+
+## Fill the middle ranks first, leaving the gate, signposts and an escape lane clear.
+func spawn_group(index: int, count: int, mixed := false, dummy := false) -> int:
+	if is_running() or count not in [1, 5, 10, 20] or index < 0 or index >= PRACTICE.size():
+		return 0
+	if not mixed and not dummy and PRACTICE[index][0].ends_with("(boss)"):
+		return 0
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	var occupied := get_tree().get_nodes_in_group(&"enemies")
+	var spots: Array[Vector2] = []
+	for y in [100, 140, 60, 176]:
+		for x in [240, 196, 284, 152, 328, 108, 372, 64, 416]:
+			var spot := Vector2(x, y)
+			var world := to_global(spot)
+			if player and player.global_position.distance_to(world) < 70.0:
+				continue
+			if occupied.any(func(foe): return foe.global_position.distance_to(world) < 34.0):
+				continue
+			spots.append(spot)
+			if spots.size() == count:
+				for i in count:
+					# Slime, Bat, Wolf, Boar and Scarab repeat in even ranks.
+					spawn_practice(i % 5 if mixed else index, spots[i], dummy)
+				return count
+	return 0
 
 
 ## Removes every practice foe (and their summons) from the arena.
 func clear_practice() -> void:
 	if is_running():
 		return
+	var player := get_tree().get_first_node_in_group(&"player")
+	var magic := player.get(&"elements") as ElementMagic if player else null
+	if magic:
+		magic.cancel()
+		magic.stop_spray()
+		magic.imbue_left = 0.0
+		magic.imbue_key = ""
+	get_tree().call_group(&"mayhem_effect", &"queue_free")
+	_hits.clear()
+	dps = 0
 	for e in get_tree().get_nodes_in_group(&"enemies"):
 		if e is Enemy and not e.is_in_group(&"trial_enemy"):
 			e.queue_free()
@@ -306,6 +365,9 @@ func _toast(text: String) -> void:
 # --- readout over Kiana -------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	_elapsed += delta
+	while not _hits.is_empty() and _hits[0].x <= _elapsed - 1.0:
+		dps -= int(_hits.pop_front().y)
 	_practice_gate()
 	_combo_t -= delta
 	if _combo_t <= 0.0:

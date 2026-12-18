@@ -143,6 +143,7 @@ func add(element: int) -> void:
 		Audio.sfx(&"ui_error")
 		return
 	queue.append(element)
+	preload("res://scripts/vfx/mayhem_fx.gd").charge(player, queue_key())
 	Audio.sfx(&"ui_move", 0.9 + 0.12 * queue.size())
 	queue_changed.emit()
 
@@ -163,6 +164,7 @@ func release(how: int) -> bool:
 	tried[key] = true
 	var dir: Vector2 = _aim()
 	player.facing = dir
+	preload("res://scripts/vfx/mayhem_fx.gd").release(player, key, dir, ["forward", "area", "imbue"][how])
 	match how:
 		Cast.AREA:
 			ElementCaster.cast_area(key, player)

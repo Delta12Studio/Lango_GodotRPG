@@ -20,6 +20,9 @@ var _was_paused: bool = false
 var _arena_buttons: Array[Button] = []
 var _combo_box: VBoxContainer
 var _combo_group := 0
+const GROUP_COUNTS := [5, 10, 20]
+var _group_index := 0
+var _preview_mode := 0
 var _arena_box: VBoxContainer
 var _spawn_index := 0
 
@@ -505,6 +508,12 @@ func _fill_combos() -> void:
 		_fill_combos()
 		_first_button(_combo_box).grab_focus())
 	group.custom_minimum_size.x = 110
+	var mode := _menu_button(top, "", func(): pass)
+	var refresh := func(): mode.text = "Cast: %s  >" % ["Forward", "Around", "Imbue"][_preview_mode]
+	refresh.call()
+	mode.pressed.connect(func():
+		_preview_mode = (_preview_mode + 1) % 3
+		refresh.call())
 	top.add_child(_small_label("* = cast at least once", UIStyle.MUTED))
 	var keys: Array = pages[_combo_group]
 	var wide := _combo_group < 3
@@ -526,17 +535,49 @@ func _fill_combos() -> void:
 			t.texture = ELEMENT_ICONS[e]
 			t.stretch_mode = TextureRect.STRETCH_KEEP
 			icons.add_child(t)
-		var name := _small_label(("* " if ElementMagic.tried.has(k) else "") + ElementSpells.spell_name(k),
-				ElementSpells.COLORS[ElementSpells.dominant(k)])
-		name.custom_minimum_size.x = 104
+		var name := _menu_button(row, ("* " if ElementMagic.tried.has(k) else "") + ElementSpells.spell_name(k),
+				_preview_spell.bind(k))
+		name.add_theme_color_override("font_color", ElementSpells.COLORS[ElementSpells.dominant(k)])
+		name.custom_minimum_size.x = 117
 		name.clip_text = true
-		row.add_child(name)
 		var cd := _small_label("%s s" % str(ElementSpells.cooldown(k)), UIStyle.CREAM)
 		cd.custom_minimum_size.x = 28
 		row.add_child(cd)
 		if wide:
 			row.add_child(_small_label(ElementSpells.describe(k), UIStyle.MUTED))
-	_combo_box.add_child(_small_label("Hold Space/F/RT, tap elements, release. U/LB: around, H/LT: imbue.", UIStyle.MUTED))
+	_combo_box.add_child(_small_label("Select a spell to cast. Hold Space/F/RT to build your own.", UIStyle.MUTED))
+
+
+func _preview_spell(key: String) -> void:
+	var magic := _arena_magic()
+	if magic == null or not magic.active():
+		return
+	var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
+	if trials == null or not trials.is_running():
+		magic.cooldowns.erase(key)   # free previews are for practice, not for heart piece trials
+	elif magic.cooldown_left(key) > 0.0:
+		Audio.sfx(&"ui_error")
+		return
+	magic.cancel()
+	magic.stop_spray()
+	magic.queue.assign(ElementSpells.elements_of(key))
+	close()
+	magic.release(_preview_mode)
+
+
+func _spawn(trials: CombatTrials, count: int, mixed := false, dummy := false) -> void:
+	if trials.is_running():
+		_status_note("Finish the trial first")
+		return
+	if count == 1 and not dummy:
+		trials.spawn_practice(_spawn_index)
+	elif not mixed and not dummy and CombatTrials.PRACTICE[_spawn_index][0].ends_with("(boss)"):
+		_status_note("Bosses spawn individually. Choose Spawn it.")
+		return
+	elif not trials.spawn_group(0 if dummy else _spawn_index, count, mixed, dummy):
+		_status_note("Clear the arena to make room.")
+		return
+	close()
 
 
 func _arena_magic() -> ElementMagic:
@@ -549,13 +590,50 @@ func _fill_arena() -> void:
 		_arena_box.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
-	var reset := _menu_button(_arena_box, "Reset all cooldowns", func():
-		var m := _arena_magic()
-		if m:
-			m.reset_cooldowns()
-		_status_note("Cooldowns reset"))
-	reset.custom_minimum_size.x = 220
-	_settings_box_target(_arena_box)
+	if trials == null:
+		return
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 12)
+	_arena_box.add_child(columns)
+	var left := VBoxContainer.new()
+	var right := VBoxContainer.new()
+	for column in [left, right]:
+		column.add_theme_constant_override("separation", 2)
+		columns.add_child(column)
+	left.custom_minimum_size.x = 192
+	var pick := _menu_button(left, "", func(): pass)
+	var label := func(): pick.text = "< %s >" % CombatTrials.PRACTICE[_spawn_index][0]
+	label.call()
+	pick.pressed.connect(func():
+		_spawn_index = (_spawn_index + 1) % CombatTrials.PRACTICE.size()
+		label.call())
+	pick.gui_input.connect(func(ev: InputEvent):
+		var step := int(ev.is_action_pressed(&"ui_right")) - int(ev.is_action_pressed(&"ui_left"))
+		if step != 0:
+			_spawn_index = wrapi(_spawn_index + step, 0, CombatTrials.PRACTICE.size())
+			label.call()
+			pick.accept_event())
+	_menu_button(left, "Spawn it", func(): _spawn(trials, 1))
+	var group := _menu_button(left, "", func(): pass)
+	var refresh := func(): group.text = "Group size    %d  >" % GROUP_COUNTS[_group_index]
+	group.pressed.connect(func():
+		_group_index = (_group_index + 1) % GROUP_COUNTS.size()
+		refresh.call())
+	refresh.call()
+	_menu_button(left, "Spawn group", func(): _spawn(trials, GROUP_COUNTS[_group_index]))
+	_menu_button(left, "Spawn mixed group", func(): _spawn(trials, GROUP_COUNTS[_group_index], true))
+	_menu_button(left, "Spawn dummy", func(): _spawn(trials, 1, false, true))
+	_menu_button(left, "Clear the arena", func():
+		if trials.is_running():
+			_status_note("Finish the trial first")
+			return
+		trials.clear_practice()
+		_status_note("Arena cleared"))
+	_menu_button(left, "Preview spells", func(): _show_page("combos"))
+	_settings_box_target(right)
+	if not trials.is_running():
+		_toggle_row("Infinite player health", trials.infinite_player, func(v): trials.infinite_player = v)
+		_toggle_row("Infinite enemy health", trials.infinite_enemy, func(v): trials.infinite_enemy = v)
 	_toggle_row("No cooldowns", ElementMagic.no_cooldowns, func(v):
 		ElementMagic.no_cooldowns = v
 		var m := _arena_magic()
@@ -564,38 +642,16 @@ func _fill_arena() -> void:
 	_toggle_row("Damage numbers", DamageNumbers.enabled, func(v):
 		DamageNumbers.enabled = v
 		SaveManager.set_setting("arena_damage_numbers", v))
+	_toggle_row("Show DPS", trials.show_dps, func(v): trials.show_dps = v)
+	_option_row("Camera shake", ["Off", "50%", "100%", "150%"], roundi(trials.shake_scale * 2),
+			func(i): trials.shake_scale = i * 0.5)
 	_settings_box_target(null)
-	if trials == null:
-		return
-	# Picker and Spawn on rows of their own, so d-pad / arrow focus reaches both.
-	var pick := _menu_button(_arena_box, "", func(): pass)
-	pick.custom_minimum_size.x = 220
-	var label := func(): pick.text = "< %s >" % CombatTrials.PRACTICE[_spawn_index][0]
-	label.call()
-	pick.pressed.connect(func():
-		_spawn_index = (_spawn_index + 1) % CombatTrials.PRACTICE.size()
-		label.call())
-	pick.gui_input.connect(func(ev: InputEvent):
-		var step := 0
-		if ev.is_action_pressed(&"ui_left"):
-			step = -1
-		elif ev.is_action_pressed(&"ui_right"):
-			step = 1
-		if step != 0:
-			_spawn_index = wrapi(_spawn_index + step, 0, CombatTrials.PRACTICE.size())
-			label.call()
-			pick.accept_event())
-	var spawn := _menu_button(_arena_box, "Spawn it", func():
-		if trials.is_running():
-			_status_note("Finish the trial first")
-			return
-		trials.spawn_practice(_spawn_index)
-		close())
-	spawn.custom_minimum_size.x = 220
-	_menu_button(_arena_box, "Clear the arena", func():
-		trials.clear_practice()
-		_status_note("Arena cleared"))
-	_arena_box.add_child(_small_label("Left / right on the foe picks it. Spawning resumes the game.", UIStyle.MUTED))
+	_menu_button(right, "Reset spell queue", func():
+		_arena_magic().cancel()
+		_status_note("Spell queue cleared"))
+	_menu_button(right, "Reset all cooldowns", func():
+		_arena_magic().reset_cooldowns()
+		_status_note("Cooldowns reset"))
 	_arena_note = _small_label("", UIStyle.TEAL)
 	_arena_box.add_child(_arena_note)
 

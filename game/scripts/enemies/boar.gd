@@ -167,9 +167,14 @@ func _on_parried() -> void:
 	_interrupted()
 
 
+func _arena_bonus() -> int:
+	return 2 if state == S.DAZED else 0
+
+
 func _on_hurt(hb: Hitbox) -> void:
 	if state == S.DAZED:
-		hp -= 2          # a dazed boar takes an extra hit's worth
+		if not get_tree().has_group(&"element_arena"):
+			hp -= 2
 		_poise_hits = poise + 1
 	super(hb)
 	if state == S.WANDER or state == S.REST:

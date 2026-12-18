@@ -8,8 +8,15 @@ extends RefCounted
 
 ## One-shot or looping effect at a world position. Returns the node (or null).
 static func spawn(effect: StringName, pos: Vector2, scale := 0.5, glow := 0.0, rotation := 0.0, parent: Node = null) -> AnimatedSprite2D:
+	# In crowded fights shed cosmetic overlays before dropping any gameplay nodes.
+	var tree := VFX.get_tree()
+	if tree.get_node_count_in_group(&"mayhem_effect") >= 144 and tree.has_group(&"element_arena"):
+		return null
 	var node := VFX.spawn(effect, pos, rotation, parent) as AnimatedSprite2D
 	if node:
+		if node.is_inside_tree() and node.get_tree().has_group(&"element_arena"):
+			node.add_to_group(&"mayhem_effect")
+			node.speed_scale = maxf(node.speed_scale, 2.4)
 		_style(node, scale, glow)
 	return node
 
@@ -33,11 +40,12 @@ static func _style(node: AnimatedSprite2D, scale: float, glow: float) -> void:
 	add.centered = node.centered
 	add.offset = node.offset
 	add.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	add.speed_scale = node.speed_scale
 	add.modulate = Color(1, 1, 1, glow)
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	add.material = mat
 	node.add_child(add)
-	add.play(node.animation)
+	# Only the source advances. A second playback clock drifts on speed changes or seeks.
+	add.animation = node.animation
+	add.frame = node.frame
 	node.frame_changed.connect(func(): if is_instance_valid(add): add.frame = node.frame)

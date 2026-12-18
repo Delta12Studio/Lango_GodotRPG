@@ -16,8 +16,10 @@
   magic-missile, mana-burst, parry, poison-cloud, poof, quest-complete, ripples, shield-block, small-explosion,
   smoke-bomb, spell-charge, spin-slash, splash, stunned, sword-slash, thorns, torch, vine-whip,
   and for element magic: boulder, burning, chain-lightning, earth-spike, electrified, fire-ring,
-  frost-breath, frost-nova, frozen, geyser, ice-lance, ice-shatter, quake, thunderclap, water-jet,
-  wave-crash, zap-hit.
+  frost-breath, frost-nova, frozen, geyser, ice-lance, ice-shatter, ice-spikes, magic-circle-cast,
+  meteor, quake, thunderclap, water-jet, wave-crash, zap-hit.
+- Arena ground pools (`assets/vfx/mayhem/ground.png`): generated with PixelLab for this project. The
+  water tile comes from `assets/tiles/pixellab/water_grass.png`.
 - Element icons (`assets/ui/elements/`): generated with PixelLab for this project.
 - Weather and particle textures (`assets/vfx/particles/`), Kiana sword effects (`assets/vfx/kiana/`,
   `tools/make_kiana_vfx.py`), flash shader: made for this project.

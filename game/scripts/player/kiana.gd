@@ -213,6 +213,7 @@ const CHEST := Vector2(0, -14)
 const FX_SLASH := [[&"kiana-slash", "res://assets/vfx/kiana/", 1.0, 1.0], [&"sword-slash", "res://assets/vfx/pixelfx/", 0.5, 1.7]]
 const FX_SPIN := [[&"spin-hit-kiana", "res://assets/vfx/kiana/", 1.0, 1.0], [&"kiana-spin", "res://assets/vfx/kiana/", 1.0, 1.0], [&"spin-slash", "res://assets/vfx/pixelfx/", 0.75, 1.3]]
 const FX_WAVE := [[&"sword-wave", "res://assets/vfx/kiana/", 1.0, 1.0], [&"sword-slash", "res://assets/vfx/pixelfx/", 0.4, 0.9]]
+const MAYHEM_WEAPON := preload("res://scripts/items/mayhem_weapon.gd")
 const FX_CHARGE := [[&"charge-glow", "res://assets/vfx/kiana/", 1.0, 1.0]]
 
 var combo := 0                   ## 1..3 during a combo
@@ -304,8 +305,9 @@ func _swing() -> void:
 		fx.landed.connect(_on_counter_landed)
 	Audio.sfx(&"sword_swing_heavy" if combo == 3 else &"sword_swing", 1.0 + 0.07 * (combo - 1))
 	attacked.emit(&"slash")
+	var crescent := MAYHEM_WEAPON.swing(self, fx, facing4, combo == 3)
 	var radiant := magic.infusion == magic.Spell.SHIELD
-	if (radiant or (combo == 3 and GameState.health >= GameState.max_health)) and not is_instance_valid(_wave):
+	if crescent or ((radiant or (combo == 3 and GameState.health >= GameState.max_health)) and not is_instance_valid(_wave)):
 		_fire_wave()
 
 
@@ -322,6 +324,7 @@ func _fire_wave() -> void:
 	w.rotation = facing4.angle()
 	get_parent().add_child(w)
 	w.global_position = global_position + CHEST + facing4 * 18.0
+	MAYHEM_WEAPON.wave_launched(w, combo == 3)
 	_wave = w
 	Audio.sfx(&"sword_wave")
 
@@ -396,6 +399,7 @@ func _spin_strike() -> void:
 		fx.clang_mask = 32
 		fx.position = Vector2.ZERO
 		add_child(fx)
+		MAYHEM_WEAPON.swing(self, fx, facing4, true)
 	VFX.hitstop(0.04)
 	Audio.sfx(&"spin_attack")
 	attacked.emit(&"spin")
@@ -979,6 +983,7 @@ func _state_bow(delta: float) -> void:
 			magic.infuse(a)
 			get_parent().add_child(a)
 			a.global_position = global_position + CHEST + facing4 * 8.0
+			MAYHEM_WEAPON.loose(a)
 			Audio.sfx(&"arrow_shoot")
 			attacked.emit(&"arrow")
 	if _t >= BOW_TIME:

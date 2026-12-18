@@ -20,8 +20,13 @@ static func show(foe: Node2D, amount: int) -> void:
 		tag = status.number_tag
 		status.last_element = -1
 		status.number_tag = ""
+	var visible_numbers := foe.get_tree().get_node_count_in_group(&"mayhem_number")
+	if visible_numbers >= 24:
+		return
 	var l := Label.new()
-	l.text = str(amount) + (" " + tag if tag != "" else "")
+	l.add_to_group(&"mayhem_number")
+	l.add_to_group(&"mayhem_effect")
+	l.text = str(amount) + (" " + tag if tag != "" and visible_numbers < 6 else "")
 	if _font == null and ResourceLoader.exists("res://assets/fonts/KianaClean12.ttf"):
 		_font = load("res://assets/fonts/KianaClean12.ttf")
 	if _font:
@@ -45,6 +50,9 @@ static func show(foe: Node2D, amount: int) -> void:
 	foe.set_meta(&"dn_count", n)
 	var side := 0.0 if n == 0 else (8.0 if n % 2 == 1 else -8.0)
 	l.global_position = foe.global_position + Vector2(-20 + side + randf_range(-2.0, 2.0), -42 - 9.0 * mini(n, 4))
+	var hero := foe.get_tree().get_first_node_in_group(&"player") as Node2D
+	if hero and absf(hero.global_position.x - l.global_position.x - 20) < 33 and absf(hero.global_position.y - l.global_position.y - 20) < 30:
+		l.global_position.y = hero.global_position.y - 54
 	var tw := l.create_tween()
 	tw.tween_property(l, "position:y", l.position.y - 12.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.25).set_delay(0.4)

@@ -10,6 +10,8 @@ const RANGE := 230.0
 
 var direction := Vector2.RIGHT
 var shooter: Node2D
+var pierce_left := 0
+var is_shard := false
 var _travelled := 0.0
 var _done := false
 var _bounce_from := 0
@@ -43,9 +45,16 @@ func _ready() -> void:
 		spr.offset = SheetFrames.pivot(&"arrow")
 		spr.play(&"default")
 	add_child(spr)
-	landed.connect(func(_h): _stop(false))
+	landed.connect(_on_landed)
 	body_shape_entered.connect(_on_body_shape)
 	area_entered.connect(_on_area)
+
+
+func _on_landed(_hurtbox) -> void:
+	if pierce_left > 0:
+		pierce_left -= 1
+	else:
+		_stop(false)
 
 
 func _physics_process(delta: float) -> void:
@@ -94,7 +103,7 @@ func _on_body_shape(body_rid: RID, body: Node, _body_shape: int, _local_shape: i
 		return
 	if body is TileMapLayer and _is_water(body, body_rid):
 		return
-	if not _bounce_from and body.has_method(&"arrow_hit"):
+	if not _bounce_from and not is_shard and body.has_method(&"arrow_hit"):
 		body.arrow_hit(self)
 	_stop(true)
 
@@ -110,7 +119,7 @@ func _is_water(layer: TileMapLayer, _rid: RID) -> bool:
 
 
 func _on_area(a: Area2D) -> void:
-	if _done or _bounce_from:
+	if _done or _bounce_from or is_shard:
 		return
 	var t: Node = a
 	while t != null and not t.has_method(&"arrow_hit"):

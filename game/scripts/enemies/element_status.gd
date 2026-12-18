@@ -16,6 +16,7 @@ const BURN_TICK := 1.0
 var foe: Enemy
 var wet := 0.0
 var burning := 0.0
+var bogged := 0.0
 var chilled := 0.0
 var shocked := 0.0
 var immune := 0.0
@@ -74,6 +75,9 @@ func put_out() -> void:
 func chill(stacks: int) -> void:
 	if foe.frozen:
 		return
+	if _was_frozen and is_boss(foe):
+		# This same hit just broke the ice: an icy sword must not close it again.
+		immune = FREEZE_IMMUNITY
 	var freeze := chilled > 0.0 or wet > 0.0 or stacks >= 2
 	chilled = CHILL_TIME
 	if freeze and immune <= 0.0:
@@ -92,6 +96,8 @@ func _freeze() -> void:
 ## Fire on a frozen foe: the ice melts at once.
 func thaw() -> void:
 	if foe.frozen:
+		if is_boss(foe):
+			immune = FREEZE_IMMUNITY
 		foe._clear_binding()
 
 
@@ -116,7 +122,7 @@ func jump_from(source: Node2D, damage: int) -> void:
 	for e in foe.get_tree().get_nodes_in_group(&"enemies"):
 		if e is Enemy and e != foe and e.active and e.hp > 0 and not e.is_queued_for_deletion():
 			var d: float = e.global_position.distance_to(foe.global_position)
-			if d < best_d:
+			if d < best_d and preload("res://scripts/items/mayhem_field.gd").clear_path(foe, foe.global_position, e.global_position):
 				best = e
 				best_d = d
 	if best:
@@ -147,7 +153,8 @@ func _physics_process(delta: float) -> void:
 			dry()
 	if chilled > 0.0:
 		chilled = maxf(0.0, chilled - delta)
-	foe.speed_mult = CHILL_SLOW if chilled > 0.0 else 1.0
+	bogged = maxf(0.0, bogged - delta)
+	foe.speed_mult = 0.35 if bogged > 0.0 else (CHILL_SLOW if chilled > 0.0 else 1.0)
 	if _was_frozen and not foe.frozen:
 		_was_frozen = false
 		_hide(&"frozen")

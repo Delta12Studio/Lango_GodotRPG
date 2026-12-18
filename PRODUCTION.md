@@ -1,6 +1,20 @@
 # Strive | The Legend of Kiana production board
 
-## Current handoff | 12 Element magic (training ground)
+## Current handoff | 13 Elemental Mayhem (training ground)
+
+The 38 element combos now feel different from each other. Two and three element casts add moving
+fronts, growing rings, storms, meteors, boulders and tidal waves. Spells leave water, ice, mud, fire
+or lava on the ground, and those react: lightning electrifies water, ice freezes it, fire turns it to
+steam. Frozen foes shatter, burning foes explode, and wet packs conduct. Each combo also changes the
+sword and the bow. Arena Tools gained groups of up to 20 foes, a practice dummy, a DPS readout,
+infinite health and camera shake. Everything stays inside the training ground. Details:
+[spells](docs/elemental-mayhem.md), [imbues](docs/mayhem-weapons.md), STUDIO.md "Element magic".
+
+**Next playtest** — F9 to the training ground. Spawn a mixed group of 10. Try Water x3 then
+Lightning x3, Ice x3 into a heavy sword hit, and Fire x2 + Earth. Are two-element casts still worth
+using next to the three-element ones? Is a 20-foe fight readable?
+
+## Previous handoff | 12 Element magic (training ground)
 
 The Lead Designer asked for a Magicka-style element queue in place of Guardian magic, in
 the training ground only until the combat feel is approved. Hold Space, F or RT, tap Fire (L/B),
