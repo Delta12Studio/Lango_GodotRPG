@@ -97,6 +97,16 @@ func _state_move(delta: float) -> void:
 			_take(&"dash")
 			_start_dash(dir)
 			return
+		if _buffered(&"attack"):
+			magic.stop_breath()
+			_take(&"attack")
+			_start_attack()
+			return
+		if GameState.equipped_item == &"bow" and Input.is_action_just_pressed(&"use_item"):
+			if GameState.item_count(&"arrows") > 0:
+				magic.stop_breath()
+			_start_bow()
+			return
 		velocity = _strafe_velocity(dir)
 		move_and_slide()
 		_play(&"walk" if dir.length() > 0.1 else &"idle")
@@ -272,7 +282,8 @@ func _swing() -> void:
 		fx.landed.connect(_on_counter_landed)
 	Audio.sfx(&"sword_swing_heavy" if combo == 3 else &"sword_swing", 1.0 + 0.07 * (combo - 1))
 	attacked.emit(&"slash")
-	if combo == 3 and GameState.health >= GameState.max_health and not is_instance_valid(_wave):
+	var radiant := magic.infusion == magic.Spell.SHIELD
+	if (radiant or (combo == 3 and GameState.health >= GameState.max_health)) and not is_instance_valid(_wave):
 		_fire_wave()
 
 
@@ -377,6 +388,7 @@ func _make_fx(options: Array) -> EffectHitbox:
 			fx.scale = Vector2(o[2], o[2])
 			fx.speed = o[3]
 			fx.source = self
+			magic.infuse(fx)
 			return fx
 	return null
 
@@ -413,7 +425,6 @@ func _start_dash(dir: Vector2) -> void:
 	elif absf(d.y) > 0.0:
 		facing4 = Vector2(0, signf(d.y))
 	velocity = d * dash_speed
-	hurtbox.set_invulnerable((DODGE.start + DODGE.iframes) * F)
 	_ghost_t = 0.0
 	_play(&"dash", true)
 	_fx(&"dust", global_position, 0.0)
@@ -423,9 +434,12 @@ func _start_dash(dir: Vector2) -> void:
 
 func _state_dash(delta: float) -> void:
 	_t += delta
-	var frame := _t / F
+	var frame := snappedf(_t / F, 0.00001)
 	var rolling := frame < DODGE.start + DODGE.iframes
 	if rolling:
+		if frame >= DODGE.start:
+			# Hurtbox subtracts delta before polling overlaps later this tick.
+			hurtbox.set_invulnerable(delta + 0.00001)
 		_ghost_t -= delta
 		if _ghost_t <= 0.0:
 			_ghost_t = 0.035
@@ -449,8 +463,11 @@ func _state_dash(delta: float) -> void:
 func _on_evaded(_hb: Hitbox) -> void:
 	if state != State.DASH:
 		return
-	last_evade_frame = int(_t / F)
-	if _t / F > DODGE.start + PERFECT_DODGE_FRAMES:
+	var frame := floori(snappedf(_t / F, 0.00001))
+	if frame < DODGE.start or frame >= DODGE.start + DODGE.iframes:
+		return
+	last_evade_frame = frame + 1
+	if frame >= DODGE.start + PERFECT_DODGE_FRAMES:
 		attacked.emit(&"evade")
 		return
 	perfect_dodges += 1
@@ -928,6 +945,7 @@ func _state_bow(delta: float) -> void:
 			var a: Node2D = load(ARROW_SCRIPT).new()
 			a.direction = facing4
 			a.shooter = self
+			magic.infuse(a)
 			get_parent().add_child(a)
 			a.global_position = global_position + CHEST + facing4 * 8.0
 			Audio.sfx(&"arrow_shoot")

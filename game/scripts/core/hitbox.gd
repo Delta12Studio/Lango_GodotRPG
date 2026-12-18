@@ -17,6 +17,7 @@ extends Area2D
 
 ## Who attacked (for knockback direction). Defaults to this node.
 var source: Node2D
+var infusion: RefCounted
 var _hit: Dictionary = {}
 
 signal landed(hurtbox: Area2D)

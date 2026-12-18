@@ -8,6 +8,13 @@ const BOLT := preload("res://scripts/items/spell_bolt.gd")
 const HOLD := 0.23
 const COST := 10.0
 const LINK_COST := 7.0
+const INFUSION := preload("res://scripts/items/weapon_infusion.gd")
+const INFUSION_DURATION := 5.0
+var _charge: INFUSION
+var infusion_left := 0.0
+var infusion: int:
+	get:
+		return _charge.element if _charge else -1
 const WARD_BURST_RADIUS := 40.0
 enum Spell { BLOOM, FIRE, ICE, SHIELD }
 
@@ -43,6 +50,11 @@ func stop_breath() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _charge:
+		infusion_left = maxf(0.0, infusion_left - delta)
+		if infusion_left <= 0.00001:
+			_charge = null
+			infusion_left = 0.0
 	_cooldown = maxf(0, _cooldown - delta)
 	if is_instance_valid(_ward):
 		_ward_left -= delta
@@ -54,6 +66,11 @@ func _physics_process(delta: float) -> void:
 
 func breathing() -> bool:
 	return is_instance_valid(_breath)
+
+
+func infuse(weapon: Hitbox) -> void:
+	if _charge:
+		_charge.apply_to(weapon)
 
 
 func handle_input(delta: float, movement: Vector2) -> bool:
@@ -104,6 +121,8 @@ func _cast(linked := false) -> bool:
 		Audio.sfx(&"ui_error")
 		return false
 	_cooldown = 0.42
+	_charge = INFUSION.new(spell)
+	infusion_left = INFUSION_DURATION
 	if linked:
 		links += 1
 		VFX.flash(player.sprite, Color(0.7, 0.8, 1.0), 0.15)
