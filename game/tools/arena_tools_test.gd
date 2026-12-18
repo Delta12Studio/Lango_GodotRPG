@@ -123,7 +123,13 @@ func _run() -> void:
 	magic.reset_cooldowns()
 	var casts := [0]
 	magic.cast.connect(func(_k, _m): casts[0] += 1)
+	for state in [hero.State.DEAD, hero.State.LOCKED, hero.State.DASH, hero.State.ATTACK]:
+		hero.state = state
+		menu._preview_spell("FFF")
+		_check(casts[0] == 0 and hero.state == state, "menu casts wait until she can act (state %d)" % state)
+	hero.state = hero.State.MOVE
 	menu._preview_spell("FFF")
+	hero.state = hero.State.MOVE
 	menu._preview_spell("FFF")
 	_check(casts[0] == 1 and magic.queue.is_empty(), "no free recasts from the menu during a trial")
 	await _frames(65)

@@ -67,6 +67,8 @@ const PRACTICE := [
 ## Where enemies appear (local positions, cycled through).
 @export var spawn_points: PackedVector2Array = PackedVector2Array([Vector2(120, 110), Vector2(360, 110), Vector2(240, 80), Vector2(110, 190), Vector2(370, 190)])
 @export var reward_spot := Vector2(240, 140)
+## The sand inside the walls (local): ground pools are cut off at its edge.
+@export var floor_rect := Rect2(26, 33, 428, 202)
 
 var current := -1
 var wave := -1

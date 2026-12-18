@@ -552,6 +552,10 @@ func _preview_spell(key: String) -> void:
 	var magic := _arena_magic()
 	if magic == null or not magic.active():
 		return
+	if magic.player.state != magic.player.State.MOVE:
+		# Casting sets her state: it must not interrupt a swing or a fade, or revive her.
+		Audio.sfx(&"ui_error")
+		return
 	var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
 	if trials == null or not trials.is_running():
 		magic.cooldowns.erase(key)   # free previews are for practice, not for heart piece trials

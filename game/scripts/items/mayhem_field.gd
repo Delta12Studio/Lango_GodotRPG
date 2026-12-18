@@ -21,6 +21,8 @@ var burst := ""
 var exclude := 0
 var pulses := 0
 var age := 0.0
+## Radius as drawn right now. Hits use it too, so a pool only reaches as far as it looks.
+var _size := 0.0
 var _floor: Array[ShaderMaterial] = []
 
 
@@ -61,6 +63,9 @@ static func react(source: Node2D, pos: Vector2, reach: float, key: String) -> vo
 static func place(source: Node2D, pos: Vector2, type: String, size: float = 32.0) -> void:
 	if not is_instance_valid(source) or not source.is_inside_tree() or not ElementMagic.arena_active(source.get_tree()):
 		return
+	var arena := source.get_tree().get_first_node_in_group(&"element_arena") as CombatTrials
+	if arena and not arena.floor_rect.has_point(arena.to_local(pos)):
+		return
 	var fields := source.get_tree().get_nodes_in_group(&"mayhem_field")
 	var live := 0
 	var oldest: Node2D
@@ -81,9 +86,9 @@ static func place(source: Node2D, pos: Vector2, type: String, size: float = 32.0
 	var node := new()
 	node.kind = type
 	node.radius = size
-	var arena := source.get_tree().get_first_node_in_group(&"element_arena") as Node2D
-	node.position = arena.to_local(pos)
-	arena.add_child(node)
+	var parent := source.get_tree().get_first_node_in_group(&"element_arena") as Node2D
+	node.position = parent.to_local(pos)
+	parent.add_child(node)
 
 
 static func arm(foe: Enemy) -> void:
@@ -135,6 +140,11 @@ func _ready() -> void:
 			mat.set_shader_parameter(&"tiles", TILES)
 			mat.set_shader_parameter(&"squash", SQUASH)
 			mat.set_shader_parameter(&"rim", rim)
+			var arena := get_parent() as CombatTrials
+			if arena:
+				var sand := arena.get_global_transform() * arena.floor_rect
+				mat.set_shader_parameter(&"sand_min", sand.position)
+				mat.set_shader_parameter(&"sand_max", sand.end)
 			patch.material = mat
 			add_child(patch)
 			_floor.append(mat)
@@ -143,7 +153,7 @@ func _ready() -> void:
 
 ## True if `point` is on this pool, give or take `slack` pixels.
 func covers(point: Vector2, slack := 0.0) -> bool:
-	return ((point - global_position) * Vector2(1.0, 1.0 / SQUASH)).length() <= radius + slack
+	return ((point - global_position) * Vector2(1.0, 1.0 / SQUASH)).length() <= _size + slack
 
 
 func _paint() -> void:
@@ -160,10 +170,10 @@ func _paint() -> void:
 
 ## Pools spread out when they land and shrink as they dry: no see-through pixels.
 func _resize() -> void:
-	var size := radius * minf(minf(0.5 + age * 5.0, 1.0), life / DRY_TIME)
+	_size = radius * minf(minf(0.5 + age * 5.0, 1.0), life / DRY_TIME)
 	for mat in _floor:
 		mat.set_shader_parameter(&"centre", global_position)
-		mat.set_shader_parameter(&"radius", size)
+		mat.set_shader_parameter(&"radius", _size)
 
 
 func _physics_process(delta: float) -> void:
