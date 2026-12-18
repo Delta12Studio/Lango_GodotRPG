@@ -7,6 +7,7 @@ that can be checked by reading files. Run from the repository root:
 Each failure names the decision it breaks. Rules that need judgment (a reason to exist,
 hints, ramps) stay with the world-logic reviewer (.claude/agents/world-logic.md).
 """
+import os
 import re
 import sys
 from pathlib import Path
@@ -27,14 +28,36 @@ SPELL = re.compile(r"\b(magic|spell|ElementMagic|element_magic|release_ward|fore
                    r"bloom_plot|frost_crossing|healing_bloom|fire_breath|ice_spikes|divine_shield)\b", re.I)
 
 
+def strip_comment(line):
+    """The line without its GDScript comment; a # inside a string is not a comment."""
+    quote, escaped = None, False
+    for i, ch in enumerate(line):
+        if escaped:
+            escaped = False
+        elif quote:
+            if ch == "\\":
+                escaped = True
+            elif ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+        elif ch == "#":
+            return line[:i]
+    return line
+
+
 def code_lines(path):
     for n, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
-        code = line.split("#", 1)[0]
+        code = strip_comment(line)
         if code.strip() and "design-rules: ok" not in line:
             yield n, code
 
 
 def main():
+    root = str(Path(__file__).resolve().parents[3])
+    if not root or not Path(root, "game/project.godot").is_file():
+        sys.exit("run inside the Legend of Kiana repository")
+    os.chdir(root)
     problems = []
     for scene in sorted(LEVELS.glob("*.tscn")):
         if scene.name in DUNGEONS or scene.name in EYE_EXCEPTIONS:
@@ -43,7 +66,7 @@ def main():
             problems.append(f"{scene}: has an eye-switch outside a dungeon "
                             "(decision: eye-switches appear only inside dungeons)")
     for folder in PUZZLE_SCRIPTS:
-        for script in sorted(folder.glob("*.gd")):
+        for script in sorted(folder.rglob("*.gd")):
             if script.name in SPELL_OK:
                 continue
             for n, code in code_lines(script):

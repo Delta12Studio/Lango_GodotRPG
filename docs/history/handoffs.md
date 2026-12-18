@@ -8,7 +8,7 @@ Newest first. Asset paths and PixelLab IDs here are still valid references.
 The local checkout includes the previous combat fixes and eight weapon
 infusions. Both the sword and bow inherit the last successful cast for
 five seconds. The training ground tablet explains the meter. Full effects
-and starting balance values are in [Guardian Arsenal](game/STUDIO.md#guardian-arsenal).
+and starting balance values are in [Guardian Arsenal](../../game/STUDIO.md#guardian-arsenal).
 
 Godot 4.8 import, 300 startup frames, scene loading, the UI capture pass
 and 21 isolated test scripts passed. Infusions passed both headless and
@@ -193,8 +193,8 @@ to try the pond caches. Existing slots keep previously collected bows.
 
 ## Previous handoff | 04 Spellblade Guardian
 
-All [five native agents](AGENTS.md#staffing) are verified across two Strive threads.
-[World Logic](.codex/agents/strive_world_logic.toml) is fully registered
+All [five native agents](../../AGENTS.md#staffing) are verified across two Strive threads.
+[World Logic](../../.codex/agents/strive_world_logic.toml) is fully registered
 and owns room layouts, placements, puzzles and secrets. It traced the pond
 eye puzzle from generator to scene in a fresh thread. The rendered items
 test passed with an isolated save.
@@ -224,8 +224,8 @@ audio shutdown, village and secrets. See Willowbrook interiors below for art IDs
 dialogue await feedback. Opening Adventure, Combat Polish and First Dungeon
 are candidate thread topics. Confirm priorities before starting new content.
 
-**Studio 2.0** — Use the [charter](AGENTS.md), [ticket](studio/TICKET.md)
-and [usage log](studio/USAGE.md). On a milestone change, move this handoff
+**Studio 2.0** — Use the [charter](../../AGENTS.md), [ticket](../../studio/TICKET.md)
+and [usage log](../../studio/USAGE.md). On a milestone change, move this handoff
 into history and replace it with the current goal, approved scope, owner,
 working tree state, evidence, gaps and next playable check. Start a fresh
 project thread with the milestone name and a link to this section.
@@ -235,7 +235,7 @@ project thread with the milestone name and a link to this section.
 ### Original studio setup
 
 **Art direction** — Kiana v2 is the approved reference. Assign `strive_art`
-to every visual change and record its [review](game/ART.md) with the task.
+to every visual change and record its [review](../../game/ART.md) with the task.
 
 Baseline `main` at `9e31573`. Godot 4.8 imported the project and ran 300
 startup frames without script errors. The pickup test timed out at accelerated

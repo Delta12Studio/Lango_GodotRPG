@@ -13,7 +13,7 @@ the evidence. Everything below works from a fresh clone, without a screen, with 
     bash scripts/check.sh            # linters, import, startup, every suite, scripted playthrough
     bash scripts/check.sh --quick    # while iterating: linters, import, startup, scene loading
 
-It installs Godot 4.8 to /tmp/godot when `GODOT` isn't set (about 30 s). On Windows, run
+It installs Godot 4.8 and its export templates to /tmp/godot when `GODOT` isn't set (one to a few minutes the first time). On Windows, run
 `python game/tools/qa/run_suites.py --godot <Godot 4.8 console exe> --out <dir>` from the repo
 root. Each suite runs in its own empty profile, so no real save is touched. A suite fails on a
 non-zero exit, a missing `... TEST PASS` line, or any error, warning or leak line: read

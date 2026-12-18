@@ -1,6 +1,6 @@
 // QA web check for The Legend of Kiana: startup log and frame rate of a web export.
 //
-//   node game/tools/qa/web_check.js <export dir with index.html> <out dir> [--fight]
+//   node game/tools/qa/web_check.js <export dir with index.html> <out dir> [--fight] [--fps-advisory]
 //
 // Serves the export on localhost, opens it in headless Chromium (Playwright), and:
 //  1. records every console message; Godot's errors and warnings (and page errors) are problems
@@ -23,7 +23,7 @@ const fight = process.argv.includes('--fight');
 // reported as WARN instead of failing the run. Console errors and startup still fail.
 const fpsAdvisory = process.argv.includes('--fps-advisory');
 if (!dir || !out) {
-  console.error('usage: node web_check.js <export dir> <out dir> [--fight]');
+  console.error('usage: node web_check.js <export dir> <out dir> [--fight] [--fps-advisory]');
   process.exit(2);
 }
 fs.mkdirSync(out, { recursive: true });

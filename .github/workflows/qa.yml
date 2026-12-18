@@ -24,7 +24,8 @@ jobs:
       GODOT: /tmp/godot/Godot_v4.8-stable_linux.x86_64
       QA_HOME: /tmp/godot/home
       QA_OUT: /tmp/kiana-qa/check
-      BASE_REF: origin/${{ github.base_ref || 'main' }}
+      # PRs: compare with the target branch. Pushes to main: with the commit before the push.
+      BASE_REF: ${{ github.event_name == 'push' && github.event.before || format('origin/{0}', github.base_ref || 'main') }}
     steps:
       - uses: actions/checkout@v4
         with:

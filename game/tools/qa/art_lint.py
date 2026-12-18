@@ -12,6 +12,7 @@ Style, proportions, outlines and shading still need a person's eye (side by side
 Exit 1 when a file breaks a rule; each line names the file and the rule.
 """
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -23,21 +24,40 @@ MAX_SPRITE = 128
 # Lead Designer exceptions (game/ART.md "Element magic effects"): pixelfx originals keep their glow.
 EXEMPT_PREFIXES = ("game/assets/vfx/pixelfx/",)
 SPRITE_DIRS = ("game/assets/characters/", "game/assets/items/", "game/assets/props/")
+# Known art debt: images that broke these rules before the lint existed (2026-12-18). They are
+# reported as WARN, not failures, so a small fix to one of them isn't blocked. Remove an entry
+# once the image is redrawn to the rule. Listed in game/ART.md "Known art debt".
+KNOWN_DEBT = {
+    "game/assets/props/brazier_unlit.png", "game/assets/props/secrets/well_light.png",
+    "game/assets/props/temple/sun_receiver_glow.png", "game/assets/tiles/pixellab/dungeon_sandstone.png",
+    "game/assets/ui/icons/lantern.png", "game/assets/ui/touch_button.png",
+    "game/assets/ui/touch_button_pressed.png", "game/assets/ui/touch_stick_base.png",
+    "game/assets/ui/touch_stick_knob.png", "game/assets/vfx/kiana/charge-glow/sheet.png",
+    "game/assets/vfx/kiana/kiana-slash/sheet.png", "game/assets/vfx/kiana/kiana-spin/sheet.png",
+    "game/assets/vfx/kiana/sword-wave/sheet.png", "game/assets/vfx/particles/glow3.png",
+    "game/assets/vfx/particles/glow5.png", "game/assets/vfx/particles/petal.png",
+    "game/assets/vfx/particles/puff.png", "game/assets/vfx/particles/rain.png",
+    "game/assets/vfx/particles/snow.png", "game/assets/vfx/particles/splash.png",
+}
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True)
 
 
 def changed_files(base):
-    try:
-        merge_base = subprocess.run(["git", "merge-base", "HEAD", base], capture_output=True,
-                                    text=True, check=True).stdout.strip()
-    except subprocess.CalledProcessError:
+    found = git("merge-base", "HEAD", base)
+    merge_base = found.stdout.strip()
+    if found.returncode != 0:
+        print(f"ART LINT WARN: base {base} not found (shallow clone?), checking the last commit only")
         merge_base = "HEAD~1"
-    if merge_base == subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
-                                    text=True).stdout.strip():
+    elif merge_base == git("rev-parse", "HEAD").stdout.strip():
         merge_base = "HEAD~1"   # on the base branch itself: check the last commit
-    out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AMR", merge_base, "--"],
-                         capture_output=True, text=True).stdout.split()
-    untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"],
-                               capture_output=True, text=True).stdout.split()
+    if git("rev-parse", "--verify", "--quiet", merge_base).returncode != 0:
+        print("ART LINT WARN: no earlier commit to compare with, checking every image")
+        return [str(p) for p in Path("game/assets").rglob("*.png")]
+    out = git("diff", "--name-only", "--diff-filter=AMR", merge_base, "--").stdout.split()
+    untracked = git("ls-files", "--others", "--exclude-standard").stdout.split()
     return sorted(set(out + untracked))
 
 
@@ -63,8 +83,13 @@ def main():
     ap.add_argument("--all", action="store_true", help="check every asset, not just changed ones")
     ap.add_argument("files", nargs="*")
     args = ap.parse_args()
+    given = [os.path.abspath(f) for f in args.files]
+    root = str(Path(__file__).resolve().parents[3])
+    if not root or not Path(root, "game/project.godot").is_file():
+        ap.error("run inside the Legend of Kiana repository")
+    os.chdir(root)
     if args.files:
-        files = args.files
+        files = [Path(os.path.relpath(f, root)).as_posix() for f in given]
     elif args.all:
         files = [str(p) for p in Path("game/assets").rglob("*.png")]
     else:
@@ -74,8 +99,11 @@ def main():
     bad = 0
     for f in files:
         for p in check(f):
-            print(f"ART LINT {f}: {p}")
-            bad += 1
+            if f in KNOWN_DEBT:
+                print(f"ART LINT WARN {f}: {p} (known art debt)")
+            else:
+                print(f"ART LINT {f}: {p}")
+                bad += 1
     print(f"ART LINT {'PASS' if not bad else 'FAIL'}: {len(files)} image(s) checked, {bad} problem(s)")
     return 1 if bad else 0
 

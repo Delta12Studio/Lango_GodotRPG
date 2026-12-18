@@ -48,7 +48,8 @@ touches their area (saves, combat, levels, web or performance). For a change out
 `python3 game/tools/qa/run_suites.py --godot "$GODOT" --out <out>/suites`, which runs the import, every `game/tools/*_test.gd` suite, `scene_load_check` and the scripted
 playthrough, each in its own empty profile under xvfb. A suite fails on a non-zero exit, a
 missing `... TEST PASS` line, or any `SCRIPT ERROR`, `ERROR:`, `WARNING:` or leak line. For every
-failure quote the failing lines from `<out>/suites/<suite>/test.log`. If the runner reports
+failure quote the failing lines from `<out>/suites/<suite>/test.log` (through check.sh:
+`$QA_OUT/<suite>/test.log`, default `/tmp/kiana-qa/check`). If the runner reports
 `_new_suites`, a new test exists that it does not know: run that one by hand and report the gap.
 
 ### 2. Startup (native and web)

@@ -37,6 +37,15 @@ vibrant. This is an exception to the pixel-only rule above for these effects onl
 adds an additive glow copy for fire, lightning, ice and water. Do not recolour or redraw them.
 The five HUD element icons (`assets/ui/elements/`, PixelLab pixen 16x16) follow the normal rule.
 
+## Known art debt
+
+These images broke the measurable rules before `art_lint.py` existed (2026-12-18). The lint warns
+instead of failing on them, so a small fix isn't blocked; redraw them to the rule when they're next
+touched and remove them from `KNOWN_DEBT` in the lint. Partial alpha: `props/secrets/well_light.png`,
+`props/temple/sun_receiver_glow.png`, `ui/icons/lantern.png`, the four `ui/touch_*` images,
+`vfx/kiana/*/sheet.png` and `vfx/particles/*`. Too many colours: `props/brazier_unlit.png` (252),
+`tiles/pixellab/dungeon_sandstone.png` (187).
+
 ## Reference lineup
 
 | Kiana v2 | Hilda | Tobi |
