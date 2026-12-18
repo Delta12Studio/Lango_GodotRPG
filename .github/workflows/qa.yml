@@ -1,0 +1,81 @@
+# Runs the same checks as scripts/check.sh on every pull request and every push to main,
+# plus the web export checks that are too slow for the Stop hook. Require the "qa" job
+# in the branch rules for main. No secrets are used or needed.
+name: qa
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GODOT: /tmp/godot/Godot_v4.8-stable_linux.x86_64
+      QA_HOME: /tmp/godot/home
+      QA_OUT: /tmp/kiana-qa/check
+      BASE_REF: origin/${{ github.base_ref || 'main' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: System packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq xvfb libgl1-mesa-dri libglu1-mesa python3-pil unzip
+
+      - name: Cache Godot 4.8 and export templates
+        uses: actions/cache@v4
+        with:
+          path: /tmp/godot
+          key: godot-4.8-stable-${{ hashFiles('game/tools/qa/setup_godot.sh') }}
+
+      - name: Install Godot
+        run: bash game/tools/qa/setup_godot.sh /tmp/godot
+
+      - name: scripts/check.sh (linters, import, startup, every suite, playthrough)
+        run: bash scripts/check.sh
+
+      - name: Web export (release and debug)
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p /tmp/kiana-qa/web_rel /tmp/kiana-qa/web_dbg
+          HOME=$QA_HOME "$GODOT" --headless --path game --export-release Web /tmp/kiana-qa/web_rel/index.html
+          HOME=$QA_HOME "$GODOT" --headless --path game --export-debug Web /tmp/kiana-qa/web_dbg/index.html
+
+      - uses: actions/setup-node@v4
+        if: ${{ !cancelled() }}
+        with:
+          node-version: 22
+
+      - name: Web check (startup, New Game, walking, fight frame rate)
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1
+          npx --prefix /tmp/pw playwright install --with-deps chromium
+          cd "$GITHUB_WORKSPACE"
+          NODE_PATH=/tmp/pw/node_modules node game/tools/qa/web_check.js /tmp/kiana-qa/web_rel /tmp/kiana-qa/web
+          NODE_PATH=/tmp/pw/node_modules node game/tools/qa/web_check.js /tmp/kiana-qa/web_dbg /tmp/kiana-qa/web_fight --fight
+
+      - name: Upload logs and screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ github.sha }}
+          path: |
+            /tmp/kiana-qa/check
+            /tmp/kiana-qa/web
+            /tmp/kiana-qa/web_fight
+          retention-days: 14
+          if-no-files-found: ignore
