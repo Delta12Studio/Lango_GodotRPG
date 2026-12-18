@@ -31,7 +31,7 @@ const WALLET := 250   ## the Big Wallet (Mira's reward)
 const LOADOUT: Array[StringName] = [&"bow", &"sword", &"shield", &"hook", &"bomb", &"arrows",
 		&"fire_rod", &"lantern", &"potion", &"big_quiver", &"big_wallet"]
 const AMMO: Array[StringName] = [&"arrows", &"bomb", &"potion"]
-const BARRIER_TEXT := "The road is closed while Willowbrook is a training camp. Open the pause menu and pick Travel to reach the training ground."
+const BARRIER_TEXT := "The road is closed while Willowbrook is a training camp. Open the pause menu and pick To Arena to reach the training ground."
 
 static var _enabled: Variant = null
 
@@ -80,6 +80,10 @@ static func start_run() -> void:
 	# Secrets that raise maximum mana (marked found, so the mana bar is full size).
 	for id in gs.MANA_SECRETS:
 		gs.set_flag(StringName("secret_" + String(id)))
+	# Every Piece of Heart counts as found, so trials do not add hearts on top of MAX_HEALTH.
+	for e in gs.secret_db.get("heart_pieces", []):
+		gs.set_flag(StringName("heart_piece_" + String(e.get("id", ""))))
+	gs.heart_pieces = gs.secret_db.get("heart_pieces", []).size()
 	gs.max_health = MAX_HEALTH
 	gs.add_glimmers(WALLET)
 	refill()
@@ -158,9 +162,15 @@ static func _barrier(entities: Node, at: Vector2) -> void:
 		prop.footprint = Vector2.ZERO   # the wall above blocks
 		prop.text = BARRIER_TEXT
 		entities.add_child(prop, true)
+	# The road's own direction sign stands here: it now says the road is closed.
+	var spot := Vector2(x + side * 30.0, at.y - 28)
+	for n in entities.get_children():
+		if n is Sign and (n as Sign).position.distance_to(spot) < 24.0:
+			(n as Sign).text = BARRIER_TEXT
+			return
 	var sign: Sign = load("res://scenes/props/sign.tscn").instantiate()
 	sign.name = "SandboxSign"
-	sign.position = Vector2(x + side * 30.0, at.y - 28)
+	sign.position = spot
 	sign.text = BARRIER_TEXT
 	entities.add_child(sign, true)
 

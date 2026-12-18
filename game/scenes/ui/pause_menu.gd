@@ -56,7 +56,8 @@ func open() -> void:
 	for b in _arena_buttons:
 		b.visible = in_arena
 	var target := Sandbox.travel_target(_area_path())
-	_travel_button.visible = target != ""
+	# Not mid screen-scroll: the area cannot change until the slide ends.
+	_travel_button.visible = target != "" and not _area_busy()
 	_travel_button.text = Sandbox.travel_label(_area_path())
 	_show_page("main")
 	opened.emit()
@@ -216,6 +217,11 @@ func _back_row(parent: Control) -> void:
 func _area_path() -> String:
 	var main := get_tree().get_first_node_in_group(&"main")
 	return main.area.scene_file_path if main and main.area else ""
+
+
+func _area_busy() -> bool:
+	var main := get_tree().get_first_node_in_group(&"main")
+	return main == null or main.area == null or main.area.is_transitioning()
 
 
 ## Sandbox travel: refills hearts, mana and ammo, then changes area.

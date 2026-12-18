@@ -95,6 +95,8 @@ func _run() -> void:
 	_check(gs.item_count(&"potion") == gs.max_count(&"potion"), "full potions")
 	_check(gs.mana == gs.mana_capacity() and gs.mana_capacity() == 100.0, "mana at its largest size, full")
 	_check(gs.max_glimmers == Sandbox.WALLET and gs.glimmers == Sandbox.WALLET, "Big Wallet, full")
+	_check(gs.heart_pieces == gs.secret_db.heart_pieces.size() and gs.collection_count("heart_pieces")[0] == gs.heart_pieces,
+			"every Piece of Heart counts as found")
 	_check(gs.equipped_item == &"bow", "the bow is on the item button")
 	change_scene_to_file("res://scenes/core/main.tscn")
 	await _frames(60)
@@ -109,6 +111,9 @@ func _run() -> void:
 	var doors: Array = main.area.get_node("Entities").get_children().filter(
 			func(n): return "interior" in n and not n.interior.is_empty())
 	_check(doors.is_empty(), "house doors are shut")
+	var signs: Array = main.area.get_node("Entities").get_children().filter(
+			func(n): return n.get("text") == Sandbox.BARRIER_TEXT and not String(n.name).begins_with("SandboxBarrier"))
+	_check(signs.size() == 2, "one closed-road sign at each barrier (%d)" % signs.size())
 	for side in [[Vector2(100, 422), &"move_left", "west"], [Vector2(870, 422), &"move_right", "east"]]:
 		for dy in [-24, -8, 8, 24]:
 			await _tp(side[0] + Vector2(0, dy))
