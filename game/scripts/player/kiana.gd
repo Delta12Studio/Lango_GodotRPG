@@ -116,6 +116,11 @@ func _state_move(delta: float) -> void:
 		move_and_slide()
 		_play(&"walk" if dir.length() > 0.1 else &"idle")
 		return
+	if elements.spraying() and _buffered(&"dash"):
+		elements.stop_spray()   # a dodge cuts the spray short
+		_take(&"dash")
+		_start_dash(dir)
+		return
 	if elements.spraying():
 		# A spray is held in front of her: strafe slowly, facing locked.
 		velocity = _strafe_velocity(dir)
@@ -138,7 +143,7 @@ func _state_move(delta: float) -> void:
 	if dir.length() > 0.1:
 		# B starts a dodge on press. Only use its held state after the dodge.
 		running = GameState.action_pressed(&"run") and not GameState.action_just_pressed(&"dash") \
-				and dir.length() > 0.5
+				and dir.length() > 0.5 and not ElementMagic.holding   # B is Fire while queuing
 		var mult := run_multiplier if running else 1.0
 		velocity = dir.normalized() * speed * mult * minf(dir.length() * 1.2, 1.0)
 		if running:

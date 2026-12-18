@@ -121,7 +121,10 @@ func jump_from(source: Node2D, damage: int) -> void:
 				best_d = d
 	if best:
 		ElementCaster.draw_arc(foe.global_position + Vector2(0, -10), best.global_position + Vector2(0, -10), foe.get_parent())
-		ElementHit.new("L").strike.call_deferred(best, damage, source)
+		var hit := ElementHit.new("L")   # the lambda keeps it alive until the deferred call
+		(func():
+			if is_instance_valid(best) and best.hp > 0:
+				hit.strike(best, damage, source)).call_deferred()
 
 
 func _physics_process(delta: float) -> void:

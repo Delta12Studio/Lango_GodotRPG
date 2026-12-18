@@ -306,6 +306,7 @@ func _first_button(node: Node) -> Control:
 # ------------------------------------------------------------------ quests page
 func _fill_quests() -> void:
 	for c in _quest_list.get_children():
+		_quest_list.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	if GameState.quests.is_empty():
 		_quest_list.add_child(_small_label("No quests yet. Talk to people!", UIStyle.MUTED))
@@ -334,6 +335,7 @@ func _fill_quests() -> void:
 # Pieces of Heart and secrets (data/secrets.json): the next heart's quarters, totals, and per area.
 func _fill_collection() -> void:
 	for c in _collection_box.get_children():
+		_collection_box.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 8)
@@ -383,6 +385,7 @@ func _small_label(text: String, color: Color) -> Label:
 # ------------------------------------------------------------------ settings page
 func _fill_settings() -> void:
 	for c in _settings_box.get_children():
+		_settings_box.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	var s: Dictionary = SaveManager.settings
 	_toggle_row("Autosave", s.get("autosave", true), func(v): SaveManager.set_setting("autosave", v))
@@ -489,6 +492,7 @@ func _combo_pages() -> Array:
 
 func _fill_combos() -> void:
 	for c in _combo_box.get_children():
+		_combo_box.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	var pages := _combo_pages()
 	_combo_group = clampi(_combo_group, 0, pages.size() - 1)
@@ -524,14 +528,15 @@ func _fill_combos() -> void:
 			icons.add_child(t)
 		var name := _small_label(("* " if ElementMagic.tried.has(k) else "") + ElementSpells.spell_name(k),
 				ElementSpells.COLORS[ElementSpells.dominant(k)])
-		name.custom_minimum_size.x = 84
+		name.custom_minimum_size.x = 84 if wide else 92
+		name.clip_text = true
 		row.add_child(name)
 		var cd := _small_label("%s s" % str(ElementSpells.cooldown(k)), UIStyle.CREAM)
 		cd.custom_minimum_size.x = 28
 		row.add_child(cd)
 		if wide:
 			row.add_child(_small_label(ElementSpells.describe(k), UIStyle.MUTED))
-	_combo_box.add_child(_small_label("Hold Space/RT, tap elements, release. U/LB: around, H/LT: imbue.", UIStyle.MUTED))
+	_combo_box.add_child(_small_label("Hold Space/F/RT, tap elements, release. U/LB: around, H/LT: imbue.", UIStyle.MUTED))
 
 
 func _arena_magic() -> ElementMagic:
@@ -541,6 +546,7 @@ func _arena_magic() -> ElementMagic:
 
 func _fill_arena() -> void:
 	for c in _arena_box.get_children():
+		_arena_box.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
 	var reset := _menu_button(_arena_box, "Reset all cooldowns", func():

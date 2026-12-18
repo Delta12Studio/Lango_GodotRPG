@@ -177,6 +177,11 @@ func spawn_practice(index: int) -> Node2D:
 	e.position = position + (BOSS_SPOT if boss else spawn_points[n % spawn_points.size()])
 	e.add_to_group(&"practice_enemy")
 	parent.add_child(e)
+	# Keep practice foes (and Kiana) in the arena: the gate stays shut while any are left.
+	var g := get_node_or_null(gate)
+	if g and g.has_method(&"close"):
+		g.close()
+	e.tree_exited.connect(_practice_left)
 	if boss:
 		_show_boss_bar(e)
 		e.died.connect(func(_x): if is_instance_valid(_bar): _bar.queue_free(), CONNECT_ONE_SHOT)
@@ -193,6 +198,16 @@ func clear_practice() -> void:
 			e.queue_free()
 	if is_instance_valid(_bar):
 		_bar.queue_free()
+
+
+func _practice_left() -> void:
+	if not is_inside_tree() or is_running():
+		return
+	await get_tree().process_frame
+	if get_tree().get_nodes_in_group(&"practice_enemy").is_empty() and not is_running():
+		var g := get_node_or_null(gate)
+		if g and g.has_method(&"open"):
+			g.open()
 
 
 func _track_enemy(e: Node) -> void:

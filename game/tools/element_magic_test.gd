@@ -136,7 +136,13 @@ func _input_and_cooldown() -> void:
 	await _frames(40)
 	_check(foe.hp == hp and magic.queue == [E.EARTH], "a cooling combo does not cast and stays queued")
 	magic.cancel()
-	_check(not gs.is_menu_held(&"attack") or true, "release guard")
+	Input.action_press(&"attack")
+	var guard: Array[StringName] = [&"attack"]
+	gs.guard_actions(guard)
+	_check(gs.is_menu_held(&"attack") and not gs.action_just_pressed(&"attack"),
+			"a key still held after release is guarded")
+	Input.action_release(&"attack")
+	await _frames(3)
 	magic.reset_cooldowns()
 	_check(magic.cooldown_left("E") == 0.0, "reset clears cooldowns")
 	# holding the element buttons never swings the sword or dodges
@@ -262,6 +268,115 @@ func _imbue() -> void:
 	await _frames(20)
 	_check(foe.hp <= 60 - 4 and ST.of(foe).burning > 0.0, "an imbued slash deals +2 and burns (hp %d)" % foe.hp)
 	await _shot("imbued_slash")
+	# imbued Lightning arcs to a second foe close by
+	await _clear()
+	magic.reset_cooldowns()
+	var a := _target(Vector2(22, 0), "res://scenes/enemies/slime.tscn", 80)
+	var b := _target(Vector2(46, 0), "res://scenes/enemies/slime.tscn", 80)
+	await _cast([E.LIGHTNING], &"element_imbue")
+	Input.action_press(&"attack")
+	await _frames(2)
+	Input.action_release(&"attack")
+	await _frames(20)
+	_check(a.hp < 80 and b.hp == 78, "an imbued Lightning slash jumps to the next foe (a %d, b %d)" % [a.hp, b.hp])
+	magic.cancel()
+	magic.imbue_left = 0.0
+
+
+## Real key and pad events (not only Input.action_press) for the hold, a tap and the release.
+func _key(code: Key, down: bool) -> void:
+	var ev := InputEventKey.new()
+	ev.keycode = code
+	ev.physical_keycode = code
+	ev.pressed = down
+	Input.parse_input_event(ev)
+
+
+func _pad_button(button: JoyButton, down: bool) -> void:
+	var ev := InputEventJoypadButton.new()
+	ev.button_index = button
+	ev.pressed = down
+	Input.parse_input_event(ev)
+
+
+func _pad_axis(axis: JoyAxis, value: float) -> void:
+	var ev := InputEventJoypadMotion.new()
+	ev.axis = axis
+	ev.axis_value = value
+	Input.parse_input_event(ev)
+
+
+func _real_input() -> void:
+	await _clear()
+	magic.reset_cooldowns()
+	var foe := _target(Vector2(30, 0))
+	_key(KEY_F, true)
+	await _frames(2)
+	_key(KEY_K, true)
+	await _frames(2)
+	_key(KEY_K, false)
+	await _frames(1)
+	_check(magic.queue == [E.EARTH], "F held + K key queues Earth")
+	_key(KEY_F, false)
+	await _frames(40)
+	_check(foe.hp < 60, "releasing F throws the rock (hp %d)" % foe.hp)
+	# gamepad: RT held, B is Fire, and B must not make her sprint
+	magic.reset_cooldowns()
+	_pad_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)
+	_pad_axis(JOY_AXIS_LEFT_X, 1.0)
+	await _frames(3)
+	_pad_button(JOY_BUTTON_B, true)
+	await _frames(6)
+	_check(magic.queue == [E.FIRE] and not hero.running, "RT + B queues Fire without running (running=%s)" % hero.running)
+	_pad_button(JOY_BUTTON_B, false)
+	_pad_axis(JOY_AXIS_LEFT_X, 0.0)
+	await _frames(1)
+	magic.cancel()
+	_pad_axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+	await _frames(4)
+	# a dodge cuts a spray short
+	magic.reset_cooldowns()
+	await _cast([E.FIRE, E.FIRE, E.FIRE])
+	await _frames(12)   # past the 6-frame cast pose
+	_check(magic.spraying(), "Inferno sprays")
+	Input.action_press(&"dash")
+	await _frames(2)
+	Input.action_release(&"dash")
+	await _frames(2)
+	_check(not magic.spraying() and hero.state == hero.State.DASH, "dodging cancels the spray")
+	await _frames(30)
+
+
+func _arena_menu_focus() -> void:
+	var menu := get_first_node_in_group(&"pause_menu")
+	menu.open()
+	await process_frame
+	for visit in 2:
+		menu._show_page("arena")
+		await process_frame
+		var f := root.gui_get_focus_owner()
+		_check(f != null and is_instance_valid(f) and not f.is_queued_for_deletion() and menu._pages["arena"].is_ancestor_of(f),
+				"Arena Tools has focus on visit %d" % (visit + 1))
+	menu._combo_group = 0
+	menu._show_page("combos")
+	await process_frame
+	var g: Control = root.gui_get_focus_owner()
+	g.pressed.emit()
+	await process_frame
+	var f2 := root.gui_get_focus_owner()
+	_check(menu._combo_group == 1 and f2 != null and not f2.is_queued_for_deletion() and menu._pages["combos"].is_ancestor_of(f2),
+			"combo page button keeps focus after flipping")
+	menu.close()
+	await _frames(3)
+	# practice foes keep the gate shut until they are gone
+	var trials := get_first_node_in_group(&"combat_trials")
+	var gate := trials.get_node(trials.gate)
+	trials.spawn_practice(0)
+	await _frames(2)
+	_check(not gate.is_open, "the gate shuts while practice foes are out")
+	trials.clear_practice()
+	await _frames(4)
+	_check(gate.is_open, "the gate opens once the arena is clear")
 
 
 func _hud_and_tools() -> void:
@@ -344,6 +459,8 @@ func _run() -> void:
 	await _reactions()
 	await _boss_immunity()
 	await _imbue()
+	await _real_input()
+	await _arena_menu_focus()
 	await _hud_and_tools()
 	await _busy_fight()
 	if not failed:

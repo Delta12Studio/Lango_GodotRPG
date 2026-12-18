@@ -36,7 +36,15 @@ static func show(foe: Node2D, amount: int) -> void:
 	l.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var parent := foe.get_parent()
 	parent.add_child(l)
-	l.global_position = foe.global_position + Vector2(-20 + randf_range(-5.0, 5.0), -42)
+	# Hits that land together (shard fans, Glacier) stack upward instead of on top of each other.
+	var now := Time.get_ticks_msec()
+	var n := 0
+	if now - int(foe.get_meta(&"dn_time", -1000)) < 350:
+		n = int(foe.get_meta(&"dn_count", 0)) + 1
+	foe.set_meta(&"dn_time", now)
+	foe.set_meta(&"dn_count", n)
+	var side := 0.0 if n == 0 else (8.0 if n % 2 == 1 else -8.0)
+	l.global_position = foe.global_position + Vector2(-20 + side + randf_range(-2.0, 2.0), -42 - 9.0 * mini(n, 4))
 	var tw := l.create_tween()
 	tw.tween_property(l, "position:y", l.position.y - 12.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.25).set_delay(0.4)
