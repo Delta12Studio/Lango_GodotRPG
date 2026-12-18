@@ -3,6 +3,18 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
+## Previous handoff | 13 Combat sandbox mode
+
+The Lead Designer asked for a combat sandbox for focused combat work, keeping all content.
+`kiana/sandbox_mode=true` in game/project.godot: New Game starts in Willowbrook with every
+weapon, item and upgrade, 8 full hearts and full ammo. Roads out of town and house doors are
+closed; the pause menu travels "To Arena" / "To Town" and refills. Sandbox saves are separate.
+Set it to false for the full game, which plays and saves exactly as before. While it is on,
+tasks and QA check only the town and the arena (AGENTS.md "Combat sandbox mode").
+
+**Next playtest** — New Game, walk to both closed roads, pause and pick To Arena, fight with
+bombs, bow and elements, then To Town. Is anything missing from the loadout?
+
 ## Previous handoff | 12 Element magic (training ground)
 
 The Lead Designer asked for a Magicka-style element queue in place of Guardian magic, in

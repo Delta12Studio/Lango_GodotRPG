@@ -16,6 +16,7 @@ the pass allowance until their status is known.
 | Living World first pass | Art, Engineering, World, World Logic, QA | 0 | 0 | Unmeasured | Existing art, rendered route and shrine tests, isolated save checks |
 | Combat and arena fixes | Art, Engineering, World, QA | 0 | 0 | Unmeasured | Existing sprites, native-size captures and 20 isolated Godot tests |
 | Guardian Arsenal infusions | Art, QA | 0 | 0 | Unmeasured | Reused weapon and effect sheets, reviewed native-size HUD and combat captures |
+| Elemental Mayhem ground pools | Art, Engineering, QA | 10 | 7 | Unmeasured | Two 1-unit tilesets used (lava and scorch 8b226980, ice and mud a6984a72), five rejected 1-unit samples, native-size captures |
 
 For a new art pass record the allowance before submission. Estimate it from
 the requested deliverables and current tool quotes. Start with one representative

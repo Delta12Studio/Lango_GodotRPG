@@ -35,6 +35,9 @@ SUITES = {
     "combat": ("COMBAT TEST PASS", True, []),
     "desert": ("DESERT TEST PASS", True, []),
     "element_magic": ("ELEMENT MAGIC TEST PASS", True, []),
+    "mayhem": ("MAYHEM TEST PASS", False, []),
+    "mayhem_imbue": ("MAYHEM IMBUE TEST PASS", False, []),
+    "arena_tools": ("ARENA TOOLS TEST PASS", True, []),
     "fury": ("FURY TEST PASS", False, []),
     "infusion": ("INFUSION TEST PASS", True, []),
     "interiors": ("INTERIORS TEST PASS", False, []),
@@ -56,8 +59,8 @@ SUITES = {
     "qa_playthrough": ("QA PLAYTHROUGH PASS", True, []),   # tools/qa_playthrough.gd, real key + pad events
 }
 # The combat sandbox scope: the town, the arena, combat systems, saves and UI basics.
-SANDBOX_SUITES = {"audio_shutdown", "collision", "combat", "element_magic", "fury", "infusion",
-                  "item_get", "magic", "sandbox", "save", "save_picker", "spin_run",
+SANDBOX_SUITES = {"arena_tools", "audio_shutdown", "collision", "combat", "element_magic", "fury", "infusion",
+                  "item_get", "magic", "mayhem", "mayhem_imbue", "sandbox", "save", "save_picker", "spin_run",
                   "trial_rewards", "village", "scene_load_check"}
 NOT_TESTS = {"scene_load_check", "qa_playthrough"}      # scripts named without the _test suffix
 ERROR = re.compile(r"SCRIPT ERROR|^\s*ERROR:|USER ERROR|^\s*WARNING:|USER WARNING|"

@@ -17,6 +17,7 @@ const MAX_CHIPS := 5
 
 var magic: ElementMagic
 var _sig := ""
+var _dps := -1
 
 
 func _ready() -> void:
@@ -32,6 +33,9 @@ func _process(_delta: float) -> void:
 	# Redraw only when something visible changed (cooldowns in 0.1 s steps).
 	var sig := "%s|%d|%s|%d|%s" % [magic.queue, magic.mode, ElementMagic.holding,
 			int(magic.imbue_left * 10.0), magic.imbue_key]
+	var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
+	_dps = trials.dps if trials and trials.show_dps else -1
+	sig += "|%d|" % _dps
 	for k in magic.cooldowns:
 		sig += "%s%d" % [k, int(magic.cooldowns[k] * 10.0)]
 	if sig != _sig:
@@ -44,6 +48,8 @@ func _draw() -> void:
 		return
 	var w := PAD * 2 + SLOT * 3 + GAP * 2
 	var h := PAD * 2 + SLOT
+	if _dps >= 0:
+		_text_chip(Vector2(w + 3, 0), "%d DPS" % _dps, UIStyle.TEAL)
 	UIStyle.draw_frame(self, Rect2(0, 0, w, h), Color(UIStyle.FILL, UIStyle.PANEL_ALPHA),
 			UIStyle.TEAL if ElementMagic.holding else UIStyle.LINE)
 	var key := magic.queue_key()

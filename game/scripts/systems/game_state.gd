@@ -179,6 +179,9 @@ func reset_run() -> void:
 
 
 func damage(amount: int) -> void:
+	var arena := get_tree().get_first_node_in_group(&"element_arena")
+	if arena and arena.infinite_player:
+		return
 	if health <= 0:
 		return
 	health = maxi(health - amount, 0)

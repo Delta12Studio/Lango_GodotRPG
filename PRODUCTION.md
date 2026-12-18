@@ -6,17 +6,19 @@ PixelLab IDs are in [docs/history/handoffs.md](docs/history/handoffs.md).
 At a milestone change, move the current handoff to the top of that file and write the new
 one here: goal, approved scope, what was verified, gaps, and the next thing to playtest.
 
-## Current handoff | 13 Combat sandbox mode
+## Current handoff | 14 Elemental Mayhem (training ground)
 
-The Lead Designer asked for a combat sandbox for focused combat work, keeping all content.
-`kiana/sandbox_mode=true` in game/project.godot: New Game starts in Willowbrook with every
-weapon, item and upgrade, 8 full hearts and full ammo. Roads out of town and house doors are
-closed; the pause menu travels "To Arena" / "To Town" and refills. Sandbox saves are separate.
-Set it to false for the full game, which plays and saves exactly as before. While it is on,
-tasks and QA check only the town and the arena (AGENTS.md "Combat sandbox mode").
+The 38 element combos now feel different from each other. Two and three element casts add moving
+fronts, growing rings, storms, meteors, boulders and tidal waves. Spells leave water, ice, mud, fire
+or lava on the ground, and those react: lightning electrifies water, ice freezes it, fire turns it to
+steam. Frozen foes shatter, burning foes explode, and wet packs conduct. Each combo also changes the
+sword and the bow. Arena Tools gained groups of up to 20 foes, a practice dummy, a DPS readout,
+infinite health and camera shake. Everything stays inside the training ground. Details:
+[spells](docs/elemental-mayhem.md), [imbues](docs/mayhem-weapons.md), STUDIO.md "Element magic".
 
-**Next playtest** — New Game, walk to both closed roads, pause and pick To Arena, fight with
-bombs, bow and elements, then To Town. Is anything missing from the loadout?
+**Next playtest** — Pause and pick To Arena (or F9 in a debug build). Spawn a mixed group of 10. Try Water x3 then
+Lightning x3, Ice x3 into a heavy sword hit, and Fire x2 + Earth. Are two-element casts still worth
+using next to the three-element ones? Is a 20-foe fight readable?
 
 ## Next design review
 

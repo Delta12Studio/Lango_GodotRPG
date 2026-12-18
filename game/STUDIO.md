@@ -280,7 +280,17 @@ changed. Tests of the old magic in the arena set `ElementMagic.disabled = true`.
   clear the arena). Damage numbers: `scripts/vfx/damage_numbers.gd`.
 - Effects: pixelfx sheets as downloaded, played by `VfxPlus` (smooth filter, optional additive
   glow copy). See ART.md "Element magic effects".
-- Test: `tools/element_magic_test.gd` (suite `element_magic`), prints `ELEMENT MAGIC TEST PASS`.
+- Elemental Mayhem (what each combo does, reactions, limits: [spells](../docs/elemental-mayhem.md),
+  [imbues](../docs/mayhem-weapons.md)), active only while a node is in `element_arena`:
+  `scripts/player/mayhem_wave.gd` (fronts, rings, blasts), `scripts/items/mayhem_field.gd` (ground
+  pools, reactions, chain bursts), `scripts/items/mayhem_weapon.gd` (imbued sword and bow),
+  `scripts/vfx/mayhem_fx.gd` (sound, shake and accents), `scripts/objects/practice_dummy.gd`.
+  Everything they spawn joins `mayhem_effect`, so clearing the arena removes it.
+- Ground pools: `assets/vfx/mayhem/ground.png` holds five 16 px tiles (water, ice, mud, scorched earth,
+  lava), cut to a ragged ellipse by `assets/vfx/shaders/mayhem_ground.gdshader`. No partial alpha: they
+  grow and shrink. They draw at z -7 (rim) and -6 (surface), under boss telegraphs.
+- Tests: `tools/element_magic_test.gd`, `tools/mayhem_test.gd` (all 38 spells, reactions, 20-foe stress),
+  `tools/mayhem_imbue_test.gd` and `tools/arena_tools_test.gd`. `tools/mayhem_showcase.gd` is a demo.
 
 ### Bosses
 - `BossArena` (`scripts/objects/boss_arena.gd`) runs a fight in one room: Kiana crosses `trigger_line`,

@@ -95,8 +95,8 @@ func slowmo(scale := 0.4, time := 0.5) -> void:
 
 ## Spawns an effect at a global position. Returns the effect node (AnimatedSprite2D for sheets,
 ## CPUParticles2D for particle presets). One-shot effects free themselves; looping ones stay until freed.
-func spawn(effect: StringName, pos: Vector2, rotation := 0.0, parent: Node = null) -> Node2D:
-	var node := make(effect)
+func spawn(effect: StringName, pos: Vector2, rotation := 0.0, parent: Node = null, lit := true) -> Node2D:
+	var node := make(effect, lit)
 	if node == null:
 		return null
 	if parent == null:
@@ -117,8 +117,9 @@ func spawn_dir(effect: StringName, pos: Vector2, dir: Vector2, parent: Node = nu
 
 
 ## Spawns an effect as a child of `target` so it follows it (status icons, shields, burning...).
-func attach(effect: StringName, target: Node2D, offset := Vector2.ZERO) -> Node2D:
-	var node := make(effect)
+## `lit` false leaves out the night light (see make()).
+func attach(effect: StringName, target: Node2D, offset := Vector2.ZERO, lit := true) -> Node2D:
+	var node := make(effect, lit)
 	if node == null:
 		return null
 	target.add_child(node)
@@ -127,7 +128,9 @@ func attach(effect: StringName, target: Node2D, offset := Vector2.ZERO) -> Node2
 
 
 ## Builds an effect node without adding it to the tree (used by FxLoop and the gallery).
-func make(effect: StringName) -> Node2D:
+## `lit` false leaves out the TUNING light. Use it for short-lived effects spawned often:
+## on the web every PointLight2D that enters the tree stalls the frame for about 0.6 s.
+func make(effect: StringName, lit := true) -> Node2D:
 	if VfxParticles.has_preset(effect):
 		return VfxParticles.make(effect)
 	var frames := get_frames(effect)
@@ -147,7 +150,7 @@ func make(effect: StringName) -> Node2D:
 	spr.offset = -_pivot(effect)  # sheet pivot (meta.pixelfx.pivot) lands on the node origin
 	if not frames.get_animation_loop(&"default"):
 		spr.animation_finished.connect(spr.queue_free)
-	if tune.has("light"):
+	if lit and tune.has("light"):
 		spr.add_child(make_light(tune["light"]))
 	spr.play(&"default")
 	return spr
@@ -206,6 +209,11 @@ func flash(target: CanvasItem, color := Color.WHITE, time := 0.12) -> void:
 
 ## Shakes the active Camera2D. strength in pixels. Uses RoomCamera.shake() when available.
 func shake(strength := 3.0, time := 0.2) -> void:
+	var arena := get_tree().get_first_node_in_group(&"combat_trials")
+	if arena:
+		strength *= arena.shake_scale
+		if strength <= 0.0:
+			return
 	var cam := get_viewport().get_camera_2d()
 	if cam == null:
 		return
