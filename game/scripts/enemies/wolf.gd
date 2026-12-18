@@ -22,7 +22,7 @@ var _lunge_dir: Vector2
 ## in a pocket (bog on one side, trees on the other) flipped every frame and stood still.
 var _flip_cd: float = 0.0
 ## Packmates this close wake up together when one of them notices Kiana.
-const PACK_CALL_RADIUS := 160.0
+const PACK_CALL_RADIUS := 180.0
 ## Wolves keep this far inside their own screen-room.
 const ROOM_MARGIN := 10.0
 ## Top-left of the screen-room the wolf belongs to: the one it stands in on its first
