@@ -1,6 +1,6 @@
 // QA web check for The Legend of Kiana: startup log and frame rate of a web export.
 //
-//   node game/tools/qa/web_check.js <export dir with index.html> <out dir> [--fight]
+//   node game/tools/qa/web_check.js <export dir with index.html> <out dir> [--fight] [--fps-advisory]
 //
 // Serves the export on localhost, opens it in headless Chromium (Playwright), and:
 //  1. records every console message; Godot's errors and warnings (and page errors) are problems
@@ -8,6 +8,7 @@
 //  3. measures frames per second (requestAnimationFrame) for 8 s walking around
 //  4. with --fight (needs a debug export, F9 warps to the training ground): starts trial 3
 //     "The Pack" at the trial board, swings and dodges for 12 s and measures the frame rate there
+// --fps-advisory reports frame rates as WARN without failing (for CI runners).
 // Writes <out>/web_report.json and screenshots; exit 1 on problems.
 // Headless Chromium here renders WebGL in software (SwiftShader), so frame rates are a floor,
 // not what a player's GPU gets: compare them run to run, and confirm drops on real hardware.
@@ -18,8 +19,11 @@ const path = require('path');
 
 const [dir, out] = process.argv.slice(2);
 const fight = process.argv.includes('--fight');
+// --fps-advisory (CI): software WebGL on a shared runner is noisy, so frame rates are
+// reported as WARN instead of failing the run. Console errors and startup still fail.
+const fpsAdvisory = process.argv.includes('--fps-advisory');
 if (!dir || !out) {
-  console.error('usage: node web_check.js <export dir> <out dir> [--fight]');
+  console.error('usage: node web_check.js <export dir> <out dir> [--fight] [--fps-advisory]');
   process.exit(2);
 }
 fs.mkdirSync(out, { recursive: true });
@@ -73,7 +77,11 @@ async function tap(page, key, hold = 60) {
   page.on('console', (m) => log.push({ type: m.type(), text: m.text() }));
   page.on('pageerror', (e) => log.push({ type: 'pageerror', text: String(e) }));
   const report = { url, fight, steps: [] };
-  const step = (name, ok, extra = {}) => { report.steps.push({ name, ok, ...extra }); console.log(ok ? 'ok  ' : 'FAIL', name, JSON.stringify(extra)); };
+  const step = (name, ok, extra = {}) => {
+    const advisory = fpsAdvisory && name.startsWith('frame rate') && !ok;
+    report.steps.push({ name, ok: ok || advisory, advisory, ...extra });
+    console.log(ok ? 'ok  ' : advisory ? 'WARN' : 'FAIL', name, JSON.stringify(extra));
+  };
   try {
     await page.goto(url);
     const canvas = page.locator('canvas');

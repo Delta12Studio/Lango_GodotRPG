@@ -37,6 +37,15 @@ vibrant. This is an exception to the pixel-only rule above for these effects onl
 adds an additive glow copy for fire, lightning, ice and water. Do not recolour or redraw them.
 The five HUD element icons (`assets/ui/elements/`, PixelLab pixen 16x16) follow the normal rule.
 
+## Known art debt
+
+These images broke the measurable rules before `art_lint.py` existed (2026-12-18). The lint warns
+instead of failing on them, so a small fix isn't blocked; redraw them to the rule when they're next
+touched and remove them from `KNOWN_DEBT` in the lint. Partial alpha: `props/secrets/well_light.png`,
+`props/temple/sun_receiver_glow.png`, `ui/icons/lantern.png`, the four `ui/touch_*` images,
+`vfx/kiana/*/sheet.png` and `vfx/particles/*`. Too many colours: `props/brazier_unlit.png` (252),
+`tiles/pixellab/dungeon_sandstone.png` (187).
+
 ## Reference lineup
 
 | Kiana v2 | Hilda | Tobi |
@@ -70,7 +79,9 @@ character a distinct silhouette and palette. Reserve Kiana's costume for her.
 | Props and terrain | Compare with local scenery such as the Willowbrook cottage. Align to the 16 px grid, inspect repeated tiles for seams and walk Kiana behind tall props to check overlap. |
 | UI and effects | Compare with the HUD and nearby effects at 480×270. Verify text and silhouettes stay legible on light and dark terrain, including during motion. |
 
-Use nearest filtering and integer display scaling. Inspect the asset in Godot
+Run `python3 game/tools/qa/art_lint.py <files>` from the repo root
+first: it rejects partial alpha, more than 128 colours and sprites over 128 px (CI runs it on
+every changed image). Use nearest filtering and integer display scaling. Inspect the asset in Godot
 at gameplay scale alongside Kiana. A magnified preview can help diagnose pixels.
 If the in-game check is unavailable, mark it **unverified**.
 
