@@ -60,6 +60,7 @@ action `{"open_shop": "forest_shop"}`, which emits `DialogueManager.shop_request
 - `start`: a node id, or a list of `{if, node}` tried in order (first match wins).
 - `lines`: one page each; BBCode allowed. `{player}`, `{glimmers}`, `{flag:name}` are filled in.
 - `choices` show with the last line. A choice without `next` ends the dialogue.
+- `"cancel": true` marks the choice that B / Esc moves the cursor to ("Back", "Leave", "Not now"); a second B picks it. Mark one per list; a list of topics only (no way out) leaves it unmarked and B does nothing.
 - `next`: node after the last line when there are no choices; leave it out to end.
 
 **Conditions** (`if`, combine with ` and `, negate with `!`): `flag:x`, `item:bow`,

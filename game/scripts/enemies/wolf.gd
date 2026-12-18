@@ -18,6 +18,16 @@ var state: S = S.IDLE
 var _t: float = 0.0
 var _spin: float = 1.0
 var _lunge_dir: Vector2
+## Time left before the prowl may flip its circling direction again. Without it a wolf
+## in a pocket (bog on one side, trees on the other) flipped every frame and stood still.
+var _flip_cd: float = 0.0
+## Packmates this close wake up together when one of them notices Kiana.
+const PACK_CALL_RADIUS := 160.0
+## Wolves keep this far inside their own screen-room.
+const ROOM_MARGIN := 10.0
+## Top-left of the screen-room the wolf belongs to: the one it stands in on its first
+## physics frame (after spawners have placed it), and again after a reset.
+var _room_origin := Vector2.INF
 
 
 func _ready() -> void:
@@ -28,6 +38,7 @@ func _ready() -> void:
 func reset_enemy() -> void:
 	super()
 	state = S.IDLE
+	_room_origin = Vector2.INF
 
 
 func _interrupted() -> void:
@@ -56,9 +67,9 @@ func _ai(delta: float) -> void:
 			sprite.speed_scale = 1.0
 			_play(&"idle")
 			if d.length() < notice_radius:
-				state = S.PROWL
-				_t = randf_range(1.0, 2.0)
+				_notice()
 				Audio.sfx(&"wolf_howl")   # the pack's first wolf howls; the gap keeps the rest quiet
+				_call_pack()
 		S.PROWL:
 			var mate := _pack_attacker()
 			var v: Vector2
@@ -73,8 +84,10 @@ func _ai(delta: float) -> void:
 				var ring := (d.length() - prowl_radius) / prowl_radius
 				v = radial.orthogonal() * _spin + radial * clampf(ring * 2.0, -1.0, 1.0)
 			velocity = velocity.move_toward(v.normalized() * run_speed, 500.0 * delta)
-			if blocked_ahead(velocity, 14.0):
+			_flip_cd -= delta
+			if _flip_cd <= 0.0 and blocked_ahead(velocity, 14.0):
 				_spin = -_spin
+				_flip_cd = 0.6
 			face(velocity)
 			sprite.speed_scale = 1.0
 			_play(&"run")
@@ -119,6 +132,39 @@ func _ai(delta: float) -> void:
 				state = S.PROWL
 				_t = randf_range(1.2, 2.4)
 				_spin = -_spin if randf() < 0.4 else _spin
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	_keep_in_room()
+
+
+func _notice() -> void:
+	state = S.PROWL
+	_t = randf_range(1.0, 2.0)
+
+
+## Wakes the idle wolves of this pack (same room, close by).
+func _call_pack() -> void:
+	for e in get_tree().get_nodes_in_group(&"enemies"):
+		if e != self and e.get_script() == get_script() and e.active and e.state == S.IDLE \
+				and e.global_position.distance_to(global_position) < PACK_CALL_RADIUS:
+			e._notice()
+
+
+## Wolves never chase or back off out of their own screen: clamp to the room the
+## wolf started in (rooms are GameState.ROOM_SIZE screens on the area grid).
+## Positions are in the area's space (enemies sit in its Entities node at the origin).
+func _keep_in_room() -> void:
+	var size := Vector2(GameState.ROOM_SIZE)
+	if _room_origin == Vector2.INF:
+		_room_origin = (position / size).floor() * size
+	var room := _room_origin
+	var lo := room + Vector2(ROOM_MARGIN, ROOM_MARGIN + 8.0)
+	var hi := room + size - Vector2(ROOM_MARGIN, ROOM_MARGIN)
+	var clamped := position.clamp(lo, hi)
+	if clamped != position:
+		position = clamped
 
 
 func knock_back(dir: Vector2, force: float) -> void:

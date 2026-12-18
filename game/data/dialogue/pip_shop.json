@@ -43,7 +43,8 @@
 					"next": "gossip"
 				},
 				{
-					"text": "Just looking"
+					"text": "Just looking",
+					"cancel": true
 				}
 			]
 		},

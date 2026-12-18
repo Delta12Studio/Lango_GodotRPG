@@ -75,7 +75,8 @@
 					"next": "spar"
 				},
 				{
-					"text": "Leave"
+					"text": "Leave",
+					"cancel": true
 				}
 			]
 		},
@@ -146,6 +147,7 @@
 				},
 				{
 					"text": "Back",
+					"cancel": true,
 					"next": "board"
 				},
 				{
@@ -200,6 +202,7 @@
 				},
 				{
 					"text": "Back",
+					"cancel": true,
 					"next": "board"
 				}
 			]
@@ -251,6 +254,7 @@
 				},
 				{
 					"text": "Back",
+					"cancel": true,
 					"next": "spar"
 				}
 			]
@@ -298,6 +302,7 @@
 				},
 				{
 					"text": "Back",
+					"cancel": true,
 					"next": "spar2"
 				},
 				{

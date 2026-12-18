@@ -93,8 +93,8 @@ func _talk(npc_name: String, picks: Array = [], shot := "") -> void:
 	await create_timer(0.3, true).timeout
 
 
-## B on a dialogue choice list: the first press moves the cursor to the last choice
-## ("Nothing, thanks."), the second picks it and the talk ends.
+## B on a dialogue choice list: the first press moves the cursor to the choice marked
+## "cancel" ("Nothing, thanks."), the second picks it and the talk ends.
 func _cancel_choice_check() -> void:
 	var box: Node = null
 	for n in root.find_children("*", "Control", true, false):
@@ -116,7 +116,7 @@ func _cancel_choice_check() -> void:
 	await _frames(2)
 	var choices: Node = box._choices_box
 	var last: Node = choices.get_child(choices.get_child_count() - 1)
-	_check(dm.is_active() and root.gui_get_focus_owner() == last, "B moves the cursor to the last choice")
+	_check(dm.is_active() and root.gui_get_focus_owner() == last, "B moves the cursor to \"Nothing, thanks.\"")
 	_push(&"ui_cancel")
 	await _frames(4)
 	_check(not dm.is_active(), "B again picks it and the talk ends")

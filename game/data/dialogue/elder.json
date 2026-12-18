@@ -52,7 +52,8 @@
 					"next": "guardians"
 				},
 				{
-					"text": "I'm going."
+					"text": "I'm going.",
+					"cancel": true
 				}
 			]
 		},
@@ -94,7 +95,8 @@
 					"next": "guardians"
 				},
 				{
-					"text": "Thank you."
+					"text": "Thank you.",
+					"cancel": true
 				}
 			]
 		},
