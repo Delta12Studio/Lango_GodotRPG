@@ -688,21 +688,6 @@ def perfect_dodge():
     return reverb(fade(mix((whoosh, 0, 0.8), (shimmer, 0.1, 0.6))), 0.35, 0.25)
 
 
-def guard_break():
-    """The shield gives way: a crack and a dull thud."""
-    crack = noise_burst(0.12, 9000, 900, 0.03, nes=6000)
-    clank = metal(620, 0.4, 0.1) + metal(870, 0.4, 0.08) * 0.6
-    thud = tone("sine", 140, 40, 0.25, 0.1)
-    return mix((crack, 0, 0.8), (clank, 0, 0.5), (thud, 0.01, 0.9))
-
-
-def stamina_empty():
-    """Out of breath: a short dry rasp, two quick low blips."""
-    rasp = bandpass(noise_burst(0.12, 3000, 1200, 0.06), 700, 2600)
-    a = note(midi("D4"), 0.04, "pulse", 0.5, a=0.001, d=0.02, s=0.6, r=0.02)
-    return mix((rasp, 0, 0.6), (a, 0, 0.35), (a, 0.07, 0.3))
-
-
 def counter_hit():
     """A riposte or counter lands: the heavy hit with a sharp high crack on top."""
     crack = highpass(noise_burst(0.05, 14000, 5000, 0.01), 3000)
