@@ -510,7 +510,7 @@ func _fill_combos() -> void:
 	var wide := _combo_group < 3
 	var grid := GridContainer.new()
 	grid.columns = 1 if wide else 2
-	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 1)
 	_combo_box.add_child(grid)
 	for k: String in keys:
@@ -528,7 +528,7 @@ func _fill_combos() -> void:
 			icons.add_child(t)
 		var name := _small_label(("* " if ElementMagic.tried.has(k) else "") + ElementSpells.spell_name(k),
 				ElementSpells.COLORS[ElementSpells.dominant(k)])
-		name.custom_minimum_size.x = 84 if wide else 92
+		name.custom_minimum_size.x = 104
 		name.clip_text = true
 		row.add_child(name)
 		var cd := _small_label("%s s" % str(ElementSpells.cooldown(k)), UIStyle.CREAM)
@@ -567,11 +567,9 @@ func _fill_arena() -> void:
 	_settings_box_target(null)
 	if trials == null:
 		return
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 4)
-	_arena_box.add_child(row)
-	var pick := _menu_button(row, "", func(): pass)
-	pick.custom_minimum_size.x = 150
+	# Picker and Spawn on rows of their own, so d-pad / arrow focus reaches both.
+	var pick := _menu_button(_arena_box, "", func(): pass)
+	pick.custom_minimum_size.x = 220
 	var label := func(): pick.text = "< %s >" % CombatTrials.PRACTICE[_spawn_index][0]
 	label.call()
 	pick.pressed.connect(func():
@@ -587,17 +585,17 @@ func _fill_arena() -> void:
 			_spawn_index = wrapi(_spawn_index + step, 0, CombatTrials.PRACTICE.size())
 			label.call()
 			pick.accept_event())
-	var spawn := _menu_button(row, "Spawn", func():
+	var spawn := _menu_button(_arena_box, "Spawn it", func():
 		if trials.is_running():
 			_status_note("Finish the trial first")
 			return
 		trials.spawn_practice(_spawn_index)
 		close())
-	spawn.custom_minimum_size.x = 60
+	spawn.custom_minimum_size.x = 220
 	_menu_button(_arena_box, "Clear the arena", func():
 		trials.clear_practice()
 		_status_note("Arena cleared"))
-	_arena_box.add_child(_small_label("Left / right picks a foe. Spawning resumes the game.", UIStyle.MUTED))
+	_arena_box.add_child(_small_label("Left / right on the foe picks it. Spawning resumes the game.", UIStyle.MUTED))
 	_arena_note = _small_label("", UIStyle.TEAL)
 	_arena_box.add_child(_arena_note)
 

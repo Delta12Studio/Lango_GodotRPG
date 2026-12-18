@@ -128,6 +128,8 @@ func is_running() -> bool:
 func start_trial(index: int) -> void:
 	if is_running() or index < 0 or index >= TRIALS.size():
 		return
+	clear_practice()   # a trial starts on an empty arena, so no practice foe outlives it
+	_close_for_practice = false
 	_hook_player()
 	current = index
 	wave = -1
@@ -178,9 +180,9 @@ func spawn_practice(index: int) -> Node2D:
 	e.add_to_group(&"practice_enemy")
 	parent.add_child(e)
 	# Keep practice foes (and Kiana) in the arena: the gate stays shut while any are left.
-	var g := get_node_or_null(gate)
-	if g and g.has_method(&"close"):
-		g.close()
+	# It waits for Kiana to be inside, so it never shuts her out.
+	_close_for_practice = true
+	_practice_gate()
 	e.tree_exited.connect(_practice_left)
 	if boss:
 		_show_boss_bar(e)
@@ -200,11 +202,28 @@ func clear_practice() -> void:
 		_bar.queue_free()
 
 
+var _close_for_practice := false
+
+
+## Shuts the gate for practice foes once Kiana is inside the arena (north of the gate).
+func _practice_gate() -> void:
+	if not _close_for_practice or is_running():
+		return
+	var g := get_node_or_null(gate) as Node2D
+	var k := get_tree().get_first_node_in_group(&"player") as Node2D
+	if g == null or k == null or not g.has_method(&"close"):
+		return
+	if k.global_position.y <= g.global_position.y - 6.0:
+		_close_for_practice = false
+		g.close()
+
+
 func _practice_left() -> void:
 	if not is_inside_tree() or is_running():
 		return
 	await get_tree().process_frame
 	if get_tree().get_nodes_in_group(&"practice_enemy").is_empty() and not is_running():
+		_close_for_practice = false
 		var g := get_node_or_null(gate)
 		if g and g.has_method(&"open"):
 			g.open()
@@ -287,6 +306,7 @@ func _toast(text: String) -> void:
 # --- readout over Kiana -------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	_practice_gate()
 	_combo_t -= delta
 	if _combo_t <= 0.0:
 		_combo = 0

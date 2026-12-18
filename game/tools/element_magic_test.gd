@@ -357,6 +357,18 @@ func _arena_menu_focus() -> void:
 		var f := root.gui_get_focus_owner()
 		_check(f != null and is_instance_valid(f) and not f.is_queued_for_deletion() and menu._pages["arena"].is_ancestor_of(f),
 				"Arena Tools has focus on visit %d" % (visit + 1))
+	# d-pad down walks every Arena Tools button, the foe picker and Spawn included
+	var seen := []
+	var at: Control = root.gui_get_focus_owner()
+	for i in 10:
+		seen.append(at.text)
+		var nxt := at.find_valid_focus_neighbor(SIDE_BOTTOM)
+		if nxt == null or not menu._pages["arena"].is_ancestor_of(nxt):
+			break
+		at = nxt
+	var joined := " | ".join(seen)
+	_check(joined.contains("< Slime >") and joined.contains("Spawn it") and joined.contains("Clear the arena"),
+			"d-pad down reaches the foe picker and Spawn (%s)" % joined)
 	menu._combo_group = 0
 	menu._show_page("combos")
 	await process_frame
@@ -377,6 +389,29 @@ func _arena_menu_focus() -> void:
 	trials.clear_practice()
 	await _frames(4)
 	_check(gate.is_open, "the gate opens once the arena is clear")
+	# Kiana in the doorway: the gate waits for her to step inside
+	hero.global_position = gate.global_position + Vector2(0, 10)
+	await _frames(2)
+	trials.spawn_practice(0)
+	await _frames(3)
+	_check(gate.is_open, "the gate stays open while Kiana stands in the doorway")
+	hero.global_position = gate.global_position + Vector2(0, -30)
+	await _frames(3)
+	_check(not gate.is_open, "the gate shuts once she is inside")
+	# a trial starts on an empty arena
+	trials.start_trial(0)
+	await _frames(2)
+	_check(get_nodes_in_group(&"practice_enemy").is_empty(), "starting a trial clears practice foes")
+	for e in get_nodes_in_group(&"trial_enemy"):
+		e.queue_free()
+	trials.current = -1
+	gate.open(true)
+	hero.global_position = START
+	await _frames(70)
+	for e in get_nodes_in_group(&"enemies"):
+		e.queue_free()
+	trials.current = -1
+	await _frames(3)
 
 
 func _hud_and_tools() -> void:
