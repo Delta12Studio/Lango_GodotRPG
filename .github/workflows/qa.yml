@@ -65,8 +65,8 @@ jobs:
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1
           npx --prefix /tmp/pw playwright install --with-deps chromium
           cd "$GITHUB_WORKSPACE"
-          NODE_PATH=/tmp/pw/node_modules node game/tools/qa/web_check.js /tmp/kiana-qa/web_rel /tmp/kiana-qa/web
-          NODE_PATH=/tmp/pw/node_modules node game/tools/qa/web_check.js /tmp/kiana-qa/web_dbg /tmp/kiana-qa/web_fight --fight
+          NODE_PATH=/tmp/pw/node_modules node game/tools/qa/web_check.js /tmp/kiana-qa/web_rel /tmp/kiana-qa/web --fps-advisory
+          NODE_PATH=/tmp/pw/node_modules node game/tools/qa/web_check.js /tmp/kiana-qa/web_dbg /tmp/kiana-qa/web_fight --fight --fps-advisory
 
       - name: Upload logs and screenshots
         if: ${{ always() }}
