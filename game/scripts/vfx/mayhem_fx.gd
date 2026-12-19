@@ -15,9 +15,9 @@ const HAND := {Vector2i(1, 0): Vector2(20, -27), Vector2i(-1, 0): Vector2(-25, -
 		Vector2i(0, -1): Vector2(-7, -45), Vector2i(0, 1): Vector2(12, -24)}
 ## The blade or the bow during imbue_sword and imbue_bow.
 const BLADE := {Vector2i(1, 0): Vector2(15, -34), Vector2i(-1, 0): Vector2(-15, -34),
-		Vector2i(0, -1): Vector2(-10, -30), Vector2i(0, 1): Vector2(0, -32)}
+		Vector2i(0, -1): Vector2(-14, -16), Vector2i(0, 1): Vector2(0, -32)}
 const BOW := {Vector2i(1, 0): Vector2(18, -28), Vector2i(-1, 0): Vector2(-18, -28),
-		Vector2i(0, -1): Vector2(-10, -36), Vector2i(0, 1): Vector2(4, -30)}
+		Vector2i(0, -1): Vector2(-15, -32), Vector2i(0, 1): Vector2(4, -30)}
 ## area-FFE's meteor lands 0.42 s in (20 fps sheet).
 const METEOR_LANDS := 8
 
@@ -46,7 +46,7 @@ static func charge(player: Node2D, key: String, element := -1) -> void:
 	# the mote gathers on the hand she raises (its sheet pivot sits 12 px under the mote)
 	var mote := VfxPlus.native_attach(CHARGE[element], player, hand(player) + Vector2(0, 12))
 	if mote:
-		mote.z_index = 3 if _way(player).y >= 0 else -1
+		mote.z_index = 3   # facing up she holds the weapon out at her side, in view
 
 
 static func release(player: Node2D, key: String, dir: Vector2, mode := "forward") -> void:
@@ -67,7 +67,7 @@ static func imbue(player: Node2D, key: String) -> void:
 	var at: Vector2 = (BOW if GameState.equipped_item == &"bow" else BLADE).get(_way(player), Vector2(0, -30))
 	var mote := VfxPlus.native_attach(CHARGE[ElementSpells.dominant(key)], player, at + Vector2(0, 12), 0.12)
 	if mote:
-		mote.z_index = 3 if _way(player).y >= 0 else -1
+		mote.z_index = 3   # facing up she holds the weapon out at her side, in view
 
 
 ## The area cast's picture, started on Kiana's slam (delay) when she casts it.
