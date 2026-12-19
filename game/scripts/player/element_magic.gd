@@ -143,6 +143,7 @@ func add(element: int) -> void:
 		Audio.sfx(&"ui_error")
 		return
 	queue.append(element)
+	_pose(&"cast_queue")
 	preload("res://scripts/vfx/mayhem_fx.gd").charge(player, queue_key())
 	Audio.sfx(&"ui_move", 0.9 + 0.12 * queue.size())
 	queue_changed.emit()
@@ -167,14 +168,17 @@ func release(how: int) -> bool:
 	preload("res://scripts/vfx/mayhem_fx.gd").release(player, key, dir, ["forward", "area", "imbue"][how])
 	match how:
 		Cast.AREA:
+			_pose(&"cast_area")
 			ElementCaster.cast_area(key, player)
 		Cast.IMBUE:
+			_pose(&"imbue_bow" if GameState.equipped_item == &"bow" else &"imbue_sword")
 			imbue_key = key
 			imbue_left = ElementSpells.IMBUE_TIME[key.length() - 1]
 			VFX.flash(player.sprite, ElementSpells.COLORS[ElementSpells.dominant(key)], 0.25)
 			Audio.sfx(&"charge_ready", 1.2)
 		_:
 			stop_spray()
+			_pose(&"cast_forward")
 			var node := ElementCaster.cast_forward(key, player, dir)
 			if node is ElementCaster.Spray:
 				_spray = node
@@ -204,7 +208,14 @@ func _self_shock() -> void:
 	hb.position = player.global_position + player.facing * 4.0
 	player._on_hurt(hb)
 	hb.free()
+	_pose(&"self_shock")
 	player._toast("Water and Lightning: zap!")
+
+
+## Kiana's casting animation for this moment (she plays it only while standing still).
+func _pose(action: StringName) -> void:
+	if player.has_method(&"cast_pose"):
+		player.cast_pose(action)
 
 
 ## Sword swings and arrows carry the imbued combo (Kiana and the bow call this).

@@ -19,7 +19,12 @@ const ACTIONS := {
 	"fly": [12.0, true], "cast": [12.0, false],
 	"charge": [6.0, true], "spin": [20.0, false],
 	"shield": [16.0, false], "shield_walk": [7.0, true], "bow": [16.0, false],
-	"hook": [18.0, false], "item_get": [10.0, false], "sting": [12.0, false], "flipped": [10.0, true],
+	"hook": [18.0, false],
+	# element casting (tools/make_cast_frames.py); kiana.gd times each pose from these
+	"cast_raise": [16.0, false], "cast_charge": [8.0, true], "cast_queue": [20.0, false],
+	"cast_forward": [20.0, false], "cast_hold": [6.0, true], "cast_area": [18.0, false],
+	"imbue_sword": [16.0, false], "imbue_bow": [16.0, false], "self_shock": [24.0, false],
+	"item_get": [10.0, false], "sting": [12.0, false], "flipped": [10.0, true],
 	# fury-survivors remakes (assets/characters/enemies/fury)
 	"move": [10.0, true], "windup": [12.0, false], "hit": [16.0, false],
 }

@@ -347,6 +347,102 @@ func _real_input() -> void:
 	await _frames(30)
 
 
+func _anim() -> String:
+	return String(hero.sprite.animation)
+
+
+## Kiana's casting animations: shown while she stands, never holding her in place.
+func _cast_poses() -> void:
+	await _clear()
+	Input.action_press(&"element_hold")
+	await _frames(2)
+	_check(_anim().begins_with("cast_raise"), "holding the cast button raises her hand (%s)" % _anim())
+	await _frames(15)
+	_check(_anim() == "cast_charge_east", "then loops the charge pose (%s)" % _anim())
+	Input.action_press(&"element_earth")
+	await _frames(2)
+	Input.action_release(&"element_earth")
+	_check(_anim() == "cast_queue_east", "each element tap plays the queue gesture (%s)" % _anim())
+	await _frames(14)
+	_check(_anim() == "cast_charge_east", "and goes back to the charge loop (%s)" % _anim())
+	var from: Vector2 = hero.position
+	Input.action_press(&"move_down")
+	await _frames(8)
+	_check(_anim().begins_with("walk") and hero.position.y > from.y + 5.0,
+			"she still walks while charging (%s, moved %.0f px)" % [_anim(), hero.position.y - from.y])
+	Input.action_release(&"move_down")
+	await _frames(2)
+	hero.facing = Vector2.RIGHT
+	Input.action_release(&"element_hold")
+	await _frames(2)
+	_check(_anim() == "cast_forward_east" and hero.state == hero.State.MOVE,
+			"releasing thrusts her hand forward without locking her (%s)" % _anim())
+	from = hero.position
+	Input.action_press(&"move_left")
+	await _frames(4)
+	Input.action_release(&"move_left")
+	_check(hero.position.x < from.x - 3.0, "she can walk away mid-cast (moved %.0f px)" % (hero.position.x - from.x))
+	await _frames(20)
+	_check(_anim().begins_with("idle"), "back to idle after the pose (%s)" % _anim())
+	# spray: the thrust then a held palm while it channels
+	magic.reset_cooldowns()
+	hero.facing = Vector2.RIGHT
+	await _cast([E.WATER])
+	await _frames(14)
+	_check(magic.spraying() and _anim().begins_with("cast_hold"), "a spray keeps her palm out (%s)" % _anim())
+	magic.stop_spray()
+	await _frames(4)
+	# area, then a roll cancels the pose
+	magic.reset_cooldowns()
+	await _cast([E.FIRE], &"element_area")
+	_check(_anim().begins_with("cast_area"), "the area cast slams both arms down (%s)" % _anim())
+	Input.action_press(&"dash")
+	await _frames(2)
+	Input.action_release(&"dash")
+	_check(hero.state == hero.State.DASH and _anim().begins_with("dash"), "a roll cancels the area pose")
+	await _frames(40)
+	# imbue: sword, or bow while the bow is equipped
+	var item: StringName = gs.equipped_item
+	gs.equipped_item = &"bomb"
+	magic.reset_cooldowns()
+	await _cast([E.ICE], &"element_imbue")
+	_check(_anim().begins_with("imbue_sword"), "imbuing runs her hand along the sword (%s)" % _anim())
+	await _frames(40)
+	gs.equipped_item = &"bow"
+	magic.reset_cooldowns()
+	await _cast([E.ICE], &"element_imbue")
+	_check(_anim().begins_with("imbue_bow"), "with the bow equipped she enchants the bow (%s)" % _anim())
+	gs.equipped_item = item
+	await _frames(40)
+	# Water + Lightning
+	magic.add(E.WATER)
+	magic.add(E.LIGHTNING)
+	await _frames(2)
+	_check(_anim().begins_with("self_shock"), "Water + Lightning makes her stagger (%s)" % _anim())
+	await _frames(30)
+	_check(hero.state == hero.State.MOVE, "the stagger ends with the hurt time")
+	# zapped while walking: the stagger still shows
+	await _frames(40)
+	gs.heal(99)
+	Input.action_press(&"element_hold")
+	await _frames(2)
+	Input.action_press(&"element_water")
+	await _frames(2)
+	Input.action_release(&"element_water")
+	Input.action_press(&"move_down")
+	await _frames(4)
+	Input.action_press(&"element_lightning")
+	await _frames(3)
+	Input.action_release(&"element_lightning")
+	_check(_anim().begins_with("self_shock"), "the stagger also shows when zapped mid-walk (%s)" % _anim())
+	Input.action_release(&"move_down")
+	Input.action_release(&"element_hold")
+	await _frames(30)
+	await _shot("cast_poses")
+	magic.imbue_key = ""
+	magic.imbue_left = 0.0
+
+
 func _arena_menu_focus() -> void:
 	var menu := get_first_node_in_group(&"pause_menu")
 	menu.open()
@@ -495,6 +591,7 @@ func _run() -> void:
 	await _boss_immunity()
 	await _imbue()
 	await _real_input()
+	await _cast_poses()
 	await _arena_menu_focus()
 	await _hud_and_tools()
 	await _busy_fight()
