@@ -73,6 +73,7 @@ func lock(locked: bool) -> void:
 func _physics_process(delta: float) -> void:
 	_grace = maxf(_grace - delta, 0.0)
 	_anim_time += delta
+	_pose_left = maxf(_pose_left - delta, 0.0)
 	_tick_combat(delta)
 	match state:
 		State.MOVE: _state_move(delta)
@@ -125,7 +126,7 @@ func _state_move(delta: float) -> void:
 		# A spray is held in front of her: strafe slowly, facing locked.
 		velocity = _strafe_velocity(dir)
 		move_and_slide()
-		_play(&"walk" if dir.length() > 0.1 else &"idle")
+		_play(&"walk" if dir.length() > 0.1 else _stand_action())
 		elements.handle_input()
 		return
 	if not magic.wheel_open and dir.length() > 0.1:
@@ -135,6 +136,9 @@ func _state_move(delta: float) -> void:
 		elif absf(dir.y) > 0.0:
 			facing4 = Vector2(0, signf(dir.y))
 	var casting_elements := elements.handle_input()
+	if ElementMagic.holding and not _was_charging:
+		cast_pose(&"cast_raise")
+	_was_charging = ElementMagic.holding
 	if not casting_elements and not elements.active() and magic.handle_input(delta, dir):
 		velocity = Vector2.ZERO
 		running = false
@@ -157,7 +161,7 @@ func _state_move(delta: float) -> void:
 		running = false
 		sprite.speed_scale = 1.0
 		velocity = Vector2.ZERO
-		_play(&"idle")
+		_play(_stand_action())
 	move_and_slide()
 	if state != State.MOVE or get_real_velocity().length() < 10.0:
 		running = false
@@ -442,6 +446,7 @@ const DODGE_CANCEL := 4            ## recovery frame from which a slash may star
 
 func _start_dash(dir: Vector2) -> void:
 	running = false
+	_pose_left = 0.0
 	state = State.DASH
 	_t = 0.0
 	var d := dir.normalized() if dir.length() > 0.1 else facing
@@ -921,14 +926,51 @@ func begin_cast(frames := CAST_FRAMES) -> void:
 	_cast_frames = frames
 	_t = 0.0
 	velocity = Vector2.ZERO
-	_play(&"idle", true)
+	_play(_stand_action())
 
 
 func _state_cast(delta: float) -> void:
 	_t += delta
 	velocity = Vector2.ZERO
+	_play(_stand_action())
 	if _t >= _cast_frames * F:
 		state = State.MOVE
+
+
+# --- casting poses (element magic, training ground) ------------------------------
+# Poses never lock Kiana: they show while she stands still, walking plays her walk
+# cycle over them, and a roll ends them. While the hold is down she shows the charge
+# loop; a spray holds the thrust. Frame rates: tools/build_sprite_frames.gd.
+
+var _pose := &""
+var _pose_left := 0.0
+var _was_charging := false
+
+
+## Plays a casting pose (cast_raise, cast_queue, cast_forward, cast_area, imbue_sword,
+## imbue_bow, self_shock) for its own length. Missing animations are skipped.
+func cast_pose(action: StringName) -> void:
+	if not _has_action(action):
+		return
+	var frames := sprite.sprite_frames
+	var anim := StringName(String(action) + "_south")
+	_pose = action
+	_pose_left = frames.get_frame_count(anim) / frames.get_animation_speed(anim)
+	# A stagger shows at once (the knockback slides her); other poses wait until she stands.
+	if state == State.HURT or (state in [State.MOVE, State.CAST] and get_real_velocity().length() < 10.0):
+		_play(action, true)
+
+
+## What she shows standing still: a pose still playing, the spray hold, the charge
+## loop while the element hold is down, or idle.
+func _stand_action() -> StringName:
+	if _pose_left > 0.0:
+		return _pose
+	if elements.spraying() and _has_action(&"cast_hold"):
+		return &"cast_hold"
+	if ElementMagic.holding and elements.active() and _has_action(&"cast_charge"):
+		return &"cast_charge"
+	return &"idle"
 
 
 func _use_counter() -> bool:
