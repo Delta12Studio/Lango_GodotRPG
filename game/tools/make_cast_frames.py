@@ -81,8 +81,11 @@ for d in DIRS:
     ch=clean(ch)
     save('cast_raise',d,ch[0:3]); save('cast_charge',d,[ch[3],ch[4],ch[5],ch[4]])
     q=clean(align(load('cast_queue2',d),ref)); save('cast_queue',d,q[1:5])
-    fw=clean(align(load('cast_forward_west' if d=='west' else 'cast_forward2',d),ref))
-    save('cast_forward',d,fw[2:6]); save('cast_hold',d,[fw[5],fw[6]])
+    # south and north were redrawn so the palm pushes toward and away from the camera, not sideways
+    fsrc={'west':'cast_forward_west','south':'cast_forward_south2','north':'cast_forward_north4'}.get(d,'cast_forward2')
+    fw=clean(align(load(fsrc,d),ref))
+    if d=='north': save('cast_forward',d,[fw[1],fw[2],fw[4],fw[6]]); save('cast_hold',d,[fw[6],fw[8]])
+    else: save('cast_forward',d,fw[2:6]); save('cast_hold',d,[fw[5],fw[6]])
     nb=base_colours(d,'idle'); save('cast_area',d,[strip_fx(f,nb,True) for f in load('cast_area',d)])
     save('imbue_sword',d,load('imbue_sword',d))
     save('imbue_bow',d,load('imbue_bow',d))
