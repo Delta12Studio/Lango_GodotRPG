@@ -139,12 +139,15 @@ func _state_move(delta: float) -> void:
 	if ElementMagic.holding and not _was_charging:
 		cast_pose(&"cast_raise")
 	_was_charging = ElementMagic.holding
+	if state != State.MOVE:
+		return   # Water + Lightning just zapped her: the stagger owns the sprite
 	if not casting_elements and not elements.active() and magic.handle_input(delta, dir):
 		velocity = Vector2.ZERO
 		running = false
 		_play(&"idle")
 		return
 	if dir.length() > 0.1:
+		_pose_left = 0.0   # walking drops a casting pose instead of finishing it late
 		# B starts a dodge on press. Only use its held state after the dodge.
 		running = GameState.action_pressed(&"run") and not GameState.action_just_pressed(&"dash") \
 				and dir.length() > 0.5 and not ElementMagic.holding   # B is Fire while queuing

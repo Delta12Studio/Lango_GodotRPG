@@ -421,6 +421,23 @@ func _cast_poses() -> void:
 	_check(_anim().begins_with("self_shock"), "Water + Lightning makes her stagger (%s)" % _anim())
 	await _frames(30)
 	_check(hero.state == hero.State.MOVE, "the stagger ends with the hurt time")
+	# zapped while walking: the stagger still shows
+	await _frames(40)
+	gs.heal(99)
+	Input.action_press(&"element_hold")
+	await _frames(2)
+	Input.action_press(&"element_water")
+	await _frames(2)
+	Input.action_release(&"element_water")
+	Input.action_press(&"move_down")
+	await _frames(4)
+	Input.action_press(&"element_lightning")
+	await _frames(3)
+	Input.action_release(&"element_lightning")
+	_check(_anim().begins_with("self_shock"), "the stagger also shows when zapped mid-walk (%s)" % _anim())
+	Input.action_release(&"move_down")
+	Input.action_release(&"element_hold")
+	await _frames(30)
 	await _shot("cast_poses")
 	magic.imbue_key = ""
 	magic.imbue_left = 0.0
