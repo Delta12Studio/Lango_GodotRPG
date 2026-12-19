@@ -112,6 +112,13 @@ Animation names `<action>_<dir>`; actions used: `idle, walk, run, attack, dash, 
 dirs `south, south_east, east, north_east, north, north_west, west, south_west`.
 Any missing direction falls back to the nearest one, any missing action to `idle`,
 so 4-direction animations are fine. Frame rates/looping per action are in the tool.
+Element casting poses (training ground, 4 directions, PixelLab Kiana v2 cleaned by
+`tools/make_cast_frames.py`): `cast_raise`, `cast_charge` (loop while the hold is down),
+`cast_queue` (each element tap), `cast_forward`, `cast_hold` (loop while a spray channels),
+`cast_area`, `imbue_sword`, `imbue_bow` (when the bow is equipped) and `self_shock`.
+`Kiana.cast_pose()` plays one for its own length; poses show only while she stands still
+(walking plays `walk`, a roll ends them) and never lock her: the 6-frame `CAST` state of
+3-element casts is the only stop, as before.
 
 ### Enemies
 Extend `Enemy` (`scripts/enemies/enemy.gd`), override `_ai(delta)` and set `velocity`.
