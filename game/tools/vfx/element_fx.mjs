@@ -7,11 +7,12 @@
 //   arc-<key>      the bolt of the arc spells, drawn 96 px long and stretched to fit
 //   status-<name>  the looping status effects on a foe (burning, frozen, shocked, wet, chilled, bogged)
 //   charge-<el>    the mote that gathers on Kiana while a spell charges (fire ice volt earth water)
+//   missile-<kind> a fire bolt or ice shard in flight (loops; -big for tier three)
 //
 // The effects themselves are in tools/vfx/kiana/ (pixelfx effect modules). Usage:
 //
 //   git clone https://github.com/patch-gg/pixelfx /tmp/pixelfx
-//   node tools/vfx/element_fx.mjs --pixelfx /tmp/pixelfx            # writes assets/vfx/element/<id>/sheet.*
+//   node tools/vfx/element_fx.mjs --pixelfx /tmp/pixelfx            # writes assets/vfx/pixelfx/element/<id>/sheet.*
 //   node tools/vfx/element_fx.mjs --pixelfx /tmp/pixelfx --only "hit-F*" --out /tmp/fx
 //
 // Each sheet is Aseprite JSON with meta.pixelfx (fps, frame size, pivot) like the downloaded pixelfx sheets,
@@ -28,7 +29,7 @@ const flag = (name, def) => {
   return i < 0 ? def : args[i + 1];
 };
 const PIXELFX = resolve(flag("pixelfx", process.env.PIXELFX ?? join(GAME, "..", "..", "pixelfx")));
-const OUT = resolve(flag("out", join(GAME, "assets", "vfx", "element")));
+const OUT = resolve(flag("out", join(GAME, "assets", "vfx", "pixelfx", "element")));
 const ONLY = flag("only", "*");
 
 if (!existsSync(join(PIXELFX, "tools", "lib", "fxlib.mjs"))) {
@@ -93,7 +94,7 @@ for (const k of keys()) {
   recipes.push({ id: `hit-${k}`, fx: "kiana/burst", size: [r * 6 + 24, r * 4 + 36], origin: [r * 3 + 12, r * 2.4 + 26], duration: 1.0, fps: 30, options: { mix, r, seed } });
   const reach = AREA_RADIUS[tier - 1], finale = FINALE[k] ?? "", top = finale ? 128 : 26 + reach * 0.3;
   const w = Math.round(reach * 2 + 44), h = Math.round(top + reach * 0.5 * 2 + 18);
-  recipes.push({ id: `area-${k}`, fx: "kiana/nova", size: [w, h], origin: [w / 2, Math.round(top + reach * 0.5 + 6)], duration: finale === "meteor" ? 1.6 : 1.3, fps: 20, options: { mix, reach, finale, seed: seed + 1 } });
+  recipes.push({ id: `area-${k}`, fx: "kiana/nova", size: [w, h], origin: [w / 2, Math.round(top + reach * 0.5 + 6)], duration: finale === "meteor" ? 1.8 : 1.3, fps: 20, options: { mix, reach, finale, seed: seed + 1 } });
   if (isSpray(k)) {
     const L = SPRAY_LENGTH[tier - 1];
     recipes.push({ id: `spray-${k}`, fx: "kiana/spray", size: [L + 40, Math.round(28 + L * 0.5)], origin: [10, Math.round(14 + L * 0.25)], duration: SPRAY_TIME[tier - 1] + 0.45, fps: 24, options: { mix, length: L, time: SPRAY_TIME[tier - 1], seed: seed + 2 } });
@@ -102,6 +103,8 @@ for (const k of keys()) {
 }
 for (const [name, kind] of [["burning", "fire"], ["frozen", "ice"], ["shocked", "volt"], ["wet", "water"], ["chilled", "frost"], ["bogged", "mud"]])
   recipes.push({ id: `status-${name}`, fx: "kiana/aura", size: [56, 64], origin: [28, 52], fps: 20, options: { kind, seed: 4 } });
+for (const [name, kind, size] of [["missile-fire", "fire", 1], ["missile-fire-big", "fire", 1.6], ["missile-ice", "ice", 1], ["missile-ice-big", "ice", 2]])
+  recipes.push({ id: name, fx: "kiana/missile", size: [Math.round(44 * size), Math.round(18 * size)], origin: [Math.round(32 * size), Math.round(9 * size)], fps: 20, options: { kind, size, seed: 7 } });
 for (const kind of ["fire", "ice", "volt", "earth", "water"])
   recipes.push({ id: `charge-${kind}`, fx: "kiana/charge", size: [48, 48], origin: [24, 34], fps: 30, options: { kind, seed: 6 } });
 

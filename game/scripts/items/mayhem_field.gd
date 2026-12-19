@@ -192,15 +192,13 @@ func _physics_process(delta: float) -> void:
 		return
 	tick = 0.55
 	var at := global_position
-	var effect: StringName = {"I": &"ice-shatter", "F": &"fire-ring", "FW": &"geyser", "L": &"zap-hit"}.get(burst,
-			{"steam": &"poof", "lava": &"fire-ring", "charge": &"zap-hit", "fire": &"fire-ring",
-			"ice": &"ice-spikes", "water": &"splash", "mud": &"dirt-explosion"}.get(kind, &""))
-	if burst != "" or pulses % 2 == 0:
-		VfxPlus.spawn(effect, at, 0.52 if burst != "" else 0.32, 0.15, 0, get_parent())
-	if kind == "steam":
-		for i in 2:
-			var puff := Vector2.RIGHT.rotated((pulses * 2 + i) * 2.4) * radius * 0.6
-			VfxPlus.spawn(&"poof", at + puff * Vector2(1.0, SQUASH), 0.5, 0.0, 0, get_parent())
+	# A burst shows that spell's hit; a lasting patch pulses with its matter's single hit.
+	var effect := StringName("hit-" + burst) if burst != "" else StringName({"steam": "hit-FW", "lava": "hit-FE",
+			"charge": "hit-L", "fire": "hit-F", "ice": "hit-I", "water": "hit-W", "mud": "hit-EW"}.get(kind, ""))
+	if (burst != "" or pulses % 2 == 0) and VFX.has_effect(effect):
+		var pulse := VfxPlus.native(effect, at, 0.0, get_parent())
+		if pulse:
+			pulse.z_index = -1
 	pulses += 1
 	var remaining := 3 if burst == "L" else 6
 	for e in ElementCaster.foes(get_tree()):

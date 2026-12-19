@@ -3,7 +3,7 @@
 import { Rng, clamp, TAU, WHITE, FIRE_RAMP, hex, cycle, crystal, sparkle } from "../../core/index.js";
 import { tongue, ember } from "../status/_lib.js";
 import { zigzag, crackle } from "../lightning/_lib.js";
-import { bead } from "../water/_lib.js";
+import { bead, ring } from "../water/_lib.js";
 import { ramp, RAMPS } from "./_lib.js";
 
 export const meta = {
@@ -62,38 +62,68 @@ export function draw(p, t, o) {
       p.dot(Math.cos(a) * d, -14 + Math.sin(a) * d, age < life / 2 ? WHITE : C[5]);
     });
   } else if (k === "water") {
+    // soaked: water runs off the body in drips, rings spread in a puddle at the feet, a cold sheen
     const C = ramp("water");
-    cycle(t, D, 7, o.seed, 0.5, (age, life, r) => {
-      const x = r.range(-10, 10), y0 = -r.range(10, 26), y = y0 + age * age * 160;
-      if (y < 0) bead(p, x, y, 0, 40 + age * 320, r.chance(0.3) ? 2 : 1, C);
-      else {
-        const u = clamp((y - 0) / 12);
-        p.ellipse(x, 1, 1 + u * 4, 0.6 + u, C[5], 0.7 * (1 - u));
-      }
+    p.glow(0, -12, 18, C[5], 0.22);
+    p.ellipse(0, 1, 14, 3.5, C[3], 0.55);
+    p.ellipse(-1, 0.5, 10, 2.2, C[4], 0.5);
+    cycle(t, D, 3, o.seed + 2, D * 0.9, (age, life, r) => {
+      const u = age / life;
+      ring(p, r.range(-6, 6), 1, 2 + u * 9, 0.32, 1 - u, C, { n: 1 });
     });
-    floorPool(p, 13, 3, C[4], 0.35);
+    cycle(t, D, 9, o.seed, 0.55, (age, life, r) => {
+      const x = r.range(-11, 11), y0 = -r.range(8, 30), y = y0 + age * age * 150;
+      if (y < 0) bead(p, x, y, 0, 30 + age * 300, r.chance(0.4) ? 3 : 2, C);
+      else for (const s of [-1, 1]) p.dot(x + s * (1 + (y / 6)), -Math.min(3, y / 4), C[6], clamp(1 - y / 14));
+    });
+    cycle(t, D, 4, o.seed + 5, 0.4, (age, life, r) => sparkle(p, r.range(-10, 10), -r.range(6, 26), 1, WHITE, C[6], 0.4 * Math.sin((age / life) * Math.PI)));
   } else if (k === "frost") {
-    const C = ramp("frost");
-    floorPool(p, 14, 4, C[6], 0.4);
-    p.glow(0, -10, 18, C[5], 0.2);
-    cycle(t, D, 10, o.seed, 1.1, (age, life, r) => {
-      const u = age / life, x = r.range(-12, 12) + Math.sin(age * 4 + r.range(0, 6)) * 2, y = -32 + u * 32;
-      const a = Math.sin(u * Math.PI);
-      p.dot(x, y, r.chance(0.5) ? WHITE : C[6], a);
-      if (r.chance(0.35)) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) p.dot(x + dx, y + dy, C[5], a * 0.7);
+    // chilled: a crust of frost at the feet, cold mist curling round the legs, big flakes drifting down
+    const C = ramp("frost"), I = ramp("ice");
+    p.glow(0, -8, 20, C[5], 0.25);
+    cycle(t, D, 4, o.seed + 3, D, (age, life, r) => {
+      const u = age / life, a = Math.sin(u * Math.PI);
+      p.disc(r.range(-10, 10) + u * r.range(-6, 6), -2 - u * 10, 4 + u * 4, C[6], 0.35 * a);
     });
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * TAU, x = Math.cos(a) * 13, y = Math.sin(a) * 3.5 + 1, h = 1 + ((i * 7) % 4 === 0 ? 2 : (i * 5) % 3 === 0 ? 1 : 0);
+      for (let j = 0; j < h; j++) p.px(x, y - j, j === h - 1 ? WHITE : C[5]);
+    }
+    p.ellipse(0, 1, 11, 2.5, C[4], 0.45);
+    cycle(t, D, 7, o.seed, 1.0, (age, life, r) => {
+      const u = age / life, x = r.range(-13, 13) + Math.sin(age * 5 + r.range(0, 6)) * 2.5, y = -36 + u * 36, a = Math.min(1, Math.sin(u * Math.PI) * 1.6);
+      if (r.chance(0.55)) {
+        p.dot(x, y, WHITE, a);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) p.dot(x + dx, y + dy, I[5], a);
+        for (const [dx, dy] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) p.dot(x + dx, y + dy, I[4], a * 0.6);
+      } else p.dot(x, y, C[6], a);
+    });
+    cycle(t, D, 3, o.seed + 9, 0.5, (age, life, r) => sparkle(p, r.range(-12, 12), -r.range(0, 4), Math.round(2 * Math.sin((age / life) * Math.PI)), WHITE, C[6], 0.5));
   } else if (k === "mud") {
+    // bogged: a thick puddle of mud round the feet with a lit rim, bubbles that swell and pop, clods flicked up
     const C = ramp("mud");
-    floorPool(p, 15, 5, C[3], 0.9);
-    floorPool(p, 11, 3, C[4], 0.8);
-    cycle(t, D, 5, o.seed, 0.6, (age, life, r) => {
-      const u = age / life, x = r.range(-10, 10), y = r.range(-2, 2), rr = 0.8 + u * 2;
-      if (u < 0.85) p.circle(x, y - rr * 0.5, rr, C[5]), p.dot(x - rr * 0.4, y - rr, C[7]);
-      else p.ring?.(x, y, rr + 1, 1, C[6]);
+    p.ellipse(0, 1.5, 17, 5, C[1]);
+    p.ellipse(0, 1, 16, 4.4, C[3]);
+    p.ellipse(-1.5, 0.5, 12, 3, C[4]);
+    p.ellipse(-4, -0.5, 5, 1.2, C[5]);
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI + (i / 8) * Math.PI;
+      p.px(Math.cos(a) * 15.5, Math.sin(a) * 4.2 + 1, i % 3 ? C[6] : C[7]);
+    }
+    cycle(t, D, 6, o.seed, 0.7, (age, life, r) => {
+      const u = age / life, x = r.range(-11, 11), y = r.range(-1.5, 2.5), rr = 0.6 + u * 2.6;
+      if (u < 0.82) {
+        p.circle(x, y - rr * 0.6, rr, C[3]);
+        p.circle(x - rr * 0.2, y - rr * 0.8, rr * 0.7, C[5]);
+        p.dot(x - rr * 0.5, y - rr * 1.1, C[7]);
+      } else for (let i = 0; i < 5; i++) p.dot(x + Math.cos(i * 1.3) * (rr + 1.5), y - Math.abs(Math.sin(i * 1.3)) * 2.5, C[6]);
     });
-    cycle(t, D, 4, o.seed + 1, 0.5, (age, life, r) => {
-      const x = r.range(-11, 11), h = age * 40 - age * age * 120;
-      if (h > 0) p.dot(x + age * r.range(-8, 8), -h, C[4]);
+    cycle(t, D, 5, o.seed + 1, 0.45, (age, life, r) => {
+      const x = r.range(-12, 12), vx = r.range(-14, 14), h = age * 55 - age * age * 160;
+      if (h > -1) {
+        p.px(x + age * vx, -h, C[4]);
+        p.px(x + age * vx + 1, -h, C[2]);
+      }
     });
   }
 }

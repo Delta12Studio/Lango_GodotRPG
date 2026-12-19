@@ -101,6 +101,7 @@ func _ready() -> void:
 	add_to_group(&"combat_trials")
 	# Element magic replaces Guardian magic here, with damage numbers on (ElementMagic).
 	add_to_group(&"element_arena")
+	VFX.warm("res://assets/vfx/pixelfx/element/")   # no hitch on each spell's first cast
 	DamageNumbers.enabled = SaveManager.settings.get("arena_damage_numbers", true)
 	DialogueManager.dialogue_event.connect(_on_dialogue_event)
 	_readout = Label.new()
