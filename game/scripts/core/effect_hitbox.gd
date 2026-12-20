@@ -45,6 +45,12 @@ static func available(name: StringName, dir: String) -> bool:
 	return FileAccess.file_exists(dir + String(name) + "/sheet.json")
 
 
+func can_hit(hurtbox: Area2D) -> bool:
+	if is_in_group(&"mayhem_bonus_wave") and not hurtbox.get_parent() is Enemy:
+		return false
+	return super(hurtbox)
+
+
 func _ready() -> void:
 	super()
 	hit_once = true

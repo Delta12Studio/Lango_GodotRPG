@@ -91,7 +91,7 @@ func bounce(foe: Enemy, target: Enemy) -> void:
 func can_hit(hurtbox: Area2D) -> bool:
 	if _done:
 		return false
-	if _bounce_from:
+	if _bounce_from or is_shard:
 		var foe := hurtbox.get_parent()
 		if not foe is Enemy or foe.get_instance_id() == _bounce_from:
 			return false

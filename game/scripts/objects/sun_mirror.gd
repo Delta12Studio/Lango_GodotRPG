@@ -46,6 +46,8 @@ func reflect(dir: Vector2) -> Vector2:
 
 
 func _on_hit(a: Area2D) -> void:
+	if a.is_in_group(&"mayhem_bonus_wave"):
+		return
 	if not rotatable or _cool > 0.0 or not (a is Hitbox) or a.is_in_group(&"arrow"):
 		return
 	turn()

@@ -16,7 +16,7 @@ var _settings_box: VBoxContainer
 var _status: Label
 var _summary: VBoxContainer
 var _was_paused: bool = false
-## Training ground only: the element combo list and practice tools.
+## Combos are always available. Practice tools stay in the training ground.
 var _arena_buttons: Array[Button] = []
 var _combo_box: VBoxContainer
 var _combo_group := 0
@@ -55,9 +55,8 @@ func open() -> void:
 	visible = true
 	Audio.sfx(&"pause_open")
 	_status.text = ""
-	var in_arena := ElementMagic.arena_active(get_tree())
-	for b in _arena_buttons:
-		b.visible = in_arena
+	_arena_buttons[0].visible = ElementMagic.world_active(get_tree())
+	_arena_buttons[1].visible = ElementMagic.arena_active(get_tree())
 	var target := Sandbox.travel_target(_area_path())
 	# Not mid screen-scroll: the area cannot change until the slide ends.
 	_travel_button.visible = target != "" and not _area_busy()
@@ -586,7 +585,7 @@ func _preview_spell(key: String) -> void:
 		Audio.sfx(&"ui_error")
 		return
 	var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
-	if trials == null or not trials.is_running():
+	if trials != null and not trials.is_running():
 		magic.cooldowns.erase(key)   # free previews are for practice, not for heart piece trials
 	elif magic.cooldown_left(key) > 0.0:
 		Audio.sfx(&"ui_error")

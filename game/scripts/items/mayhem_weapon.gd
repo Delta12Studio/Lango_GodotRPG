@@ -1,5 +1,5 @@
 extends RefCounted
-## Only the training ground attaches imbued ElementHit payloads. Extra hits
+## Imbued weapon hits carry ElementHit payloads. Extra hits
 ## go through Enemy's ordinary damage path but never proc another weapon burst.
 const FIELD := preload("res://scripts/items/mayhem_field.gd")
 const FX := preload("res://scripts/vfx/mayhem_fx.gd")
@@ -24,6 +24,7 @@ static func swing(hero: Node2D, blade: Hitbox, dir: Vector2, heavy: bool) -> boo
 		return false
 	blade.add_to_group(&"mayhem_effect")
 	blade.set_meta(&"heavy", heavy)
+	FX.LAYERS.slash(hero, key, dir, heavy)
 	if key == "FFF":
 		return true
 	if key == "WWW" or key == "EEE" or (heavy and key == "III"):
@@ -59,6 +60,9 @@ static func wave_launched(wave: EffectHitbox, heavy: bool) -> void:
 	wave.add_to_group(&"mayhem_effect")
 	if key != "FFF":
 		return
+	# Only the normal full-health finisher earns a puzzle-capable sword wave.
+	if not heavy or GameState.health < GameState.max_health:
+		wave.add_to_group(&"mayhem_bonus_wave")
 	var origin := wave.global_position
 	var dir := Vector2.RIGHT.rotated(wave.global_rotation)
 	var query := PhysicsRayQueryParameters2D.create(wave.source.global_position, origin + dir * wave.max_distance, 1 | 32)
@@ -70,7 +74,14 @@ static func wave_launched(wave: EffectHitbox, heavy: bool) -> void:
 			wave.queue_free()
 			return
 	wave.set_meta(&"heavy", heavy)
-	VfxPlus.native_attach(&"missile-fire", wave)
+	VfxPlus.attach(&"fireball", wave, Vector2.ZERO, 0.32, 0.35)
+
+
+static func _show(parent: Node, effect: StringName, pos: Vector2, scale: float, angle := 0.0) -> void:
+	var sprite := VfxPlus.spawn(effect, pos, scale, 0.2, angle, parent)
+	if sprite:
+		sprite.add_to_group(&"mayhem_effect")
+		sprite.speed_scale = 2.4
 
 
 static func loose(arrow: Arrow) -> void:
@@ -83,7 +94,7 @@ static func loose(arrow: Arrow) -> void:
 	if key.contains("II"):
 		# One arrow from inventory. Outriders cannot activate switches,
 		# split again or detonate, even if they land before the main shaft.
-		VfxPlus.native_attach(&"missile-ice", arrow)
+		VfxPlus.attach(&"ice-lance", arrow, Vector2.ZERO, 0.36, 0.4)
 		var count := 2 if key == "III" else 1
 		for side in [-1, 1]:
 			for i in range(1, count + 1):
@@ -99,7 +110,7 @@ static func loose(arrow: Arrow) -> void:
 				payload.apply_to(shard)
 				shard.add_to_group(&"mayhem_effect")
 				arrow.get_parent().add_child(shard)
-				VfxPlus.native_attach(&"missile-ice", shard)
+				VfxPlus.attach(&"ice-lance", shard, Vector2.ZERO, 0.27, 0.32)
 	elif key.contains("EE"):
 		arrow.pierce_left = 4 if key == "EEE" else 1
 		var stone := Sprite2D.new()
@@ -109,7 +120,7 @@ static func loose(arrow: Arrow) -> void:
 		stone.scale = Vector2.ONE * (1.1 if key == "EEE" else 0.7)
 		arrow.add_child(stone)
 	elif key.contains("FF"):
-		VfxPlus.native_attach(&"missile-fire-big" if key == "FFF" else &"missile-fire", arrow)
+		VfxPlus.attach(&"fireball", arrow, Vector2.ZERO, 0.62 if key == "FFF" else 0.38, 0.5)
 	if key.length() == 3:
 		arrow.damage += 2
 		if key.contains("WW"):
@@ -134,7 +145,7 @@ static func impact(weapon: Hitbox, foe: Enemy, key: String) -> void:
 	var dir := source.global_position.direction_to(pos)
 	FX.impact(source.get_parent(), key, pos, dir, heavy)
 	if bow and key == "FFF":
-		FX.area(source.get_parent(), "FFF", pos)
+		_show(source.get_parent(), &"meteor", pos, 0.66)
 	var hit := ElementHit.new(key)
 	hit.secondary = true
 	if key.contains("L"):
@@ -175,6 +186,6 @@ static func _chain(source: Node2D, first: Enemy, hit: ElementHit, fork: bool) ->
 			break
 		candidates.erase(nearest)
 		var end := nearest.global_position
-		ElementCaster.draw_arc(at, end, source.get_parent(), hit.key)
+		ElementCaster.draw_arc(at, end, source.get_parent())
 		hit.strike(nearest, 3 if hit.key.length() == 3 else 2, source)
 		at = start if fork else end

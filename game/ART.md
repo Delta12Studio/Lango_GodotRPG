@@ -30,15 +30,20 @@ The reference style, as measured in the repo:
 
 ## Element magic effects
 
-Lead Designer decision (2026-12-18, updated 2026-12-19): the training ground's element magic
-uses pixelfx effects, with their soft glow and partial alpha, so the magic looks flashy and
-vibrant. This is an exception to the pixel-only rule above for these effects only. For element
-magic, pixelfx effects may be recoloured, combined and rendered at native size (1 effect pixel =
-1 game pixel, nearest filtering, no scaling). The game's set is written as pixelfx effect code in
-`tools/vfx/kiana/` and rendered to `assets/vfx/pixelfx/element/` by `tools/vfx/element_fx.mjs`:
-a hit, an area cast and (where the combo has one) a spray or arc for every combo, the six status
-loops, the charge motes and the missiles. Change an effect there and re-render it rather than
-editing a sheet by hand. `scripts/vfx/vfx_plus.gd` (`native`, `native_attach`) plays them.
+The Lead Designer supplied all 114 cast sequences and approved their existing style
+across the game. Use the original transparent layers and timing. Preserve the source
+colors, shading and glow. See the [layer inventory](../docs/spell-layers.md).
+The older PixelFX exception still applies to secondary effects without replacements.
+
+Lead Designer decision (2026-12-18): the training ground's element magic uses pixelfx effects
+exactly as downloaded, with their soft glow and partial alpha, so the magic looks flashy and
+vibrant. This is an exception to the pixel-only rule above for these effects only.
+`scripts/vfx/vfx_plus.gd` plays them with smooth filtering at a fraction of their size and
+adds an additive glow copy for fire, lightning, ice and water. Do not recolour or redraw them.
+
+Lead Designer decision (2026-12-20): where the designer atlases and the native-size pixelfx
+set overlapped, the designer atlases win. The native-size sheets in `assets/vfx/pixelfx/element/`
+(rendered by `tools/vfx/element_fx.mjs`) stay in the repo but the game does not play them.
 The five HUD element icons (`assets/ui/elements/`, PixelLab pixen 16x16) follow the normal rule.
 
 ## Known art debt

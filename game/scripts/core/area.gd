@@ -62,6 +62,7 @@ func _physics_process(_delta: float) -> void:
 
 func _transition(r: Vector2i) -> void:
 	_transitioning = true
+	get_tree().call_group(&"mayhem_effect", &"queue_free")
 	var dir := Vector2(r - current_room)
 	var old := current_room
 	current_room = r

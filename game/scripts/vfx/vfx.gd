@@ -13,8 +13,7 @@ extends Node
 
 const SHEET_DIR := "res://assets/vfx/pixelfx/"
 ## Same layout, drawn for this game by tools/make_kiana_vfx.py (Kiana-sized sword effects).
-## And the element magic sheets drawn at game scale by tools/vfx/element_fx.mjs (hit-F, area-FEW...).
-const SHEET_DIRS := ["res://assets/vfx/pixelfx/", "res://assets/vfx/kiana/", "res://assets/vfx/pixelfx/element/"]
+const SHEET_DIRS := ["res://assets/vfx/pixelfx/", "res://assets/vfx/kiana/"]
 const PARTICLE_DIR := "res://assets/vfx/particles/"
 const FLASH_SHADER := preload("res://assets/vfx/shaders/flash.gdshader")
 const DEFAULT_Z := 50
@@ -331,23 +330,6 @@ func get_frames(effect: StringName) -> SpriteFrames:
 	_meta_cache[effect] = data.get("meta", {}).get("pixelfx", {}) if data is Dictionary else {}
 	_frames_cache[effect] = frames
 	return frames
-
-
-## Loads every sheet in `dir` (a SHEET_DIRS folder) a couple per frame, so the first cast of
-## each spell doesn't hitch while its sheet loads. Safe to call more than once.
-func warm(dir: String, per_frame := 2) -> void:
-	var names := DirAccess.get_directories_at(dir)
-	var loaded := 0
-	for n in names:
-		var effect := StringName(n)
-		if _frames_cache.has(effect) or not FileAccess.file_exists(dir + n + "/sheet.json"):
-			continue
-		get_frames(effect)
-		loaded += 1
-		if loaded % per_frame == 0:
-			if not is_inside_tree():
-				return
-			await get_tree().process_frame
 
 
 ## Folder (one of SHEET_DIRS) holding <effect>/sheet.json, or "" if none.

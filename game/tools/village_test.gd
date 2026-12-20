@@ -160,10 +160,12 @@ func _run() -> void:
 	await _frames(32)
 	_check(_ent("PracticePost0").hits > 0, "sword strikes straw post")
 	var prior_hits: int = _ent("PracticePost1").hits
-	gs.equipped_spell = 2
-	Input.action_press("magic")
+	Input.action_press("element_hold")
+	await _frames(2)
+	Input.action_press("element_ice")
 	await _frames(3)
-	Input.action_release("magic")
+	Input.action_release("element_ice")
+	Input.action_release("element_hold")
 	await _frames(44)
 	_check(_ent("PracticePost1").hits > prior_hits, "ice reaches second practice post")
 	await _frames(95)

@@ -525,7 +525,7 @@ func _setup_input() -> void:
 	_bind(&"spell_down", [], [], [[JOY_AXIS_RIGHT_Y, 1.0]])
 	# Hold to raise the shield (needs the Leaf Shield).
 	_bind(&"shield", [KEY_U, KEY_V], [JOY_BUTTON_LEFT_SHOULDER], [[JOY_AXIS_TRIGGER_LEFT, 1.0]])
-	# Element magic (training ground, scripts/player/element_magic.gd): hold Space / F / RT and
+	# Element magic (scripts/player/element_magic.gd): hold Space / F / RT and
 	# tap elements. These keys and buttons only mean elements while the hold is down.
 	_bind(&"element_hold", [KEY_SPACE, KEY_F], [], [[JOY_AXIS_TRIGGER_RIGHT, 1.0]])
 	_bind(&"element_earth", [KEY_K], [JOY_BUTTON_A], [])
