@@ -3,6 +3,22 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
+## Previous handoff | 15 Elemental Mayhem everywhere
+
+Kiana can queue all 38 spells wherever normal combat is enabled. Hold RT, F, Space or
+touch M, add up to three elements and release. LB selects area and LT imbues both weapons.
+Combos is available from Pause. Arena Tools and free previews stay in training. Ordinary
+cooldowns and imbues carry between rooms. Active attacks and hazards clear on travel.
+
+The designer supplied 114 animations. The [inventory](../spell-layers.md) covers the
+mapping, packing process, tests and integration limits. Guardian mana upgrades remain saved
+but have no effect on the queue. No story, level layouts or item gates changed.
+
+**Next playtest** — Try an Inferno at the Willowbrook straw posts, then take an ice
+imbue To Arena. Check whether the attack cues remain clear under large storms.
+Native suites passed. Hardware Edge passed the web check. Software Edge exploration was
+below the 50 FPS target. No publication.
+
 ## Previous handoff | 14 Elemental Mayhem (training ground)
 
 The 38 element combos now feel different from each other. Two and three element casts add moving
