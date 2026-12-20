@@ -39,7 +39,7 @@ static func posts(player: Node2D, key: String, at: Vector2, radius: float, seen:
 			post.spell_contact(player.global_position, key)
 
 
-static func cast_forward(key: String, player: Node2D, dir: Vector2) -> Node:
+static func cast_forward(key: String, player: Node2D, dir: Vector2, clip: Node2D = null) -> Node:
 	if not ElementMagic.world_active(player.get_tree()):
 		return null
 	var at := player.global_position
@@ -54,25 +54,24 @@ static func cast_forward(key: String, player: Node2D, dir: Vector2) -> Node:
 		while distance > 0 and not FIELD.clear_path(player, at, at + dir * distance):
 			distance -= 4
 		var landing := at + dir * maxf(0, distance)
-		_align(player, landing, 330)
+		if clip:
+			clip.land(landing, 330)
 		return WAVE.start(key, player, landing, dir, "blast", 60, ElementSpells.forward_damage(key))
 	match ElementSpells.kind(key):
-		Kind.ROCK: return _rock(key, player, dir)
-		Kind.ARC: return _arc(key, player, dir)
-		Kind.SHARDS: return _shards(key, player, dir)
+		Kind.ROCK: return _rock(key, player, dir, clip)
+		Kind.ARC: return _arc(key, player, dir, clip)
+		Kind.SHARDS: return _shards(key, player, dir, clip)
 		_: return _spray(key, player, dir)
 
 
 # ------------------------------------------------------------------ rock
-static func _align(player: Node2D, landing: Vector2, reference_x: float) -> void:
-	var clips := player.get_tree().get_nodes_in_group(&"spell_layers")
-	if not clips.is_empty():
-		var clip: Node = clips.back()
-		if clip.source == player and clip.mode == "forward" and clip.frame == 0:
-			clip.land(landing, reference_x)
+static func zone(source: Node, at: Vector2, radius: float, dir := Vector2.ZERO, cone := -1.0) -> void:
+	var arena := source.get_tree().get_first_node_in_group(&"element_arena")
+	if arena and arena.has_method(&"record_zone"):
+		arena.record_zone(at, radius, dir, cone)
 
 
-static func _rock(key: String, player: Node2D, dir: Vector2) -> Node:
+static func _rock(key: String, player: Node2D, dir: Vector2, clip: Node2D) -> Node:
 	var p := Projectile.new()
 	p.key = key
 	p.damage = ElementSpells.forward_damage(key)
@@ -81,6 +80,9 @@ static func _rock(key: String, player: Node2D, dir: Vector2) -> Node:
 	p.speed = ROCK_SPEED
 	p.max_distance = ROCK_RANGE
 	p.rock = key != "IIE"
+	if clip:
+		p.clip = clip
+		clip.projectile = p
 	player.get_parent().add_child(p)
 	p.global_position = player.global_position + Vector2(0, -10)
 	Audio.sfx(&"sword_swing_heavy", 0.8)
@@ -88,7 +90,7 @@ static func _rock(key: String, player: Node2D, dir: Vector2) -> Node:
 
 
 # ------------------------------------------------------------------ shards
-static func _shards(key: String, player: Node2D, dir: Vector2) -> Node:
+static func _shards(key: String, player: Node2D, dir: Vector2, clip: Node2D) -> Node:
 	var n: int = [1, 3, 5][ElementSpells.counts(key)[E.ICE] - 1]
 	var first: Node = null
 	for i in n:
@@ -97,6 +99,9 @@ static func _shards(key: String, player: Node2D, dir: Vector2) -> Node:
 		p.damage = ElementSpells.forward_damage(key)
 		p.source = player
 		p.direction = dir.rotated((i - (n - 1) * 0.5) * 0.26)
+		if clip and i == (n >> 1):
+			p.clip = clip
+			clip.projectile = p
 		p.speed = SHARD_SPEED
 		p.max_distance = SHARD_RANGE
 		player.get_parent().add_child(p)
@@ -108,7 +113,7 @@ static func _shards(key: String, player: Node2D, dir: Vector2) -> Node:
 
 
 # ------------------------------------------------------------------ arc
-static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
+static func _arc(key: String, player: Node2D, dir: Vector2, clip: Node2D) -> Node:
 	var hit := ElementHit.new(key)
 	var damage := ElementSpells.forward_damage(key)
 	var from: Vector2 = player.global_position + Vector2(0, -12)
@@ -132,8 +137,13 @@ static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
 				FIELD.react(player, nearest, 1, key)
 		FIELD.react(player, end, 18, key)
 		if key.length() == 3:
+			if clip and key.contains("LL"):
+				# A missed storm needs room for its vertical column inside the arena.
+				end = player.global_position.move_toward(end, 68.0)
+				clip.land(end, 302)
 			WAVE.start(key, player, end, dir, "area", 58, damage)
 		return null
+	zone(player, target.global_position, 10)
 	var chain: Array[Enemy] = [target]
 	var jumps := ElementSpells.chains(key)
 	while chain.size() <= jumps:
@@ -151,7 +161,8 @@ static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
 			break
 		chain.append(next)
 	if key.contains("LL") and key.length() == 3:
-		_align(player, target.global_position, 302)
+		if clip:
+			clip.land(target.global_position, 302)
 		return WAVE.start(key, player, target.global_position, dir, "area", 90, damage)
 	var prev := from
 	for e in chain:
@@ -216,6 +227,7 @@ class Projectile extends Node2D:
 	var _fall := 0.39
 	var _travel_delay := 0.0
 	var fragment := false
+	var clip: Node2D
 
 	func _ready() -> void:
 		add_to_group(&"mayhem_effect")
@@ -272,8 +284,8 @@ class Projectile extends Node2D:
 			if key == "EEE" and not _bounce:
 				direction = direction.bounce(wall.normal)
 				_bounce = true
-				# The designer sheet ends on the outbound smash. Show the live ricochet.
-				_fragment_sprite()
+				if not is_instance_valid(clip):
+					_fragment_sprite()
 				_travel *= 0.4
 				FX.impact(get_parent(), key, feet, direction)
 				return
@@ -281,6 +293,7 @@ class Projectile extends Node2D:
 			return
 		global_position += step
 		feet += step
+		ElementCaster.zone(self, feet, 26.0 if key.length() == 3 else 14.0)
 		if not fragment:
 			ElementCaster.posts(source, key, feet, 6, _seen)
 		if not fragment and get_tree().has_group(&"mayhem_field"):
@@ -316,6 +329,8 @@ class Projectile extends Node2D:
 			_impact(feet)
 
 	func _impact(at: Vector2) -> void:
+		if is_instance_valid(clip):
+			clip.strike(at)
 		FX.impact(get_parent(), key, at, direction, not fragment)
 		FIELD.react(self, at, 16, key)
 		if fragment:
@@ -383,7 +398,7 @@ class Spray extends Node2D:
 		if key == "FFF":
 			scale = Vector2.ONE * minf(1, 0.42 + (time - _left) * 1.4)
 		_tick -= delta
-		if _tick <= 0.0 and _left >= -0.0001:
+		if _tick <= 0.0 and _pulse < ceili(time / ElementCaster.SPRAY_TICK - 0.0001):
 			_tick += ElementCaster.SPRAY_TICK
 			var origin := global_position
 			var fwd := Vector2.RIGHT.rotated(rotation)
@@ -393,6 +408,7 @@ class Spray extends Node2D:
 			while reach > 0 and not FIELD.clear_path(self, feet, feet + fwd * reach):
 				reach -= 5.0
 			var spot := feet + fwd * maxf(0, reach)
+			ElementCaster.zone(self, feet, reach, fwd, ElementCaster.SPRAY_CONE - 0.08 * (key.length() - 1))
 			ElementCaster.posts(source, key, feet, reach, _posts, fwd, ElementCaster.SPRAY_CONE - 0.08 * (key.length() - 1))
 			FIELD.react(self, feet.lerp(spot, 0.5), reach * 0.48, key)
 			if _pulse % 2 == 1 and key.length() > 1:

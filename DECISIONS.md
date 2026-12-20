@@ -10,6 +10,7 @@
 | Secrets reward careful observation (desert and dungeons only since 2026-12-17) | Use subtle environmental clues that players can discover without explicit directions. |
 | The Living World begins in Willowbrook and Sunleaf Woods | Leave the desert for a later pass. |
 | Kiana finds the Starwood Bow inside Mossroot Shrine | Keep the forest route open with the Leaf Shield alone. Teach archery with puzzles inside the shrine. |
+| Elemental Mayhem retains the designer's spell art and queue (2026-12-20) | Directional layers and 38 evolving sigils replace whole-sheet rotation and generic queue visuals. The Spell Laboratory is exclusive to the Training Ground. |
 | Spells are combat-only for now (replaces "Magic plays a growing role in puzzles", 2026-12-17) | No puzzle, secret, plant, brazier or crossing reacts to a spell. Overworld puzzles use the sword, shield, bow, bombs, pushing, timing and observation. |
 | Eye-switches appear only inside dungeons (2026-12-17) | Remove them from the woods, village and fields. Inside a dungeon, set them into architecture. |
 | Every puzzle and secret has a reason to exist in the world | Review layouts with `.claude/agents/world-logic.md` before and after building. |

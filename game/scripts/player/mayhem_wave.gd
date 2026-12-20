@@ -67,6 +67,7 @@ func _physics_process(delta: float) -> void:
 		radius = 21.0 + 20.0 * fraction
 	elif _repeats():
 		radius = reach
+	ElementCaster.zone(self, at, radius)
 	FIELD.react(self, at, radius, key)
 	ElementCaster.posts(source, key, at, radius, ledger)
 	if key == "EWW" and stage == 1:

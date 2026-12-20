@@ -62,7 +62,9 @@ func _physics_process(delta: float) -> void:
 		return
 	var step := SPEED * delta
 	global_position += direction * step
-	if infusion or _bounce_from:
+	if infusion is ElementHit:
+		ElementCaster.zone(self, global_position, 3.0)
+	elif infusion or _bounce_from:
 		_trail_left -= delta
 		if _trail_left <= 0.0:
 			_trail_left = 0.05

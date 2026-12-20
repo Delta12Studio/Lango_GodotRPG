@@ -81,6 +81,7 @@ var _bar: BossBar
 var infinite_player := false
 var infinite_enemy := false
 var shake_scale := 1.0
+var lab := preload("res://scripts/systems/spell_lab.gd").new()
 var show_dps := true
 var dps := 0
 var _elapsed := 0.0
@@ -93,11 +94,16 @@ func record_damage(amount: int) -> void:
 		dps += amount
 
 
+func record_zone(at: Vector2, radius: float, dir := Vector2.ZERO, cone := -1.0) -> void:
+	lab.record_zone(at, radius, dir, cone)
+
+
 static func won_flag(index: int) -> StringName:
 	return StringName("trial_%d_won" % (index + 1))
 
 
 func _ready() -> void:
+	add_child(lab)
 	add_to_group(&"combat_trials")
 	# Element magic replaces Guardian magic here, with damage numbers on (ElementMagic).
 	add_to_group(&"element_arena")
@@ -144,8 +150,10 @@ func is_running() -> bool:
 func start_trial(index: int) -> void:
 	if is_running() or index < 0 or index >= TRIALS.size():
 		return
+	lab.finish()
 	clear_practice()   # a trial starts on an empty arena, so no practice foe outlives it
 	infinite_enemy = false
+	ElementMagic.no_cooldowns = false
 	infinite_player = false
 	_close_for_practice = false
 	_hook_player()
@@ -247,6 +255,7 @@ func spawn_group(index: int, count: int, mixed := false, dummy := false) -> int:
 func clear_practice() -> void:
 	if is_running():
 		return
+	lab.clear()
 	var player := get_tree().get_first_node_in_group(&"player")
 	var magic := player.get(&"elements") as ElementMagic if player else null
 	if magic:

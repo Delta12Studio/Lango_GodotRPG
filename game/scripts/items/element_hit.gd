@@ -70,8 +70,9 @@ func on_hit(foe: Enemy, weapon: Hitbox, _crystal_scale: float) -> int:
 	var status := ElementStatus.of(foe)
 	var extra := 0
 	var was_frozen := foe.frozen
+	var was_wet := status.wet > 0.0
 	if not secondary and foe.frozen and (key.contains("F") or key.contains("E") or key.contains("L") or (imbue and weapon.damage >= 4)):
-		FIELD.shatter(foe, key.contains("F"))
+		FIELD.shatter(foe, key.contains("F"), key.contains("L"))
 		extra += 3
 	if not secondary and key.contains("L") and status.wet > 0.0 and not imbue:
 		FIELD.conduct(foe)
@@ -93,6 +94,8 @@ func on_hit(foe: Enemy, weapon: Hitbox, _crystal_scale: float) -> int:
 				status.dry()
 			else:
 				status.ignite(1.0 + 2.0 * counts[E.FIRE])
+	if not secondary and not was_frozen and ((counts[E.WATER] > 0 and status.burning > 0.0) or (counts[E.FIRE] > 0 and was_wet)):
+		FIELD.steam(foe)
 	if counts[E.WATER] > 0:
 		status.soak(6.0)
 	if counts[E.ICE] > 0:

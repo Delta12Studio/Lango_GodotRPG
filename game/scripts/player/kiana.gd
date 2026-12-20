@@ -238,6 +238,13 @@ func recovery_frame() -> float:
 	return (_t - (_move.start + _move.active) * F) / F
 
 
+## Free aim for imbued weapons. Keep cardinal facing for shields and probes.
+func _weapon_aim() -> Vector2:
+	if elements.imbue_left > 0.0 and elements.active():
+		return _snap8(elements._aim())
+	return facing4
+
+
 func _start_attack() -> void:
 	if _grace <= 0.0:
 		combo = 0
@@ -248,8 +255,8 @@ func _start_attack() -> void:
 	_swung = false
 	_spinning = false
 	_move = SLASHES[combo - 1]
-	facing = facing4
-	velocity = facing4 * _move.lunge
+	facing = _weapon_aim()
+	velocity = facing * _move.lunge
 	_play_timed(&"attack", (_move.start + _move.active + _move.rec) * F)
 
 
@@ -305,14 +312,14 @@ func _swing() -> void:
 	fx.center_on_axis = true
 	fx.clang_mask = 32              # sparks off the push block
 	fx.position = CHEST
-	fx.rotation = facing4.angle()
-	fx.z_index = -1 if facing4.y < 0 else 1
+	fx.rotation = facing.angle()
+	fx.z_index = -1 if facing.y < 0 else 1
 	add_child(fx)
 	if fx.damage > _move.dmg:
 		fx.landed.connect(_on_counter_landed)
 	Audio.sfx(&"sword_swing_heavy" if combo == 3 else &"sword_swing", 1.0 + 0.07 * (combo - 1))
 	attacked.emit(&"slash")
-	var crescent := MAYHEM_WEAPON.swing(self, fx, facing4, combo == 3)
+	var crescent := MAYHEM_WEAPON.swing(self, fx, facing, combo == 3)
 	var radiant := magic.infusion == magic.Spell.SHIELD
 	if crescent or ((radiant or (combo == 3 and GameState.health >= GameState.max_health)) and not is_instance_valid(_wave)):
 		_fire_wave()
@@ -328,9 +335,9 @@ func _fire_wave() -> void:
 	w.max_distance = 120.0
 	w.loop_until_distance = w.effect == &"sword-wave"
 	w.center_on_axis = true
-	w.rotation = facing4.angle()
+	w.rotation = facing.angle()
 	get_parent().add_child(w)
-	w.global_position = global_position + CHEST + facing4 * 18.0
+	w.global_position = global_position + CHEST + facing * 18.0
 	MAYHEM_WEAPON.wave_launched(w, combo == 3)
 	_wave = w
 	Audio.sfx(&"sword_wave")
@@ -406,7 +413,7 @@ func _spin_strike() -> void:
 		fx.clang_mask = 32
 		fx.position = Vector2.ZERO
 		add_child(fx)
-		MAYHEM_WEAPON.swing(self, fx, facing4, true)
+		MAYHEM_WEAPON.swing(self, fx, _weapon_aim(), true, true)
 	VFX.hitstop(0.04)
 	Audio.sfx(&"spin_attack")
 	attacked.emit(&"spin")
@@ -1010,7 +1017,7 @@ func _start_bow() -> void:
 	state = State.BOW
 	_t = 0.0
 	_bow_fired = false
-	facing = facing4
+	facing = _weapon_aim()
 	velocity = Vector2.ZERO
 	_play_timed(&"bow" if _has_action(&"bow") else &"idle", BOW_TIME)
 	Audio.sfx(&"bow_draw")
@@ -1023,11 +1030,11 @@ func _state_bow(delta: float) -> void:
 		_bow_fired = true
 		if GameState.consume_item(&"arrows"):
 			var a: Node2D = load(ARROW_SCRIPT).new()
-			a.direction = facing4
+			a.direction = facing
 			a.shooter = self
 			magic.infuse(a)
 			get_parent().add_child(a)
-			a.global_position = global_position + CHEST + facing4 * 8.0
+			a.global_position = global_position + CHEST + facing * 8.0
 			MAYHEM_WEAPON.loose(a)
 			Audio.sfx(&"arrow_shoot")
 			attacked.emit(&"arrow")

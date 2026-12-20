@@ -25,6 +25,20 @@ var shift := Vector2.ZERO
 var clip_edge := INF
 var magnification := 1.0
 var identifier: String
+var slices: Array[Sprite2D] = []
+var sliced := false
+var projectile: Node2D
+var landed := false
+var impact := Vector2.ZERO
+var contact_frame := 0
+var _light_hidden := false
+var _wall_origin := Vector2.INF
+var _wall_frame := -20
+const SKY := ["FFE", "FWW", "EWW", "LLL", "ILL", "FLL"]
+# Frame where a travelling missile gives way to the authored impact.
+const CONTACT := {"E":5, "I":5, "II":7, "EE":13, "FE":9, "IE":8, "EW":9,
+	"EEE":21, "EEW":20, "FEE":14, "IEE":17, "IIE":14, "FEW":12}
+const BANDS := 6
 
 
 static func catalog() -> Dictionary:
@@ -94,6 +108,8 @@ func _ready() -> void:
 		s.name = layer
 		s.texture = atlas
 		s.material = fade
+		if mode == "forward" and key in SKY and layer != "light":
+			s.set_instance_shader_parameter(&"airborne", true)
 		s.centered = false
 		s.region_enabled = true
 		s.region_filter_clip_enabled = true
@@ -106,28 +122,42 @@ func _ready() -> void:
 		magnification = [0.66, 0.59, 0.55][key.length() - 1]
 	elif mode == "forward":
 		magnification = [0.76, 0.53, 0.52][key.length() - 1]
-	if mode != "area":
-		var left := direction.x < -0.001
-		rotation = direction.angle() - (PI if left else 0.0)
-		scale.x = -1 if left else 1
+	if mode != "area" and direction.x < -0.001:
+		scale.x = -1
 	scale *= magnification
+	contact_frame = CONTACT.get(key, 0)
+	if mode == "forward" and not key in SKY and contact_frame == 0:
+		# Each band is upright in world space. Overlap the edges to preserve smoke
+		# and let the far side pass behind Kiana when she casts north.
+		sliced = absf(direction.y) > 0.1
+		if sliced:
+			for i in BANDS:
+				for layer in layers:
+					var part := layers[layer].duplicate() as Sprite2D
+					part.material = fade
+					part.set_instance_shader_parameter(&"band", float(i))
+					part.set_meta(&"layer", layer)
+					part.set_meta(&"section", i)
+					add_child(part)
+					slices.append(part)
 	_pose(0)
 
 
 ## Move the landing point onto the actual target rather than the preview dummy.
 func land(at: Vector2, reference_x: float) -> void:
 	var feet: Array = data.hero_feet
-	shift = at - origin - direction * (reference_x - float(feet[0])) * magnification
 	# Keep falling meteors, clouds and geysers upright even for vertical aim.
 	if key in ["FFE", "FWW", "EWW", "LLL", "FLL", "ILL"]:
-		rotation = 0
-		shift = at - origin - Vector2.RIGHT * (reference_x - float(feet[0])) * scale.x
+		shift = at - origin - global_transform.x * (reference_x - float(feet[0]))
 	# These sheets contain two distinct islands during wind-up. Keep the rune
 	# under the caster even when the target is very close or on another axis.
-	split_until = {"FFE": 16, "EWW": 13, "FWW": 13, "ILL": 9, "FLL": 5}.get(key, 0)
+	split_until = {"LLL": stop_frame, "FFE": 16, "EWW": 13, "FWW": 13, "ILL": 9, "FLL": 5}.get(key, 0)
 	if split_until:
 		for layer in layers:
 			var rune := layers[layer].duplicate() as Sprite2D
+			if key == "LLL":
+				fade.set_shader_parameter(&"storm", true)
+				rune.set_instance_shader_parameter(&"caster_side", true)
 			rune.material = fade.duplicate()
 			rune.material.set_shader_parameter(&"edge", 160.0)
 			add_child(rune)
@@ -144,10 +174,71 @@ func _physics_process(delta: float) -> void:
 	global_position = origin + shift
 	elapsed += delta
 	var index := floori(elapsed * 1000.0 / data.ms_per_frame + 0.0001)
+	if is_instance_valid(projectile) and not landed:
+		index = mini(index, contact_frame - 1)
+		# Translate the painted missile with the same physics body that hits enemies.
+		impact = projectile.global_position + Vector2.DOWN * 10
+	if mode == "forward" and contact_frame > 0 and (landed or is_instance_valid(projectile)):
+		_follow_missile(index)
+	if _light_hidden != bool(get_tree().root.get_meta(&"hide_spell_light", false)):
+		_update_light()
 	if index >= stop_frame:
 		queue_free()
 	elif index != frame:
 		_pose(index)
+
+
+func strike(at: Vector2) -> void:
+	landed = true
+	impact = at
+	elapsed = contact_frame * data.ms_per_frame * 0.001
+	_follow_missile(contact_frame)
+	_pose(contact_frame)
+
+
+func _follow_missile(index: int) -> void:
+	if index >= stop_frame:
+		return
+	var plane := "front" if data.layers.has("front") else "back"
+	var r: Array = data.layers[plane][index]
+	if r.is_empty():
+		r = data.layers.light[index]
+	if r.is_empty():
+		return
+	var center := float(r[4]) + float(r[2]) * 0.5
+	if landed:
+		center = {"EEE":315, "EEW":307, "IIE":348, "FEW":325, "FEE":307, "IEE":320,
+				"II":303, "E":224, "I":249, "FE":326, "EW":335, "IE":320, "EE":300}.get(key, center)
+	shift = impact - origin - global_transform.x * (center - data.hero_feet[0])
+	global_position = origin + shift
+
+
+func _update_light() -> void:
+	var enabled := not bool(get_tree().root.get_meta(&"hide_spell_light", false))
+	_light_hidden = not enabled
+	if layers.has("light"):
+		layers.light.modulate.a = float(enabled)
+	if runes.has("light"):
+		runes.light.modulate.a = float(enabled)
+	for part in slices:
+		if part.get_meta(&"layer") == "light":
+			part.modulate.a = float(enabled)
+
+
+func _walls() -> void:
+	if origin == _wall_origin and frame - _wall_frame < 5:
+		return
+	_wall_origin = origin
+	_wall_frame = frame
+	var edges := PackedFloat32Array()
+	var space := get_world_2d().direct_space_state
+	for i in 48:
+		var end := origin + Vector2.RIGHT.rotated(TAU * i / 48) * 240
+		var wall := space.intersect_ray(PhysicsRayQueryParameters2D.create(origin, end, 1 | 32))
+		edges.append(260.0 if wall.is_empty() else origin.distance_to(wall.position))
+	fade.set_shader_parameter(&"limits", edges)
+	fade.set_shader_parameter(&"origin", origin)
+	fade.set_shader_parameter(&"mask_walls", true)
 
 
 func _pose(index: int) -> void:
@@ -157,15 +248,26 @@ func _pose(index: int) -> void:
 	if feet[0] is Array:
 		feet = feet[index]
 	var pivot := Vector2(feet[0], feet[1])
-	# Clip forward sheets at the same solid layers used by the damage ray.
-	if mode != "area":
-		var ray := PhysicsRayQueryParameters2D.create(origin, origin + direction * 260, 1 | 32)
-		var wall := get_world_2d().direct_space_state.intersect_ray(ray)
-		clip_edge = INF
-		if not wall.is_empty() and absf(transform.x.normalized().dot(direction)) > 0.99:
-			clip_edge = pivot.x + (origin.distance_to(wall.position) - shift.dot(direction)) / magnification
+	# All passes must use one anchor, including when a finisher grows or travels.
+	var strike_x := 62.0
+	if mode == "imbue" and index >= 15 and key.length() > 1:
+		for plane in ["light", "front", "back"]:
+			if not data.layers.has(plane):
+				continue
+			var tile: Array = data.layers[plane][index]
+			if not tile.is_empty():
+				strike_x = maxf(34, tile[4] + tile[2] * 0.5 - pivot.x)
+				break
+	_walls()
+	_update_light()
+	var span := 480.0 - pivot.x
+	var reach := minf(160.0, span * magnification)
+	if follows and mode == "forward":
+		reach = [56.0, 86.0, 138.0][key.length() - 1]
+	var mouth := Vector2.UP * 13.0 + direction * 5 if mode == "forward" and key in ["F","FF","FFF"] else Vector2.ZERO
+	fade.set_shader_parameter(&"span", span)
 	fade.set_shader_parameter(&"feet", pivot)
-	fade.set_shader_parameter(&"start_x", 160.0 if index < split_until else 0.0)
+	fade.set_shader_parameter(&"start_x", 160.0 if index < split_until and key != "LLL" else 0.0)
 	fade.set_shader_parameter(&"edge", minf(480, clip_edge))
 	for layer in layers:
 		var sprite: Sprite2D = layers[layer]
@@ -179,11 +281,61 @@ func _pose(index: int) -> void:
 				rune.position = to_local(origin)
 				rune.region_rect = Rect2(r[0], r[1], cut, r[3])
 				rune.offset = Vector2(r[4], r[5]) - pivot
-		sprite.visible = not r.is_empty() and r[4] + cut < clip_edge and cut < r[2]
+				if key == "LLL":
+					cut = 0.0
+		sprite.visible = not sliced and not r.is_empty() and r[4] + cut < clip_edge and cut < r[2]
 		if not sprite.visible:
 			continue
 		sprite.region_rect = Rect2(r[0] + cut, r[1], minf(r[2], clip_edge - r[4]) - cut, r[3])
 		sprite.offset = Vector2(r[4] + cut, r[5]) - pivot
+		if mode == "imbue":
+			# Only the blade follows the swing angle. The finisher and its
+			# ground illumination stay upright at the far end of the swing.
+			var blade: bool = index < 15 and layer != "light"
+			sprite.rotation = direction.angle() * signf(global_transform.x.x) + (PI if direction.x < -0.001 else 0.0) if blade else 0.0
+			sprite.z_index = -1 if direction.y < -0.1 or layer != "front" else 3
+			var grip := Vector2(0, -21)
+			sprite.position = grip - grip.rotated(sprite.rotation)
+			if index >= 15:
+				sprite.position = to_local(origin + direction * strike_x * magnification) - Vector2(strike_x, 0)
+		elif mode == "forward" and key in ["I", "II", "IIE"] and layer != "light":
+			# Spin only the airborne lance about its own centre. Ground light and
+			# the impact retain their authored vertical.
+			sprite.rotation = 0.0
+			sprite.position = Vector2.ZERO
+			if not landed and index < contact_frame:
+				var axis := Vector2(direction.x * signf(global_transform.x.x), direction.y)
+				var hub := sprite.offset + sprite.region_rect.size * 0.5
+				sprite.rotation = axis.angle()
+				sprite.position = hub - hub.rotated(sprite.rotation)
+		elif mode == "forward" and follows:
+			sprite.position = to_local(origin + mouth) if layer != "light" else Vector2.ZERO
+		if mode == "forward" and direction.y < -0.1 and layer == "front":
+			sprite.z_index = -1
+	if sliced:
+		var step := span / BANDS
+		for part in slices:
+			var layer: String = part.get_meta(&"layer")
+			var r: Array = data.layers[layer][index]
+			var i: int = part.get_meta(&"section")
+			var center := (i + 0.5) * step
+			var start := 0.0 if i == 0 else pivot.x + center - step * 1.15
+			var last := pivot.x + center + step * 1.15
+			part.visible = not r.is_empty() and r[4] < last and r[4] + r[2] > start
+			if not part.visible:
+				continue
+			var crop := maxf(start - r[4], 0)
+			part.region_rect = Rect2(r[0] + crop, r[1], minf(r[2], last - r[4]) - crop, r[3])
+			part.offset = Vector2(r[4] + crop, r[5]) - pivot
+			var point := origin + direction * reach * center / span
+			# Broaden the crest away from the caster and break up straight seams.
+			if absf(direction.x) < 0.01:
+				point.x += sin(i * 2.4) * 4.0
+				part.scale.x = lerpf(0.52, 1.18, center / span)
+			if layer != "light":
+				point += mouth
+			part.position = to_local(point) - Vector2(center * part.scale.x, 0)
+			part.z_index = -2 if layer == "light" else (-1 if direction.y < 0 or layer == "back" else 3)
 	var kick: Array = data.shake[index]
 	var force := maxf(absf(kick[0]), absf(kick[1]))
 	if force >= 2.0:

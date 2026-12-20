@@ -7,8 +7,9 @@ const DRY_TIME := 0.45
 const SHADER := preload("res://assets/vfx/shaders/mayhem_ground.gdshader")
 const TILES := preload("res://assets/vfx/mayhem/ground.png")
 ## Tile in ground.png, rim colour, and how fast the surface drifts (px/s).
-## Steam has no ground of its own, only vapour.
+## Steam uses only a rim and animated wisps.
 const GROUND := {
+	"steam": [0, Color("#abd2e3"), 0.0],
 	"water": [0, Color("#12607f"), 3.0], "charge": [0, Color("#fff07a"), 10.0],
 	"ice": [1, Color("#2f6f9c"), 0.0], "mud": [2, Color("#24140f"), 0.0],
 	"fire": [3, Color("#0d0c20"), 0.0], "lava": [4, Color("#4a0f12"), 3.0],
@@ -24,12 +25,16 @@ var age := 0.0
 ## Radius as drawn right now. Hits use it too, so a pool only reaches as far as it looks.
 var _size := 0.0
 var _floor: Array[ShaderMaterial] = []
+var _clipped := PackedVector2Array()
+var _bounds: Rect2
+var _frost_hits := {}
+const SOLIDS := 1 | 32
 
 
 static func clear_path(source: Node2D, a: Vector2, b: Vector2) -> bool:
 	if not is_instance_valid(source) or not source.is_inside_tree():
 		return false
-	var ray := PhysicsRayQueryParameters2D.create(a, b, 1 | 32)
+	var ray := PhysicsRayQueryParameters2D.create(a, b, SOLIDS)
 	ray.hit_from_inside = true
 	return source.get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
@@ -41,13 +46,17 @@ static func react(source: Node2D, pos: Vector2, reach: float, key: String) -> vo
 		if not clear_path(source, pos, f.global_position):
 			continue
 		var next: String = f.kind
-		if f.kind in ["water", "mud", "charge"]:
+		if f.kind == "fire" and key.contains("E") and not key.contains("W"):
+			next = "lava"
+		elif f.kind in ["water", "mud", "charge"]:
 			if key.contains("I"):
 				next = "ice"
 			elif key.contains("L"):
 				next = "charge"
 			elif key.contains("F"):
 				next = "fire" if f.kind == "mud" else "steam"
+			elif key.contains("E"):
+				next = "mud"
 		elif f.kind in ["fire", "lava"] and (key.contains("W") or key.contains("I")):
 			next = "steam"
 		elif f.kind == "ice" and key.contains("F"):
@@ -57,7 +66,16 @@ static func react(source: Node2D, pos: Vector2, reach: float, key: String) -> vo
 			f.life = 1.8
 			f.tick = 0.0
 			f.pulses = 0
+			f._frost_hits.clear()
 			f._paint()
+			f._reaction_cue()
+
+
+static func _blocked(source: Node2D, pos: Vector2) -> bool:
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = pos
+	query.collision_mask = SOLIDS
+	return not source.get_world_2d().direct_space_state.intersect_point(query, 1).is_empty()
 
 
 static func place(source: Node2D, pos: Vector2, type: String, size: float = 32.0) -> void:
@@ -69,6 +87,8 @@ static func place(source: Node2D, pos: Vector2, type: String, size: float = 32.0
 		return
 	if arena and not arena.floor_rect.has_point(arena.to_local(pos)):
 		return
+	if _blocked(source, pos):
+		return
 	var fields := source.get_tree().get_nodes_in_group(&"mayhem_field")
 	var live := 0
 	var oldest: Node2D
@@ -78,7 +98,7 @@ static func place(source: Node2D, pos: Vector2, type: String, size: float = 32.0
 		live += 1
 		if oldest == null or f.life < oldest.life:
 			oldest = f
-		if f.kind == type and f.global_position.distance_to(pos) < size * 0.72:
+		if f.kind == type and f.global_position.distance_to(pos) < size * 0.72 and clear_path(source, pos, f.global_position):
 			f.life = 2.6
 			f._resize()
 			return
@@ -105,15 +125,20 @@ static func _detonate(foe: Enemy) -> void:
 		_burst(foe, "F")
 
 
-static func shatter(foe: Enemy, thermal: bool) -> void:
+static func shatter(foe: Enemy, thermal: bool, electric := false) -> void:
 	var st := ElementStatus.of(foe)
 	st.thaw()
-	st.number_tag = "MELT" if thermal else "BREAK"
-	_burst(foe, "FW" if thermal else "I")
+	st.number_tag = "MELT" if thermal else ("ARC" if electric else "BREAK")
+	_burst(foe, "FW" if thermal else ("IL" if electric else "I"))
 
 
 static func conduct(foe: Enemy) -> void:
 	_burst(foe, "L")
+
+
+static func steam(foe: Enemy) -> void:
+	ElementStatus.of(foe).number_tag = "STEAM"
+	_burst(foe, "FW")
 
 
 static func _burst(foe: Enemy, key: String) -> void:
@@ -132,11 +157,13 @@ func _ready() -> void:
 	add_to_group(&"mayhem_effect")
 	add_to_group(&"mayhem_burst" if burst != "" else &"mayhem_field")
 	if burst == "":
+		var arena := get_parent() as CombatTrials
+		var room := Vector2(GameState.ROOM_SIZE)
+		_bounds = Rect2(Vector2(GameArea.room_of(global_position)) * room, room)
+		if arena:
+			_bounds = arena.get_global_transform() * arena.floor_rect
 		for rim in [true, false]:
-			var patch := ColorRect.new()
-			patch.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			patch.size = Vector2.ONE * ceilf(radius * 2.0 + 12.0)
-			patch.position = -(patch.size * 0.5).floor()
+			var patch := Polygon2D.new()
 			patch.z_as_relative = false
 			patch.z_index = -7 if rim else -6   # above the tiles, under boss telegraphs and everyone's feet
 			var mat := ShaderMaterial.new()
@@ -144,19 +171,40 @@ func _ready() -> void:
 			mat.set_shader_parameter(&"tiles", TILES)
 			mat.set_shader_parameter(&"squash", SQUASH)
 			mat.set_shader_parameter(&"rim", rim)
-			var arena := get_parent() as CombatTrials
-			if arena:
-				var sand := arena.get_global_transform() * arena.floor_rect
-				mat.set_shader_parameter(&"sand_min", sand.position)
-				mat.set_shader_parameter(&"sand_max", sand.end)
-			else:
-				var corner := Vector2(GameArea.room_of(global_position)) * Vector2(GameState.ROOM_SIZE)
-				mat.set_shader_parameter(&"sand_min", corner)
-				mat.set_shader_parameter(&"sand_max", corner + Vector2(GameState.ROOM_SIZE))
+			mat.set_shader_parameter(&"sand_min", _bounds.position)
+			mat.set_shader_parameter(&"sand_max", _bounds.end)
 			patch.material = mat
 			add_child(patch)
 			_floor.append(mat)
 		_paint()
+		_clip_floor()
+
+
+## Ray fan trims the two shader passes together. Refresh on each pulse for moving blocks.
+func _clip_floor() -> void:
+	var space := get_world_2d().direct_space_state
+	var ray := PhysicsRayQueryParameters2D.create(global_position, global_position, SOLIDS)
+	var points := PackedVector2Array()
+	for i in 48:
+		var dir := Vector2.RIGHT.rotated(TAU * i / 48.0)
+		var offset := dir * Vector2(1.0, SQUASH) * (radius + 6.0)
+		ray.to = global_position + offset
+		var hit := space.intersect_ray(ray)
+		if not hit.is_empty():
+			offset = hit.position - global_position
+		points.append(offset)
+	if _clipped != points:
+		_clipped = points
+		for patch in get_children():
+			patch.polygon = points
+
+
+func _reaction_cue() -> void:
+	var effect: StringName = {"steam":&"geyser", "charge":&"zap-hit", "lava":&"fire-ring",
+		"ice":&"frost-nova", "fire":&"small-explosion", "water":&"splash", "mud":&"dirt-explosion"}[kind]
+	var fx := VfxPlus.spawn(effect, global_position, clampf(radius / 100, 0.14, 0.38), 0.12, 0, get_parent())
+	if fx:
+		fx.z_index = -1
 
 
 ## True if `point` is on this pool, give or take `slack` pixels.
@@ -171,8 +219,10 @@ func _paint() -> void:
 			mat.set_shader_parameter(&"tile", float(look[0]))
 			mat.set_shader_parameter(&"rim_color", look[1])
 			mat.set_shader_parameter(&"flow", look[2])
+			mat.set_shader_parameter(&"charged", kind == "charge")
+			mat.set_shader_parameter(&"steam", kind == "steam")
 	for patch in get_children():
-		patch.visible = not look.is_empty()
+		patch.visible = not look.is_empty() and (kind != "steam" or patch.z_index == -6)
 	_resize()
 
 
@@ -200,7 +250,15 @@ func _physics_process(delta: float) -> void:
 		return
 	tick = 0.55
 	var at := global_position
-	var effect: StringName = {"I": &"ice-shatter", "F": &"fire-ring", "FW": &"geyser", "L": &"zap-hit"}.get(burst,
+	if burst == "" and pulses > 0:
+		if _blocked(self, at):
+			queue_free()
+			return
+		_clip_floor()
+	var arena := get_tree().get_first_node_in_group(&"element_arena")
+	if arena and arena.has_method(&"record_zone"):
+		arena.record_zone(at, radius if burst != "" else _size)
+	var effect: StringName = {"I": &"ice-shatter", "IL": &"zap-hit", "F": &"fire-ring", "FW": &"geyser", "L": &"zap-hit"}.get(burst,
 			{"steam": &"poof", "lava": &"fire-ring", "charge": &"zap-hit", "fire": &"fire-ring",
 			"ice": &"ice-spikes", "water": &"splash", "mud": &"dirt-explosion"}.get(kind, &""))
 	if burst != "" or pulses == 2:
@@ -220,6 +278,7 @@ func _physics_process(delta: float) -> void:
 		if burst == "L":
 			if st.wet <= 0.0:
 				continue
+		if burst in ["L", "IL"]:
 			ElementCaster.draw_arc(at, e.global_position, get_parent())
 		var key: String = burst if burst != "" else {"fire":"F","lava":"F","charge":"L","steam":"FW"}.get(kind, "")
 		if key != "":
@@ -231,7 +290,9 @@ func _physics_process(delta: float) -> void:
 				break
 		elif kind == "water":
 			st.soak(3.0)
-		elif kind == "ice" and pulses == 1:
+		elif kind == "ice" and not _frost_hits.has(e.get_instance_id()):
+			_frost_hits[e.get_instance_id()] = true
+			st.put_out()
 			st.chill(2)
 		elif kind in ["ice", "mud"]:
 			st.bogged = 0.8
@@ -240,4 +301,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _reaches(point: Vector2) -> bool:
-	return global_position.distance_to(point) <= radius if burst != "" else covers(point, 3.0)
+	if burst != "":
+		return global_position.distance_to(point) <= radius
+	if not _bounds.has_point(point) or not Geometry2D.is_point_in_polygon(point - global_position, _clipped):
+		return false
+	# Match the pixel contour in mayhem_ground.gdshader, excluding the decorative rim.
+	var p := point.floor()
+	var edge := sin(p.x * 0.43 + p.y * 0.19) + sin(p.y * 0.57 - p.x * 0.23) + sin(p.x * 0.11)
+	return covers(p, -edge * 1.1)

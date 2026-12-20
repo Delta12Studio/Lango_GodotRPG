@@ -1,7 +1,7 @@
 class_name ElementStatus
 extends Node
 ## Wet, burning, chilled, frozen and shocked on one enemy, added the first time an element
-## hits it (training ground element magic). Freezing uses Enemy._freeze(); after a boss thaws
+## hits it. Freezing uses Enemy._freeze(); after a boss thaws
 ## it cannot be frozen again for FREEZE_IMMUNITY seconds (chill still slows it).
 const INFUSION := preload("res://scripts/items/weapon_infusion.gd")
 const WET_TINT := Color(0.62, 0.8, 1.35)
@@ -128,6 +128,7 @@ func jump_from(source: Node2D, damage: int) -> void:
 	if best:
 		ElementCaster.draw_arc(foe.global_position + Vector2(0, -10), best.global_position + Vector2(0, -10), foe.get_parent())
 		var hit := ElementHit.new("L")   # the lambda keeps it alive until the deferred call
+		hit.secondary = true
 		(func():
 			if is_instance_valid(best) and best.hp > 0:
 				hit.strike(best, damage, source)).call_deferred()

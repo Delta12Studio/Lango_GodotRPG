@@ -24,6 +24,7 @@ const GROUP_COUNTS := [5, 10, 20]
 var _group_index := 0
 var _preview_mode := 0
 var _arena_box: VBoxContainer
+var _lab_box: VBoxContainer
 var _spawn_index := 0
 ## Sandbox mode only (scripts/systems/sandbox.gd): Willowbrook <-> training ground.
 var _travel_button: Button
@@ -173,6 +174,10 @@ func _build() -> void:
 	_arena_box.add_theme_constant_override("separation", 3)
 	arena.add_child(_arena_box)
 	_back_row(arena)
+	var lab_page := _page("lab", "Spell Laboratory", center)
+	_lab_box = VBoxContainer.new()
+	lab_page.add_child(_lab_box)
+	_footer(lab_page, "Left / right to browse    F6 Pause    F7 Step    F8 Lab")
 
 	var settings := _page("settings", "Settings", center)
 	_settings_box = VBoxContainer.new()
@@ -319,6 +324,8 @@ func _show_page(id: String) -> void:
 		_fill_combos()
 	elif id == "arena":
 		_fill_arena()
+	elif id == "lab":
+		_fill_lab()
 	var first := _first_button(_pages[id])
 	if first:
 		first.grab_focus()
@@ -661,7 +668,10 @@ func _fill_arena() -> void:
 			return
 		trials.clear_practice()
 		_status_note("Arena cleared"))
-	_menu_button(left, "Preview spells", func(): _show_page("combos"))
+	if not trials.is_running():
+		_menu_button(left, "Spell Laboratory", func(): _show_page("lab"))
+	else:
+		_menu_button(left, "Preview spells", func(): _show_page("combos"))
 	_settings_box_target(right)
 	if not trials.is_running():
 		_toggle_row("Infinite player health", trials.infinite_player, func(v): trials.infinite_player = v)
@@ -689,6 +699,76 @@ func _fill_arena() -> void:
 
 
 var _arena_note: Label
+
+
+func _lab_pick(column: VBoxContainer, lab: Node, field: String, choices: Array) -> void:
+	var button := _menu_button(column, "", func(): pass)
+	var change := func(step: int):
+		var i := wrapi(int(lab.get(field)) + step, 0, choices.size())
+		lab.set(field, i)
+		button.text = "< %s >" % choices[i]
+	change.call(0)
+	button.pressed.connect(change.bind(1))
+	button.gui_input.connect(func(event: InputEvent):
+		var step := int(event.is_action_pressed(&"ui_right")) - int(event.is_action_pressed(&"ui_left"))
+		if step != 0:
+			change.call(step)
+			button.accept_event())
+
+
+func _fill_lab() -> void:
+	for c in _lab_box.get_children():
+		_lab_box.remove_child(c)
+		c.queue_free()
+	var arena := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
+	if not arena or arena.is_running():
+		return
+	var lab := arena.lab
+	lab.prepare(self)
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 10)
+	_lab_box.add_child(columns)
+	var left := VBoxContainer.new()
+	var right := VBoxContainer.new()
+	for column in [left, right]:
+		column.add_theme_constant_override("separation", 2)
+		columns.add_child(column)
+	left.custom_minimum_size.x = 197
+	var names := []
+	for key in lab.keys:
+		names.append("%s   %s" % [key, ElementSpells.spell_name(key)])
+	_lab_pick(left, lab, "spell", names)
+	_lab_pick(left, lab, "mode", lab.MODES)
+	_lab_pick(left, lab, "aim", lab.DIRECTIONS)
+	_lab_pick(left, lab, "cycle", lab.LOOPS)
+	_lab_pick(left, lab, "speed", ["Speed 25%", "Speed 50%", "Speed 75%", "Speed 100%"])
+	_menu_button(left, "Run selection", lab.run)
+	var targets := HBoxContainer.new()
+	left.add_child(targets)
+	_menu_button(targets, "+ Dummy", func(): _spawn(arena, 1, false, true))
+	_menu_button(targets, "+ Moving", func(): _spawn(arena, 1, true))
+	_menu_button(left, "Reset effects and targets", func():
+		arena.clear_practice()
+		_arena_magic().reset_cooldowns())
+	_menu_button(left, "End lab", func():
+		lab.finish()
+		_show_page("arena"))
+	_settings_box_target(right)
+	_toggle_row("Infinite player health", arena.infinite_player, func(v): arena.infinite_player = v)
+	_toggle_row("Infinite enemy health", arena.infinite_enemy, func(v): arena.infinite_enemy = v)
+	_toggle_row("No cooldowns", ElementMagic.no_cooldowns, func(v):
+		ElementMagic.no_cooldowns = v
+		if v:
+			_arena_magic().reset_cooldowns())
+	_toggle_row("Hitboxes", HitboxDebug.enabled, func(v): HitboxDebug.enabled = v)
+	_toggle_row("Damage areas", lab.zones, func(v): lab.zones = v; lab.queue_redraw())
+	_toggle_row("Frame counter", lab.frames, func(v): lab.frames = v)
+	_toggle_row("Sigils", not get_tree().root.get_meta(&"hide_sigils", false),
+		func(v): get_tree().root.set_meta(&"hide_sigils", not v))
+	_toggle_row("Lighting", not get_tree().root.get_meta(&"hide_spell_light", false),
+		func(v): get_tree().root.set_meta(&"hide_spell_light", not v))
+	_toggle_row("Camera shake", arena.shake_scale > 0, func(v): arena.shake_scale = 1.0 if v else 0.0)
+	_settings_box_target(null)
 
 
 func _status_note(text: String) -> void:
