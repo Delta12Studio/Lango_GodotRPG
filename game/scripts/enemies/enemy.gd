@@ -91,6 +91,9 @@ func set_room_active(on: bool) -> void:
 
 func reset_enemy() -> void:
 	_clear_elements()
+	var status := get_node_or_null(^"ElementStatus") as ElementStatus
+	if status:
+		status.reset()
 	release_attack()
 	end_windup()
 	strike(false)
@@ -325,9 +328,9 @@ func _spell_damage(hb: Hitbox, crystal_scale := 0.45) -> int:
 	var arena := get_tree().get_first_node_in_group(&"element_arena")
 	if arena:
 		damage += _arena_bonus()
-		if frozen and not hb.infusion and hb.damage >= 4:
-			preload("res://scripts/items/mayhem_field.gd").shatter(self, false)
-			damage += 3
+	if frozen and not hb.infusion and hb.damage >= 4 and ElementMagic.world_active(get_tree()):
+		preload("res://scripts/items/mayhem_field.gd").shatter(self, false)
+		damage += 3
 	if hb.is_in_group(&"ice_spikes"):
 		_freeze(crystal_scale)
 	# At full health the sword wave can reach a foe before the blade.

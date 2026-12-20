@@ -42,7 +42,7 @@ Tuning (speed, scale, light, z) lives in `VFX.TUNING`.
 | Plant enemy / boss | `vine-whip`, `thorns`, `poison-cloud`, `leaf-storm` |
 | Water | `splash`, `ripples` |
 | Status | `stunned` |
-| Element magic (native size) | `assets/vfx/pixelfx/element/`: `hit-<combo>`, `area-<combo>`, `spray-<combo>`, `arc-<combo>`, `status-<name>`, `charge-<element>`, `missile-*`, rendered by `tools/vfx/element_fx.mjs` from `tools/vfx/kiana/` (see ART.md). Play with `VfxPlus.native()` |
+| Element magic (native size) | `assets/vfx/pixelfx/element/`: `hit-<combo>`, `area-<combo>`, `spray-<combo>`, `arc-<combo>`, `status-<name>`, `charge-<element>`, `missile-*`, rendered by `tools/vfx/element_fx.mjs` from `tools/vfx/kiana/` (see ART.md). Not played by the game since the designer atlases replaced them (2026-12-20, ART.md); `VfxPlus.native()` was removed |
 | Pickups / UI | `heart-pickup`, `key-glint`, `coin-spin`, `collect-burst`, `chest-open`, `heart-lost`, `exclamation`, `level-up`, `quest-complete` |
 | `hit-flash` | has a red dummy body baked in: don't overlay it on characters, use `VFX.flash()` |
 

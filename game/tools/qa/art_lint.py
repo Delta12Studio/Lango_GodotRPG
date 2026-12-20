@@ -21,8 +21,9 @@ from PIL import Image
 
 MAX_COLOURS = 128
 MAX_SPRITE = 128
-# Lead Designer exceptions (game/ART.md "Element magic effects"): pixelfx originals keep their glow.
-EXEMPT_PREFIXES = ("game/assets/vfx/pixelfx/",)
+# Lead Designer exceptions (game/ART.md "Element magic effects"): pixelfx originals and the
+# designer's spell atlases keep their glow and soft edges.
+EXEMPT_PREFIXES = ("game/assets/vfx/pixelfx/", "game/assets/vfx/mayhem/")
 SPRITE_DIRS = ("game/assets/characters/", "game/assets/items/", "game/assets/props/")
 # Known art debt: images that broke these rules before the lint existed (2026-12-18). They are
 # reported as WARN, not failures, so a small fix to one of them isn't blocked. Remove an entry

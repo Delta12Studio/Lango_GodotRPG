@@ -1,5 +1,5 @@
 extends Node2D
-## Short-lived arena terrain. Reactions are queued as nodes so reset cancels them too.
+## Short-lived terrain. Reactions are queued as nodes so reset cancels them too.
 const LIMIT := 14
 ## Pools are ellipses on the floor, like every other shape in the low top-down view.
 const SQUASH := 0.7
@@ -61,9 +61,12 @@ static func react(source: Node2D, pos: Vector2, reach: float, key: String) -> vo
 
 
 static func place(source: Node2D, pos: Vector2, type: String, size: float = 32.0) -> void:
-	if not is_instance_valid(source) or not source.is_inside_tree() or not ElementMagic.arena_active(source.get_tree()):
+	if not is_instance_valid(source) or not source.is_inside_tree() or not ElementMagic.world_active(source.get_tree()):
 		return
 	var arena := source.get_tree().get_first_node_in_group(&"element_arena") as CombatTrials
+	var player := source.get_tree().get_first_node_in_group(&"player") as Node2D
+	if GameArea.room_of(pos) != GameArea.room_of(player.global_position):
+		return
 	if arena and not arena.floor_rect.has_point(arena.to_local(pos)):
 		return
 	var fields := source.get_tree().get_nodes_in_group(&"mayhem_field")
@@ -86,7 +89,8 @@ static func place(source: Node2D, pos: Vector2, type: String, size: float = 32.0
 	var node := new()
 	node.kind = type
 	node.radius = size
-	var parent := source.get_tree().get_first_node_in_group(&"element_arena") as Node2D
+	# Room-local Entities is stable even if the source is a projectile or a dying foe.
+	var parent: Node2D = arena if arena else player.get_parent()
 	node.position = parent.to_local(pos)
 	parent.add_child(node)
 
@@ -114,13 +118,13 @@ static func conduct(foe: Enemy) -> void:
 
 static func _burst(foe: Enemy, key: String) -> void:
 	var tree := foe.get_tree()
-	if not ElementMagic.arena_active(tree) or tree.get_node_count_in_group(&"mayhem_burst") >= 8:
+	if not ElementMagic.world_active(tree) or tree.get_node_count_in_group(&"mayhem_burst") >= 8:
 		return
 	var node := new()
 	node.burst = key
 	node.exclude = foe.get_instance_id()
 	node.radius = 64.0 if key == "L" else 38.0
-	tree.get_first_node_in_group(&"element_arena").add_child(node)
+	tree.get_first_node_in_group(&"player").get_parent().add_child(node)
 	node.global_position = foe.global_position
 
 
@@ -145,6 +149,10 @@ func _ready() -> void:
 				var sand := arena.get_global_transform() * arena.floor_rect
 				mat.set_shader_parameter(&"sand_min", sand.position)
 				mat.set_shader_parameter(&"sand_max", sand.end)
+			else:
+				var corner := Vector2(GameArea.room_of(global_position)) * Vector2(GameState.ROOM_SIZE)
+				mat.set_shader_parameter(&"sand_min", corner)
+				mat.set_shader_parameter(&"sand_max", corner + Vector2(GameState.ROOM_SIZE))
 			patch.material = mat
 			add_child(patch)
 			_floor.append(mat)
@@ -177,7 +185,7 @@ func _resize() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not ElementMagic.arena_active(get_tree()):
+	if not ElementMagic.world_active(get_tree()):
 		queue_free()
 		return
 	life -= delta
@@ -192,13 +200,17 @@ func _physics_process(delta: float) -> void:
 		return
 	tick = 0.55
 	var at := global_position
-	# A burst shows that spell's hit; a lasting patch pulses with its matter's single hit.
-	var effect := StringName("hit-" + burst) if burst != "" else StringName({"steam": "hit-FW", "lava": "hit-FE",
-			"charge": "hit-L", "fire": "hit-F", "ice": "hit-I", "water": "hit-W", "mud": "hit-EW"}.get(kind, ""))
-	if (burst != "" or pulses % 2 == 0) and VFX.has_effect(effect):
-		var pulse := VfxPlus.native(effect, at, 0.0, get_parent())
-		if pulse:
-			pulse.z_index = -1
+	var effect: StringName = {"I": &"ice-shatter", "F": &"fire-ring", "FW": &"geyser", "L": &"zap-hit"}.get(burst,
+			{"steam": &"poof", "lava": &"fire-ring", "charge": &"zap-hit", "fire": &"fire-ring",
+			"ice": &"ice-spikes", "water": &"splash", "mud": &"dirt-explosion"}.get(kind, &""))
+	if burst != "" or pulses == 2:
+		var accent := VfxPlus.spawn(effect, at, 0.33 if burst != "" else 0.22, 0.08, 0, get_parent())
+		if accent:
+			accent.z_index = -1
+	if kind == "steam":
+		for i in 2:
+			var puff := Vector2.RIGHT.rotated((pulses * 2 + i) * 2.4) * radius * 0.6
+			VfxPlus.spawn(&"poof", at + puff * Vector2(1.0, SQUASH), 0.5, 0.0, 0, get_parent())
 	pulses += 1
 	var remaining := 3 if burst == "L" else 6
 	for e in ElementCaster.foes(get_tree()):

@@ -25,13 +25,13 @@ var _controls_panel: PanelContainer
 const CONTROLS := [
 	["Move", "WASD / Arrows", "Left stick / D-pad"],
 	["Run (hold)", "Shift", "B"],
-	["Sword (hold: spin)", "J / Space / Z", "A"],
+	["Sword (hold: spin)", "J / Z", "A"],
 	["Dash", "K / X", "B"],
 	["Talk / open", "E / Enter / C", "Y"],
 	["Shield (hold)", "U / V", "LB / LT"],
 	["Use item", "L / Q", "X"],
 	["Switch item", "Tab", "RB"],
-	["Cast (hold for wheel)", "F", "RT"],
+	["Hold to queue, release to cast", "F / Space", "RT"],
 	["Pause", "Esc / P", "Start"],
 	["World map", "M", "Back / Select"],
 	["Menus: confirm / back", "Enter / Esc", "A / B"],
@@ -180,7 +180,7 @@ func _build_controls() -> void:
 				l.add_theme_color_override("font_color", UIStyle.MUTED)
 			grid.add_child(l)
 	v.add_child(UIStyle.divider())
-	var touch := UIStyle.label("Touch: tap Run to toggle. Tap M to cast. Hold M and steer to choose a spell.", UIStyle.MUTED)
+	var touch := UIStyle.label("Hold F, RT or touch M. Add up to three elements.\nArea U / LB    Imbue H / LT    Clear N / R3    Pause for Combos", UIStyle.MUTED)
 	touch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	touch.custom_minimum_size = Vector2(360, 0)
 	v.add_child(touch)

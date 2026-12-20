@@ -6,19 +6,21 @@ PixelLab IDs are in [docs/history/handoffs.md](docs/history/handoffs.md).
 At a milestone change, move the current handoff to the top of that file and write the new
 one here: goal, approved scope, what was verified, gaps, and the next thing to playtest.
 
-## Current handoff | 14 Elemental Mayhem (training ground)
+## Current handoff | 15 Elemental Mayhem everywhere
 
-The 38 element combos now feel different from each other. Two and three element casts add moving
-fronts, growing rings, storms, meteors, boulders and tidal waves. Spells leave water, ice, mud, fire
-or lava on the ground, and those react: lightning electrifies water, ice freezes it, fire turns it to
-steam. Frozen foes shatter, burning foes explode, and wet packs conduct. Each combo also changes the
-sword and the bow. Arena Tools gained groups of up to 20 foes, a practice dummy, a DPS readout,
-infinite health and camera shake. Everything stays inside the training ground. Details:
-[spells](docs/elemental-mayhem.md), [imbues](docs/mayhem-weapons.md), STUDIO.md "Element magic".
+Kiana can queue all 38 spells wherever normal combat is enabled. Hold RT, F, Space or
+touch M, add up to three elements and release. LB selects area and LT imbues both weapons.
+Combos is available from Pause. Arena Tools and free previews stay in training. Ordinary
+cooldowns and imbues carry between rooms. Active attacks and hazards clear on travel.
 
-**Next playtest** — Pause and pick To Arena (or F9 in a debug build). Spawn a mixed group of 10. Try Water x3 then
-Lightning x3, Ice x3 into a heavy sword hit, and Fire x2 + Earth. Are two-element casts still worth
-using next to the three-element ones? Is a 20-foe fight readable?
+The designer supplied 114 animations. The [inventory](docs/spell-layers.md) covers the
+mapping, packing process, tests and integration limits. Guardian mana upgrades remain saved
+but have no effect on the queue. No story, level layouts or item gates changed.
+
+**Next playtest** — Try an Inferno at the Willowbrook straw posts, then take an ice
+imbue To Arena. Check whether the attack cues remain clear under large storms.
+Native suites passed. Hardware Edge passed the web check. Software Edge exploration was
+below the 50 FPS target. No publication.
 
 ## Next design review
 

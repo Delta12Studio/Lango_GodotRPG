@@ -3,6 +3,20 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
+## Previous handoff | 14 Elemental Mayhem (training ground)
+
+The 38 element combos now feel different from each other. Two and three element casts add moving
+fronts, growing rings, storms, meteors, boulders and tidal waves. Spells leave water, ice, mud, fire
+or lava on the ground, and those react: lightning electrifies water, ice freezes it, fire turns it to
+steam. Frozen foes shatter, burning foes explode, and wet packs conduct. Each combo also changes the
+sword and the bow. Arena Tools gained groups of up to 20 foes, a practice dummy, a DPS readout,
+infinite health and camera shake. Everything stays inside the training ground. Details:
+[spells](../elemental-mayhem.md), [imbues](../mayhem-weapons.md), STUDIO.md "Element magic".
+
+**Next playtest** — Pause and pick To Arena (or F9 in a debug build). Spawn a mixed group of 10. Try Water x3 then
+Lightning x3, Ice x3 into a heavy sword hit, and Fire x2 + Earth. Are two-element casts still worth
+using next to the three-element ones? Is a 20-foe fight readable?
+
 ## Previous handoff | 13 Combat sandbox mode
 
 The Lead Designer asked for a combat sandbox for focused combat work, keeping all content.

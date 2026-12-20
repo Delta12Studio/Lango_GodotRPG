@@ -6,6 +6,7 @@ var _wobble: Tween
 
 func _ready() -> void:
 	super()
+	add_to_group(&"spell_post")
 	var target := Hurtbox.new()
 	target.collision_layer = 0
 	target.collision_mask = 8
@@ -18,6 +19,12 @@ func _ready() -> void:
 	target.add_child(shape)
 	target.hurt.connect(_on_hit)
 	add_child(target)
+
+
+func spell_contact(origin: Vector2, key: String) -> void:
+	var hit := ElementHit.new(key).hitbox(1, null, origin)
+	_on_hit(hit)
+	hit.free()
 
 
 func _on_hit(hit: Hitbox) -> void:

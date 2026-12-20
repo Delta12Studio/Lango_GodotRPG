@@ -12,8 +12,6 @@ var power: int
 var stage := 0
 var steps := 1
 var delay := 0.0
-## Seconds the area picture waits (Kiana's slam when she casts it). Damage is not delayed.
-var visual_delay := 0.0
 var ledger := {}
 ## Foes already slammed into a wall by this cast (the tide pushes on every step).
 var slammed := {}
@@ -34,9 +32,13 @@ static func start(combo: String, player: Node2D, at: Vector2, dir: Vector2, shap
 		wave.steps = 3
 	elif shape == "blast":
 		wave.steps = 2 if combo in ["FEW", "FFE", "FEE", "EEE", "IEE", "IIE"] else 1
-	if combo == "FFE":
-		FX.impact(player.get_parent(), combo, at, dir)
-		wave.delay = 0.22
+	if shape == "area":
+		# Begin at the first wind-up cue. Further rings grow through the impact.
+		wave.delay = [0.06, 0.10, 0.21][combo.length() - 1]
+	elif shape == "front":
+		wave.delay = 0.29
+	elif combo in ["FFE", "FWW", "EWW"]:
+		wave.delay = {"FFE":0.60, "FWW":0.38, "EWW":0.48}[combo]
 	player.get_parent().add_child(wave)
 	wave.global_position = at
 	wave.add_to_group(&"mayhem_effect")
@@ -44,7 +46,7 @@ static func start(combo: String, player: Node2D, at: Vector2, dir: Vector2, shap
 
 
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(source) or not ElementMagic.arena_active(get_tree()):
+	if not is_instance_valid(source) or not ElementMagic.world_active(get_tree()):
 		queue_free()
 		return
 	delay -= delta
@@ -53,7 +55,7 @@ func _physics_process(delta: float) -> void:
 	stage += 1
 	delay = 0.09 if mode == "front" or key == "EEE" else 0.15
 	if key.contains("LL") or key in ["WWW", "FWW", "EWW"]:
-		delay = 0.19
+		delay = 0.13 if mode == "front" else 0.19
 	var fraction := float(stage) / steps
 	var at := global_position
 	var radius := reach * fraction
@@ -66,12 +68,11 @@ func _physics_process(delta: float) -> void:
 	elif _repeats():
 		radius = reach
 	FIELD.react(self, at, radius, key)
+	ElementCaster.posts(source, key, at, radius, ledger)
 	if key == "EWW" and stage == 1:
 		FIELD.place(source, at, "mud", radius * 0.6)
-	_visual(at, radius)
-	if stage == 1 and key != "FFE":
-		FX.impact(get_parent(), key, at, direction, true, mode != "area")
-	var accents := 0
+	if stage == 1:
+		FX.impact(get_parent(), key, at, direction)
 	for e in ElementCaster.foes(get_tree()):
 		var offset := e.global_position - at
 		if mode == "front":
@@ -86,9 +87,6 @@ func _physics_process(delta: float) -> void:
 		if not first and not _repeats() and not (key == "WWW" and mode == "front"):
 			continue
 		ledger[id] = true
-		if accents < 5 and (key.contains("L") or key in ["EEE", "EWW", "FWW", "FEW"]):
-			VfxPlus.native(StringName("hit-" + key), e.global_position, 0.0, get_parent())
-			accents += 1
 		var push := direction if mode == "front" else offset.normalized()
 		if key == "WWW" and mode == "area" and stage < steps:
 			_push(e, -push, 215)
@@ -123,25 +121,6 @@ func _push(e: Enemy, dir: Vector2, strength: float) -> void:
 		slammed[e.get_instance_id()] = true
 		ElementHit.new("W").strike(e, 2, source)
 	e.knock_back(dir, strength)
-
-
-func _visual(at: Vector2, radius: float) -> void:
-	# An area plays its whole ring once (area-<key> expands to the spell's radius by itself).
-	if mode == "area":
-		# FFE's meteor already fell from start() and lands with the delayed blast.
-		if stage == 1 and key != "FFE":
-			FX.area(get_parent(), key, at, visual_delay)
-		return
-	# A blast shows its hit on the first step (FX.impact above); FFE's meteor came with start().
-	if mode == "blast":
-		return
-	# A front: the spell's hit across the line it has reached, the middle one full size.
-	for i in 3:
-		var point := at + direction.orthogonal() * (i - 1) * radius * 0.84
-		if FIELD.clear_path(self, global_position, point):
-			var burst := VfxPlus.native(StringName("hit-" + (key if i == 1 else key[0])), point, 0.0, get_parent())
-			if burst:
-				burst.z_index = -1
 
 
 func _ground(at: Vector2, radius: float) -> void:

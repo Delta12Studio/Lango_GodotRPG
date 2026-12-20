@@ -1,7 +1,7 @@
 class_name ElementMagic
 extends Node
-## Magicka-style element magic, active only in the training ground for now (a node in the
-## group "element_arena" switches it on). Hold `element_hold` (Space / F / RT), tap up to three
+## Kiana carries her spell queue, cooldowns and imbues in every area.
+## Hold `element_hold` (Space / F / RT), tap up to three
 ## elements, release to cast forward. While holding, `element_area` (U / LB) casts around Kiana
 ## instead and `element_imbue` (H / LT) puts the combo on her sword and bow. Order never
 ## matters. Opposites cancel (Fire/Ice, Lightning/Earth); Water + Lightning shocks Kiana.
@@ -36,12 +36,16 @@ var _was_holding := false
 @onready var player := get_parent() as CharacterBody2D
 
 
+static func world_active(tree: SceneTree) -> bool:
+	return not disabled and tree != null and tree.has_group(&"player")
+
+
 static func arena_active(tree: SceneTree) -> bool:
-	return not disabled and tree != null and tree.get_first_node_in_group(&"element_arena") != null
+	return world_active(tree) and tree.has_group(&"element_arena")
 
 
 func active() -> bool:
-	return is_inside_tree() and arena_active(get_tree())
+	return is_inside_tree() and world_active(get_tree())
 
 
 func spraying() -> bool:
@@ -50,7 +54,9 @@ func spraying() -> bool:
 
 func stop_spray() -> void:
 	if is_instance_valid(_spray):
-		_spray.finish()
+		if is_instance_valid(_spray.clip):
+			_spray.clip.queue_free()
+		_spray.queue_free()
 	_spray = null
 
 
@@ -83,7 +89,7 @@ func _notification(what: int) -> void:
 func _physics_process(delta: float) -> void:
 	for k in cooldowns.keys():
 		cooldowns[k] -= delta
-		if cooldowns[k] <= 0.0 or no_cooldowns:
+		if cooldowns[k] <= 0.0 or (no_cooldowns and arena_active(get_tree())):
 			cooldowns.erase(k)
 	if imbue_left > 0.0:
 		imbue_left = maxf(0.0, imbue_left - delta)
@@ -144,7 +150,7 @@ func add(element: int) -> void:
 		return
 	queue.append(element)
 	_pose(&"cast_queue")
-	preload("res://scripts/vfx/mayhem_fx.gd").charge(player, queue_key(), element)
+	preload("res://scripts/vfx/mayhem_fx.gd").charge(player, queue_key())
 	Audio.sfx(&"ui_move", 0.9 + 0.12 * queue.size())
 	queue_changed.emit()
 
@@ -160,12 +166,12 @@ func release(how: int) -> bool:
 		return false
 	queue.clear()
 	queue_changed.emit()
-	if not no_cooldowns:
+	if not no_cooldowns or not arena_active(get_tree()):
 		cooldowns[key] = ElementSpells.cooldown(key)
 	tried[key] = true
 	var dir: Vector2 = _aim()
 	player.facing = dir
-	preload("res://scripts/vfx/mayhem_fx.gd").release(player, key, dir, ["forward", "area", "imbue"][how])
+	var clip := preload("res://scripts/vfx/mayhem_fx.gd").release(player, key, dir, ["forward", "area", "imbue"][how])
 	match how:
 		Cast.AREA:
 			_pose(&"cast_area")
@@ -182,6 +188,7 @@ func release(how: int) -> bool:
 			var node := ElementCaster.cast_forward(key, player, dir)
 			if node is ElementCaster.Spray:
 				_spray = node
+				node.clip = clip
 	if key.length() >= 3 and how != Cast.IMBUE:
 		player.begin_cast(POSE_FRAMES)
 	player.attacked.emit(&"magic")
@@ -201,10 +208,7 @@ func _aim() -> Vector2:
 func _self_shock() -> void:
 	queue.clear()
 	queue_changed.emit()
-	var zap := VfxPlus.native_attach(&"status-shocked", player)
-	if zap:
-		zap.create_tween().tween_callback(zap.queue_free).set_delay(0.45)
-	VfxPlus.native(&"hit-L", player.global_position, 0.0, player.get_parent())
+	VfxPlus.attach(&"zap-hit", player, Vector2(0, -16), 0.45, 0.6)
 	var hb := Hitbox.new()
 	hb.damage = 1
 	hb.knockback = 40.0

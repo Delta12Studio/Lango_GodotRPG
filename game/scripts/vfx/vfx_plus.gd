@@ -8,52 +8,15 @@ extends RefCounted
 ## element magic (ART.md "Element magic effects"); everything else keeps VFX's nearest filter.
 
 
-## Element sheets drawn at game scale (assets/vfx/pixelfx/element, tools/vfx/element_fx.mjs):
-## played at 1x with nearest filtering and at their own frame rate, so nothing is shrunk or sped
-## up. `delay` holds the picture back (an area cast waits for Kiana's slam); `start` skips frames.
-static func native(effect: StringName, pos: Vector2, rotation := 0.0, parent: Node = null, delay := 0.0, start := 0) -> AnimatedSprite2D:
-	# In crowded fights shed cosmetic overlays before dropping any gameplay nodes.
-	var tree := VFX.get_tree()
-	if tree.get_node_count_in_group(&"mayhem_effect") >= 144 and tree.has_group(&"element_arena"):
-		return null
-	var node := VFX.spawn(effect, pos, rotation, parent, false) as AnimatedSprite2D
-	if node:
-		_native(node, delay, start)
-	return node
-
-
-## A native element sheet that follows `target` (statuses, charge motes, sprays).
-static func native_attach(effect: StringName, target: Node2D, offset := Vector2.ZERO, delay := 0.0) -> AnimatedSprite2D:
-	var node := VFX.attach(effect, target, offset, false) as AnimatedSprite2D
-	if node:
-		_native(node, delay, 0)
-	return node
-
-
-static func _native(node: AnimatedSprite2D, delay: float, start: int) -> void:
-	node.add_to_group(&"mayhem_effect")
-	node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	if start > 0:
-		node.frame = mini(start, node.sprite_frames.get_frame_count(&"default") - 1)
-	if delay > 0.0:
-		node.visible = false
-		node.pause()
-		var wait := node.create_tween()
-		wait.tween_interval(delay)
-		wait.tween_callback(func():
-			node.visible = true
-			node.play())
-
-
 ## One-shot or looping effect at a world position. Returns the node (or null).
 static func spawn(effect: StringName, pos: Vector2, scale := 0.5, glow := 0.0, rotation := 0.0, parent: Node = null) -> AnimatedSprite2D:
 	# In crowded fights shed cosmetic overlays before dropping any gameplay nodes.
 	var tree := VFX.get_tree()
-	if tree.get_node_count_in_group(&"mayhem_effect") >= 144 and tree.has_group(&"element_arena"):
+	if tree.get_node_count_in_group(&"mayhem_effect") >= 144 and tree.has_group(&"player"):
 		return null
 	var node := VFX.spawn(effect, pos, rotation, parent, false) as AnimatedSprite2D
 	if node:
-		if node.is_inside_tree() and node.get_tree().has_group(&"element_arena"):
+		if node.is_inside_tree() and tree.has_group(&"player"):
 			node.add_to_group(&"mayhem_effect")
 			node.speed_scale = maxf(node.speed_scale, 2.4)
 		_style(node, scale, glow)
