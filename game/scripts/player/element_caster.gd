@@ -88,7 +88,7 @@ static func _shards(key: String, player: Node2D, dir: Vector2) -> Node:
 static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
 	var hit := ElementHit.new(key)
 	var damage := ElementSpells.forward_damage(key)
-	var from: Vector2 = player.global_position + Vector2(0, -12)
+	var from: Vector2 = player.global_position + FX.hand(player)   # the bolt leaves her casting hand
 	var target: Enemy
 	var best: float = ARC_RANGE * [1.0, 1.35, 1.75][key.length() - 1]
 	var end := player.global_position + dir * best
@@ -102,7 +102,7 @@ static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
 	if target == null:
 		while not FIELD.clear_path(player, player.global_position, end) and end.distance_to(player.global_position) > 8:
 			end -= dir * 8
-		draw_arc(from, end, player.get_parent())
+		draw_arc(from, end, player.get_parent(), key)
 		for f in player.get_tree().get_nodes_in_group(&"mayhem_field"):
 			var nearest := Geometry2D.get_closest_point_to_segment(f.global_position, player.global_position, end)
 			if nearest.distance_to(f.global_position) <= f.radius:
@@ -128,13 +128,12 @@ static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
 			break
 		chain.append(next)
 	if key.contains("LL") and key.length() == 3:
-		draw_arc(from, target.global_position, player.get_parent())
+		draw_arc(from, target.global_position, player.get_parent(), key)
 		return WAVE.start(key, player, target.global_position, dir, "area", 90, damage)
 	var prev := from
 	for e in chain:
 		var spot := e.global_position + Vector2(0, -10)
-		draw_arc(prev, spot, player.get_parent())
-		VfxPlus.spawn(&"zap-hit", spot, 0.35, 0.5, (spot - prev).angle(), player.get_parent())
+		draw_arc(prev, spot, player.get_parent(), key)
 		FIELD.react(player, e.global_position, 14, key)
 		FX.impact(player.get_parent(), key, spot, dir, e == target)
 		hit.strike(e, damage, player)
@@ -144,15 +143,16 @@ static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
 	return null
 
 
-## A chain-lightning bolt stretched from `a` to `b`.
-static func draw_arc(a: Vector2, b: Vector2, parent: Node) -> void:
-	var bolt := VfxPlus.spawn(&"chain-lightning", a, 1.0, 0.6, (b - a).angle(), parent)
+## The bolt of spell `key` (arc-<key>, else arc-L) stretched from `a` to `b`.
+static func draw_arc(a: Vector2, b: Vector2, parent: Node, key := "L") -> void:
+	var effect := StringName("arc-" + key)
+	if not VFX.has_effect(effect):
+		effect = &"arc-L"
+	var bolt := VfxPlus.native(effect, a, (b - a).angle(), parent)
 	if bolt == null:
 		return
-	# the sheet's bolt runs about 190 px from its pivot
-	var length := maxf(a.distance_to(b), 16.0)
-	bolt.scale = Vector2(length / 190.0, 0.5)
-	bolt.speed_scale = 1.6
+	# the sheet's bolt is 96 px long; only its length stretches, never its thickness
+	bolt.scale = Vector2(maxf(a.distance_to(b), 12.0) / 96.0, 1.0)
 
 
 # ------------------------------------------------------------------ spray
@@ -168,8 +168,9 @@ static func _spray(key: String, player: Node2D, dir: Vector2) -> Node:
 # ------------------------------------------------------------------ area
 static func cast_area(key: String, player: Node2D) -> void:
 	if ElementMagic.arena_active(player.get_tree()):
-		WAVE.start(key, player, player.global_position, Vector2.ZERO, "area",
+		var wave := WAVE.start(key, player, player.global_position, Vector2.ZERO, "area",
 				ElementSpells.AREA_RADIUS[key.length() - 1], ElementSpells.area_damage(key))
+		wave.visual_delay = FX.SLAM   # the ring bursts out on her slam
 
 
 # ================================================================== nodes
@@ -203,19 +204,20 @@ class Projectile extends Node2D:
 			s.texture = load("res://assets/vfx/pixelfx/boulder/sheet.png")
 			s.region_enabled = true
 			s.region_rect = ROCK_REGION
-			s.scale = Vector2.ONE * [0.75, 1.18, 2.15][key.length() - 1]
-			s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			# whole-pixel sizes only (ART.md): a pebble, a rock, a boulder
+			s.scale = Vector2.ONE * [1.0, 1.0, 2.0][key.length() - 1]
+			s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			_sprite = s
 			add_child(s)
 			var tint := ElementSpells.counts(key)
 			if tint[E.FIRE] > 0:
-				VfxPlus.attach(&"burning", self, Vector2(0, 8), 0.45, 0.45)
+				VfxPlus.native_attach(&"status-burning", self, Vector2(0, 10))
 			elif tint[E.ICE] > 0:
 				s.modulate = Color(0.75, 1.1, 1.4)
 			elif tint[E.WATER] > 0:
 				s.modulate = Color(0.75, 0.68, 0.6)
 		else:
-			_sprite = VfxPlus.attach(&"ice-lance", self, Vector2.ZERO, 1.1 if key == "IIE" else 0.45, 0.4)
+			_sprite = VfxPlus.native_attach(&"missile-ice-big" if key == "IIE" else &"missile-ice", self)
 			if _sprite:
 				_sprite.rotation = direction.angle()
 				_sprite.z_index = 0
@@ -274,7 +276,7 @@ class Projectile extends Node2D:
 			if key == "EEW" or key == "IEE":
 				FIELD.place(source, feet, "mud" if key == "EEW" else "ice", 19)
 			else:
-				VfxPlus.spawn(&"dirt-explosion", feet, 0.25, 0, 0, get_parent())
+				VfxPlus.native(StringName("hit-" + key[0]), feet, 0.0, get_parent())
 		if _travel >= max_distance:
 			_impact(feet)
 
@@ -333,24 +335,35 @@ class Spray extends Node2D:
 		position = Vector2(0, -10)
 		rotation = direction.angle()
 		var c := ElementSpells.counts(key)
-		var k := length / 56.0
-		if ElementSpells.is_steam(key):
-			_add(&"fire-breath", 0.32 * k, 0.2)
-		elif ElementSpells.is_frost(key):
-			_add(&"frost-breath", 0.55 * k, 0.4)
-		elif c[E.FIRE] > 0:
-			_add(&"fire-breath", 0.6 * k, 0.45)
-		else:
-			_add(&"water-jet", 0.55 * k, 0.35)
+		_add(StringName("spray-" + key))
 		Audio.sfx(&"explosion_small" if c[E.FIRE] > 0 else &"sword_wave", 0.7)
 
-	func _add(effect: StringName, s: float, glow: float) -> void:
-		var node := VfxPlus.attach(effect, self, Vector2.ZERO, s, glow)
+	func _add(effect: StringName) -> void:
+		var node := VfxPlus.native_attach(effect, self)
 		if node:
+			# The cone (and its hits) stays where it always was; only the picture starts at her hand.
+			node.position = (ElementCaster.FX.hand(source) - position).rotated(-rotation)
 			node.z_index = 3 if direction.y >= -0.1 else -1
 			if direction.x < -0.01:
 				node.scale.y = -node.scale.y
 			_fx.append(node)
+
+	# The spray's last puffs and flames die away after the cone has gone: the pictures are
+	# handed to the room, where their sheets run out and free themselves (one-shots).
+	func finish() -> void:
+		var world := source.get_parent() if is_instance_valid(source) else null
+		for node in _fx:
+			if is_instance_valid(node) and world:
+				var at := node.global_transform
+				node.reparent(world)
+				node.global_transform = at
+				if _left > 0.05:
+					# cut short by another cast: the baked spray would keep flowing, so fade it now
+					var fade := node.create_tween()
+					fade.tween_property(node, "modulate:a", 0.0, 0.12)
+					fade.tween_callback(node.queue_free)
+		_fx.clear()
+		queue_free()
 
 	func _physics_process(delta: float) -> void:
 		_left -= delta
@@ -359,13 +372,6 @@ class Spray extends Node2D:
 			return
 		if key == "FFF":
 			scale = Vector2.ONE * minf(1, 0.42 + (time - _left) * 1.4)
-		if ElementSpells.is_steam(key):
-			_puff -= delta
-			if _puff <= 0.0:
-				_puff = 0.09
-				var d := randf_range(12.0, length)
-				var spot := global_position + Vector2.RIGHT.rotated(rotation) * d + Vector2(0, randf_range(-5.0, 5.0))
-				VfxPlus.spawn(&"poof", spot, 0.45, 0.0, 0.0, get_parent().get_parent())
 		_tick -= delta
 		if _tick <= 0.0:
 			_tick += ElementCaster.SPRAY_TICK
@@ -381,9 +387,7 @@ class Spray extends Node2D:
 			if _pulse % 2 == 1 and key.length() > 1:
 				if key in ["FFF", "FFW", "IIW", "WW"]:
 					FIELD.place(source, spot, {"FFF":"fire","FFW":"steam","IIW":"ice","WW":"water"}[key], 26)
-				if key == "FF" or key == "FFF":
-					VfxPlus.spawn(&"fire-ring", spot, 0.28 if key == "FF" else 0.6, 0.15, 0, source.get_parent())
-				elif key in ["FFW","IIW"]:
+				if key in ["FFW","IIW"]:
 					WAVE.start(key, source, spot, fwd, "blast", 40, 2)
 			for e in ElementCaster.foes(get_tree()):
 				if not FIELD.clear_path(self, feet, e.global_position):
@@ -403,4 +407,4 @@ class Spray extends Node2D:
 				if ElementSpells.counts(key)[E.WATER] > 0 and is_instance_valid(e):
 					e.knock_back(fwd, 245.0 if key == "WW" else 140.0)
 		if _left <= 0.0:
-			queue_free()
+			finish()

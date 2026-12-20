@@ -50,7 +50,7 @@ func spraying() -> bool:
 
 func stop_spray() -> void:
 	if is_instance_valid(_spray):
-		_spray.queue_free()
+		_spray.finish()
 	_spray = null
 
 
@@ -144,7 +144,7 @@ func add(element: int) -> void:
 		return
 	queue.append(element)
 	_pose(&"cast_queue")
-	preload("res://scripts/vfx/mayhem_fx.gd").charge(player, queue_key())
+	preload("res://scripts/vfx/mayhem_fx.gd").charge(player, queue_key(), element)
 	Audio.sfx(&"ui_move", 0.9 + 0.12 * queue.size())
 	queue_changed.emit()
 
@@ -201,7 +201,10 @@ func _aim() -> Vector2:
 func _self_shock() -> void:
 	queue.clear()
 	queue_changed.emit()
-	VfxPlus.attach(&"zap-hit", player, Vector2(0, -16), 0.45, 0.6)
+	var zap := VfxPlus.native_attach(&"status-shocked", player)
+	if zap:
+		zap.create_tween().tween_callback(zap.queue_free).set_delay(0.45)
+	VfxPlus.native(&"hit-L", player.global_position, 0.0, player.get_parent())
 	var hb := Hitbox.new()
 	hb.damage = 1
 	hb.knockback = 40.0

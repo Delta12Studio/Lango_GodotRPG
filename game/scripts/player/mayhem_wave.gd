@@ -12,6 +12,8 @@ var power: int
 var stage := 0
 var steps := 1
 var delay := 0.0
+## Seconds the area picture waits (Kiana's slam when she casts it). Damage is not delayed.
+var visual_delay := 0.0
 var ledger := {}
 ## Foes already slammed into a wall by this cast (the tide pushes on every step).
 var slammed := {}
@@ -68,7 +70,7 @@ func _physics_process(delta: float) -> void:
 		FIELD.place(source, at, "mud", radius * 0.6)
 	_visual(at, radius)
 	if stage == 1 and key != "FFE":
-		FX.impact(get_parent(), key, at, direction)
+		FX.impact(get_parent(), key, at, direction, true, mode != "area")
 	var accents := 0
 	for e in ElementCaster.foes(get_tree()):
 		var offset := e.global_position - at
@@ -85,8 +87,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		ledger[id] = true
 		if accents < 5 and (key.contains("L") or key in ["EEE", "EWW", "FWW", "FEW"]):
-			var effect := &"lightning-strike" if key.contains("L") else (&"earth-spike" if key == "EEE" else &"geyser")
-			VfxPlus.spawn(effect, e.global_position, 0.53, 0.24, 0, get_parent())
+			VfxPlus.native(StringName("hit-" + key), e.global_position, 0.0, get_parent())
 			accents += 1
 		var push := direction if mode == "front" else offset.normalized()
 		if key == "WWW" and mode == "area" and stage < steps:
@@ -125,39 +126,22 @@ func _push(e: Enemy, dir: Vector2, strength: float) -> void:
 
 
 func _visual(at: Vector2, radius: float) -> void:
-	var fx := &"wave-crash"
-	if key.contains("E"):
-		fx = &"quake"
-	elif ElementSpells.is_steam(key):
-		fx = &"geyser"
-	elif key.contains("I"):
-		fx = &"frost-nova"
-	elif key.contains("L"):
-		fx = &"thunderclap"
-	elif key.contains("F"):
-		fx = &"fire-ring"
-	if mode == "front" or key in ["III", "FFF", "FFE", "FEE", "IIE", "WWW", "ILL", "FLL", "IEE", "IEW", "IIW"]:
-		var spoke := &"ice-spikes" if key.contains("I") else &"fire-ring"
-		if key == "WWW":
-			spoke = &"splash" if mode == "area" else &"wave-crash"
-		var n := 3 if mode == "front" else 5
-		for i in n:
-			var axis := direction if mode == "front" else Vector2.RIGHT.rotated(TAU * i / n + 0.4 * stage)
-			var point := at + (direction.orthogonal() * (i - 1) * radius * 0.84 if mode == "front" else axis * radius * (0.32 if spoke == &"ice-spikes" else 0.82))
-			if FIELD.clear_path(self, at, point):
-				var angle := 0.0 if spoke == &"fire-ring" else axis.angle()
-				var sprite := VfxPlus.spawn(spoke, point, 0.17 + radius * 0.0026, 0.13, angle, get_parent())
-				if sprite:
-					if axis.x < 0 and spoke != &"fire-ring":
-						sprite.scale.y *= -1
-					sprite.speed_scale = 3.2
-					sprite.z_index = -1
-		if mode == "front":
-			return
-	var main := VfxPlus.spawn(fx, at, clampf(radius / 94.0, 0.28, 1.24), 0.14, 0.0, get_parent())
-	if main:
-		main.z_index = -1
-		main.speed_scale = 3.1
+	# An area plays its whole ring once (area-<key> expands to the spell's radius by itself).
+	if mode == "area":
+		# FFE's meteor already fell from start() and lands with the delayed blast.
+		if stage == 1 and key != "FFE":
+			FX.area(get_parent(), key, at, visual_delay)
+		return
+	# A blast shows its hit on the first step (FX.impact above); FFE's meteor came with start().
+	if mode == "blast":
+		return
+	# A front: the spell's hit across the line it has reached, the middle one full size.
+	for i in 3:
+		var point := at + direction.orthogonal() * (i - 1) * radius * 0.84
+		if FIELD.clear_path(self, global_position, point):
+			var burst := VfxPlus.native(StringName("hit-" + (key if i == 1 else key[0])), point, 0.0, get_parent())
+			if burst:
+				burst.z_index = -1
 
 
 func _ground(at: Vector2, radius: float) -> void:

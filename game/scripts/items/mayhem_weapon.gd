@@ -36,12 +36,6 @@ static func swing(hero: Node2D, blade: Hitbox, dir: Vector2, heavy: bool) -> boo
 		if not FIELD.clear_path(hero, origin, center):
 			return false
 		var parent := hero.get_parent()
-		if key == "III":
-			_show(parent, &"ice-spikes", origin + dir * 16.0, 0.38, dir.angle())
-		elif key == "WWW":
-			_show(parent, &"wave-crash", center, 0.43 if heavy else 0.32, dir.angle())
-		else:
-			_show(parent, &"quake", center, 0.44 if heavy else 0.31)
 		FX.impact(parent, key, center, dir, heavy)
 		var hit := ElementHit.new(key)
 		hit.secondary = true
@@ -76,14 +70,7 @@ static func wave_launched(wave: EffectHitbox, heavy: bool) -> void:
 			wave.queue_free()
 			return
 	wave.set_meta(&"heavy", heavy)
-	VfxPlus.attach(&"fireball", wave, Vector2.ZERO, 0.32, 0.35)
-
-
-static func _show(parent: Node, effect: StringName, pos: Vector2, scale: float, angle := 0.0) -> void:
-	var sprite := VfxPlus.spawn(effect, pos, scale, 0.2, angle, parent)
-	if sprite:
-		sprite.add_to_group(&"mayhem_effect")
-		sprite.speed_scale = 2.4
+	VfxPlus.native_attach(&"missile-fire", wave)
 
 
 static func loose(arrow: Arrow) -> void:
@@ -96,7 +83,7 @@ static func loose(arrow: Arrow) -> void:
 	if key.contains("II"):
 		# One arrow from inventory. Outriders cannot activate switches,
 		# split again or detonate, even if they land before the main shaft.
-		VfxPlus.attach(&"ice-lance", arrow, Vector2.ZERO, 0.36, 0.4)
+		VfxPlus.native_attach(&"missile-ice", arrow)
 		var count := 2 if key == "III" else 1
 		for side in [-1, 1]:
 			for i in range(1, count + 1):
@@ -112,7 +99,7 @@ static func loose(arrow: Arrow) -> void:
 				payload.apply_to(shard)
 				shard.add_to_group(&"mayhem_effect")
 				arrow.get_parent().add_child(shard)
-				VfxPlus.attach(&"ice-lance", shard, Vector2.ZERO, 0.27, 0.32)
+				VfxPlus.native_attach(&"missile-ice", shard)
 	elif key.contains("EE"):
 		arrow.pierce_left = 4 if key == "EEE" else 1
 		var stone := Sprite2D.new()
@@ -122,7 +109,7 @@ static func loose(arrow: Arrow) -> void:
 		stone.scale = Vector2.ONE * (1.1 if key == "EEE" else 0.7)
 		arrow.add_child(stone)
 	elif key.contains("FF"):
-		VfxPlus.attach(&"fireball", arrow, Vector2.ZERO, 0.62 if key == "FFF" else 0.38, 0.5)
+		VfxPlus.native_attach(&"missile-fire-big" if key == "FFF" else &"missile-fire", arrow)
 	if key.length() == 3:
 		arrow.damage += 2
 		if key.contains("WW"):
@@ -147,7 +134,7 @@ static func impact(weapon: Hitbox, foe: Enemy, key: String) -> void:
 	var dir := source.global_position.direction_to(pos)
 	FX.impact(source.get_parent(), key, pos, dir, heavy)
 	if bow and key == "FFF":
-		_show(source.get_parent(), &"meteor", pos, 0.66)
+		FX.area(source.get_parent(), "FFF", pos)
 	var hit := ElementHit.new(key)
 	hit.secondary = true
 	if key.contains("L"):
@@ -188,6 +175,6 @@ static func _chain(source: Node2D, first: Enemy, hit: ElementHit, fork: bool) ->
 			break
 		candidates.erase(nearest)
 		var end := nearest.global_position
-		ElementCaster.draw_arc(at, end, source.get_parent())
+		ElementCaster.draw_arc(at, end, source.get_parent(), hit.key)
 		hit.strike(nearest, 3 if hit.key.length() == 3 else 2, source)
 		at = start if fork else end
