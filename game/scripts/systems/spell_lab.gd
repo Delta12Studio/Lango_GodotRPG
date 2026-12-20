@@ -1,0 +1,291 @@
+extends Node2D
+## Practice-only inspector. The tree runs a real physics tick on Step, so collision,
+## status timers and the sprite sequence stay in sync. No settings go into a save.
+const MODES := ["Forward", "Area", "Sword", "Bow"]
+const DIRECTIONS := ["East", "South-east", "South", "South-west", "West", "North-west", "North", "North-east"]
+const LOOPS := ["Once", "8 directions", "38 combos", "All 304"]
+const SPEEDS := [0.25, 0.5, 0.75, 1.0]
+var keys := ElementSpells.all_keys()
+var spell := 0
+var aim := 0
+var mode := 0
+var cycle := 0
+var speed := 3
+var zones := false
+var frames := true
+var active := false
+var frozen := false
+var _step := false
+var _remaining := 0
+var _wait := 0.0
+var _age := 0
+var _zones: Array[Dictionary] = []
+var _hud: CanvasLayer
+var _readout: Label
+var _pause: Button
+var _menu: Control
+var _old_boxes: bool
+var _old_speed := 1.0
+var _old_shake := 1.0
+var _serial := 0
+var _weapon := -1
+var _weapon_aim := 0
+var _last := ""
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	process_physics_priority = 900
+	z_index = 3999
+	z_as_relative = false
+	_hud = CanvasLayer.new()
+	_hud.layer = 48
+	add_child(_hud)
+	_hud.visible = false
+	var bar := PanelContainer.new()
+	bar.theme = preload("res://scenes/ui/theme/kiana_theme.tres")
+	bar.position = Vector2(6, 244)
+	bar.add_theme_stylebox_override(&"panel", UIStyle.panel_box(4, 2))
+	_hud.add_child(bar)
+	var row := HBoxContainer.new()
+	bar.add_child(row)
+	_readout = UIStyle.label("", UIStyle.TEAL)
+	_readout.custom_minimum_size.x = 211
+	_readout.clip_text = true
+	row.add_child(_readout)
+	_pause = _button(row, "F6 Pause", toggle)
+	_button(row, "F7 Step", step)
+	_button(row, "F8 Lab", reopen)
+	_button(row, "End", finish)
+
+
+func _button(row: HBoxContainer, text: String, action: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(action)
+	row.add_child(b)
+	return b
+
+
+func _exit_tree() -> void:
+	finish()
+
+
+func prepare(menu: Control) -> void:
+	if not active:
+		_old_boxes = HitboxDebug.enabled
+		_old_speed = VFX._normal_speed
+		_old_shake = get_parent().shake_scale
+		active = true
+	_menu = menu
+	if not menu.opened.is_connected(_menu_open):
+		menu.opened.connect(_menu_open)
+	if not menu.closed.is_connected(_menu_close):
+		menu.closed.connect(_menu_close)
+
+
+func _menu_open() -> void:
+	if not active:
+		return
+	_hud.visible = false
+	_remaining = 0
+	_weapon = -1
+	_step = false
+	if frozen:
+		_menu._was_paused = false
+		frozen = false
+		_pause.text = "F6 Pause"
+
+
+func _menu_close() -> void:
+	if active:
+		_hud.visible = true
+		_set_speed(SPEEDS[speed])
+
+
+func _set_speed(value: float) -> void:
+	VFX._normal_speed = value
+	if not VFX._hitstop_active:
+		Engine.time_scale = VFX._speed()
+
+
+func finish() -> void:
+	if not active:
+		return
+	clear()
+	active = false
+	_hud.visible = false
+	HitboxDebug.enabled = _old_boxes
+	get_parent().shake_scale = _old_shake
+	_set_speed(_old_speed)
+	for tag in [&"hide_sigils", &"hide_spell_light"]:
+		get_tree().root.remove_meta(tag)
+	if is_instance_valid(_menu):
+		_menu.opened.disconnect(_menu_open)
+		_menu.closed.disconnect(_menu_close)
+
+
+func clear() -> void:
+	_remaining = 0
+	_weapon = -1
+	_zones.clear()
+	_last = ""
+	_step = false
+	if frozen:
+		_freeze(false)
+	queue_redraw()
+
+
+func reopen() -> void:
+	if _menu.can_open():
+		_menu.open()
+		_menu._show_page("lab")
+
+
+func _input(event: InputEvent) -> void:
+	if not active or not _hud.visible or not event is InputEventKey or not event.pressed or event.echo:
+		return
+	match event.keycode:
+		KEY_F6: toggle()
+		KEY_F7: step()
+		KEY_F8: reopen()
+		_: return
+	get_viewport().set_input_as_handled()
+
+
+func _freeze(value: bool) -> void:
+	frozen = value
+	_pause.text = "F6 Play" if value else "F6 Pause"
+	get_tree().paused = value
+
+
+func toggle() -> void:
+	_step = false
+	_freeze(not frozen)
+
+
+func step() -> void:
+	# Lab runs last, after Kiana and the damage nodes.
+	_set_speed(1.0)
+	_step = true
+	_freeze(false)
+
+
+func run() -> void:
+	if get_parent().is_running():
+		return
+	_remaining = [1, 8, keys.size(), keys.size() * 8][cycle]
+	_serial = 0
+	_wait = 0
+	_menu.close()
+
+
+func _physics_process(delta: float) -> void:
+	if not active or not _hud.visible or get_tree().paused:
+		return
+	var hero := get_tree().get_first_node_in_group(&"player") as Kiana
+	if hero == null or hero.state == hero.State.DEAD:
+		finish()
+		return
+	_age += 1
+	_wait -= delta
+	if _weapon >= 0 and hero.state == hero.State.MOVE:
+		_face(hero, _weapon_aim)
+		if _weapon == 2:
+			hero._start_attack()
+		else:
+			hero._start_bow()
+			if not hero.attacked.is_connected(_refund):
+				hero.attacked.connect(_refund, CONNECT_ONE_SHOT)
+		_weapon = -1
+	elif _remaining > 0 and _wait <= 0.0 and hero.state == hero.State.MOVE:
+		_preview(hero)
+	if not _zones.is_empty():
+		for i in range(_zones.size() - 1, -1, -1):
+			_zones[i].life -= delta
+			if _zones[i].life <= 0:
+				_zones.remove_at(i)
+		queue_redraw()
+	var clips := get_tree().get_nodes_in_group(&"spell_layers")
+	var frame_text := ""
+	if frames:
+		frame_text = "   t%d" % _age
+		if not clips.is_empty():
+			var clip: Node = clips.back()
+			frame_text = "   %d/%d" % [clip.frame + 1, clip.data.frames]
+	_readout.text = (_last if _last != "" else "Lab") + frame_text
+	if _step:
+		_step = false
+		_freeze(true)
+		_set_speed(SPEEDS[speed])
+
+
+func _refund(kind: StringName) -> void:
+	if kind == &"arrow":
+		GameState.give_item(&"arrows", 1)
+
+
+func _face(hero: Kiana, direction: int) -> void:
+	hero.facing = Vector2.RIGHT.rotated(direction * PI / 4.0).snapped(Vector2.ONE * 0.000001).normalized()
+	hero.facing4 = hero.facing
+
+
+func _preview(hero: Kiana) -> void:
+	var m := hero.elements
+	var key: String = keys[spell]
+	if m.cooldown_left(key) > 0.0:
+		_last = "%s ready in %.1f" % [key, m.cooldown_left(key)]
+		return
+	if mode == 3 and (not GameState.has_item(&"bow") or GameState.item_count(&"arrows") == 0):
+		_last = "Bow + arrows needed"
+		_remaining = 0
+		return
+	m.stop_spray()
+	m.cancel()
+	_face(hero, aim)
+	m.queue.assign(ElementSpells.elements_of(key))
+	m.queue_changed.emit()
+	m.set_meta(&"lab_aim", hero.facing)
+	m.set_meta(&"lab_bow", mode == 3)
+	var fired := m.release(mini(mode, 2))
+	m.remove_meta(&"lab_aim")
+	m.remove_meta(&"lab_bow")
+	if not fired:
+		return
+	_age = 0
+	_last = "%s %s %s" % [key, MODES[mode], ["E", "SE", "S", "SW", "W", "NW", "N", "NE"][aim]]
+	_serial += 1
+	_remaining -= 1
+	if mode >= 2:
+		_weapon = mode
+		_weapon_aim = aim
+	_wait = 2.0
+	if _remaining > 0:
+		if cycle in [1, 3]:
+			aim = (aim + 1) % 8
+		if cycle == 2 or (cycle == 3 and _serial % 8 == 0):
+			spell = (spell + 1) % keys.size()
+
+
+func record_zone(at: Vector2, radius: float, dir: Vector2, cone: float) -> void:
+	if not active or not zones:
+		return
+	_zones.append({"at": to_local(at), "radius": radius, "dir": dir, "cone": cone, "life": 0.12})
+	queue_redraw()
+
+
+func _draw() -> void:
+	if not active or not zones:
+		return
+	for zone in _zones:
+		var dir: Vector2 = zone.dir
+		var half := PI if dir == Vector2.ZERO else acos(clampf(zone.cone, -1.0, 1.0))
+		var low := dir.angle() - half
+		var high := dir.angle() + half
+		var at: Vector2 = zone.at
+		var color := Color(1.0, 0.73, 0.18, 0.85)
+		draw_arc(at, zone.radius, low, high, 48, color)
+		if half < PI:
+			for a in [low, high]:
+				draw_line(at, at + Vector2.from_angle(a) * zone.radius, color)
