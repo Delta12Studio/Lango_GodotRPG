@@ -18,13 +18,16 @@ static func _key(weapon: Hitbox) -> String:
 
 
 ## Return whether this swing also fires Kiana's crescent, even below full health.
-static func swing(hero: Node2D, blade: Hitbox, dir: Vector2, heavy: bool) -> bool:
+static func swing(hero: Node2D, blade: Hitbox, dir: Vector2, heavy: bool, spin := false) -> bool:
 	var key := _key(blade)
 	if key.is_empty():
 		return false
 	blade.add_to_group(&"mayhem_effect")
 	blade.set_meta(&"heavy", heavy)
-	FX.LAYERS.slash(hero, key, dir, heavy)
+	if spin:
+		FX.LAYERS.play(hero, key, dir, "area")
+	else:
+		FX.LAYERS.slash(hero, key, dir, heavy)
 	if key == "FFF":
 		return true
 	if key == "WWW" or key == "EEE" or (heavy and key == "III"):
@@ -34,6 +37,7 @@ static func swing(hero: Node2D, blade: Hitbox, dir: Vector2, heavy: bool) -> boo
 		var origin := hero.global_position
 		var radius := 84.0 if heavy else 60.0
 		var center := origin + dir * radius * 0.62
+		ElementCaster.zone(hero, origin, radius, dir, 0.62)
 		if not FIELD.clear_path(hero, origin, center):
 			return false
 		var parent := hero.get_parent()
@@ -89,6 +93,10 @@ static func loose(arrow: Arrow) -> void:
 	if key.is_empty():
 		return
 	arrow.add_to_group(&"mayhem_effect")
+	var aura := preload("res://scripts/vfx/weapon_aura.gd").new()
+	aura.bolt = arrow
+	aura.recipe = key
+	arrow.add_child(aura)
 	if key.length() < 2:
 		return
 	if key.contains("II"):
@@ -130,6 +138,12 @@ static func loose(arrow: Arrow) -> void:
 ## Called after armour. One burst per attack, even in a crowd or on a pierce.
 static func impact(weapon: Hitbox, foe: Enemy, key: String) -> void:
 	FIELD.react(foe, foe.global_position, 10.0, key)
+	if weapon is Arrow and not weapon.has_meta(&"discharged"):
+		var effects := [&"small-explosion", &"ice-shatter", &"zap-hit", &"dirt-explosion", &"splash"]
+		for i in key.length():
+			var element := ElementSpells.LETTERS.find(key[i])
+			var offset := Vector2.RIGHT.rotated(i * TAU / key.length()) * (key.length() - 1) * 4
+			_show(foe.get_parent(), effects[element], foe.global_position + offset, 0.23 + i * 0.05)
 	if key.length() == 1 or weapon.has_meta(&"discharged"):
 		return
 	var bow := weapon is Arrow
@@ -160,6 +174,7 @@ static func impact(weapon: Hitbox, foe: Enemy, key: String) -> void:
 		radius += 12.0
 	if GROUND.has(key) and heavy:
 		FIELD.place(source, pos, GROUND[key], radius * 0.75)
+	ElementCaster.zone(source, pos, radius)
 	for other in ElementCaster.foes(source.get_tree()):
 		if other == foe or other.global_position.distance_to(pos) > radius:
 			continue

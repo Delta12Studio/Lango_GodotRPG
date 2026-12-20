@@ -36,6 +36,13 @@ var _was_holding := false
 @onready var player := get_parent() as CharacterBody2D
 
 
+func _ready() -> void:
+	preload("res://scripts/vfx/magic_sigil.gd").install(self)
+	var aura := preload("res://scripts/vfx/weapon_aura.gd").new()
+	aura.hero = player
+	add_child(aura)
+
+
 static func world_active(tree: SceneTree) -> bool:
 	return not disabled and tree != null and tree.has_group(&"player")
 
@@ -87,6 +94,7 @@ func _notification(what: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	preload("res://scripts/vfx/mayhem_fx.gd").resonate(player, holding and queue.size() == 3 and active(), delta)
 	for k in cooldowns.keys():
 		cooldowns[k] -= delta
 		if cooldowns[k] <= 0.0 or (no_cooldowns and arena_active(get_tree())):
@@ -150,7 +158,7 @@ func add(element: int) -> void:
 		return
 	queue.append(element)
 	_pose(&"cast_queue")
-	preload("res://scripts/vfx/mayhem_fx.gd").charge(player, queue_key())
+	preload("res://scripts/vfx/mayhem_fx.gd").charge(player, queue_key(), element)
 	Audio.sfx(&"ui_move", 0.9 + 0.12 * queue.size())
 	queue_changed.emit()
 
@@ -177,15 +185,21 @@ func release(how: int) -> bool:
 			_pose(&"cast_area")
 			ElementCaster.cast_area(key, player)
 		Cast.IMBUE:
-			_pose(&"imbue_bow" if GameState.equipped_item == &"bow" else &"imbue_sword")
+			# Transfer energy to the hand. The actual sword input owns the swipe.
+			clip.stop_frame = 5
+			for plane in clip.layers:
+				if plane != "light":
+					clip.layers[plane].hide()
+					clip.layers[plane].modulate.a = 0.0
+			_pose(&"imbue_bow" if bool(get_meta(&"lab_bow", GameState.equipped_item == &"bow")) else &"imbue_sword")
 			imbue_key = key
 			imbue_left = ElementSpells.IMBUE_TIME[key.length() - 1]
 			VFX.flash(player.sprite, ElementSpells.COLORS[ElementSpells.dominant(key)], 0.25)
 			Audio.sfx(&"charge_ready", 1.2)
 		_:
 			stop_spray()
-			_pose(&"cast_forward")
-			var node := ElementCaster.cast_forward(key, player, dir)
+			_pose(&"cast_area" if key.contains("LL") else (&"cast_raise" if key == "EEE" else &"cast_forward"))
+			var node := ElementCaster.cast_forward(key, player, dir, clip)
 			if node is ElementCaster.Spray:
 				_spray = node
 				node.clip = clip
@@ -198,6 +212,8 @@ func release(how: int) -> bool:
 
 ## Right stick if pushed, otherwise the way Kiana faces (8 directions).
 func _aim() -> Vector2:
+	if has_meta(&"lab_aim") and arena_active(get_tree()):
+		return get_meta(&"lab_aim")
 	var aim := Input.get_vector(&"spell_left", &"spell_right", &"spell_up", &"spell_down")
 	if aim.length() >= 0.45:
 		return aim.normalized()
