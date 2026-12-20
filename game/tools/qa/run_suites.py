@@ -28,6 +28,8 @@ SUITES = {
     "combat": ("COMBAT TEST PASS", True, []),
     "desert": ("DESERT TEST PASS", True, []),
     "element_magic": ("ELEMENT MAGIC TEST PASS", True, []),
+    "spell_layers": ("SPELL LAYERS TEST PASS", False, []),
+    "mayhem_puzzle": ("MAYHEM PUZZLE TEST PASS", False, []),
     "mayhem": ("MAYHEM TEST PASS", False, []),
     "mayhem_imbue": ("MAYHEM IMBUE TEST PASS", False, []),
     "arena_tools": ("ARENA TOOLS TEST PASS", True, []),

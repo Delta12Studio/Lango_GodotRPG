@@ -30,6 +30,11 @@ The reference style, as measured in the repo:
 
 ## Element magic effects
 
+The Lead Designer supplied all 114 cast sequences and approved their existing style
+across the game. Use the original transparent layers and timing. Preserve the source
+colors, shading and glow. See the [layer inventory](../docs/spell-layers.md).
+The older PixelFX exception still applies to secondary effects without replacements.
+
 Lead Designer decision (2026-12-18): the training ground's element magic uses pixelfx effects
 exactly as downloaded, with their soft glow and partial alpha, so the magic looks flashy and
 vibrant. This is an exception to the pixel-only rule above for these effects only.

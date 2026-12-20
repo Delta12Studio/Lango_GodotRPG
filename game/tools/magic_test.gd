@@ -109,6 +109,8 @@ func _check_dodge_run() -> void:
 
 
 func _run() -> void:
+	# Exercise the retained Guardian implementation independently of the global queue.
+	load("res://scripts/player/element_magic.gd").disabled = true
 	gs = root.get_node("GameState")
 	gs.reset_run()
 	change_scene_to_file("res://scenes/core/main.tscn")

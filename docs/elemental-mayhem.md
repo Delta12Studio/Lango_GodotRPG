@@ -1,4 +1,6 @@
-# Elemental Mayhem · training ground
+# Elemental Mayhem
+
+Kiana uses these combos in every area. See the [designer animation inventory](spell-layers.md) for all 114 cast sequences. Only the training ground offers Arena Tools.
 
 Hold RT, tap B for fire (F), RB for ice (I), Y for lightning (L), A for earth (E) or X for water (W). Release for forward, tap LB before release for area or LT for [sword and bow imbues](mayhem-weapons.md). Combos share their cooldown across all three modes. Pause and open Combos to select a recipe directly.
 

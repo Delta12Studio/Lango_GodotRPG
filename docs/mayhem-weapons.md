@@ -1,4 +1,4 @@
-# Training ground weapon imbues
+# Elemental Mayhem weapon imbues
 
 One queue coats both weapons for 6, 8 or 10 seconds. The sword keeps its normal three-hit rhythm. Heavy strikes include the third swing and charged spin. Doubles add a heavy strike effect. Triples also trigger smaller bursts on light strikes, except where the table specifies a separate attack. A volley spends one arrow. The main shaft triggers the burst on the first unblocked hit. Outriders deal one base damage and carry the status without repeating the burst.
 

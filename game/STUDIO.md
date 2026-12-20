@@ -255,12 +255,11 @@ Use `tools/magic_test.gd` with an isolated profile. For captures, run with
 a renderer and pass an existing output directory after `--`. Check for
 `MAGIC TEST PASS`. PixelFX sheets are reused under the existing MIT notices.
 
-### Element magic (training ground only, for now)
+### Element magic
 
-Magicka-style element queue that replaces Guardian magic, the mana bar and the Arsenal
-power-up inside the training ground only. `ElementMagic.arena_active()` is true when a node
-in the group `element_arena` exists (`CombatTrials` joins it). Everywhere else nothing
-changed. Tests of the old magic in the arena set `ElementMagic.disabled = true`.
+Kiana uses the element queue in all areas. `ElementMagic.world_active()` requires a player.
+`ElementMagic.arena_active()` additionally requires an `element_arena` node for practice tools.
+Guardian regression tests set `ElementMagic.disabled = true`. Mana upgrades remain in saves.
 
 - Controls: hold `element_hold` (Space / F, RT), tap `element_fire` (L, B), `element_ice`
   (O, RB), `element_lightning` (I, Y), `element_earth` (K, A), `element_water` (J, X), release to
@@ -280,14 +279,14 @@ changed. Tests of the old magic in the arena set `ElementMagic.disabled = true`.
   a second chill freezes), frozen 2 s (bosses 1.2 s, then 5 s freeze immunity), shocked 0.4 s
   stun (bosses only flinch). Fire thaws ice and ignites; water or ice put out burning.
 - HUD: `scenes/ui/element_hud.gd` (3 slots, combo name, cooldown chips, imbue meter) replaces
-  the mana bar, spell chip and infusion meter in the arena. Icons: `assets/ui/elements/`.
-- Pause menu (arena only): "Combos" (5 pages) and "Arena Tools" (reset cooldowns, no
+  the mana bar, spell chip and infusion meter. Icons: `assets/ui/elements/`.
+- Pause menu has Combos everywhere and Arena Tools in training (reset cooldowns, no
   cooldowns, damage numbers, spawn any of 19 foes and bosses via `CombatTrials.PRACTICE`,
   clear the arena). Damage numbers: `scripts/vfx/damage_numbers.gd`.
-- Effects: pixelfx sheets as downloaded, played by `VfxPlus` (smooth filter, optional additive
-  glow copy). See ART.md "Element magic effects".
+- Designer casts use `scripts/vfx/spell_layers.gd` and the [layer inventory](../docs/spell-layers.md).
+  PixelFX remains for secondary effects. See ART.md "Element magic effects".
 - Elemental Mayhem (what each combo does, reactions, limits: [spells](../docs/elemental-mayhem.md),
-  [imbues](../docs/mayhem-weapons.md)), active only while a node is in `element_arena`:
+  [imbues](../docs/mayhem-weapons.md)):
   `scripts/player/mayhem_wave.gd` (fronts, rings, blasts), `scripts/items/mayhem_field.gd` (ground
   pools, reactions, chain bursts), `scripts/items/mayhem_weapon.gd` (imbued sword and bow),
   `scripts/vfx/mayhem_fx.gd` (sound, shake and accents), `scripts/objects/practice_dummy.gd`.
