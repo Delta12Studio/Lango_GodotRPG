@@ -133,8 +133,17 @@ func jump_from(source: Node2D, damage: int) -> void:
 				hit.strike(best, damage, source)).call_deferred()
 
 
+func reset() -> void:
+	set_physics_process(false)
+	for effect in _fx.keys():
+		_hide(effect)
+	dry()
+	foe.speed_mult = 1.0
+	queue_free()
+
+
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(foe) or foe.hp <= 0:
+	if not is_instance_valid(foe) or not foe.active or foe.hp <= 0:
 		return
 	if _stun_next > 0.0:
 		foe._stun = maxf(foe._stun, _stun_next)

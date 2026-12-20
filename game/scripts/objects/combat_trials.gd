@@ -126,6 +126,7 @@ func _hook_player() -> void:
 
 
 func _exit_tree() -> void:
+	ElementMagic.no_cooldowns = false
 	DamageNumbers.enabled = false
 	if DialogueManager.dialogue_event.is_connected(_on_dialogue_event):
 		DialogueManager.dialogue_event.disconnect(_on_dialogue_event)

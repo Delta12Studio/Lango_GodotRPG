@@ -32,6 +32,7 @@ func change_area(path: String, spawn: StringName, with_fade := true) -> void:
 	_busy = true
 	if player:
 		player.lock(true)
+		get_tree().call_group(&"mayhem_effect", &"queue_free")
 	if with_fade:
 		await _fade_to(1.0)
 	if area:

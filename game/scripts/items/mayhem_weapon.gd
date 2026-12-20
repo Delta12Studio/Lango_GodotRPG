@@ -1,5 +1,5 @@
 extends RefCounted
-## Only the training ground attaches imbued ElementHit payloads. Extra hits
+## Imbued weapon hits carry ElementHit payloads. Extra hits
 ## go through Enemy's ordinary damage path but never proc another weapon burst.
 const FIELD := preload("res://scripts/items/mayhem_field.gd")
 const FX := preload("res://scripts/vfx/mayhem_fx.gd")
@@ -24,6 +24,7 @@ static func swing(hero: Node2D, blade: Hitbox, dir: Vector2, heavy: bool) -> boo
 		return false
 	blade.add_to_group(&"mayhem_effect")
 	blade.set_meta(&"heavy", heavy)
+	FX.LAYERS.slash(hero, key, dir, heavy)
 	if key == "FFF":
 		return true
 	if key == "WWW" or key == "EEE" or (heavy and key == "III"):
@@ -36,12 +37,6 @@ static func swing(hero: Node2D, blade: Hitbox, dir: Vector2, heavy: bool) -> boo
 		if not FIELD.clear_path(hero, origin, center):
 			return false
 		var parent := hero.get_parent()
-		if key == "III":
-			_show(parent, &"ice-spikes", origin + dir * 16.0, 0.38, dir.angle())
-		elif key == "WWW":
-			_show(parent, &"wave-crash", center, 0.43 if heavy else 0.32, dir.angle())
-		else:
-			_show(parent, &"quake", center, 0.44 if heavy else 0.31)
 		FX.impact(parent, key, center, dir, heavy)
 		var hit := ElementHit.new(key)
 		hit.secondary = true
@@ -65,6 +60,9 @@ static func wave_launched(wave: EffectHitbox, heavy: bool) -> void:
 	wave.add_to_group(&"mayhem_effect")
 	if key != "FFF":
 		return
+	# Only the normal full-health finisher earns a puzzle-capable sword wave.
+	if not heavy or GameState.health < GameState.max_health:
+		wave.add_to_group(&"mayhem_bonus_wave")
 	var origin := wave.global_position
 	var dir := Vector2.RIGHT.rotated(wave.global_rotation)
 	var query := PhysicsRayQueryParameters2D.create(wave.source.global_position, origin + dir * wave.max_distance, 1 | 32)

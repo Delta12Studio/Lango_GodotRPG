@@ -32,9 +32,13 @@ static func start(combo: String, player: Node2D, at: Vector2, dir: Vector2, shap
 		wave.steps = 3
 	elif shape == "blast":
 		wave.steps = 2 if combo in ["FEW", "FFE", "FEE", "EEE", "IEE", "IIE"] else 1
-	if combo == "FFE":
-		FX.impact(player.get_parent(), combo, at, dir)
-		wave.delay = 0.22
+	if shape == "area":
+		# Begin at the first wind-up cue. Further rings grow through the impact.
+		wave.delay = [0.06, 0.10, 0.21][combo.length() - 1]
+	elif shape == "front":
+		wave.delay = 0.29
+	elif combo in ["FFE", "FWW", "EWW"]:
+		wave.delay = {"FFE":0.60, "FWW":0.38, "EWW":0.48}[combo]
 	player.get_parent().add_child(wave)
 	wave.global_position = at
 	wave.add_to_group(&"mayhem_effect")
@@ -42,7 +46,7 @@ static func start(combo: String, player: Node2D, at: Vector2, dir: Vector2, shap
 
 
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(source) or not ElementMagic.arena_active(get_tree()):
+	if not is_instance_valid(source) or not ElementMagic.world_active(get_tree()):
 		queue_free()
 		return
 	delay -= delta
@@ -51,7 +55,7 @@ func _physics_process(delta: float) -> void:
 	stage += 1
 	delay = 0.09 if mode == "front" or key == "EEE" else 0.15
 	if key.contains("LL") or key in ["WWW", "FWW", "EWW"]:
-		delay = 0.19
+		delay = 0.13 if mode == "front" else 0.19
 	var fraction := float(stage) / steps
 	var at := global_position
 	var radius := reach * fraction
@@ -64,12 +68,11 @@ func _physics_process(delta: float) -> void:
 	elif _repeats():
 		radius = reach
 	FIELD.react(self, at, radius, key)
+	ElementCaster.posts(source, key, at, radius, ledger)
 	if key == "EWW" and stage == 1:
 		FIELD.place(source, at, "mud", radius * 0.6)
-	_visual(at, radius)
-	if stage == 1 and key != "FFE":
+	if stage == 1:
 		FX.impact(get_parent(), key, at, direction)
-	var accents := 0
 	for e in ElementCaster.foes(get_tree()):
 		var offset := e.global_position - at
 		if mode == "front":
@@ -84,10 +87,6 @@ func _physics_process(delta: float) -> void:
 		if not first and not _repeats() and not (key == "WWW" and mode == "front"):
 			continue
 		ledger[id] = true
-		if accents < 5 and (key.contains("L") or key in ["EEE", "EWW", "FWW", "FEW"]):
-			var effect := &"lightning-strike" if key.contains("L") else (&"earth-spike" if key == "EEE" else &"geyser")
-			VfxPlus.spawn(effect, e.global_position, 0.53, 0.24, 0, get_parent())
-			accents += 1
 		var push := direction if mode == "front" else offset.normalized()
 		if key == "WWW" and mode == "area" and stage < steps:
 			_push(e, -push, 215)
@@ -122,42 +121,6 @@ func _push(e: Enemy, dir: Vector2, strength: float) -> void:
 		slammed[e.get_instance_id()] = true
 		ElementHit.new("W").strike(e, 2, source)
 	e.knock_back(dir, strength)
-
-
-func _visual(at: Vector2, radius: float) -> void:
-	var fx := &"wave-crash"
-	if key.contains("E"):
-		fx = &"quake"
-	elif ElementSpells.is_steam(key):
-		fx = &"geyser"
-	elif key.contains("I"):
-		fx = &"frost-nova"
-	elif key.contains("L"):
-		fx = &"thunderclap"
-	elif key.contains("F"):
-		fx = &"fire-ring"
-	if mode == "front" or key in ["III", "FFF", "FFE", "FEE", "IIE", "WWW", "ILL", "FLL", "IEE", "IEW", "IIW"]:
-		var spoke := &"ice-spikes" if key.contains("I") else &"fire-ring"
-		if key == "WWW":
-			spoke = &"splash" if mode == "area" else &"wave-crash"
-		var n := 3 if mode == "front" else 5
-		for i in n:
-			var axis := direction if mode == "front" else Vector2.RIGHT.rotated(TAU * i / n + 0.4 * stage)
-			var point := at + (direction.orthogonal() * (i - 1) * radius * 0.84 if mode == "front" else axis * radius * (0.32 if spoke == &"ice-spikes" else 0.82))
-			if FIELD.clear_path(self, at, point):
-				var angle := 0.0 if spoke == &"fire-ring" else axis.angle()
-				var sprite := VfxPlus.spawn(spoke, point, 0.17 + radius * 0.0026, 0.13, angle, get_parent())
-				if sprite:
-					if axis.x < 0 and spoke != &"fire-ring":
-						sprite.scale.y *= -1
-					sprite.speed_scale = 3.2
-					sprite.z_index = -1
-		if mode == "front":
-			return
-	var main := VfxPlus.spawn(fx, at, clampf(radius / 94.0, 0.28, 1.24), 0.14, 0.0, get_parent())
-	if main:
-		main.z_index = -1
-		main.speed_scale = 3.1
 
 
 func _ground(at: Vector2, radius: float) -> void:

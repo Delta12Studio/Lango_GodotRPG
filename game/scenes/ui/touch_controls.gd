@@ -22,6 +22,16 @@ var buttons_layout: Array = [
 	{"action": &"item_cycle", "label": "<>", "pos": Vector2(-108, -78), "scale": 0.8},
 	{"action": &"magic", "label": "M", "pos": Vector2(-146, -74), "scale": 1.0},
 	{"action": &"run", "label": "Run", "pos": Vector2(-146, -34), "scale": 0.9, "toggle": true},
+	# Holding M replaces the action pad with the element queue, even before obtaining items.
+	{"action": &"element_hold", "label": "M", "pos": Vector2(-146, -74), "scale": 1.0},
+	{"action": &"element_fire", "label": "F", "pos": Vector2(-34, -40), "scale": 1.0},
+	{"action": &"element_ice", "label": "I", "pos": Vector2(-72, -26), "scale": 1.0},
+	{"action": &"element_lightning", "label": "L", "pos": Vector2(-70, -66), "scale": 1.0},
+	{"action": &"element_earth", "label": "E", "pos": Vector2(-34, -82), "scale": 1.0},
+	{"action": &"element_water", "label": "W", "pos": Vector2(-108, -40), "scale": 1.0},
+	{"action": &"element_area", "label": "AoE", "pos": Vector2(-108, -82), "scale": 1.0},
+	{"action": &"element_imbue", "label": "Imb", "pos": Vector2(-70, -108), "scale": 1.0},
+	{"action": &"element_clear", "label": "Clr", "pos": Vector2(-146, -34), "scale": 1.0},
 ]
 const STICK_RADIUS := 24.0
 const DEADZONE := 0.2
@@ -121,7 +131,7 @@ func _process(_delta: float) -> void:
 	_pause_button.visible = in_game and not DialogueManager.is_active()
 	var m := get_tree().get_first_node_in_group(&"pause_menu")
 	_map_button.visible = _pause_button.visible and not (m != null and m.is_open())
-	if hide_buttons and (_stick_touch != -1 or not _button_touches.is_empty()):
+	if (hide_buttons or not visible) and (_stick_touch != -1 or not _button_touches.is_empty()):
 		_release_all()
 	_sync_run(not hide_buttons and visible)
 	if _stick_touch == -1:
@@ -130,6 +140,15 @@ func _process(_delta: float) -> void:
 
 ## Item buttons only show once Kiana has something for them.
 func _button_available(action: StringName) -> bool:
+	var elements := ElementMagic.world_active(get_tree())
+	if action == &"element_hold":
+		return elements
+	if action == &"magic":
+		return not elements
+	if String(action).begins_with("element_"):
+		return elements and Input.is_action_pressed(&"element_hold")
+	if elements and Input.is_action_pressed(&"element_hold"):
+		return false
 	match action:
 		&"shield": return GameState.has_item(&"shield")
 		&"use_item": return GameState.equipped_item != &""
@@ -155,7 +174,7 @@ func _input(event: InputEvent) -> void:
 			_update_stick(event.position)
 			get_viewport().set_input_as_handled()
 		elif _button_touches.has(event.index):
-			if _button_touches[event.index] == &"magic":
+			if _button_touches[event.index] in [&"magic", &"element_hold"]:
 				return  # keep the wheel open while the other thumb steers
 			# Sliding a thumb onto another button switches to it.
 			var action: Variant = _button_at(event.position)

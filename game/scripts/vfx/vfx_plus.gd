@@ -12,11 +12,11 @@ extends RefCounted
 static func spawn(effect: StringName, pos: Vector2, scale := 0.5, glow := 0.0, rotation := 0.0, parent: Node = null) -> AnimatedSprite2D:
 	# In crowded fights shed cosmetic overlays before dropping any gameplay nodes.
 	var tree := VFX.get_tree()
-	if tree.get_node_count_in_group(&"mayhem_effect") >= 144 and tree.has_group(&"element_arena"):
+	if tree.get_node_count_in_group(&"mayhem_effect") >= 144 and tree.has_group(&"player"):
 		return null
 	var node := VFX.spawn(effect, pos, rotation, parent, false) as AnimatedSprite2D
 	if node:
-		if node.is_inside_tree() and node.get_tree().has_group(&"element_arena"):
+		if node.is_inside_tree() and tree.has_group(&"player"):
 			node.add_to_group(&"mayhem_effect")
 			node.speed_scale = maxf(node.speed_scale, 2.4)
 		_style(node, scale, glow)

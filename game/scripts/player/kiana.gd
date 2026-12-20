@@ -36,7 +36,7 @@ var _anim_time: float = 0.0
 var running := false                      ## true while Kiana is actually running (moving + run held)
 var _dust_t: float = 0.0
 var magic := preload("res://scripts/player/guardian_magic.gd").new()
-## Element magic, which replaces `magic` in the training ground (ElementMagic.active()).
+## Element magic is the default in all areas. Guardian magic is retained for legacy tests.
 var elements := ElementMagic.new()
 
 @onready var sprite: AnimatedSprite2D = $Sprite

@@ -1,6 +1,6 @@
 class_name ElementCaster
 extends RefCounted
-## Training ground casts. Tier three can replace a base shape with a wave or targeted blast.
+## Elemental casts. Tier three can replace a base shape with a wave or targeted blast.
 const FIELD := preload("res://scripts/items/mayhem_field.gd")
 const WAVE := preload("res://scripts/player/mayhem_wave.gd")
 const FX := preload("res://scripts/vfx/mayhem_fx.gd")
@@ -26,8 +26,21 @@ static func foes(tree: SceneTree) -> Array[Enemy]:
 	return out
 
 
+## Straw posts are nonblocking targets. Only report each once per moving cast.
+static func posts(player: Node2D, key: String, at: Vector2, radius: float, seen: Dictionary, aim := Vector2.ZERO, cone := 0.0) -> void:
+	for post in player.get_tree().get_nodes_in_group(&"spell_post"):
+		var offset: Vector2 = post.global_position - at
+		if seen.has(post.get_instance_id()) or offset.length() > radius + 8.0:
+			continue
+		if aim != Vector2.ZERO and offset.normalized().dot(aim) < cone:
+			continue
+		if FIELD.clear_path(player, at, post.global_position):
+			seen[post.get_instance_id()] = true
+			post.spell_contact(player.global_position, key)
+
+
 static func cast_forward(key: String, player: Node2D, dir: Vector2) -> Node:
-	if not ElementMagic.arena_active(player.get_tree()):
+	if not ElementMagic.world_active(player.get_tree()):
 		return null
 	var at := player.global_position
 	if key in ["III", "WWW", "IWW", "IEW"]:
@@ -40,7 +53,9 @@ static func cast_forward(key: String, player: Node2D, dir: Vector2) -> Node:
 				distance = minf(distance, offset.dot(dir))
 		while distance > 0 and not FIELD.clear_path(player, at, at + dir * distance):
 			distance -= 4
-		return WAVE.start(key, player, at + dir * maxf(0, distance), dir, "blast", 60, ElementSpells.forward_damage(key))
+		var landing := at + dir * maxf(0, distance)
+		_align(player, landing, 330)
+		return WAVE.start(key, player, landing, dir, "blast", 60, ElementSpells.forward_damage(key))
 	match ElementSpells.kind(key):
 		Kind.ROCK: return _rock(key, player, dir)
 		Kind.ARC: return _arc(key, player, dir)
@@ -49,6 +64,14 @@ static func cast_forward(key: String, player: Node2D, dir: Vector2) -> Node:
 
 
 # ------------------------------------------------------------------ rock
+static func _align(player: Node2D, landing: Vector2, reference_x: float) -> void:
+	var clips := player.get_tree().get_nodes_in_group(&"spell_layers")
+	if not clips.is_empty():
+		var clip: Node = clips.back()
+		if clip.source == player and clip.mode == "forward" and clip.frame == 0:
+			clip.land(landing, reference_x)
+
+
 static func _rock(key: String, player: Node2D, dir: Vector2) -> Node:
 	var p := Projectile.new()
 	p.key = key
@@ -92,6 +115,7 @@ static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
 	var target: Enemy
 	var best: float = ARC_RANGE * [1.0, 1.35, 1.75][key.length() - 1]
 	var end := player.global_position + dir * best
+	posts(player, key, player.global_position, best, {}, dir, ARC_CONE)
 	for e in foes(player.get_tree()):
 		var to: Vector2 = e.global_position - player.global_position
 		var d := to.length()
@@ -102,7 +126,6 @@ static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
 	if target == null:
 		while not FIELD.clear_path(player, player.global_position, end) and end.distance_to(player.global_position) > 8:
 			end -= dir * 8
-		draw_arc(from, end, player.get_parent())
 		for f in player.get_tree().get_nodes_in_group(&"mayhem_field"):
 			var nearest := Geometry2D.get_closest_point_to_segment(f.global_position, player.global_position, end)
 			if nearest.distance_to(f.global_position) <= f.radius:
@@ -128,13 +151,13 @@ static func _arc(key: String, player: Node2D, dir: Vector2) -> Node:
 			break
 		chain.append(next)
 	if key.contains("LL") and key.length() == 3:
-		draw_arc(from, target.global_position, player.get_parent())
+		_align(player, target.global_position, 302)
 		return WAVE.start(key, player, target.global_position, dir, "area", 90, damage)
 	var prev := from
 	for e in chain:
 		var spot := e.global_position + Vector2(0, -10)
-		draw_arc(prev, spot, player.get_parent())
-		VfxPlus.spawn(&"zap-hit", spot, 0.35, 0.5, (spot - prev).angle(), player.get_parent())
+		if e != target:
+			draw_arc(prev, spot, player.get_parent())
 		FIELD.react(player, e.global_position, 14, key)
 		FX.impact(player.get_parent(), key, spot, dir, e == target)
 		hit.strike(e, damage, player)
@@ -167,7 +190,7 @@ static func _spray(key: String, player: Node2D, dir: Vector2) -> Node:
 
 # ------------------------------------------------------------------ area
 static func cast_area(key: String, player: Node2D) -> void:
-	if ElementMagic.arena_active(player.get_tree()):
+	if ElementMagic.world_active(player.get_tree()):
 		WAVE.start(key, player, player.global_position, Vector2.ZERO, "area",
 				ElementSpells.AREA_RADIUS[key.length() - 1], ElementSpells.area_damage(key))
 
@@ -190,14 +213,22 @@ class Projectile extends Node2D:
 	var _spin := 0.0
 	var _seen := {}
 	var _bounce := false
-	var _fall := 0.23
+	var _fall := 0.39
+	var _travel_delay := 0.0
 	var fragment := false
 
 	func _ready() -> void:
 		add_to_group(&"mayhem_effect")
 		_hit = ElementHit.new(key)
 		_hit.secondary = fragment
+		if not fragment and key != "EEE":
+			_travel_delay = [0.05, 0.11, 0.26][key.length() - 1]
 		z_index = 3
+		if not fragment:
+			return
+		_fragment_sprite()
+
+	func _fragment_sprite() -> void:
 		if rock:
 			var s := Sprite2D.new()
 			s.texture = load("res://assets/vfx/pixelfx/boulder/sheet.png")
@@ -215,19 +246,21 @@ class Projectile extends Node2D:
 			elif tint[E.WATER] > 0:
 				s.modulate = Color(0.75, 0.68, 0.6)
 		else:
-			_sprite = VfxPlus.attach(&"ice-lance", self, Vector2.ZERO, 1.1 if key == "IIE" else 0.45, 0.4)
+			_sprite = VfxPlus.attach(&"ice-lance", self, Vector2.ZERO, 0.45, 0.4)
 			if _sprite:
 				_sprite.rotation = direction.angle()
 				_sprite.z_index = 0
 
 	func _physics_process(delta: float) -> void:
-		if not is_instance_valid(source) or not ElementMagic.arena_active(get_tree()):
+		if not is_instance_valid(source) or not ElementMagic.world_active(get_tree()):
 			queue_free()
+			return
+		_travel_delay -= delta
+		if _travel_delay > 0:
 			return
 		var feet := global_position + Vector2.DOWN * 10
 		if key == "EEE" and _fall > 0:
 			_fall -= delta
-			_sprite.position.y = -maxf(_fall, 0) * 370
 			if _fall <= 0:
 				WAVE.start(key, source, feet, direction, "blast", 42, 4)
 			return
@@ -239,6 +272,8 @@ class Projectile extends Node2D:
 			if key == "EEE" and not _bounce:
 				direction = direction.bounce(wall.normal)
 				_bounce = true
+				# The designer sheet ends on the outbound smash. Show the live ricochet.
+				_fragment_sprite()
 				_travel *= 0.4
 				FX.impact(get_parent(), key, feet, direction)
 				return
@@ -246,6 +281,8 @@ class Projectile extends Node2D:
 			return
 		global_position += step
 		feet += step
+		if not fragment:
+			ElementCaster.posts(source, key, feet, 6, _seen)
 		if not fragment and get_tree().has_group(&"mayhem_field"):
 			FIELD.react(self, feet, 3.0, key)
 		if rock and _sprite:
@@ -308,6 +345,7 @@ class Projectile extends Node2D:
 
 ## A cone held in front of Kiana for a moment: fire, water, steam or frost.
 class Spray extends Node2D:
+	var clip: Node2D
 	var key: String
 	var source: Node2D
 	var direction := Vector2.RIGHT
@@ -318,56 +356,34 @@ class Spray extends Node2D:
 	var _owed := {}       # Enemy -> fractional damage not dealt yet
 	var _per_tick := 1.0
 	var _hit: ElementHit
-	var _fx: Array[Node2D] = []
-	var _puff := 0.0
+	var _windup := 0.0
 	var _pulse := 0
+	var _posts := {}
 
 	func _ready() -> void:
 		add_to_group(&"mayhem_effect")
 		var size := key.length()
-		time = ElementSpells.SPRAY_TIME[size - 1]
+		_windup = [0.06, 0.15, 0.33][size - 1]
+		time = [0.60, 0.72, 1.20][size - 1]
 		length = ElementCaster.SPRAY_LENGTH[size - 1]
 		_left = time
-		_per_tick = float(ElementSpells.forward_damage(key)) / roundf(time / ElementCaster.SPRAY_TICK)
+		_per_tick = float(ElementSpells.forward_damage(key)) / ceilf(time / ElementCaster.SPRAY_TICK - 0.0001)
 		_hit = ElementHit.new(key)
 		position = Vector2(0, -10)
 		rotation = direction.angle()
-		var c := ElementSpells.counts(key)
-		var k := length / 56.0
-		if ElementSpells.is_steam(key):
-			_add(&"fire-breath", 0.32 * k, 0.2)
-		elif ElementSpells.is_frost(key):
-			_add(&"frost-breath", 0.55 * k, 0.4)
-		elif c[E.FIRE] > 0:
-			_add(&"fire-breath", 0.6 * k, 0.45)
-		else:
-			_add(&"water-jet", 0.55 * k, 0.35)
-		Audio.sfx(&"explosion_small" if c[E.FIRE] > 0 else &"sword_wave", 0.7)
-
-	func _add(effect: StringName, s: float, glow: float) -> void:
-		var node := VfxPlus.attach(effect, self, Vector2.ZERO, s, glow)
-		if node:
-			node.z_index = 3 if direction.y >= -0.1 else -1
-			if direction.x < -0.01:
-				node.scale.y = -node.scale.y
-			_fx.append(node)
 
 	func _physics_process(delta: float) -> void:
+		_windup -= delta
+		if _windup > 0.0:
+			return
 		_left -= delta
-		if not ElementMagic.arena_active(get_tree()):
+		if not ElementMagic.world_active(get_tree()):
 			queue_free()
 			return
 		if key == "FFF":
 			scale = Vector2.ONE * minf(1, 0.42 + (time - _left) * 1.4)
-		if ElementSpells.is_steam(key):
-			_puff -= delta
-			if _puff <= 0.0:
-				_puff = 0.09
-				var d := randf_range(12.0, length)
-				var spot := global_position + Vector2.RIGHT.rotated(rotation) * d + Vector2(0, randf_range(-5.0, 5.0))
-				VfxPlus.spawn(&"poof", spot, 0.45, 0.0, 0.0, get_parent().get_parent())
 		_tick -= delta
-		if _tick <= 0.0:
+		if _tick <= 0.0 and _left >= -0.0001:
 			_tick += ElementCaster.SPRAY_TICK
 			var origin := global_position
 			var fwd := Vector2.RIGHT.rotated(rotation)
@@ -377,13 +393,12 @@ class Spray extends Node2D:
 			while reach > 0 and not FIELD.clear_path(self, feet, feet + fwd * reach):
 				reach -= 5.0
 			var spot := feet + fwd * maxf(0, reach)
+			ElementCaster.posts(source, key, feet, reach, _posts, fwd, ElementCaster.SPRAY_CONE - 0.08 * (key.length() - 1))
 			FIELD.react(self, feet.lerp(spot, 0.5), reach * 0.48, key)
 			if _pulse % 2 == 1 and key.length() > 1:
 				if key in ["FFF", "FFW", "IIW", "WW"]:
 					FIELD.place(source, spot, {"FFF":"fire","FFW":"steam","IIW":"ice","WW":"water"}[key], 26)
-				if key == "FF" or key == "FFF":
-					VfxPlus.spawn(&"fire-ring", spot, 0.28 if key == "FF" else 0.6, 0.15, 0, source.get_parent())
-				elif key in ["FFW","IIW"]:
+				if key in ["FFW","IIW"]:
 					WAVE.start(key, source, spot, fwd, "blast", 40, 2)
 			for e in ElementCaster.foes(get_tree()):
 				if not FIELD.clear_path(self, feet, e.global_position):
@@ -403,4 +418,7 @@ class Spray extends Node2D:
 				if ElementSpells.counts(key)[E.WATER] > 0 and is_instance_valid(e):
 					e.knock_back(fwd, 245.0 if key == "WW" else 140.0)
 		if _left <= 0.0:
+			# Let the last wisps fade at the end of a completed channel.
+			if is_instance_valid(clip):
+				clip.follows = false
 			queue_free()

@@ -303,11 +303,11 @@ func _build() -> void:
 
 
 func _refresh_magic() -> void:
-	var arena := ElementMagic.arena_active(get_tree())
-	_element_hud.visible = arena
-	_mana_bar.visible = not arena
-	_spell_chip.visible = not arena
-	if arena:
+	var elements := ElementMagic.world_active(get_tree())
+	_element_hud.visible = elements
+	_mana_bar.visible = not elements
+	_spell_chip.visible = not elements
+	if elements:
 		_infusion_chip.visible = false
 		_wheel.visible = false
 		_selected = -1
