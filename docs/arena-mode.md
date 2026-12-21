@@ -63,6 +63,12 @@ Willowbrook and its interiors, Sunleaf Woods, the desert, Mossroot Shrine, the t
 quests, dialogue, NPCs, shops, the world map, day and night, weather, secrets, heart pieces, glimmer drops and
 story progression, plus the title screen and the file picker.
 
+## Building
+
+`game/export_presets.cfg` has Web, Web Embed, Windows and Linux. With the export templates installed:
+`godot --headless --path game --export-release Windows ../export/windows/Strive.exe`. The build
+starts in the mode the setting says. It still contains the world's files.
+
 ## Testing
 
 `bash scripts/check.sh` follows the setting. In the arena scope it runs every combat suite and
