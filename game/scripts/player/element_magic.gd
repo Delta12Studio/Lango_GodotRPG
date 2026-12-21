@@ -39,6 +39,7 @@ var _was_holding := false
 func _ready() -> void:
 	preload("res://scripts/vfx/magic_sigil.gd").install(self)
 	var aura := preload("res://scripts/vfx/weapon_aura.gd").new()
+	aura.name = "WeaponAura"
 	aura.hero = player
 	add_child(aura)
 
@@ -62,7 +63,7 @@ func spraying() -> bool:
 func stop_spray() -> void:
 	if is_instance_valid(_spray):
 		if is_instance_valid(_spray.clip):
-			_spray.clip.queue_free()
+			_spray.clip.interrupt()
 		_spray.queue_free()
 	_spray = null
 
@@ -183,15 +184,11 @@ func release(how: int) -> bool:
 	match how:
 		Cast.AREA:
 			_pose(&"cast_area")
-			ElementCaster.cast_area(key, player)
+			ElementCaster.cast_area(key, player, clip.pulses)
 		Cast.IMBUE:
-			# Transfer energy to the hand. The actual sword input owns the swipe.
-			clip.stop_frame = 5
-			for plane in clip.layers:
-				if plane != "light":
-					clip.layers[plane].hide()
-					clip.layers[plane].modulate.a = 0.0
-			_pose(&"imbue_bow" if bool(get_meta(&"lab_bow", GameState.equipped_item == &"bow")) else &"imbue_sword")
+			var bow := bool(get_meta(&"lab_bow", GameState.equipped_item == &"bow"))
+			_pose(&"imbue_bow" if bow else &"imbue_sword")
+			get_node("WeaponAura").bow_ready = bow
 			imbue_key = key
 			imbue_left = ElementSpells.IMBUE_TIME[key.length() - 1]
 			VFX.flash(player.sprite, ElementSpells.COLORS[ElementSpells.dominant(key)], 0.25)

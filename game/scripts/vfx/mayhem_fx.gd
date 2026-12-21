@@ -3,7 +3,7 @@ extends RefCounted
 ## Indexed in ElementSpells.E order.
 const CAST := [&"fury_foxfire", &"sword_wave", &"parry", &"rock_land", &"splash"]
 const CONTACT := [&"explosion_small", &"sword_clang", &"counter_hit", &"rock_break", &"splash"]
-const LAYERS := preload("res://scripts/vfx/spell_layers.gd")
+const LAYERS := preload("res://scripts/vfx/directional_cast.gd")
 
 
 ## One low sustained chord per player. Use the SFX bus and a seamless,
@@ -61,7 +61,7 @@ static func charge(player: Node2D, key: String, element := 0) -> void:
 
 static func release(player: Node2D, key: String, dir: Vector2, mode := "forward") -> Node2D:
 	var tier := key.length()
-	var clip := LAYERS.play(player, key, dir, mode)
+	var clip: Node2D = LAYERS.play(player, key, dir, mode)
 	var element := ElementSpells.dominant(key)
 	Audio.sfx(CAST[element], 1.35 - tier * 0.16, -8.0 + tier)
 	if tier > 1:

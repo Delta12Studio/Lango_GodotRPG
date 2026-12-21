@@ -9,6 +9,7 @@ var failed := false
 var total := 0
 var folder := ""
 var only := ""
+var subset := PackedStringArray()
 const MODES := ["forward", "area", "sword", "bow", "sigil"]
 
 
@@ -25,6 +26,10 @@ func _expect(ok: bool, label: String) -> void:
 	if not ok:
 		print("FAIL ", label)
 		failed = true
+
+
+func clip_heading(dir: Vector2) -> String:
+	return ["E","SE","S","SW","W","NW","N","NE"][posmod(roundi(dir.angle() / (PI / 4)), 8)]
 
 
 func _one(key: String, mode: int, i: int) -> void:
@@ -49,10 +54,15 @@ func _one(key: String, mode: int, i: int) -> void:
 		_expect(magic.release(mini(mode, 2)), label)
 		var clip = get_first_node_in_group(&"spell_layers")
 		_expect(clip != null and clip.key == key and clip.direction.is_equal_approx(dir), label)
+		_expect(clip.get_script().resource_path.ends_with("/directional_cast.gd"), label + " runtime")
 		if mode < 2:
 			var cue: int = [13, 23, 45][key.length() - 1]
 			if mode == 0 and clip.contact_frame > 0:
 				cue = 19 if key.length() < 3 else 37
+			if mode == 0:
+				cue = {"FFL":13, "FL":13, "IIL":13, "LLL":61, "EEE":43, "WWW":31, "IEW":31, "IWW":31, "ILL":57}.get(key, cue)
+			elif key in ["FFL", "IIL"]:
+				cue = 22
 			await _wait(cue)
 			_expect(is_instance_valid(clip) and clip.frame > 0 and is_zero_approx(clip.rotation), label + " upright")
 		elif mode == 2:
@@ -60,12 +70,19 @@ func _one(key: String, mode: int, i: int) -> void:
 			hero.combo = 2
 			hero._start_attack()
 			await _wait(18)
+			var swipe = magic.get_node("WeaponAura").active
+			_expect(is_instance_valid(swipe) and swipe.data.spell_id == key and swipe.path.ends_with("/slash_3") and swipe.data.direction == clip_heading(dir), label + " blade art")
 			_expect(hero.facing.is_equal_approx(dir) and hero._swung and hero.combo == 3, label + " sword")
 		else:
 			gs.give_item(&"arrows", 2)
 			hero._start_bow()
 			await _wait(21)
 			var arrow = get_first_node_in_group(&"arrow")
+			var shaft := false
+			for part in get_nodes_in_group(&"directional_part"):
+				if part.data.spell_id == key and part.data.mode == "bow" and part.data.phase in ["arrow_start", "arrow"] and part.data.direction == clip_heading(dir):
+					shaft = true
+			_expect(shaft, label + " arrow art")
 			_expect(arrow != null and arrow.direction.is_equal_approx(dir) and arrow.infusion.key == key, label + " arrow")
 	if folder != "":
 		await RenderingServer.frame_post_draw
@@ -81,6 +98,8 @@ func _run() -> void:
 		DirAccess.make_dir_recursive_absolute(folder)
 		if args.size() > 1:
 			only = args[1]
+		if args.size() > 2:
+			subset = args[2].split(",")
 	gs = root.get_node("GameState")
 	root.get_node("SaveManager").autosave_enabled = false
 	spells = load("res://scripts/items/element_spells.gd")
@@ -96,6 +115,8 @@ func _run() -> void:
 		if only != "" and only != MODES[mode]:
 			continue
 		for key in spells.all_keys():
+			if not subset.is_empty() and not subset.has(key):
+				continue
 			for i in (1 if mode in [1,4] else 8):
 				await _one(key, mode, i)
 		print(MODES[mode], " cumulative cases ", total)

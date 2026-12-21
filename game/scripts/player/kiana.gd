@@ -44,7 +44,26 @@ var elements := ElementMagic.new()
 @onready var interact_probe: Area2D = $InteractProbe
 
 
+const MAGIC_DIRS := ["E", "SE", "S", "SW", "W", "NW", "N", "NE"]
+const MAGIC_POSES := preload("res://assets/characters/kiana/directional/magic_poses.tres")
+
+
 func _ready() -> void:
+	# Keep the normal animation library intact for other actors and regular strikes.
+	var library := sprite.sprite_frames.duplicate() as SpriteFrames
+	for clip in MAGIC_POSES.get_animation_names():
+		var action := String(clip).trim_prefix("magic_").rsplit("_", true, 1)
+		var dest := clip
+		if action[0].begins_with("cast_") or action[0] == "imbue_sword":
+			dest = StringName(action[0] + "_" + DIRS[MAGIC_DIRS.find(action[1])])
+		if library.has_animation(dest):
+			library.remove_animation(dest)
+		library.add_animation(dest)
+		library.set_animation_speed(dest, MAGIC_POSES.get_animation_speed(clip))
+		library.set_animation_loop(dest, MAGIC_POSES.get_animation_loop(clip))
+		for i in MAGIC_POSES.get_frame_count(clip):
+			library.add_frame(dest, MAGIC_POSES.get_frame_texture(clip, i), MAGIC_POSES.get_frame_duration(clip, i))
+	sprite.sprite_frames = library
 	add_child(magic)
 	add_child(elements)
 	add_to_group(&"player")
@@ -126,7 +145,8 @@ func _state_move(delta: float) -> void:
 		# A spray is held in front of her: strafe slowly, facing locked.
 		velocity = _strafe_velocity(dir)
 		move_and_slide()
-		_play(&"walk" if dir.length() > 0.1 else _stand_action())
+		# A strafe keeps the casting hand aligned with the locked spray.
+		_play(_stand_action())
 		elements.handle_input()
 		return
 	if not magic.wheel_open and dir.length() > 0.1:
@@ -257,7 +277,8 @@ func _start_attack() -> void:
 	_move = SLASHES[combo - 1]
 	facing = _weapon_aim()
 	velocity = facing * _move.lunge
-	_play_timed(&"attack", (_move.start + _move.active + _move.rec) * F)
+	if not _play_imbued("slash_%d" % combo):
+		_play_timed(&"attack", (_move.start + _move.active + _move.rec) * F)
 
 
 func _state_attack(delta: float) -> void:
@@ -400,7 +421,8 @@ func _start_spin() -> void:
 	_spinning = true
 	_move = SPIN
 	velocity = Vector2.ZERO
-	_play_timed(&"spin" if _has_action(&"spin") else &"attack", (SPIN.start + SPIN.active + SPIN.rec) * F)
+	if not _play_imbued("spin"):
+		_play_timed(&"spin" if _has_action(&"spin") else &"attack", (SPIN.start + SPIN.active + SPIN.rec) * F)
 
 
 func _spin_strike() -> void:
@@ -431,6 +453,21 @@ func _make_fx(options: Array) -> EffectHitbox:
 			magic.infuse(fx)
 			return fx
 	return null
+
+
+## The delivery encodes individual frame durations, including a reversed second slash.
+## Run those clips at authored speed from the first tick of the attack.
+func _play_imbued(phase: String) -> bool:
+	if elements.imbue_left <= 0.0 or not elements.active():
+		return false
+	var index := wrapi(roundi(facing.angle() / (PI / 4.0)), 0, 8)
+	var pose := "bow" if phase == "charge" else phase
+	sprite.stop()
+	sprite.speed_scale = 1.0
+	sprite.position.y = -22
+	sprite.play(StringName("magic_%s_%s" % [pose, MAGIC_DIRS[index]]))
+	preload("res://scripts/vfx/weapon_aura.gd").begin(self, phase, facing)
+	return true
 
 
 func _play_timed(action: StringName, duration: float) -> void:
@@ -707,6 +744,9 @@ func _play(action: StringName, restart := false) -> void:
 	if name == &"":
 		return
 	if sprite.animation != name or restart:
+		if name.begins_with("cast_") or name.begins_with("imbue_"):
+			sprite.speed_scale = 1.0
+			sprite.stop()
 		sprite.play(name)
 	# Procedural bob until real walk cycles exist.
 	var has_walk := frames.has_animation(StringName("walk_" + DIRS[dir_idx])) or frames.has_animation(&"walk_south")
@@ -1019,7 +1059,8 @@ func _start_bow() -> void:
 	_bow_fired = false
 	facing = _weapon_aim()
 	velocity = Vector2.ZERO
-	_play_timed(&"bow" if _has_action(&"bow") else &"idle", BOW_TIME)
+	if not _play_imbued("charge"):
+		_play_timed(&"bow" if _has_action(&"bow") else &"idle", BOW_TIME)
 	Audio.sfx(&"bow_draw")
 
 

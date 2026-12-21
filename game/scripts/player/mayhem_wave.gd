@@ -13,11 +13,12 @@ var stage := 0
 var steps := 1
 var delay := 0.0
 var ledger := {}
+var cues := []
 ## Foes already slammed into a wall by this cast (the tide pushes on every step).
 var slammed := {}
 
 
-static func start(combo: String, player: Node2D, at: Vector2, dir: Vector2, shape: String, radius: float, damage: int) -> Node2D:
+static func start(combo: String, player: Node2D, at: Vector2, dir: Vector2, shape: String, radius: float, damage: int, pulses: Array = []) -> Node2D:
 	var wave := new()
 	wave.source = player
 	wave.key = combo
@@ -33,8 +34,15 @@ static func start(combo: String, player: Node2D, at: Vector2, dir: Vector2, shap
 	elif shape == "blast":
 		wave.steps = 2 if combo in ["FEW", "FFE", "FEE", "EEE", "IEE", "IIE"] else 1
 	if shape == "area":
-		# Begin at the first wind-up cue. Further rings grow through the impact.
-		wave.delay = [0.06, 0.10, 0.21][combo.length() - 1]
+		# Match visible rings without multiplying damage for decorative pulses.
+		wave.delay = 0.21
+		if pulses.size() >= wave.steps:
+			wave.cues = pulses
+			wave.delay = float(pulses[0]) / 1000
+		if combo == "LLL" and dir != Vector2.ZERO:
+			wave.delay = 0.85
+		elif combo == "ILL" and dir != Vector2.ZERO:
+			wave.delay = 0.70
 	elif shape == "front":
 		wave.delay = 0.29
 	elif combo in ["FFE", "FWW", "EWW"]:
@@ -46,16 +54,22 @@ static func start(combo: String, player: Node2D, at: Vector2, dir: Vector2, shap
 
 
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(source) or not ElementMagic.world_active(get_tree()):
+	if not is_instance_valid(source) or source.state == source.State.DEAD or not ElementMagic.world_active(get_tree()):
 		queue_free()
 		return
 	delay -= delta
 	if delay > 0.0:
 		return
+	var overshoot := delay
 	stage += 1
 	delay = 0.09 if mode == "front" or key == "EEE" else 0.15
 	if key.contains("LL") or key in ["WWW", "FWW", "EWW"]:
 		delay = 0.13 if mode == "front" else 0.19
+	if stage < cues.size():
+		delay = (cues[stage] - cues[stage - 1]) / 1000.0
+	elif mode == "area" and direction != Vector2.ZERO and key == "LLL":
+		delay = 0.4
+	delay += overshoot
 	var fraction := float(stage) / steps
 	var at := global_position
 	var radius := reach * fraction
@@ -87,6 +101,8 @@ func _physics_process(delta: float) -> void:
 		var first := not ledger.has(id)
 		if not first and not _repeats() and not (key == "WWW" and mode == "front"):
 			continue
+		if first and mode == "area" and key in ["L","LL","FFL","IIL"] and direction == Vector2.ZERO:
+			preload("res://scripts/vfx/directional_arc.gd").link(get_parent(), key, source.facing, at, e.global_position, true, ledger.size()+1, false, true)
 		ledger[id] = true
 		var push := direction if mode == "front" else offset.normalized()
 		if key == "WWW" and mode == "area" and stage < steps:

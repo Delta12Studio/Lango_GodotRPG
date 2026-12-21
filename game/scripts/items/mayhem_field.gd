@@ -1,5 +1,11 @@
 extends Node2D
 ## Short-lived terrain. Reactions are queued as nodes so reset cancels them too.
+const REACTION := preload("res://scripts/vfx/directional_reactions.gd")
+const PATCHES := {
+	"lava": ["molten_ground", "form", "cool", 0.96],
+	"charge": ["charged_water", "charge", "end", 0.48],
+	"mud": ["mud_formation", "form", "dry", 0.70],
+}
 const LIMIT := 14
 ## Pools are ellipses on the floor, like every other shape in the low top-down view.
 const SQUASH := 0.7
@@ -24,6 +30,9 @@ var pulses := 0
 var age := 0.0
 ## Radius as drawn right now. Hits use it too, so a pool only reaches as far as it looks.
 var _size := 0.0
+var _overlay: Node2D
+var _drying := false
+var _reaction := ""
 var _floor: Array[ShaderMaterial] = []
 var _clipped := PackedVector2Array()
 var _bounds: Rect2
@@ -100,6 +109,8 @@ static func place(source: Node2D, pos: Vector2, type: String, size: float = 32.0
 			oldest = f
 		if f.kind == type and f.global_position.distance_to(pos) < size * 0.72 and clear_path(source, pos, f.global_position):
 			f.life = 2.6
+			if f._drying:
+				f._paint()
 			f._resize()
 			return
 	if live >= LIMIT:
@@ -129,7 +140,7 @@ static func shatter(foe: Enemy, thermal: bool, electric := false) -> void:
 	var st := ElementStatus.of(foe)
 	st.thaw()
 	st.number_tag = "MELT" if thermal else ("ARC" if electric else "BREAK")
-	_burst(foe, "FW" if thermal else ("IL" if electric else "I"))
+	_burst(foe, "FW" if thermal else ("IL" if electric else "I"), "thermal_shock" if thermal else "")
 
 
 static func conduct(foe: Enemy) -> void:
@@ -141,12 +152,15 @@ static func steam(foe: Enemy) -> void:
 	_burst(foe, "FW")
 
 
-static func _burst(foe: Enemy, key: String) -> void:
+static func _burst(foe: Enemy, key: String, recipe := "") -> void:
 	var tree := foe.get_tree()
 	if not ElementMagic.world_active(tree) or tree.get_node_count_in_group(&"mayhem_burst") >= 8:
 		return
 	var node := new()
 	node.burst = key
+	node._reaction = recipe if recipe != "" else {
+		"I":"crystal_shatter", "IL":"electric_shatter", "F":"combustion", "L":"conductive_chain", "FW":"steam_explosion"
+	}[key]
 	node.exclude = foe.get_instance_id()
 	node.radius = 64.0 if key == "L" else 38.0
 	tree.get_first_node_in_group(&"player").get_parent().add_child(node)
@@ -196,12 +210,19 @@ func _clip_floor() -> void:
 	if _clipped != points:
 		_clipped = points
 		for patch in get_children():
-			patch.polygon = points
+			if patch is Polygon2D:
+				patch.polygon = points
+		if is_instance_valid(_overlay):
+			_overlay.refresh()
 
 
 func _reaction_cue() -> void:
-	var effect: StringName = {"steam":&"geyser", "charge":&"zap-hit", "lava":&"fire-ring",
-		"ice":&"frost-nova", "fire":&"small-explosion", "water":&"splash", "mud":&"dirt-explosion"}[kind]
+	if kind in PATCHES:
+		return
+	if kind == "steam":
+		REACTION.play(get_parent(), global_position, "steam_explosion", "burst", false, true)
+		return
+	var effect: StringName = {"ice":&"frost-nova", "fire":&"small-explosion", "water":&"splash"}[kind]
 	var fx := VfxPlus.spawn(effect, global_position, clampf(radius / 100, 0.14, 0.38), 0.12, 0, get_parent())
 	if fx:
 		fx.z_index = -1
@@ -222,8 +243,19 @@ func _paint() -> void:
 			mat.set_shader_parameter(&"charged", kind == "charge")
 			mat.set_shader_parameter(&"steam", kind == "steam")
 	for patch in get_children():
+		if not patch is Polygon2D:
+			continue
 		patch.visible = not look.is_empty() and (kind != "steam" or patch.z_index == -6)
+	if is_instance_valid(_overlay):
+		_overlay.stop()
+	_overlay = null
+	_drying = false
 	_resize()
+	if kind in PATCHES:
+		# Keep the dynamic shader footprint where the pool extends beyond
+		# the 32-pixel authored core. Never stretch the painted frames.
+		var spec: Array = PATCHES[kind]
+		_overlay = REACTION.play(self, global_position, spec[0], spec[1], true)
 
 
 ## Pools spread out when they land and shrink as they dry: no see-through pixels.
@@ -243,9 +275,15 @@ func _physics_process(delta: float) -> void:
 	age += delta
 	if burst == "" and (age < 0.2 or life < DRY_TIME):
 		_resize()
+	if kind in PATCHES and not _drying and life <= PATCHES[kind][3]:
+		_drying = true
+		if is_instance_valid(_overlay):
+			_overlay.stop(PATCHES[kind][2])
 	if life <= 0.0:
 		queue_free()
 		return
+	if is_instance_valid(_overlay) and (age < 0.2 or life < DRY_TIME) and Engine.get_physics_frames() % 3 == 0:
+		_overlay.refresh()
 	if tick > 0.0:
 		return
 	tick = 0.55
@@ -258,17 +296,16 @@ func _physics_process(delta: float) -> void:
 	var arena := get_tree().get_first_node_in_group(&"element_arena")
 	if arena and arena.has_method(&"record_zone"):
 		arena.record_zone(at, radius if burst != "" else _size)
-	var effect: StringName = {"I": &"ice-shatter", "IL": &"zap-hit", "F": &"fire-ring", "FW": &"geyser", "L": &"zap-hit"}.get(burst,
-			{"steam": &"poof", "lava": &"fire-ring", "charge": &"zap-hit", "fire": &"fire-ring",
-			"ice": &"ice-spikes", "water": &"splash", "mud": &"dirt-explosion"}.get(kind, &""))
-	if burst != "" or pulses == 2:
-		var accent := VfxPlus.spawn(effect, at, 0.33 if burst != "" else 0.22, 0.08, 0, get_parent())
+	if burst != "":
+		# Damage is immediate. Begin with the impact frame instead of an
+		# anticipatory crack that would delay the visible contact.
+		var phase := "shatter" if burst in ["I", "IL"] else ("surge" if burst == "L" else "burst")
+		REACTION.play(get_parent(), at, _reaction, phase, false, true)
+	elif pulses == 2 and kind in ["fire", "ice", "water"]:
+		var effect: StringName = {"fire": &"fire-ring", "ice": &"ice-spikes", "water": &"splash"}[kind]
+		var accent := VfxPlus.spawn(effect, at, 0.22, 0.08, 0, get_parent())
 		if accent:
 			accent.z_index = -1
-	if kind == "steam":
-		for i in 2:
-			var puff := Vector2.RIGHT.rotated((pulses * 2 + i) * 2.4) * radius * 0.6
-			VfxPlus.spawn(&"poof", at + puff * Vector2(1.0, SQUASH), 0.5, 0.0, 0, get_parent())
 	pulses += 1
 	var remaining := 3 if burst == "L" else 6
 	for e in ElementCaster.foes(get_tree()):
@@ -279,7 +316,9 @@ func _physics_process(delta: float) -> void:
 			if st.wet <= 0.0:
 				continue
 		if burst in ["L", "IL"]:
-			ElementCaster.draw_arc(at, e.global_position, get_parent())
+			REACTION.conduct(get_parent(), at, e.global_position)
+		elif kind == "charge":
+			REACTION.play(e, e.global_position, "charged_water", "zap")
 		var key: String = burst if burst != "" else {"fire":"F","lava":"F","charge":"L","steam":"FW"}.get(kind, "")
 		if key != "":
 			var hit := ElementHit.new(key)
@@ -296,6 +335,8 @@ func _physics_process(delta: float) -> void:
 			st.chill(2)
 		elif kind in ["ice", "mud"]:
 			st.bogged = 0.8
+			if kind == "mud":
+				st.show_mud()
 	if burst != "":
 		queue_free()
 

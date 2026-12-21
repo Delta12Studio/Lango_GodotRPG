@@ -6,6 +6,7 @@ the pass allowance until their status is known.
 
 | Pass | Specialists used | PixelLab allowance | Units used | Codex usage | Evidence |
 | --- | --- | --- | --- | --- | --- |
+| Directional VFX | Engineering, Art, World Logic, World, QA | 0 | 0 | Unmeasured | [Integration and QA](../docs/directional-vfx.md) |
 | Magic Polish & Identity | Art, Engineering, World Logic, World, QA | 0 | 0 | Unmeasured | [988 cases, native and Web checks](../docs/magic-polish.md) |
 | Elemental Mayhem worldwide | Art, Engineering, World Logic, QA | 0 | 0 | Unmeasured | 305 supplied layers packed into 114 atlases, eight-direction checks, native and web runs |
 | Willowbrook 1 | Art, World, QA | Unrecorded | 30 | Unmeasured | Object IDs on the production board |

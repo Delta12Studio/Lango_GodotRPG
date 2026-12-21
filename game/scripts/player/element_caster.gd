@@ -1,6 +1,8 @@
 class_name ElementCaster
 extends RefCounted
 ## Elemental casts. Tier three can replace a base shape with a wave or targeted blast.
+const ARC := preload("res://scripts/vfx/directional_arc.gd")
+const PART := preload("res://scripts/vfx/directional_part.gd")
 const FIELD := preload("res://scripts/items/mayhem_field.gd")
 const WAVE := preload("res://scripts/player/mayhem_wave.gd")
 const FX := preload("res://scripts/vfx/mayhem_fx.gd")
@@ -80,11 +82,22 @@ static func _rock(key: String, player: Node2D, dir: Vector2, clip: Node2D) -> No
 	p.speed = ROCK_SPEED
 	p.max_distance = ROCK_RANGE
 	p.rock = key != "IIE"
+	var launch := player.global_position
+	if key == "EEE":
+		# The drop and the rolling body share a ground point. Leave room for
+		# the boulder, keeping the original far edge and close-range hit.
+		var distance := 38.0
+		while distance > 0 and not FIELD.clear_path(player, launch, launch + dir * distance):
+			distance = maxf(distance - 4.0, 0.0)
+		launch += dir * distance
+		p.max_distance -= distance
 	if clip:
 		p.clip = clip
 		clip.projectile = p
+		if key == "EEE":
+			clip.land(launch, 0)
 	player.get_parent().add_child(p)
-	p.global_position = player.global_position + Vector2(0, -10)
+	p.global_position = launch + Vector2(0, -10)
 	Audio.sfx(&"sword_swing_heavy", 0.8)
 	return p
 
@@ -98,6 +111,8 @@ static func _shards(key: String, player: Node2D, dir: Vector2, clip: Node2D) -> 
 		p.key = key
 		p.damage = ElementSpells.forward_damage(key)
 		p.source = player
+		p.base_direction = dir
+		p.side = (["_left", "", "_right"][i] if n == 3 else "")
 		p.direction = dir.rotated((i - (n - 1) * 0.5) * 0.26)
 		if clip and i == (n >> 1):
 			p.clip = clip
@@ -116,7 +131,7 @@ static func _shards(key: String, player: Node2D, dir: Vector2, clip: Node2D) -> 
 static func _arc(key: String, player: Node2D, dir: Vector2, clip: Node2D) -> Node:
 	var hit := ElementHit.new(key)
 	var damage := ElementSpells.forward_damage(key)
-	var from: Vector2 = player.global_position + Vector2(0, -12)
+	var from: Vector2 = player.global_position
 	var target: Enemy
 	var best: float = ARC_RANGE * [1.0, 1.35, 1.75][key.length() - 1]
 	var end := player.global_position + dir * best
@@ -135,6 +150,8 @@ static func _arc(key: String, player: Node2D, dir: Vector2, clip: Node2D) -> Nod
 			var nearest := Geometry2D.get_closest_point_to_segment(f.global_position, player.global_position, end)
 			if nearest.distance_to(f.global_position) <= f.radius:
 				FIELD.react(player, nearest, 1, key)
+		if not (key.length() == 3 and key.contains("LL")):
+			ARC.link(player.get_parent(), key, dir, from, end, true, 1, true)
 		FIELD.react(player, end, 18, key)
 		if key.length() == 3:
 			if clip and key.contains("LL"):
@@ -167,14 +184,13 @@ static func _arc(key: String, player: Node2D, dir: Vector2, clip: Node2D) -> Nod
 	var prev := from
 	for e in chain:
 		var spot := e.global_position + Vector2(0, -10)
-		if e != target:
-			draw_arc(prev, spot, player.get_parent())
+		ARC.link(player.get_parent(), key, dir, prev, e.global_position, e == target, chain.find(e) + 1)
 		FIELD.react(player, e.global_position, 14, key)
 		FX.impact(player.get_parent(), key, spot, dir, e == target)
 		hit.strike(e, damage, player)
 		if key in ["FFL", "IIL"]:
 			WAVE.start(key[0].repeat(2), player, e.global_position, dir, "blast", 34, 3)
-		prev = spot
+		prev = e.global_position
 	return null
 
 
@@ -200,10 +216,10 @@ static func _spray(key: String, player: Node2D, dir: Vector2) -> Node:
 
 
 # ------------------------------------------------------------------ area
-static func cast_area(key: String, player: Node2D) -> void:
+static func cast_area(key: String, player: Node2D, pulses: Array = []) -> void:
 	if ElementMagic.world_active(player.get_tree()):
 		WAVE.start(key, player, player.global_position, Vector2.ZERO, "area",
-				ElementSpells.AREA_RADIUS[key.length() - 1], ElementSpells.area_damage(key))
+				ElementSpells.AREA_RADIUS[key.length() - 1], ElementSpells.area_damage(key), pulses)
 
 
 # ================================================================== nodes
@@ -224,8 +240,13 @@ class Projectile extends Node2D:
 	var _spin := 0.0
 	var _seen := {}
 	var _bounce := false
-	var _fall := 0.39
+	var _fall := 0.54
+	var side := ""
+	var base_direction := Vector2.ZERO
+	var painting: Node2D
+	var rolling_phase := ""
 	var _travel_delay := 0.0
+	var _handover := 0.0
 	var fragment := false
 	var clip: Node2D
 
@@ -234,11 +255,36 @@ class Projectile extends Node2D:
 		_hit = ElementHit.new(key)
 		_hit.secondary = fragment
 		if not fragment and key != "EEE":
-			_travel_delay = [0.05, 0.11, 0.26][key.length() - 1]
+			# The launch artwork already covers the first stretch of flight.
+			_handover = 49.4 if key == "II" else 39.9
+			var release: float = {"I":0.20, "E":0.24}.get(key, 0.45 if key.length() == 3 else 0.30)
+			_travel_delay = maxf(0, release - _handover / speed)
 		z_index = 3
 		if not fragment:
 			return
 		_fragment_sprite()
+
+	func _paint(feet: Vector2, phase: String, moving := false) -> void:
+		var aim := direction if base_direction == Vector2.ZERO else base_direction
+		var path := PART.resolve(key, "forward", aim, phase)
+		if path.is_empty():
+			return
+		var part = PART.play(self if moving else get_parent(), feet, key, "forward", path)
+		if moving:
+			painting = part
+		elif part:
+			part.clip_from(feet)
+
+	func _fly(feet: Vector2) -> void:
+		var roll := key in ["EE", "EEE", "IEE", "EEW"]
+		if is_instance_valid(painting):
+			return
+		var phase := "roll" if roll else "fly"
+		if rolling_phase == "":
+			_paint(feet, phase + "_start" + side, true)
+			rolling_phase = phase
+		if not is_instance_valid(painting):
+			_paint(feet, phase + side, true)
 
 	func _fragment_sprite() -> void:
 		if rock:
@@ -264,7 +310,7 @@ class Projectile extends Node2D:
 				_sprite.z_index = 0
 
 	func _physics_process(delta: float) -> void:
-		if not is_instance_valid(source) or not ElementMagic.world_active(get_tree()):
+		if not is_instance_valid(source) or source.state == source.State.DEAD or not ElementMagic.world_active(get_tree()):
 			queue_free()
 			return
 		_travel_delay -= delta
@@ -276,6 +322,8 @@ class Projectile extends Node2D:
 			if _fall <= 0:
 				WAVE.start(key, source, feet, direction, "blast", 42, 4)
 			return
+		if not fragment and _travel + delta * speed >= _handover:
+			_fly(feet)
 		var step := direction * speed * delta
 		_travel += step.length()
 		var ray := PhysicsRayQueryParameters2D.create(feet, feet + step, 1 | 32)
@@ -284,8 +332,9 @@ class Projectile extends Node2D:
 			if key == "EEE" and not _bounce:
 				direction = direction.bounce(wall.normal)
 				_bounce = true
-				if not is_instance_valid(clip):
-					_fragment_sprite()
+				if is_instance_valid(painting):
+					painting.queue_free()
+					painting = null
 				_travel *= 0.4
 				FX.impact(get_parent(), key, feet, direction)
 				return
@@ -317,6 +366,7 @@ class Projectile extends Node2D:
 				if not rolling:
 					_impact(feet)
 					return
+				_paint(feet, "hit")
 				FX.impact(get_parent(), key, feet, direction)
 			if key == "EEW" and not ElementStatus.is_boss(e):
 				e.knock_back(direction, 320)
@@ -329,6 +379,8 @@ class Projectile extends Node2D:
 			_impact(feet)
 
 	func _impact(at: Vector2) -> void:
+		if not fragment:
+			_paint(at, "impact_b" if side != "" else "impact")
 		if is_instance_valid(clip):
 			clip.strike(at)
 		FX.impact(get_parent(), key, at, direction, not fragment)
