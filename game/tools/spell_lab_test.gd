@@ -115,6 +115,49 @@ func _run() -> void:
 	lab.run()
 	await _wait(35)
 	_check(lab._last.contains("Area"), "area")
+	lab.reopen()
+	menu._lab_box.get_child(0).get_child(0).get_child(-1).get_child(0).pressed.emit()
+	await _wait(3)
+	var viewer = menu._inspector
+	var view: Control = menu._pages["inspect"]
+	_check(view.size.x <= 480 and view.size.y <= 270, "inspector fits " + str(view.size))
+	var library: SpriteFrames = hero.sprite.sprite_frames
+	var seen := {}
+	for key in viewer.actions:
+		for i in 8:
+			viewer.direction = i
+			var clip: StringName = viewer._clip(key)
+			seen[clip] = true
+	for clip in library.get_animation_names():
+		if library.get_frame_count(clip) > 0 and not seen.has(clip):
+			_check(false, "unreachable clip " + clip)
+	_check(seen.size() > 80, "accessible animation clips %d" % seen.size())
+	viewer.action = viewer.actions.find("charge_hold")
+	viewer._select()
+	viewer.cycle = true
+	viewer._process(0.7)
+	_check(viewer.direction == 0 and viewer.pose.animation == &"magic_spin_E" and viewer._count() == 1, "charge direction wraps")
+	viewer.cycle = false
+	viewer.direction = 7
+	viewer.action = viewer.actions.find("charge_walk")
+	viewer._select()
+	_check(viewer.pose.animation == &"charge_walk_north_east" and viewer._count() > 1 and hero.STEEL.blade(viewer.pose) != Vector4.ZERO, "moving charge with anchors")
+	await _shot("charge_walk")
+	viewer.action = viewer.actions.find("magic_slash_1")
+	viewer._select()
+	var previous: StringName = hero.sprite.animation
+	viewer._step(1)
+	await _wait(4)
+	_check(viewer.pose.frame == 1 and not viewer.playing and paused, "independent clip step")
+	_check(hero.sprite.animation == previous, "preview leaves player untouched")
+	await _shot("inspector")
+	viewer.get_child(0).get_child(5).pressed.emit()
+	await _wait(5)
+	_check(lab.inspect_live and lab._telemetry.text.contains("Face"), "inspect live")
+	await _shot("live")
+	lab.reopen()
+	_check(menu._current_page == "inspect", "inspector return")
+	menu.close()
 	arena.start_trial(0)
 	_check(not lab.active and not root.has_meta(&"hide_sigils") and not root.has_meta(&"hide_spell_light"), "trial ends lab")
 	_check(not arena.infinite_player and not arena.infinite_enemy and not HitboxDebug.enabled, "practice protections removed")
