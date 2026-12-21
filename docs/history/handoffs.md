@@ -3,6 +3,16 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
+## Previous handoff | 16 Elemental Mayhem · Magic Polish & Identity
+
+The [polish audit](../magic-polish.md) covers the 38 live sigils, direction and
+contact changes, weapon effects and Training Ground Spell Laboratory. Custom
+atlases and the existing controls are intact. The combat sandbox remains enabled.
+
+**Next playtest** — Compare Inferno, Glacier and Storm facing north and south.
+Check that a third sword strike and a bow shot stay readable over a charged pool.
+Native suites passed. Software Web passed in isolation with little headroom. Local review only.
+
 ## Previous handoff | 15 Elemental Mayhem everywhere
 
 Kiana can queue all 38 spells wherever normal combat is enabled. Hold RT, F, Space or

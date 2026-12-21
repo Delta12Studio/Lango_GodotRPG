@@ -6,15 +6,15 @@ PixelLab IDs are in [docs/history/handoffs.md](docs/history/handoffs.md).
 At a milestone change, move the current handoff to the top of that file and write the new
 one here: goal, approved scope, what was verified, gaps, and the next thing to playtest.
 
-## Current handoff | 16 Elemental Mayhem · Magic Polish & Identity
+## Current handoff | 17 Elemental Mayhem · Directional VFX
 
-The [polish audit](docs/magic-polish.md) covers the 38 live sigils, direction and
-contact changes, weapon effects and Training Ground Spell Laboratory. Custom
-atlases and the existing controls are intact. The combat sandbox remains enabled.
+Playtest [directional magic](docs/directional-vfx.md) in Willowbrook and the arena.
+All 38 recipes use the new collection. The 22 sandbox suites and local Web gates
+passed. Check first-use stutter and readability of heavy spells on slower hardware.
 
-**Next playtest** — Compare Inferno, Glacier and Storm facing north and south.
-Check that a third sword strike and a bow shot stay readable over a charged pool.
-Native suites passed. Software Web passed in isolation with little headroom. Local review only.
+**Next playtest** — Strafe while breathing fire, compare Glacier north and south,
+then use Blazing Arc near a wall with two targets. Check the third sword strike
+and bow impact over charged water. The Laboratory remains exclusive to the arena.
 
 ## Next design review
 
