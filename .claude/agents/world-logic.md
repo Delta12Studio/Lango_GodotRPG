@@ -15,7 +15,7 @@ and `game/STUDIO.md`. You do not edit anything. You report.
 1. **Eye-switches live only inside dungeons.** No `eye_target` in any overworld, village or
    field scene. Inside a dungeon an eye must be set into architecture (a door lintel, a wall,
    a statue's face) and its purpose must be readable.
-2. **Spells are combat-only.** Healing Bloom, Fire Breath, Ice Spikes and Divine Shield must
+2. **Spells are combat-only.** The element combos must
    never open, reveal, light, freeze or unlock anything. Flag any puzzle, secret, brazier,
    plant, inscription or crossing that checks for a spell (`magic.`, `release_ward`,
    `forest_offering`, `bloom_plot`, `frost_crossing`, group `fire` from spells, and so on).

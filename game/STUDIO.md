@@ -10,7 +10,7 @@ Godot **4.8** project (this `game/` folder). The repo root still holds the old G
 
 ## Display & scale
 
-The [Art Lead](ART.md) handles PixelLab and checks all incoming art against Kiana v2.
+The [Art Lead](ART.md) checks all incoming art against Kiana v2.
 - Viewport **480x270**, stretch mode `viewport`, integer scaling (x4 = 1080p, x8 = 4K).
 - Tiles **16 px**. One room = one screen = **30 x 17 tiles = 480 x 272 px**.
   Room (x, y) covers pixels `[x*480, (x+1)*480) x [y*272, (y+1)*272)`.
@@ -212,7 +212,10 @@ enemy contract in `scripts/enemies/enemy.gd`. Test: `tools/combat_test.gd` (COMB
 - Debug: **F3** toggles the hitbox view (red = attack, green = hurtbox). On web, add `?hitboxes` to the URL.
 - Optional Kiana animations the code picks up when present: `charge`, `spin`.
 
-### Guardian magic
+### Guardian magic (replaced, not playable)
+
+The element combo system took over wherever Kiana is present (`ElementMagic.world_active`), so these
+four spells and their charges can no longer be cast. The code is still in the project. Below is how they worked.
 
 Tap `magic` (F, RT, touch M) to cast. Hold for 0.23 s to slow time and
 select with movement or right stick. Release equips without casting.
@@ -286,6 +289,9 @@ Guardian regression tests set `ElementMagic.disabled = true`. Mana upgrades rema
   clear the arena). Damage numbers: `scripts/vfx/damage_numbers.gd`.
 - Designer casts use `scripts/vfx/spell_layers.gd` and the [layer inventory](../docs/spell-layers.md).
   PixelFX remains for secondary effects. See ART.md "Element magic effects".
+- New character and enemy animations: `tools/vfx/elemental_mayhem/source/animate.py` (ART.md "New art").
+- New effects: `tools/vfx/elemental_mayhem` draws them and `../scripts/pack_builder.py` packs them into
+  `assets/vfx/mayhem/directional/<name>.json` for `DirectionalPart`. See ART.md "New art".
 - Elemental Mayhem (what each combo does, reactions, limits: [spells](../docs/elemental-mayhem.md),
   [imbues](../docs/mayhem-weapons.md)):
   `scripts/player/mayhem_wave.gd` (fronts, rings, blasts), `scripts/items/mayhem_field.gd` (ground
@@ -540,7 +546,7 @@ Enemies (group `room_entity`) only run while their room is on screen and reset w
 Puzzle wiring: `FloorSwitch.targets` -> nodes with `open()/close()` (Door SHUTTER, Chest `reveal`).
 Persistent state goes in `GameState.flags` (switch/door/chest/pickup `flag` exports).
 
-## PixelLab assets already generated (reuse instead of paying again)
+## PixelLab assets generated before 2026-12-21 (a record of where art came from; PixelLab is no longer used)
 | Asset | id |
 |---|---|
 | Kiana v2 (blue/cream, red scarf) — **use this** | 2747829d-ba3f-42ad-8429-956ad6e83f3a |

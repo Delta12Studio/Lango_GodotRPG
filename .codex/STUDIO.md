@@ -19,7 +19,7 @@ files. Agents report directly and never delegate further. Give each scene and it
 owner per ticket ([the ticket](../studio/TICKET.md)). If a native role is unavailable, give its
 linked instructions to an available specialist.
 
-- [Art](agents/strive_art.toml) handles PixelLab and reviews every new or changed visual asset
+- [Art](agents/strive_art.toml) draws with the Elemental Mayhem builder and reviews every new or changed visual asset
   under [the art guide](../game/ART.md). Always assign this role for visuals.
 - [Engineering](agents/strive_engineering.toml) owns mechanics, systems and saves.
 - [World](agents/strive_world.toml) owns travel between areas, story, dialogue and quest progression.
