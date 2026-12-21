@@ -24,9 +24,15 @@ const DIRS := [&"east", &"south_east", &"south", &"south_west", &"west", &"north
 @export var hurt_time: float = 0.3
 @export var invuln_after_hit: float = 0.6
 
-var state: State = State.MOVE
+var state: State = State.MOVE:
+	set(next):
+		if state == State.ATTACK and next != State.ATTACK:
+			_clear_blade()
+		if state == State.CHARGE_SPIN and next != state:
+			_end_charge()
+		state = next
 var facing: Vector2 = Vector2.DOWN        ## last 8-way movement direction (normalized)
-var facing4: Vector2 = Vector2.DOWN       ## cardinal facing for attacks
+var facing4: Vector2 = Vector2.DOWN       ## cardinal facing for shields and probes
 var _t: float = 0.0
 var _charge: float = 0.0
 var _push_t: float = 0.0
@@ -64,6 +70,7 @@ func _ready() -> void:
 		for i in MAGIC_POSES.get_frame_count(clip):
 			library.add_frame(dest, MAGIC_POSES.get_frame_texture(clip, i), MAGIC_POSES.get_frame_duration(clip, i))
 	sprite.sprite_frames = library
+	sprite.frame_changed.connect(_refresh_edge)
 	add_child(magic)
 	add_child(elements)
 	add_to_group(&"player")
@@ -150,7 +157,9 @@ func _state_move(delta: float) -> void:
 		elements.handle_input()
 		return
 	if not magic.wheel_open and dir.length() > 0.1:
-		facing = _snap8(dir)
+		# Keep a small margin around the previous sector at analog boundaries.
+		if absf(facing.angle_to(dir)) > PI / 8.0 + 0.045:
+			facing = _snap8(dir)
 		if absf(dir.x) > absf(dir.y) + 0.05:
 			facing4 = Vector2(signf(dir.x), 0)
 		elif absf(dir.y) > 0.0:
@@ -219,7 +228,7 @@ func _run_dust(delta: float) -> void:
 
 
 # --- sword ---------------------------------------------------------------------
-# Every swing has the same reach and arc in all four directions: the slash effect is
+# Every swing has the same reach and arc in all eight directions. The hit mask is
 # drawn facing east and rotated to the facing, and the effect's own opaque pixels are
 # the damage area (EffectHitbox). Timing is in frames at 60 fps (STUDIO.md "Combat").
 
@@ -251,6 +260,54 @@ var _move: Dictionary = {}       ## the SLASHES / SPIN entry being performed
 var _charge_fx: Node2D
 var _charged := false
 var _wave: Node2D
+var _blade: EffectHitbox
+const STEEL := preload("res://scripts/vfx/sword_steel.gd")
+
+
+func _clear_blade() -> void:
+	if is_instance_valid(_blade):
+		_blade.hide()
+		_blade.queue_free()
+	_blade = null
+	queue_redraw()
+
+
+func _sword_aim() -> Vector2:
+	if elements.has_meta(&"lab_aim") or (elements.imbue_left > 0.0 and elements.active()):
+		return _snap8(elements._aim())
+	var stick := _input_dir()
+	if stick.length() <= 0.1 or absf(facing.angle_to(stick)) <= PI / 8.0 + 0.045:
+		return _snap8(facing)
+	return _snap8(stick)
+
+
+func _refresh_edge() -> void:
+	if state == State.ATTACK or state == State.CHARGE_SPIN:
+		queue_redraw()
+
+
+func _draw() -> void:
+	if state != State.CHARGE_SPIN and state != State.ATTACK:
+		return
+	if elements.imbue_left > 0.0 or not sprite.visible or (is_instance_valid(_blade) and _blade.infusion):
+		return
+	var edge := STEEL.blade(sprite)
+	if edge == Vector4.ZERO:
+		return
+	var t := _charge / spin_charge_time if state == State.CHARGE_SPIN else _t / F
+	var point := Vector2(edge.z, edge.w)
+	if state == State.CHARGE_SPIN:
+		point = Vector2(edge.x, edge.y).lerp(point, minf(t, 1.0))
+		if _charged:
+			var pulse := fmod(_charge - spin_charge_time, 0.48)
+			if pulse < 0.15:
+				draw_rect(Rect2(point.round() - Vector2(3, 0), Vector2(7, 1)), Color("b9dfec"))
+				draw_rect(Rect2(point.round() - Vector2(0, 3), Vector2(1, 7)), Color("b9dfec"))
+	elif t < _move.start or t >= _move.start + _move.active:
+		return
+	point = point.round()
+	draw_rect(Rect2(point - Vector2.RIGHT, Vector2(3, 1)), Color("fff4d6"))
+	draw_rect(Rect2(point - Vector2.DOWN, Vector2(1, 3)), Color.WHITE)
 
 
 ## Frames since the move's recovery began (negative during startup and active).
@@ -266,6 +323,7 @@ func _weapon_aim() -> Vector2:
 
 
 func _start_attack() -> void:
+	_clear_blade()
 	if _grace <= 0.0:
 		combo = 0
 	combo = combo % 3 + 1
@@ -275,13 +333,13 @@ func _start_attack() -> void:
 	_swung = false
 	_spinning = false
 	_move = SLASHES[combo - 1]
-	facing = _weapon_aim()
+	facing = _sword_aim()
 	velocity = facing * _move.lunge
-	if not _play_imbued("slash_%d" % combo):
-		_play_timed(&"attack", (_move.start + _move.active + _move.rec) * F)
+	_play_weapon("slash_%d" % combo)
 
 
 func _state_attack(delta: float) -> void:
+	queue_redraw()
 	_t += delta
 	velocity = velocity.move_toward(Vector2.ZERO, 500.0 * delta)
 	move_and_slide()
@@ -327,6 +385,14 @@ func _swing() -> void:
 	var fx := _make_fx(FX_SLASH)
 	if fx == null:
 		return
+	# Expose the extended arm on the first contact tick. Imbued art follows
+	# its own authored frame events, and the backhand starts extended.
+	if not fx.infusion and combo != 2:
+		sprite.frame = 5 if combo == 1 else 6
+	_blade = fx
+	fx.melee = true
+	# Four nonempty 30 Hz masks cover the authored four or five combat ticks.
+	fx.speed = 8.0 / _move.active
 	fx.damage = _move.dmg * (2 if _use_counter() else 1)
 	fx.knockback = _move.knock
 	fx.flip_v = combo == 2          # backhand on the 2nd hit, same arc and reach
@@ -336,6 +402,9 @@ func _swing() -> void:
 	fx.rotation = facing.angle()
 	fx.z_index = -1 if facing.y < 0 else 1
 	add_child(fx)
+	STEEL.dress(fx, combo, false)
+	if combo == 3:
+		_fx(&"dust", global_position - facing * 4.0, 0.0)
 	if fx.damage > _move.dmg:
 		fx.landed.connect(_on_counter_landed)
 	Audio.sfx(&"sword_swing_heavy" if combo == 3 else &"sword_swing", 1.0 + 0.07 * (combo - 1))
@@ -350,6 +419,7 @@ func _fire_wave() -> void:
 	var w := _make_fx(FX_WAVE)
 	if w == null:
 		return
+	w.sword_wave = true
 	w.damage = 2
 	w.knockback = 120.0
 	w.velocity_local = 210.0
@@ -366,6 +436,8 @@ func _fire_wave() -> void:
 
 func _start_charge() -> void:
 	state = State.CHARGE_SPIN
+	_play_body("spin")
+	sprite.pause()
 	_charge = 0.0
 	_charged = false
 	Audio.sfx(&"sword_charge")
@@ -376,13 +448,17 @@ func _state_charge(delta: float) -> void:
 	var dir := _input_dir()
 	velocity = dir.normalized() * speed * 0.45 if dir.length() > 0.1 else Vector2.ZERO
 	move_and_slide()
-	_play(&"charge" if _has_action(&"charge") else (&"walk" if velocity != Vector2.ZERO else &"idle"))
+	queue_redraw()
+	var imbued := elements.active() and elements.imbue_left > 0.0
+	if not imbued and is_instance_valid(_charge_fx):
+		_end_charge()
 	if not _charged and _charge >= spin_charge_time:
 		_charged = true
-		_fx(&"collect-burst", global_position + CHEST, 0.0)
+		if imbued:
+			_fx(&"collect-burst", global_position + CHEST, 0.0)
 		Audio.sfx(&"charge_ready")
 		var o: Array = FX_CHARGE[0]
-		if EffectHitbox.available(o[0], o[1]):
+		if imbued and EffectHitbox.available(o[0], o[1]):
 			var g := AnimatedSprite2D.new()   # visual only, never hits
 			g.sprite_frames = SheetFrames.get_frames(o[0], o[1])
 			g.sprite_frames.set_animation_loop(&"default", true)
@@ -392,14 +468,12 @@ func _state_charge(delta: float) -> void:
 			g.play(&"default")
 			_charge_fx = g
 	# full-charge glow pulse (works with or without the glow sheet)
-	sprite.modulate = Color(1.5, 1.6, 2.0) if _charged and fmod(_anim_time, 0.14) < 0.07 else Color.WHITE
+	sprite.modulate = Color(1.5, 1.6, 2.0) if imbued and _charged and fmod(_anim_time, 0.14) < 0.07 else Color.WHITE
 	if _buffered(&"dash"):
 		_take(&"dash")
-		_end_charge()
 		_start_dash(dir)
 		return
 	if not Input.is_action_pressed(&"attack"):
-		_end_charge()
 		if _charged:
 			_start_spin()
 		else:
@@ -407,6 +481,7 @@ func _state_charge(delta: float) -> void:
 
 
 func _end_charge() -> void:
+	queue_redraw()
 	sprite.modulate = Color.WHITE
 	if is_instance_valid(_charge_fx):
 		_charge_fx.queue_free()
@@ -418,11 +493,11 @@ func _start_spin() -> void:
 	combo = 3
 	_t = 0.0
 	_swung = false
+	_clear_blade()
 	_spinning = true
 	_move = SPIN
 	velocity = Vector2.ZERO
-	if not _play_imbued("spin"):
-		_play_timed(&"spin" if _has_action(&"spin") else &"attack", (SPIN.start + SPIN.active + SPIN.rec) * F)
+	_play_weapon("spin")
 
 
 func _spin_strike() -> void:
@@ -430,12 +505,16 @@ func _spin_strike() -> void:
 	if fx:
 		if fx.effect == &"spin-hit-kiana" or fx.effect == &"kiana-spin":
 			fx.visual = &"spin-slash-kiana"   # pixelfx spin slash; spin-hit-kiana is traced from it
+		_blade = fx
+		fx.melee = true
+		fx.speed = 12.0 / SPIN.active
 		fx.damage = SPIN.dmg * (2 if _use_counter() else 1)
 		fx.knockback = SPIN.knock
 		fx.clang_mask = 32
 		fx.position = Vector2.ZERO
 		add_child(fx)
-		MAYHEM_WEAPON.swing(self, fx, _weapon_aim(), true, true)
+		STEEL.dress(fx, combo, true)
+		MAYHEM_WEAPON.swing(self, fx, facing, true, true)
 	VFX.hitstop(0.04)
 	Audio.sfx(&"spin_attack")
 	attacked.emit(&"spin")
@@ -457,17 +536,19 @@ func _make_fx(options: Array) -> EffectHitbox:
 
 ## The delivery encodes individual frame durations, including a reversed second slash.
 ## Run those clips at authored speed from the first tick of the attack.
-func _play_imbued(phase: String) -> bool:
-	if elements.imbue_left <= 0.0 or not elements.active():
-		return false
+func _play_body(phase: String) -> void:
 	var index := wrapi(roundi(facing.angle() / (PI / 4.0)), 0, 8)
 	var pose := "bow" if phase == "charge" else phase
 	sprite.stop()
 	sprite.speed_scale = 1.0
 	sprite.position.y = -22
 	sprite.play(StringName("magic_%s_%s" % [pose, MAGIC_DIRS[index]]))
-	preload("res://scripts/vfx/weapon_aura.gd").begin(self, phase, facing)
-	return true
+
+
+func _play_weapon(phase: String) -> void:
+	_play_body(phase)
+	if elements.imbue_left > 0.0 and elements.active():
+		preload("res://scripts/vfx/weapon_aura.gd").begin(self, phase, facing)
 
 
 func _play_timed(action: StringName, duration: float) -> void:
@@ -588,7 +669,6 @@ func _on_hurt(hb: Hitbox) -> void:
 	elements.stop_spray()
 	if state == State.SHIELD and _blocks(hb) and _block(hb):
 		return
-	_end_charge()
 	cancel_hook()
 	sprite.speed_scale = 1.0
 	GameState.damage(hb.damage)
@@ -1059,7 +1139,9 @@ func _start_bow() -> void:
 	_bow_fired = false
 	facing = _weapon_aim()
 	velocity = Vector2.ZERO
-	if not _play_imbued("charge"):
+	if elements.imbue_left > 0.0 and elements.active():
+		_play_weapon("charge")
+	else:
 		_play_timed(&"bow" if _has_action(&"bow") else &"idle", BOW_TIME)
 	Audio.sfx(&"bow_draw")
 

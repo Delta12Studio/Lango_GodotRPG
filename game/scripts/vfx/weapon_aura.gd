@@ -49,6 +49,11 @@ func _physics_process(_delta: float) -> void:
 	global_position = hero.global_position.round()
 	var key: String = hero.elements.imbue_key
 	visible = hero.elements.active() and hero.state != hero.State.DEAD
+	# An already released blade carries its payload through the contact window.
+	# Expiration during startup still lets the physical swing take over.
+	if visible and key == "" and hero.state == hero.State.ATTACK and is_instance_valid(hero._blade):
+		if hero._blade.active and hero._blade.infusion:
+			return
 	if key == "" or not visible:
 		if recipe != "":
 			_switch("expire" if visible and hero.elements.imbue_left <= 0.0 else "", aim)
