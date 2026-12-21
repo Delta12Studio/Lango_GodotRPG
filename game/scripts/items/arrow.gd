@@ -7,6 +7,12 @@ extends Hitbox
 
 const SPEED := 260.0
 const RANGE := 230.0
+## Arrow tips relative to Kiana's feet on the full draw frame, clockwise from E.
+## These also match bow_release - caster_feet in the directional bow clips.
+const RELEASE := [
+	Vector2(31, -29), Vector2(21, -14), Vector2(-1, -13), Vector2(-21, -14),
+	Vector2(-32, -29), Vector2(-31, -41), Vector2(-1, -51), Vector2(31, -41),
+]
 
 var direction := Vector2.RIGHT
 var shooter: Node2D
@@ -16,6 +22,8 @@ var _travelled := 0.0
 var _done := false
 var _bounce_from := 0
 var _trail_left := 0.0
+var _sprite: AnimatedSprite2D
+var _release_delta := Vector2.ZERO
 
 
 func _init() -> void:
@@ -39,6 +47,7 @@ func _ready() -> void:
 	shape.shape = c
 	add_child(shape)
 	var spr := AnimatedSprite2D.new()
+	_sprite = spr
 	spr.visible = not infusion is ElementHit
 	spr.use_parent_material = material != null
 	spr.sprite_frames = SheetFrames.get_frames(&"arrow")
@@ -49,6 +58,18 @@ func _ready() -> void:
 	landed.connect(_on_landed)
 	body_shape_entered.connect(_on_body_shape)
 	area_entered.connect(_on_area)
+
+
+## Only the main arrow leaves the bow. Ease its art onto the collision line
+## over the first part of flight without bypassing point-blank hits or walls.
+func align_release(feet: Vector2) -> void:
+	var index := wrapi(roundi(direction.angle() * 4.0 / PI), 0, 8)
+	_release_delta = feet + RELEASE[index] - global_position
+	_sprite.position = launch_offset().rotated(-rotation)
+
+
+func launch_offset(tip := Vector2.ZERO) -> Vector2:
+	return (_release_delta - tip) * maxf(0.0, 1.0 - _travelled / 48.0)
 
 
 func _on_landed(_hurtbox) -> void:
@@ -74,6 +95,8 @@ func _physics_process(delta: float) -> void:
 			spark.scale = Vector2.ONE * 0.12
 			spark.speed_scale = 3.0
 	_travelled += step
+	if _sprite.visible and not _sprite.position.is_zero_approx():
+		_sprite.position = launch_offset().rotated(-rotation)
 	if _travelled >= (110.0 if _bounce_from else RANGE):
 		_stop(false, true)
 

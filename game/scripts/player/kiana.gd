@@ -30,6 +30,8 @@ var state: State = State.MOVE:
 			_clear_blade()
 		if state == State.CHARGE_SPIN and next != state:
 			_end_charge()
+		if next != State.MOVE and next != State.CAST:
+			_pose_left = 0.0
 		state = next
 var facing: Vector2 = Vector2.DOWN        ## last 8-way movement direction (normalized)
 var facing4: Vector2 = Vector2.DOWN       ## cardinal facing for shields and probes
@@ -69,6 +71,8 @@ func _ready() -> void:
 		library.set_animation_loop(dest, MAGIC_POSES.get_animation_loop(clip))
 		for i in MAGIC_POSES.get_frame_count(clip):
 			library.add_frame(dest, MAGIC_POSES.get_frame_texture(clip, i), MAGIC_POSES.get_frame_duration(clip, i))
+	preload("res://scripts/player/kiana_equipment.gd").apply(library)
+	preload("res://scripts/player/weapon_poses.gd").install(library, MAGIC_POSES, DIRS, MAGIC_DIRS)
 	sprite.sprite_frames = library
 	sprite.frame_changed.connect(_refresh_edge)
 	add_child(magic)
@@ -92,8 +96,7 @@ func lock(locked: bool) -> void:
 		return   # ItemGet unlocks her itself once she has lowered the item
 	state = State.LOCKED if locked else State.MOVE
 	velocity = Vector2.ZERO
-	if not locked:
-		_play(&"idle")
+	_play(&"idle")
 
 
 func _physics_process(delta: float) -> void:
@@ -323,7 +326,7 @@ func recovery_frame() -> float:
 func _weapon_aim() -> Vector2:
 	if elements.imbue_left > 0.0 and elements.active():
 		return _snap8(elements._aim())
-	return facing4
+	return _snap8(facing)
 
 
 func _start_attack() -> void:
@@ -437,7 +440,11 @@ func _fire_wave() -> void:
 	Audio.sfx(&"sword_wave")
 
 
+var _stride := 0.0
+
+
 func _start_charge() -> void:
+	_stride = 0.0
 	state = State.CHARGE_SPIN
 	_play_body("spin")
 	sprite.pause()
@@ -451,6 +458,7 @@ func _state_charge(delta: float) -> void:
 	var dir := _input_dir()
 	velocity = dir.normalized() * speed * 0.45 if dir.length() > 0.1 else Vector2.ZERO
 	move_and_slide()
+	_step_charge(get_position_delta())
 	queue_redraw()
 	var imbued := elements.active() and elements.imbue_left > 0.0
 	if not imbued and is_instance_valid(_charge_fx):
@@ -481,6 +489,21 @@ func _state_charge(delta: float) -> void:
 			_start_spin()
 		else:
 			state = State.MOVE
+
+
+## Distance drives the boots independently of the locked weapon heading.
+func _step_charge(travel: Vector2) -> void:
+	if travel.is_zero_approx():
+		if sprite.animation.begins_with("charge_walk_"):
+			_play_body("spin")
+			sprite.pause()
+		return
+	var clip := StringName("charge_walk_" + _dir_name(facing))
+	var count := sprite.sprite_frames.get_frame_count(clip)
+	var distance := travel.length() * (-1.0 if travel.dot(facing) < -0.01 else 1.0)
+	_stride = fposmod(_stride + distance / 4.0, count)
+	sprite.animation = clip
+	sprite.frame = floori(_stride + 0.00001) % count
 
 
 func _end_charge() -> void:
@@ -829,7 +852,15 @@ func _play(action: StringName, restart := false) -> void:
 		if name.begins_with("cast_") or name.begins_with("imbue_"):
 			sprite.speed_scale = 1.0
 			sprite.stop()
+		var stride := not restart and action in [&"walk", &"run"] and (
+			sprite.animation.begins_with("walk_") or sprite.animation.begins_with("run_"))
+		var phase := 0.0
+		if stride:
+			phase = (sprite.frame + sprite.frame_progress) / frames.get_frame_count(sprite.animation)
 		sprite.play(name)
+		if stride:
+			var step := phase * frames.get_frame_count(name)
+			sprite.set_frame_and_progress(floori(step), fmod(step, 1.0))
 	# Procedural bob until real walk cycles exist.
 	var has_walk := frames.has_animation(StringName("walk_" + DIRS[dir_idx])) or frames.has_animation(&"walk_south")
 	if action == &"walk" and not has_walk:
@@ -1144,7 +1175,7 @@ func _start_bow() -> void:
 	if elements.imbue_left > 0.0 and elements.active():
 		_play_weapon("charge")
 	else:
-		_play_timed(&"bow" if _has_action(&"bow") else &"idle", BOW_TIME)
+		_play_body("charge")
 	Audio.sfx(&"bow_draw")
 
 
@@ -1160,6 +1191,7 @@ func _state_bow(delta: float) -> void:
 			magic.infuse(a)
 			get_parent().add_child(a)
 			a.global_position = global_position + CHEST + facing * 8.0
+			a.align_release(global_position)
 			MAYHEM_WEAPON.loose(a)
 			Audio.sfx(&"arrow_shoot")
 			attacked.emit(&"arrow")

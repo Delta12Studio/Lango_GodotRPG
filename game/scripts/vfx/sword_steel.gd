@@ -5,7 +5,13 @@ const TRACKS := preload("res://scripts/player/sword_anchors.gd").TRACKS
 
 
 static func blade(sprite: AnimatedSprite2D) -> Vector4:
-	var track: Array = TRACKS.get(sprite.animation, [])
+	if sprite.animation.begins_with("charge_walk_"):
+		var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+		return TRACKS[texture.get_meta(&"stance")][0]
+	if not TRACKS.has(sprite.animation):
+		return Vector4.ZERO
+	var source := preload("res://scripts/player/weapon_poses.gd").source_clip(sprite.animation, sprite.frame)
+	var track: Array = TRACKS[source]
 	return track[sprite.frame] if sprite.frame < track.size() else Vector4.ZERO
 
 
