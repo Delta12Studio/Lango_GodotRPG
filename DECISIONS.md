@@ -6,6 +6,7 @@
 | Kiana v2 sets the visual style | The Art Lead reviews all changed visuals in context. |
 | Kiana begins at her Willowbrook home and can return to rest | New games start there. Keep existing checkpoints playable. |
 | Kiana begins as an apprentice training to become a village guardian (Option B) | No mentor or plot details have been approved yet. |
+| Kiana carries her sword in her right hand during sword actions | Replace visible blades in idle, movement and unrelated poses. Keep steps visible while charging and stow the bow glow between uses. |
 | Guardian Sword uses eight directions for standard and imbued combat | Replace cardinal standard swings with the shared authored poses. Steel keeps metallic trails and a tip glint. Reserve elemental overlays for infusions. Keep attack values and recovery windows. |
 | Elemental Mayhem uses the supplied eight-direction collection | Replace scaled primary spell visuals with native-size directional art. Keep live sigils and mouth-origin Fire Breath with locked aim while moving. Preserve the earlier artwork. |
 | All new art comes from the Elemental Mayhem builder and our own code; PixelLab is no longer used (2026-12-21) | Effects, character animations and enemy animations are drawn with `game/tools/vfx/elemental_mayhem`. Tiles, props and UI are drawn in code from existing art. No PixelLab, no pixelfx for anything new. Art already in the game stays until it is redrawn. |

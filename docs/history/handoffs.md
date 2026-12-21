@@ -3,6 +3,21 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
+## Previous handoff | 18 Guardian Sword
+
+Playtest [eight-direction sword combat](../guardian-sword.md) in Willowbrook
+and the Training Ground. Standard and infused attacks share the supplied body
+clips. The original magic sheets, weapon requirements and sandbox saves remain intact.
+
+The follow-up fixes frame-rate-dependent contact, close side gaps and imbued
+redirection. Compare a moving combo with and without infusion, then check the
+near side of the target for the impact spark.
+
+**Next playtest** — Start northeast, redirect into a backhand, then finish at
+point-blank range. Hold through the blade glint and release for a spin. Compare
+Steel combo and Imbued combo in the arena's Spell Laboratory. Check close hits
+against small enemies and the visibility of the charged tip at native size.
+
 ## Previous handoff | 17 Elemental Mayhem · Directional VFX
 
 Playtest [directional magic](../directional-vfx.md) in Willowbrook and the arena.

@@ -6,6 +6,7 @@ the pass allowance until their status is known.
 
 | Pass | Specialists used | PixelLab allowance | Units used | Codex usage | Evidence |
 | --- | --- | --- | --- | --- | --- |
+| Kiana animation polish | Art, Engineering, World, World Logic, QA | 0 | 0 | Unmeasured | [Pose review](../docs/animation-polish.md) |
 | Guardian Sword contact polish | Art, World Logic, QA | 0 | 0 | Unmeasured | [Frame rate and contact checks](../docs/guardian-sword.md) |
 | Guardian Sword | Engineering, Art, World Logic, World, QA | 0 | 0 | Unmeasured | [Sword playback and tests](../docs/guardian-sword.md) |
 | Directional VFX | Engineering, Art, World Logic, World, QA | 0 | 0 | Unmeasured | [Integration and QA](../docs/directional-vfx.md) |

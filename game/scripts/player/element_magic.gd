@@ -188,7 +188,6 @@ func release(how: int) -> bool:
 		Cast.IMBUE:
 			var bow := bool(get_meta(&"lab_bow", GameState.equipped_item == &"bow"))
 			_pose(&"imbue_bow" if bow else &"imbue_sword")
-			get_node("WeaponAura").bow_ready = bow
 			imbue_key = key
 			imbue_left = ElementSpells.IMBUE_TIME[key.length() - 1]
 			VFX.flash(player.sprite, ElementSpells.COLORS[ElementSpells.dominant(key)], 0.25)

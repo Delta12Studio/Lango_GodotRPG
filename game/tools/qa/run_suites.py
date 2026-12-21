@@ -36,6 +36,7 @@ SUITES = {
     "desert": ("DESERT TEST PASS", True, []),
     "element_magic": ("ELEMENT MAGIC TEST PASS", True, []),
     "spell_layers": ("SPELL LAYERS TEST PASS", False, []),
+    "animation_consistency": ("ANIMATION CONSISTENCY TEST PASS", False, []),
     "guardian_sword": ("GUARDIAN SWORD TEST PASS", True, []),
     "spell_lab": ("SPELL LAB TEST PASS", True, []),
     "spell_environment": ("SPELL ENVIRONMENT TEST PASS", True, []),
@@ -66,7 +67,7 @@ SUITES = {
     "qa_playthrough": ("QA PLAYTHROUGH PASS", True, []),   # tools/qa_playthrough.gd, real key + pad events
 }
 # The combat sandbox scope: the town, the arena, combat systems, saves and UI basics.
-SANDBOX_SUITES = {"guardian_sword", "directional_assets", "spell_lab", "spell_environment", "spell_matrix",
+SANDBOX_SUITES = {"animation_consistency", "guardian_sword", "directional_assets", "spell_lab", "spell_environment", "spell_matrix",
                   "arena_tools", "audio_shutdown", "collision", "combat", "element_magic", "fury", "infusion",
                   "item_get", "magic", "mayhem", "mayhem_imbue", "sandbox", "save", "save_picker", "spin_run",
                   "trial_rewards", "village", "scene_load_check"}
