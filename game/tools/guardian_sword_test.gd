@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real physics contacts against independent probes, a solid wall and an arena prop.
-## Run at 60 fixed FPS. The probes have no invulnerability to mask duplicate hits.
+## Run at several display rates with the default 60 Hz physics clock. The probes have no invulnerability to mask duplicate hits.
 
 const ARENA := "res://scenes/levels/training_ground.tscn"
 const HOME := Vector2(220, 130)
@@ -47,7 +47,11 @@ func _probe(label: String, offset: Vector2, slime := false) -> void:
 		if label != "wave":
 			_check(hero.recovery_frame() <= 1.01, "%s late damage at recovery %.1f" % [label, hero.recovery_frame()])
 		_check(hit.source == hero, label + " owner")
-		_check(hit.knock_dir(dummy.global_position).dot(offset.normalized()) > 0.96, label + " outward knockback")
+		# At close oblique angles the lunge changes the line to the target.
+		var outward := (dummy.global_position - hero.global_position).normalized()
+		_check(hit.knock_dir(dummy.global_position).dot(outward) > 0.999, label + " contact knockback")
+		if not label.begins_with("edge"):
+			_check(hit.knock_dir(dummy.global_position).dot(offset.normalized()) > 0.96, label + " outward knockback")
 	)
 
 
@@ -77,17 +81,36 @@ func _coverage() -> void:
 			var label := "%s %d" % [hero.MAGIC_DIRS[heading], step]
 			hero.global_position = HOME
 			_probe("near", dir * 16)
+			if step < 4:
+				var spread := PI / 4.0 if step == 3 else 3.0 * PI / 8.0
+				for sign_dir in [-1, 1]:
+					_probe("edge%d" % sign_dir, dir.rotated(sign_dir * spread) * (16 if step == 3 else 12))
 			_probe("slime", dir * 20, true)
 			_probe("mid", dir * 26)
 			_probe("back", -dir * 22)
+			_probe("low_back", -dir * 12, true)
 			_probe("far", dir * 88)
 			_strike(dir, step)
 			await _frames(2)
 			_check(hero.facing.dot(dir) > 0.999, label + " aim")
 			_check(hits.near.is_empty() and hits.mid.is_empty(), label + " startup")
-			await _frames(39)
+			var samples := []
+			for tick in 39:
+				await physics_frame
+				if is_instance_valid(hero._blade) and hero._blade.active:
+					samples.append(hero._blade.sprite.frame)
+			if step < 4:
+				var expected_frames := [0, 1, 2, 3] if step < 3 else [0, 0, 1, 2, 3]
+				_check(samples == expected_frames, label + " physical masks " + str(samples))
+				_check(hits.low_back.is_empty(), label + " low target behind")
+			else:
+				# Spin starts with hit-stop. Every mask still has to reach physics.
+				for frame in 6:
+					_check(samples.has(frame), label + " skipped spin mask %d" % frame)
 			var expected := [2 if step < 3 else 4]
 			_check(hits.near == expected and hits.mid == expected, label + " contacts " + str(hits))
+			if step < 4:
+				_check(hits.edge1 == expected and hits["edge-1"] == expected, label + " inner arc")
 			_check(hits.slime == expected, label + " low slime " + str(hits.slime))
 			_check(hits.back == ([4] if step == 4 else []), label + " behind " + str(hits.back))
 			_check(hits.far.is_empty(), label + " beyond reach")
@@ -104,10 +127,13 @@ func _movement(dir: Vector2) -> void:
 			Input.action_release(axis[i])
 
 
-func _buffered_combo() -> void:
+func _buffered_combo(imbued := false) -> void:
 	for heading in 8:
 		hero.global_position = HOME
 		var dir := Vector2.RIGHT.rotated(heading * PI / 4.0)
+		if imbued:
+			hero.elements.imbue_left = 4.0
+			hero.elements.imbue_key = "I"
 		_movement(dir)
 		Input.action_press(&"run")
 		await _frames(3)
@@ -123,6 +149,7 @@ func _buffered_combo() -> void:
 					break
 				await _frames(1)
 			_check(hero.state == hero.State.ATTACK and hero.combo == step, "buffered step %d" % step)
+			_check(not hero.running, "strike ends sprint")
 			_check(hero.facing.dot(dir) > 0.999, "redirect for step %d toward %s" % [step, dir])
 			var next := dir.rotated(PI / 2)
 			_movement(next)
@@ -131,6 +158,8 @@ func _buffered_combo() -> void:
 			dir = next
 		_movement(Vector2.ZERO)
 		await _frames(40)
+	hero.elements.imbue_left = 0.0
+	hero.elements.imbue_key = ""
 
 
 func _charge() -> void:
@@ -261,6 +290,7 @@ func _run() -> void:
 	gs.health = gs.max_health - 1
 	await _coverage()
 	await _buffered_combo()
+	await _buffered_combo(true)
 	await _charge()
 	await _blocked()
 	await _expiry()
