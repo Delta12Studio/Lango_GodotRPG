@@ -1,7 +1,17 @@
 extends Node2D
 ## Practice-only inspector. The tree runs a real physics tick on Step, so collision,
 ## status timers and the sprite sequence stay in sync. No settings go into a save.
-const MODES := ["Forward", "Area", "Sword", "Bow"]
+const MODES := ["Forward", "Area", "Imbued slash 1", "Bow",
+	"Steel slash 1", "Steel slash 2", "Steel finisher", "Steel combo", "Steel spin",
+	"Imbued slash 2", "Imbued finisher", "Imbued combo", "Imbued spin"]
+const STEEL_FIRST := 4
+const STEEL_LAST := 8
+const FULL_COMBOS := [7, 11]
+const SPINS := [8, 12]
+const STAGE := {2: 1, 4: 1, 5: 2, 6: 3, 7: 1, 9: 2, 10: 3, 11: 1}
+var _chaining := false
+var _contact := -1
+var _watch: EffectHitbox
 const DIRECTIONS := ["East", "South-east", "South", "South-west", "West", "North-west", "North", "North-east"]
 const LOOPS := ["Once", "8 directions", "38 combos", "All 304"]
 const SPEEDS := [0.25, 0.5, 0.75, 1.0]
@@ -91,6 +101,7 @@ func _menu_open() -> void:
 	_hud.visible = false
 	_remaining = 0
 	_weapon = -1
+	_chaining = false
 	_step = false
 	if frozen:
 		_menu._was_paused = false
@@ -129,6 +140,7 @@ func finish() -> void:
 func clear() -> void:
 	_remaining = 0
 	_weapon = -1
+	_chaining = false
 	_zones.clear()
 	_last = ""
 	_step = false
@@ -176,6 +188,8 @@ func run() -> void:
 	if get_parent().is_running():
 		return
 	_remaining = [1, 8, keys.size(), keys.size() * 8][cycle]
+	if _steel():
+		_remaining = 8 if cycle in [1, 3] else 1
 	_serial = 0
 	_wait = 0
 	_menu.close()
@@ -190,10 +204,17 @@ func _physics_process(delta: float) -> void:
 		return
 	_age += 1
 	_wait -= delta
+	if _chaining:
+		if hero.state != hero.State.ATTACK or hero._spinning or hero.combo >= 3:
+			_chaining = false
+		elif hero.recovery_frame() >= hero._move.chain:
+			_face(hero, _weapon_aim)
+			_swing(hero, hero.combo + 1)
 	if _weapon >= 0 and hero.state == hero.State.MOVE:
 		_face(hero, _weapon_aim)
-		if _weapon == 2:
-			hero._start_attack()
+		if _weapon != 3:
+			_chaining = _weapon in FULL_COMBOS
+			_swing(hero, STAGE.get(_weapon, 0))
 		else:
 			hero._start_bow()
 			if not hero.attacked.is_connected(_refund):
@@ -215,10 +236,46 @@ func _physics_process(delta: float) -> void:
 			var clip: Node = clips.back()
 			frame_text = "   %d/%d" % [clip.frame + 1, clip.data.frames]
 	_readout.text = (_last if _last != "" else "Lab") + frame_text
+	if mode == 2 or mode >= STEEL_FIRST:
+		if hero.state == hero.State.ATTACK:
+			if is_instance_valid(hero._blade) and hero._blade != _watch:
+				_watch = hero._blade
+				_watch.landed.connect(_on_contact, CONNECT_ONE_SHOT)
+			var live := is_instance_valid(hero._blade) and hero._blade.active
+			var tick := roundi(hero._t / hero.F)
+			var phase := "Spin" if hero._spinning else "Slash %d" % hero.combo
+			var status := "LIVE" if live else ("Windup" if not hero._swung else "Recover")
+			if frames:
+				_readout.text = "%s  t%d  %s" % [phase, tick, status]
+				if _contact >= 0:
+					_readout.text += "  Hit %d" % _contact
+		queue_redraw()
 	if _step:
 		_step = false
 		_freeze(true)
 		_set_speed(SPEEDS[speed])
+
+
+func _on_contact(_box: Area2D) -> void:
+	var hero := get_tree().get_first_node_in_group(&"player") as Kiana
+	if hero and active:
+		_contact = roundi(hero._t / hero.F)
+
+
+func _steel() -> bool:
+	return mode >= STEEL_FIRST and mode <= STEEL_LAST
+
+
+func _swing(hero: Kiana, stage: int) -> void:
+	_contact = -1
+	hero.elements.set_meta(&"lab_aim", hero.facing)
+	if mode in SPINS:
+		hero._start_spin()
+	else:
+		hero._grace = 1.0
+		hero.combo = stage - 1
+		hero._start_attack()
+	hero.elements.remove_meta(&"lab_aim")
 
 
 func _refund(kind: StringName) -> void:
@@ -228,13 +285,13 @@ func _refund(kind: StringName) -> void:
 
 func _face(hero: Kiana, direction: int) -> void:
 	hero.facing = Vector2.RIGHT.rotated(direction * PI / 4.0).snapped(Vector2.ONE * 0.000001).normalized()
-	hero.facing4 = hero.facing
+	hero.facing4 = Vector2(signf(hero.facing.x), 0) if absf(hero.facing.x) > 0.8 else Vector2(0, signf(hero.facing.y))
 
 
 func _preview(hero: Kiana) -> void:
 	var m := hero.elements
 	var key: String = keys[spell]
-	if m.cooldown_left(key) > 0.0:
+	if not _steel() and m.cooldown_left(key) > 0.0:
 		_last = "%s ready in %.1f" % [key, m.cooldown_left(key)]
 		return
 	if mode == 3 and (not GameState.has_item(&"bow") or GameState.item_count(&"arrows") == 0):
@@ -244,15 +301,20 @@ func _preview(hero: Kiana) -> void:
 	m.stop_spray()
 	m.cancel()
 	_face(hero, aim)
-	m.queue.assign(ElementSpells.elements_of(key))
-	m.queue_changed.emit()
-	m.set_meta(&"lab_aim", hero.facing)
-	m.set_meta(&"lab_bow", mode == 3)
-	var fired := m.release(mini(mode, 2))
-	m.remove_meta(&"lab_aim")
-	m.remove_meta(&"lab_bow")
-	if not fired:
-		return
+	if _steel():
+		m.imbue_left = 0.0
+		m.imbue_key = ""
+		key = ""
+	else:
+		m.queue.assign(ElementSpells.elements_of(key))
+		m.queue_changed.emit()
+		m.set_meta(&"lab_aim", hero.facing)
+		m.set_meta(&"lab_bow", mode == 3)
+		var fired := m.release(mini(mode, 2))
+		m.remove_meta(&"lab_aim")
+		m.remove_meta(&"lab_bow")
+		if not fired:
+			return
 	_age = 0
 	_last = "%s %s %s" % [key, MODES[mode], ["E", "SE", "S", "SW", "W", "NW", "N", "NE"][aim]]
 	_serial += 1
@@ -264,7 +326,7 @@ func _preview(hero: Kiana) -> void:
 	if _remaining > 0:
 		if cycle in [1, 3]:
 			aim = (aim + 1) % 8
-		if cycle == 2 or (cycle == 3 and _serial % 8 == 0):
+		if not _steel() and (cycle == 2 or (cycle == 3 and _serial % 8 == 0)):
 			spell = (spell + 1) % keys.size()
 
 
@@ -278,6 +340,19 @@ func record_zone(at: Vector2, radius: float, dir: Vector2, cone: float) -> void:
 func _draw() -> void:
 	if not active or not zones:
 		return
+	var hero := get_tree().get_first_node_in_group(&"player") as Kiana
+	if hero and hero.state == hero.State.ATTACK:
+		var edge := hero.STEEL.blade(hero.sprite)
+		var grip := to_local(hero.global_position + Vector2(edge.x, edge.y))
+		var tip := to_local(hero.global_position + Vector2(edge.z, edge.w))
+		draw_line(grip, tip, Color.WHITE)
+		draw_circle(grip, 2, Color.CYAN)
+		draw_circle(tip, 2, Color.GOLD)
+		var blade := hero._blade
+		if is_instance_valid(blade) and blade.active:
+			for poly: CollisionPolygon2D in blade.active_polygons():
+				var points := (global_transform.affine_inverse() * poly.global_transform) * poly.polygon
+				draw_colored_polygon(points, Color(1, 0.66, 0.1, 0.45))
 	for zone in _zones:
 		var dir: Vector2 = zone.dir
 		var half := PI if dir == Vector2.ZERO else acos(clampf(zone.cone, -1.0, 1.0))
