@@ -4,6 +4,7 @@ extends Node
 ## hits it. Freezing uses Enemy._freeze(); after a boss thaws
 ## it cannot be frozen again for FREEZE_IMMUNITY seconds (chill still slows it).
 const INFUSION := preload("res://scripts/items/weapon_infusion.gd")
+const REACTION := preload("res://scripts/vfx/directional_reactions.gd")
 const WET_TINT := Color(0.62, 0.8, 1.35)
 const CHILL_TIME := 3.0
 const CHILL_SLOW := 0.6
@@ -46,14 +47,14 @@ static func is_boss(enemy: Node) -> bool:
 
 func soak(time: float) -> void:
 	put_out()
-	if wet <= 0.0:
-		VfxPlus.spawn(&"splash", foe.global_position, 0.45, 0.3)
+	_show("wet_loop")
 	wet = maxf(wet, time)
 	foe.sprite.self_modulate = WET_TINT if not foe.frozen else foe.sprite.self_modulate
 
 
 func dry() -> void:
 	wet = 0.0
+	_hide("wet_loop")
 	if not foe.frozen:
 		foe.sprite.self_modulate = Color.WHITE
 
@@ -62,14 +63,12 @@ func ignite(time: float) -> void:
 	if burning <= 0.0:
 		_burn_t = BURN_TICK
 	burning = maxf(burning, time)
-	_show(&"burning", 0.6, 0.45)
+	_show("burn_loop", "start")
 
 
 func put_out() -> void:
-	if burning > 0.0:
-		VfxPlus.spawn(&"poof", foe.global_position + Vector2(0, -10), 0.6)
 	burning = 0.0
-	_hide(&"burning")
+	_hide("burn_loop")
 
 
 func chill(stacks: int) -> void:
@@ -85,12 +84,20 @@ func chill(stacks: int) -> void:
 
 
 func _freeze() -> void:
+	var rapid := wet > 0.0
 	dry()
 	chilled = 0.0
 	foe._freeze(0.45)
 	foe.bound_left = BOSS_FREEZE_TIME if is_boss(foe) else FREEZE_TIME
 	_was_frozen = true
-	_show(&"frozen", 0.65, 0.3)
+	# Enemy keeps its original binding for other freeze sources. Only this
+	# status replaces the visual, so the existing thaw logic still owns it.
+	if rapid:
+		_show("rapid_freeze", "freeze")
+	else:
+		_show("freeze_loop", "start")
+	if is_instance_valid(foe._ice):
+		foe._ice.hide()
 
 
 ## Fire on a frozen foe: the ice melts at once.
@@ -99,11 +106,13 @@ func thaw() -> void:
 		if is_boss(foe):
 			immune = FREEZE_IMMUNITY
 		foe._clear_binding()
+		_hide("rapid_freeze", "")
+		_hide("freeze_loop", "")
 
 
 func shock() -> void:
 	shocked = SHOCK_TIME
-	_show(&"electrified", 0.6, 0.6)
+	_show("shock_loop")
 	if is_boss(foe):
 		VFX.flash(foe.sprite, Color(1.6, 1.6, 0.8), 0.1)
 		return
@@ -126,7 +135,7 @@ func jump_from(source: Node2D, damage: int) -> void:
 				best = e
 				best_d = d
 	if best:
-		ElementCaster.draw_arc(foe.global_position + Vector2(0, -10), best.global_position + Vector2(0, -10), foe.get_parent())
+		REACTION.conduct(foe.get_parent(), foe.global_position, best.global_position)
 		var hit := ElementHit.new("L")   # the lambda keeps it alive until the deferred call
 		hit.secondary = true
 		(func():
@@ -137,7 +146,7 @@ func jump_from(source: Node2D, damage: int) -> void:
 func reset() -> void:
 	set_physics_process(false)
 	for effect in _fx.keys():
-		_hide(effect)
+		_hide(effect, "")
 	dry()
 	foe.speed_mult = 1.0
 	queue_free()
@@ -145,6 +154,8 @@ func reset() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(foe) or not foe.active or foe.hp <= 0:
+		for effect in _fx.keys():
+			_hide(effect, "")
 		return
 	if _stun_next > 0.0:
 		foe._stun = maxf(foe._stun, _stun_next)
@@ -156,7 +167,7 @@ func _physics_process(delta: float) -> void:
 	immune = maxf(0.0, immune - delta)
 	shocked = maxf(0.0, shocked - delta)
 	if shocked <= 0.0:
-		_hide(&"electrified")
+		_hide("shock_loop")
 	if wet > 0.0:
 		wet = maxf(0.0, wet - delta)
 		if wet <= 0.0:
@@ -164,11 +175,16 @@ func _physics_process(delta: float) -> void:
 	if chilled > 0.0:
 		chilled = maxf(0.0, chilled - delta)
 	bogged = maxf(0.0, bogged - delta)
+	if bogged <= 0.0:
+		_hide("mud_formation", "")
 	foe.speed_mult = 0.35 if bogged > 0.0 else (CHILL_SLOW if chilled > 0.0 else 1.0)
+	if _was_frozen and foe.frozen and _fx.has("rapid_freeze") and not is_instance_valid(_fx.rapid_freeze):
+		_fx.erase("rapid_freeze")
+		_show("freeze_loop")
 	if _was_frozen and not foe.frozen:
 		_was_frozen = false
-		_hide(&"frozen")
-		VfxPlus.spawn(&"ice-shatter", foe.global_position + Vector2(-8, 0), 0.4, 0.35)
+		_hide("rapid_freeze", "")
+		_hide("freeze_loop")
 		if is_boss(foe):
 			immune = FREEZE_IMMUNITY
 	if burning > 0.0:
@@ -179,19 +195,19 @@ func _physics_process(delta: float) -> void:
 			last_element = ElementSpells.E.FIRE
 			INFUSION.secondary_hit(foe, foe.global_position, 1)
 		if burning <= 0.0:
-			_hide(&"burning")
+			_hide("burn_loop")
 
 
-func _show(effect: StringName, scale: float, glow: float) -> void:
+func show_mud() -> void:
+	_show("mud_formation", "bog")
+
+
+func _show(effect: String, phase := "loop") -> void:
+	if not is_instance_valid(_fx.get(effect)):
+		_fx[effect] = REACTION.play(foe, foe.global_position, effect, phase)
+
+
+func _hide(effect: String, ending := "end") -> void:
 	if is_instance_valid(_fx.get(effect)):
-		return
-	var node := VfxPlus.attach(effect, foe, Vector2.ZERO, scale, glow)
-	if node:
-		_fx[effect] = node
-
-
-func _hide(effect: StringName) -> void:
-	var node: Node = _fx.get(effect)
-	if is_instance_valid(node):
-		node.queue_free()
+		_fx[effect].stop(ending)
 	_fx.erase(effect)

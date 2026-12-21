@@ -39,6 +39,7 @@ func _ready() -> void:
 	shape.shape = c
 	add_child(shape)
 	var spr := AnimatedSprite2D.new()
+	spr.visible = not infusion is ElementHit
 	spr.use_parent_material = material != null
 	spr.sprite_frames = SheetFrames.get_frames(&"arrow")
 	if spr.sprite_frames:
@@ -145,7 +146,9 @@ func _stop(spark: bool, fizzle := false) -> void:
 	if not fizzle:
 		Audio.sfx(&"arrow_hit")
 	var vfx := get_node_or_null(^"/root/VFX")
-	if vfx:
+	if spark and infusion is ElementHit and not is_shard:
+		preload("res://scripts/vfx/weapon_aura.gd").arrow_hit(self, global_position, true)
+	elif vfx:
 		if spark:
 			vfx.spawn(&"hit-spark", global_position, rotation + PI)
 		elif fizzle:

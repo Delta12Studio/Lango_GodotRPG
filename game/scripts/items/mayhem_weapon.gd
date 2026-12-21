@@ -1,6 +1,8 @@
 extends RefCounted
 ## Imbued weapon hits carry ElementHit payloads. Extra hits
 ## go through Enemy's ordinary damage path but never proc another weapon burst.
+const AURA := preload("res://scripts/vfx/weapon_aura.gd")
+const PART := preload("res://scripts/vfx/directional_part.gd")
 const FIELD := preload("res://scripts/items/mayhem_field.gd")
 const FX := preload("res://scripts/vfx/mayhem_fx.gd")
 const GROUND := {
@@ -18,16 +20,13 @@ static func _key(weapon: Hitbox) -> String:
 
 
 ## Return whether this swing also fires Kiana's crescent, even below full health.
-static func swing(hero: Node2D, blade: Hitbox, dir: Vector2, heavy: bool, spin := false) -> bool:
+static func swing(hero: Node2D, blade: Hitbox, dir: Vector2, heavy: bool, _spin := false) -> bool:
 	var key := _key(blade)
 	if key.is_empty():
 		return false
 	blade.add_to_group(&"mayhem_effect")
 	blade.set_meta(&"heavy", heavy)
-	if spin:
-		FX.LAYERS.play(hero, key, dir, "area")
-	else:
-		FX.LAYERS.slash(hero, key, dir, heavy)
+	blade.hide() # Keep the damage shape, replace only the painted swipe.
 	if key == "FFF":
 		return true
 	if key == "WWW" or key == "EEE" or (heavy and key == "III"):
@@ -93,7 +92,8 @@ static func loose(arrow: Arrow) -> void:
 	if key.is_empty():
 		return
 	arrow.add_to_group(&"mayhem_effect")
-	var aura := preload("res://scripts/vfx/weapon_aura.gd").new()
+	PART.play(arrow.get_parent(), arrow.shooter.global_position, key, "bow", PART.resolve(key, "bow", arrow.direction, "release"))
+	var aura := AURA.new()
 	aura.bolt = arrow
 	aura.recipe = key
 	arrow.add_child(aura)
@@ -102,7 +102,6 @@ static func loose(arrow: Arrow) -> void:
 	if key.contains("II"):
 		# One arrow from inventory. Outriders cannot activate switches,
 		# split again or detonate, even if they land before the main shaft.
-		VfxPlus.attach(&"ice-lance", arrow, Vector2.ZERO, 0.36, 0.4)
 		var count := 2 if key == "III" else 1
 		for side in [-1, 1]:
 			for i in range(1, count + 1):
@@ -121,14 +120,6 @@ static func loose(arrow: Arrow) -> void:
 				VfxPlus.attach(&"ice-lance", shard, Vector2.ZERO, 0.27, 0.32)
 	elif key.contains("EE"):
 		arrow.pierce_left = 4 if key == "EEE" else 1
-		var stone := Sprite2D.new()
-		stone.texture = load("res://assets/vfx/pixelfx/boulder/sheet.png")
-		stone.region_enabled = true
-		stone.region_rect = Rect2(35, 67, 25, 20)
-		stone.scale = Vector2.ONE * (1.1 if key == "EEE" else 0.7)
-		arrow.add_child(stone)
-	elif key.contains("FF"):
-		VfxPlus.attach(&"fireball", arrow, Vector2.ZERO, 0.62 if key == "FFF" else 0.38, 0.5)
 	if key.length() == 3:
 		arrow.damage += 2
 		if key.contains("WW"):
@@ -138,12 +129,10 @@ static func loose(arrow: Arrow) -> void:
 ## Called after armour. One burst per attack, even in a crowd or on a pierce.
 static func impact(weapon: Hitbox, foe: Enemy, key: String) -> void:
 	FIELD.react(foe, foe.global_position, 10.0, key)
-	if weapon is Arrow and not weapon.has_meta(&"discharged"):
-		var effects := [&"small-explosion", &"ice-shatter", &"zap-hit", &"dirt-explosion", &"splash"]
-		for i in key.length():
-			var element := ElementSpells.LETTERS.find(key[i])
-			var offset := Vector2.RIGHT.rotated(i * TAU / key.length()) * (key.length() - 1) * 4
-			_show(foe.get_parent(), effects[element], foe.global_position + offset, 0.23 + i * 0.05)
+	if weapon is Arrow:
+		AURA.arrow_hit(weapon, foe.global_position, false)
+	elif weapon.source is Kiana and weapon.get_meta(&"heavy", false):
+		AURA.finish_at(weapon.source, foe.global_position)
 	if key.length() == 1 or weapon.has_meta(&"discharged"):
 		return
 	var bow := weapon is Arrow
@@ -158,8 +147,10 @@ static func impact(weapon: Hitbox, foe: Enemy, key: String) -> void:
 	var big := key.length() == 3
 	var dir := source.global_position.direction_to(pos)
 	FX.impact(source.get_parent(), key, pos, dir, heavy)
-	if bow and key == "FFF":
-		_show(source.get_parent(), &"meteor", pos, 0.66)
+	if not bow:
+		var burst = PART.play(source.get_parent(), pos, key, "sword", PART.resolve(key, "sword", source.facing, "burst"))
+		if burst:
+			burst.clip_from(source.global_position)
 	var hit := ElementHit.new(key)
 	hit.secondary = true
 	if key.contains("L"):
