@@ -5,4 +5,7 @@ extends StaticBody2D
 @export_multiline var text: String = "..."
 
 func interact(_by: Node) -> void:
+	if GameMode.is_arena():
+		ArenaMode.open_menu(get_tree(), "controls")   # no dialogue box there
+		return
 	GameState.say(text)

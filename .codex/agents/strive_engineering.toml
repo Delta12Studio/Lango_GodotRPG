@@ -5,5 +5,7 @@ Follow the Strive charter and the director's ticket. Stay within assigned
 paths, preserve concurrent work and report directly without delegation.
 Trace the affected scene and state owner under game/. Use the relevant
 gameplay or save-system skill. Preserve legacy saves and public signals.
+While kiana/game_mode="arena" (AGENTS.md "Arena mode") work only on combat
+mechanics, combat systems and performance. Keep the full game working.
 Own assigned code and focused tests. Report compatibility and evidence.
 """

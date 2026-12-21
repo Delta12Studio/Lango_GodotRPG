@@ -101,6 +101,7 @@ func spawn(effect: StringName, pos: Vector2, rotation := 0.0, parent: Node = nul
 		return null
 	if parent == null:
 		parent = _default_parent()
+	node.add_to_group(&"vfx_effect")   # the arena's live effect count
 	parent.add_child(node)
 	node.global_position = pos
 	node.global_rotation = rotation
@@ -122,6 +123,7 @@ func attach(effect: StringName, target: Node2D, offset := Vector2.ZERO, lit := t
 	var node := make(effect, lit)
 	if node == null:
 		return null
+	node.add_to_group(&"vfx_effect")
 	target.add_child(node)
 	node.position = offset
 	return node

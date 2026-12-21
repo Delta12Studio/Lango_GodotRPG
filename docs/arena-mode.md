@@ -1,0 +1,75 @@
+# Arena mode
+
+Strive is a combat game in one place, the training ground, until the Lead Designer reopens the
+world (2026-12-21). One setting in `game/project.godot` decides which game runs:
+
+```
+[kiana]
+game_mode="arena"
+```
+
+| `game_mode` | What runs | Saves |
+| --- | --- | --- |
+| `arena` | Starts in the arena with everything unlocked. No title screen, travel, quests or dialogue. | `user://saves_arena` |
+| `sandbox` | Title screen, Willowbrook and the arena, everything unlocked. | `user://saves_sandbox` |
+| `full` | The original game: story, world, progression. | `user://saves` |
+
+**To get the original game back, set `game_mode="full"`.** Nothing else has to change. For one run
+only, set the environment variable `KIANA_MODE=full` instead. The three save folders never mix,
+so original saves are where they were.
+
+Code: `scripts/systems/game_mode.gd` reads the setting, `scripts/systems/arena_mode.gd` holds what
+is different in the arena, `scripts/core/boot.gd` picks the first scene. No level, quest, dialogue
+or art file was changed or removed.
+
+## Playing
+
+| | Keyboard | Gamepad | Touch |
+| --- | --- | --- | --- |
+| Arena menu | M | Back / Select | Arena |
+| Restart the encounter | R | Pause menu | Pause menu |
+| Change menu tab | Page Up / Page Down | LB / RB | tap the tab |
+| Change a value | Left / Right | Left / Right | tap the row |
+
+The signs by the gate open the Arena menu and the controls. Death, restart and loading all lead back to
+the arena. The encounter comes back with them: a set encounter from its first wave, or everything you spawned since
+the floor was last empty. Tool settings stay too. After "Remove all enemies" a
+restart gives an empty arena. The game never saves by itself here: Save in the pause menu keeps
+the chosen weapon and settings for the next start.
+
+## The Arena menu
+
+- **Character**: restore, invincible, infinite ammunition, item weapon, damage dealt and taken,
+  hearts, shield and quiver.
+- **Enemies**: one enemy or groups of 1, 5, 10 or 20, a mixed group, dummies, the set encounters
+  and bosses (one at a time), restart, remove all, freeze AI, infinite enemy health.
+- **Magic**: Spell Laboratory, all 38 combos, weapon infusion, cooldowns, spell queue, sigils, lighting.
+- **Animation**: Animation Inspector, live attacks step by step, game speed.
+- **Diagnostics**: FPS and frame timing, enemy and effect counts, damage numbers, damage per second,
+  hitboxes and hurtboxes, collision, camera shake.
+
+The damage settings scale results. They never change the combat tables, and 100% is the real game.
+
+**Animation Inspector.** Pick Kiana or any enemy, a clip and a direction, or all eight at once. Step
+frame by frame, slow it down, zoom, and choose a second clip under "Then" to see the transition. The guide
+marks the feet and the grip and tip of the sword. A `~` after a direction means it has no art of its own and
+borrows the nearest one.
+
+## What is preserved and off
+
+Everything below is still in the project, unloaded and tested with
+`python3 game/tools/qa/run_suites.py --scope full`:
+Willowbrook and its interiors, Sunleaf Woods, the desert, Mossroot Shrine, the temple and other dungeons,
+quests, dialogue, NPCs, shops, the world map, day and night, weather, secrets, heart pieces, glimmer drops and
+story progression, plus the title screen and the file picker.
+
+## Testing
+
+`bash scripts/check.sh` follows the setting. In the arena scope it runs every combat suite and
+these: `arena_mode` (start, no way out, menus, encounters, death, restarts, saves, the other modes),
+`arena_controls` (every control on keyboard, gamepad and touch), `animation_inspector`,
+`arena_visual_swap`, and `arena_perf` (1, 5, 10 and 20 enemies).
+World suites are listed as skipped.
+Run `--scope full` before a change to anything the original game shares.
+
+Changing the look: [arena-visual-swap.md](arena-visual-swap.md).

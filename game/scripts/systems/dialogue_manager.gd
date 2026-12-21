@@ -68,6 +68,10 @@ func just_ended() -> bool:
 func start(dialogue_id: String, speaker: Node = null) -> void:
 	if _active:
 		return
+	if GameMode.is_arena():
+		# No dialogue box is loaded. Never pause the game for one, and never leave a caller waiting.
+		dialogue_ended.emit.call_deferred(dialogue_id)
+		return
 	var data := _load(dialogue_id)
 	if data.is_empty():
 		push_error("DialogueManager: dialogue '%s' not found" % dialogue_id)

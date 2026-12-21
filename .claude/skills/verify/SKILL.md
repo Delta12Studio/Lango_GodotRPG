@@ -24,6 +24,10 @@ an unregistered suite fails the run.
 
 ## 2. Play what changed
 
+In arena mode (AGENTS.md "Arena mode") play only the arena: model the probe on
+`game/tools/arena_mode_test.gd` (start, menus, encounters, restarts) or `arena_controls_test.gd` (keyboard,
+gamepad and touch), with `KIANA_MODE=arena`. The rest of this section is for the full game.
+
 The scripted playthrough (`game/tools/qa_playthrough.gd`) covers the main route. For the area
 you changed, write a throwaway probe outside the repo (for example `/tmp/kiana-verify/probe.gd`)
 modelled on the closest test:

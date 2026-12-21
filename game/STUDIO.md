@@ -52,7 +52,8 @@ Dialogue: listen to `GameState.message`; while a box is open, lock the player wi
 - Autoloads: `SaveManager` (3 JSON slots in `user://saves/`, settings in `user://settings.cfg`)
   and `DialogueManager` (branching dialogue from `data/dialogue/*.json`). `GameState` also holds
   Glimmers (the currency), items, quests and play time; all of it is in `to_dict()`.
-- Flow: `run/main_scene` is the title screen (`scenes/ui/title_screen.tscn`); New Game / Continue
+- Flow: `run/main_scene` is `scenes/core/boot.tscn` ("Game modes" below). Outside arena mode it opens the
+  title screen (`scenes/ui/title_screen.tscn`); New Game / Continue
   set up `GameState` and change to `scenes/core/main.tscn`. Running `main.tscn` directly still works.
 - Autosave: every `GameArea.room_changed` writes the current slot (on by default, rate-limited).
   Continue puts Kiana at `GameState.spawn_area/spawn_point`. Nodes in group `persist` with
@@ -125,12 +126,27 @@ Extend `Enemy` (`scripts/enemies/enemy.gd`), override `_ai(delta)` and set `velo
 Scene needs `Sprite` (AnimatedSprite2D, anim `idle`), `Hurtbox`, `Contact` (Hitbox), body shape.
 Sword damage: tap = 2, spin = 4; `max_hp` is in those units. Contact damage is in half hearts.
 
-### Combat sandbox mode (2026-12-18)
+### Game modes (2026-12-21)
 
-`kiana/sandbox_mode` in `project.godot` (on for now) turns the game into a combat sandbox;
-`scripts/systems/sandbox.gd` holds everything, and with the setting off none of it runs.
-`KIANA_SANDBOX=0|1` overrides it for one process (the QA runner uses 0 for the full-game suites
-and 1 for `sandbox_test.gd`).
+`kiana/game_mode` in `project.godot` is `arena` (on now), `sandbox` or `full`; `GameMode` reads it
+and `KIANA_MODE` overrides it for one process. Playing guide and restore steps:
+[docs/arena-mode.md](../docs/arena-mode.md). Contracts for code:
+- `scenes/core/boot.tscn` is the main scene. Arena: straight to `main.tscn`. Otherwise: title screen.
+- `Main` in arena mode builds only the HUD, touch controls and pause menu, and `change_area` always
+  loads the training ground, so no other level, NPC, map or weather resource is loaded.
+- `Main.restart_arena()` reloads the arena, then `CombatTrials.replay(ArenaMode.encounter)`.
+  `CombatTrials.TOOLS` are the tool settings a restart keeps.
+- Global switches: `Enemy.ai_frozen` (set through `Enemy.freeze_ai()`), `CombatTrials.damage_dealt` /
+  `damage_taken` (1.0 = the real game) and `infinite_ammo`. A new enemy that overrides
+  `_state_chase` must hold still while `ai_frozen`.
+- Groups used for clean-up and counters: `enemy_projectile`, `pickup`, `vfx_effect`. New
+  projectiles and effects must join theirs.
+- `DialogueManager` is inert in arena mode: it only emits `dialogue_ended`.
+- Menu rows are `OptionRow`s in `scenes/ui/arena_menu.gd`; a new tool goes there, on one of the five tabs.
+
+#### Sandbox mode (2026-12-18, `game_mode="sandbox"`)
+
+Willowbrook and the arena with everything unlocked; `scripts/systems/sandbox.gd` holds it.
 - New Game (`SaveManager.new_game` -> `Sandbox.start_run`): Willowbrook spawn `sandbox` on the
   main road, every weapon/tool/upgrade in `Sandbox.LOADOUT` (no quest items or keys), all 8
   hearts, Big Wallet and Big Quiver, the four mana secrets marked found, everything full.

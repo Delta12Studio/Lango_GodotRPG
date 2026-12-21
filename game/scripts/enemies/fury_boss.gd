@@ -211,7 +211,14 @@ func summon(scene_path: String, count: int, radius: float, cap: int) -> void:
 	var n := mini(count, cap - _minions.size())
 	for i in n:
 		var m: Node2D = load(scene_path).instantiate()
-		var at := position + Vector2.from_angle(TAU * i / maxi(n, 1) + randf()) * radius
+		var angle := TAU * i / maxi(n, 1) + randf()
+		var at := position   # the boss's own place, when walls are all around
+		for turn in 8:
+			var way := Vector2.from_angle(angle + TAU * turn / 8.0)
+			# 14 px further than the spot, so the whole minion fits in front of the wall.
+			if open_spot(global_position, global_position + way * (radius + 14.0)):
+				at = position + way * radius
+				break
 		m.position = at
 		get_parent().add_child(m)
 		_minions.append(m)

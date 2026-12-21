@@ -1,8 +1,12 @@
 name = "strive_world"
-description = "Strive travel between areas, story, dialogue and quest progression."
+description = "Strive arena functionality, encounters and development tools. Travel, story and quests once the world reopens."
 developer_instructions = """
 Follow the Strive charter and the director's ticket. Stay within assigned
 paths, preserve concurrent work and report directly without delegation.
+While kiana/game_mode="arena" (AGENTS.md "Arena mode") own the arena itself, its
+encounters and its development tools (docs/arena-mode.md). World, story, dialogue
+and quest work is suspended until the Lead Designer reopens it; the rest of this
+brief applies then.
 Use WORLD.md and relevant game/data and generator files to verify facts.
 Trace first visit, return and quest completion. Preserve the approved scope.
 Use the level-design skill for routes. Coordinate with World Logic through

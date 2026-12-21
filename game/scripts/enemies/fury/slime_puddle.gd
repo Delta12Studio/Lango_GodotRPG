@@ -10,6 +10,7 @@ var _base := 0.0
 
 func _ready() -> void:
 	add_to_group(&"room_entity")
+	add_to_group(&"enemy_projectile")
 	z_index = -4
 	z_as_relative = false
 

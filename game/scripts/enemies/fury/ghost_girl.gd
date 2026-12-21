@@ -20,11 +20,15 @@ var _fade_tween: Tween
 func _ready() -> void:
 	super()
 	_fade(true, true)
+	if ai_frozen:
+		_interrupted()
 
 
 func _interrupted() -> void:
 	state = S.SOLID
 	_t = 0.8
+	if ai_frozen:
+		_fade(false)   # the arena's freeze: she must be hittable
 
 
 func reset_enemy() -> void:

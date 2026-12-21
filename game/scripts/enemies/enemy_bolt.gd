@@ -35,6 +35,7 @@ static func create(pos: Vector2, vel: Vector2, sprite_frames: SpriteFrames, dmg 
 
 func _ready() -> void:
 	add_to_group(&"room_entity")
+	add_to_group(&"enemy_projectile")
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = frames
 	_sprite.position = Vector2(0, -8)

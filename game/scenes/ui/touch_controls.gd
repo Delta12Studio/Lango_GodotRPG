@@ -104,11 +104,14 @@ func _build() -> void:
 	_pause_button.pressed.connect(func(): _pause_menu_call(&"toggle"))
 	add_child(_pause_button)
 	_map_button = Button.new()
-	_map_button.text = "Map"
+	_map_button.text = "Arena" if GameMode.is_arena() else "Map"
 	_map_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_map_button.position = Vector2(-108, 6)   # left of the pause button
+	_map_button.position = Vector2(-120 if GameMode.is_arena() else -108, 6)   # left of the pause button
 	_map_button.focus_mode = Control.FOCUS_NONE
 	_map_button.pressed.connect(func():
+		if GameMode.is_arena():
+			ArenaMode.open_menu(get_tree(), "arena")
+			return
 		var m := get_tree().get_first_node_in_group(&"world_map")
 		if m:
 			m.toggle())
@@ -187,6 +190,8 @@ func _on_touch_down(index: int, pos: Vector2) -> void:
 	if DialogueManager.is_active() or _pause_menu_open():
 		return  # let the dialogue box / menus receive the tap
 	if _pause_button.visible and _pause_button.get_global_rect().has_point(pos):
+		return
+	if GameMode.is_arena() and _map_button.visible and _map_button.get_global_rect().has_point(pos):
 		return
 	var action: Variant = _button_at(pos)
 	if action != null:

@@ -184,6 +184,8 @@ func damage(amount: int) -> void:
 		return
 	if health <= 0:
 		return
+	if arena and arena.damage_taken != 1.0:
+		amount = maxi(1, roundi(amount * arena.damage_taken))
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
 	if health == 0:
@@ -345,6 +347,9 @@ func item_count(item_id: StringName) -> int:
 func consume_item(item_id: StringName, count: int = 1) -> bool:
 	if item_count(item_id) < count:
 		return false
+	var arena := get_tree().get_first_node_in_group(&"element_arena")
+	if arena and arena.infinite_ammo:
+		return true
 	item_counts[String(item_id)] = item_count(item_id) - count
 	items_changed.emit()
 	return true

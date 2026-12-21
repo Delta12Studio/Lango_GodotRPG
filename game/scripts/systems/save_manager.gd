@@ -48,6 +48,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if Sandbox.enabled():
 		_save_dir = Sandbox.SAVE_DIR   # sandbox runs never touch the real slots
+	elif GameMode.is_arena():
+		_save_dir = ArenaMode.SAVE_DIR   # nor do arena runs
 	DirAccess.make_dir_recursive_absolute(_save_dir)
 	settings = SETTINGS_DEFAULTS.duplicate()
 	settings.merge(_read_settings(), true)
@@ -64,6 +66,8 @@ func _on_node_added(node: Node) -> void:
 
 
 func _on_room_changed(_room: Vector2i, _area: Node) -> void:
+	if GameMode.is_arena():
+		return   # one room and no progress: only the Save button writes, never a restart
 	autosave()
 
 
@@ -309,6 +313,11 @@ func load_game(slot: int) -> bool:
 	return true
 
 
+## load_game() for a slot that may well be empty: no "could not load" message.
+func load_game_quietly(slot: int) -> bool:
+	return has_save(slot) and load_game(slot)
+
+
 ## Starts a fresh run in `slot` (written at the first autosave or save).
 func new_game(slot: int) -> void:
 	if slot < 0 or slot >= SLOT_COUNT:
@@ -321,6 +330,8 @@ func new_game(slot: int) -> void:
 	GameState.spawn_area = "res://scenes/levels/kiana_home.tscn"
 	if Sandbox.enabled():
 		Sandbox.start_run()
+	elif GameMode.is_arena():
+		ArenaMode.unlock_all()
 
 
 func delete_save(slot: int) -> void:

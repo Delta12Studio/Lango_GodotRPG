@@ -22,20 +22,7 @@ var _subtitle: Label
 var _controls_panel: PanelContainer
 
 ## Shown by the Controls button: action, keyboard, gamepad.
-const CONTROLS := [
-	["Move", "WASD / Arrows", "Left stick / D-pad"],
-	["Run (hold)", "Shift", "B"],
-	["Sword (hold: spin)", "J / Z", "A"],
-	["Dash", "K / X", "B"],
-	["Talk / open", "E / Enter / C", "Y"],
-	["Shield (hold)", "U / V", "LB / LT"],
-	["Use item", "L / Q", "X"],
-	["Switch item", "Tab", "RB"],
-	["Hold to queue, release to cast", "F / Space", "RT"],
-	["Pause", "Esc / P", "Start"],
-	["World map", "M", "Back / Select"],
-	["Menus: confirm / back", "Enter / Esc", "A / B"],
-]
+const CONTROLS := ControlsList.ROWS
 
 
 func _ready() -> void:
@@ -165,25 +152,7 @@ func _build_controls() -> void:
 	_controls_panel.add_child(v)
 	v.add_child(UIStyle.title("Controls"))
 	v.add_child(UIStyle.divider())
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 16)
-	grid.add_theme_constant_override("v_separation", 1)
-	v.add_child(grid)
-	for row in [["", "Keyboard", "Gamepad"]] + CONTROLS:
-		for i in 3:
-			var l := Label.new()
-			l.text = row[i]
-			if row[0] == "":
-				l.add_theme_color_override("font_color", UIStyle.GOLD)
-			elif i == 0:
-				l.add_theme_color_override("font_color", UIStyle.MUTED)
-			grid.add_child(l)
-	v.add_child(UIStyle.divider())
-	var touch := UIStyle.label("Hold F, RT or touch M. Add up to three elements.\nArea U / LB    Imbue H / LT    Clear N / R3    Pause for Combos", UIStyle.MUTED)
-	touch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	touch.custom_minimum_size = Vector2(360, 0)
-	v.add_child(touch)
+	ControlsList.fill(v, CONTROLS)
 	var back := _button(v, "Back", _show_menu)
 	back.custom_minimum_size.x = 60
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

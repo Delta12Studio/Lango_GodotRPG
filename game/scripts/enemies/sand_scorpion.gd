@@ -161,6 +161,9 @@ func _strike_point() -> Vector2:
 
 
 func _state_chase(_delta: float) -> void:
+	if ai_frozen:   # arena tool: an attack under way finishes, the next one waits
+		velocity = Vector2.ZERO
+		return
 	var p := player()
 	if p == null:
 		velocity = Vector2.ZERO

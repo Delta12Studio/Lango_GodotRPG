@@ -19,7 +19,9 @@ var _busy := false
 func _ready() -> void:
 	add_to_group(&"main")
 	world.add_sibling(HitboxDebug.new())
-	for p in UI_SCENES:
+	if GameMode.is_arena():
+		ArenaMode.begin_session()
+	for p in ArenaMode.UI_SCENES if GameMode.is_arena() else UI_SCENES:
 		if ResourceLoader.exists(p):
 			$UI.add_child(load(p).instantiate())
 	GameState.player_died.connect(_on_player_died)
@@ -30,6 +32,9 @@ func change_area(path: String, spawn: StringName, with_fade := true) -> void:
 	if _busy:
 		return
 	_busy = true
+	if GameMode.is_arena():
+		path = ArenaMode.AREA
+		spawn = ArenaMode.SPAWN
 	if player:
 		player.lock(true)
 		get_tree().call_group(&"mayhem_effect", &"queue_free")
@@ -41,7 +46,10 @@ func change_area(path: String, spawn: StringName, with_fade := true) -> void:
 		area.queue_free()
 		await get_tree().process_frame
 	area = load(path).instantiate()
-	Sandbox.prepare_area(area, path)
+	if GameMode.is_arena():
+		ArenaMode.prepare_area(area)
+	else:
+		Sandbox.prepare_area(area, path)
 	world.add_child(area)
 	if player == null:
 		player = PLAYER_SCENE.instantiate()
@@ -59,11 +67,33 @@ func change_area(path: String, spawn: StringName, with_fade := true) -> void:
 
 func _fade_to(a: float) -> void:
 	var tw := create_tween()
-	tw.tween_property(fade, "color:a", a, 0.3)
+	tw.tween_property(fade, "color:a", a, ArenaMode.FADE if GameMode.is_arena() else 0.3)
 	await tw.finished
 
 
+## Arena mode: a fresh arena and a fresh Kiana, then the last encounter again.
+func restart_arena() -> void:
+	if _busy:
+		return
+	get_tree().paused = false
+	Sandbox.refill()
+	var old := player
+	if old:
+		old.lock(true)
+	player = null
+	get_tree().call_group(&"mayhem_effect", &"queue_free")
+	await change_area(ArenaMode.AREA, ArenaMode.SPAWN)
+	var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
+	if trials:
+		trials.replay(ArenaMode.encounter)
+
+
 func _on_player_died() -> void:
+	if GameMode.is_arena():
+		await get_tree().create_timer(ArenaMode.DEATH_PAUSE).timeout
+		if GameState.health <= 0:   # not restarted by hand in the meantime
+			restart_arena()
+		return
 	await get_tree().create_timer(1.4).timeout
 	GameState.say("Kiana takes a deep breath and gets back up...")
 	GameState.heal(GameState.max_health)
@@ -89,4 +119,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
 			and event.keycode == KEY_F9 and not _busy and player:
 		get_viewport().set_input_as_handled()
-		change_area(ARENA, &"start")
+		if GameMode.is_arena():
+			restart_arena()
+		else:
+			change_area(ARENA, &"start")
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R \
+			and GameMode.is_arena() and not get_tree().paused:
+		get_viewport().set_input_as_handled()
+		restart_arena()

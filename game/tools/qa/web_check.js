@@ -4,10 +4,11 @@
 //
 // Serves the export on localhost, opens it in headless Chromium (Playwright), and:
 //  1. records every console message; Godot's errors and warnings (and page errors) are problems
-//  2. title screen -> New Game -> File 1 with the keyboard, screenshots on the way
+//  2. arena mode (the default build): restarts with R, opens and closes the Arena menu.
+//     Other modes: title screen -> New Game -> File 1. Keyboard only, screenshots on the way
 //  3. measures frames per second (requestAnimationFrame) for 8 s walking around
-//  4. with --fight (needs a debug export, F9 warps to the training ground): starts trial 3
-//     "The Pack" at the trial board, swings and dodges for 12 s and measures the frame rate there
+//  4. with --fight: starts "The Pack" (arena mode: from the Arena menu; other modes need a debug
+//     export, F9 and the trial board), swings and dodges for 12 s and measures the frame rate
 // --fps-advisory reports frame rates as WARN without failing (for CI runners).
 // Writes <out>/web_report.json and screenshots; exit 1 on problems.
 // Headless Chromium here renders WebGL in software (SwiftShader), so frame rates are a floor,
@@ -96,29 +97,51 @@ async function tap(page, key, hold = 60) {
     step('engine starts', started);
     await page.screenshot({ path: path.join(out, 'web_01_title.png') });
     await canvas.click({ position: { x: 5, y: 5 } }); // focus the canvas (no button sits there)
-    await tap(page, 'Enter');               // New Game (fresh browser profile: first button)
-    await sleep(400);
-    await page.screenshot({ path: path.join(out, 'web_02_file_select.png') });
-    await tap(page, 'Enter');               // File 1
-    await sleep(5000);
-    await page.screenshot({ path: path.join(out, 'web_03_new_game.png') });
-    await page.keyboard.down('d'); await sleep(1050); await page.keyboard.up('d');
-    await page.keyboard.down('s'); await sleep(2500); await page.keyboard.up('s');
-    await sleep(2500);
-    await page.screenshot({ path: path.join(out, 'web_04_outside.png') });
+    // Arena-only builds have no title screen: the boot scene names the mode in the console.
+    const arena = log.some((l) => /Strive mode: arena/.test(l.text));
+    report.mode = arena ? 'arena' : 'world';
+    if (arena) {
+      await tap(page, 'r');                 // restart the encounter
+      await sleep(1500);
+      await tap(page, 'm');                 // Arena menu, there and back
+      await sleep(400);
+      await page.screenshot({ path: path.join(out, 'web_02_arena_menu.png') });
+      await tap(page, 'm');
+      await sleep(400);
+    } else {
+      await tap(page, 'Enter');               // New Game (fresh browser profile: first button)
+      await sleep(400);
+      await page.screenshot({ path: path.join(out, 'web_02_file_select.png') });
+      await tap(page, 'Enter');               // File 1
+      await sleep(5000);
+      await page.screenshot({ path: path.join(out, 'web_03_new_game.png') });
+      await page.keyboard.down('d'); await sleep(1050); await page.keyboard.up('d');
+      await page.keyboard.down('s'); await sleep(2500); await page.keyboard.up('s');
+      await sleep(2500);
+      await page.screenshot({ path: path.join(out, 'web_04_outside.png') });
+    }
     const walk = fps(page, 8000);
     for (const k of ['a', 'w', 'd', 's']) { await page.keyboard.down(k); await sleep(1800); await page.keyboard.up(k); }
     report.fps_explore = await walk;
     step('frame rate while exploring', report.fps_explore.avg_fps >= 50, report.fps_explore);
     if (fight) {
-      await tap(page, 'F9');
-      await sleep(3000);
-      await page.keyboard.down('d'); await sleep(450); await page.keyboard.up('d'); // to the trial board
-      await tap(page, 'e');
-      await sleep(600);
-      for (let i = 0; i < 3; i++) { await tap(page, 'Enter'); await sleep(250); } // page the board's text
-      await tap(page, 'ArrowDown'); await tap(page, 'ArrowDown');            // trial 3, The Pack
-      await page.screenshot({ path: path.join(out, 'web_05_trial_board.png') });
+      if (arena) {
+        await tap(page, 'm');
+        await tap(page, 'PageDown');                                         // Enemies tab
+        for (let i = 0; i < 5; i++) await tap(page, 'ArrowDown');            // Encounter
+        await tap(page, 'ArrowRight'); await tap(page, 'ArrowRight');        // The Pack
+        await page.screenshot({ path: path.join(out, 'web_05_encounter.png') });
+        await tap(page, 'ArrowDown');                                        // Start this encounter
+      } else {
+        await tap(page, 'F9');
+        await sleep(3000);
+        await page.keyboard.down('d'); await sleep(450); await page.keyboard.up('d'); // to the trial board
+        await tap(page, 'e');
+        await sleep(600);
+        for (let i = 0; i < 3; i++) { await tap(page, 'Enter'); await sleep(250); } // page the board's text
+        await tap(page, 'ArrowDown'); await tap(page, 'ArrowDown');            // trial 3, The Pack
+        await page.screenshot({ path: path.join(out, 'web_05_trial_board.png') });
+      }
       await tap(page, 'Enter');
       await sleep(2500);
       const busy = fps(page, 12000);
