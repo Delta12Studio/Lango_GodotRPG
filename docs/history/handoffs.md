@@ -3,6 +3,16 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
+## Previous handoff | 17 Elemental Mayhem · Directional VFX
+
+Playtest [directional magic](../directional-vfx.md) in Willowbrook and the arena.
+All 38 recipes use the new collection. The 22 sandbox suites and local Web gates
+passed. Check first-use stutter and readability of heavy spells on slower hardware.
+
+**Next playtest** — Strafe while breathing fire, compare Glacier north and south,
+then use Blazing Arc near a wall with two targets. Check the third sword strike
+and bow impact over charged water. The Laboratory remains exclusive to the arena.
+
 ## Previous handoff | 16 Elemental Mayhem · Magic Polish & Identity
 
 The [polish audit](../magic-polish.md) covers the 38 live sigils, direction and

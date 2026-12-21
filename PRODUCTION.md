@@ -6,15 +6,16 @@ PixelLab IDs are in [docs/history/handoffs.md](docs/history/handoffs.md).
 At a milestone change, move the current handoff to the top of that file and write the new
 one here: goal, approved scope, what was verified, gaps, and the next thing to playtest.
 
-## Current handoff | 17 Elemental Mayhem · Directional VFX
+## Current handoff | 18 Guardian Sword
 
-Playtest [directional magic](docs/directional-vfx.md) in Willowbrook and the arena.
-All 38 recipes use the new collection. The 22 sandbox suites and local Web gates
-passed. Check first-use stutter and readability of heavy spells on slower hardware.
+Playtest [eight-direction sword combat](docs/guardian-sword.md) in Willowbrook
+and the Training Ground. Standard and infused attacks share the supplied body
+clips. The original magic sheets, weapon requirements and sandbox saves remain intact.
 
-**Next playtest** — Strafe while breathing fire, compare Glacier north and south,
-then use Blazing Arc near a wall with two targets. Check the third sword strike
-and bow impact over charged water. The Laboratory remains exclusive to the arena.
+**Next playtest** — Start northeast, redirect into a backhand, then finish at
+point-blank range. Hold through the blade glint and release for a spin. Compare
+Steel combo and Imbued combo in the arena's Spell Laboratory. Check close hits
+against small enemies and the visibility of the charged tip at native size.
 
 ## Next design review
 
