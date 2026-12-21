@@ -25,6 +25,7 @@ var _group_index := 0
 var _preview_mode := 0
 var _arena_box: VBoxContainer
 var _lab_box: VBoxContainer
+var _inspector := preload("res://scripts/systems/animation_inspector.gd").new()
 var _spawn_index := 0
 ## Sandbox mode only (scripts/systems/sandbox.gd): Willowbrook <-> training ground.
 var _travel_button: Button
@@ -88,7 +89,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# like pad B. Start (pause only) still closes the whole menu.
 	if visible and _current_page != "main" and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
-		_show_page("main")
+		_show_page("lab" if _current_page == "inspect" else "main")
 		return
 	if InputMap.has_action(&"pause") and event.is_action_pressed(&"pause") and (visible or can_open()):
 		# Only take the key when the menu can really open or close: during a dialogue
@@ -178,6 +179,9 @@ func _build() -> void:
 	_lab_box = VBoxContainer.new()
 	lab_page.add_child(_lab_box)
 	_footer(lab_page, "Left / right to browse    F6 Pause    F7 Step    F8 Lab")
+	var inspect_page := _page("inspect", "Animation Inspector", center)
+	inspect_page.add_child(_inspector)
+	_footer(inspect_page, "Left / right to browse    F6 Play / pause    F7 Next frame")
 
 	var settings := _page("settings", "Settings", center)
 	_settings_box = VBoxContainer.new()
@@ -326,6 +330,12 @@ func _show_page(id: String) -> void:
 		_fill_arena()
 	elif id == "lab":
 		_fill_lab()
+	elif id == "inspect":
+		var arena := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
+		if not arena or arena.is_running():
+			_show_page("main")
+			return
+		_inspector.prepare(self, arena.lab)
 	var first := _first_button(_pages[id])
 	if first:
 		first.grab_focus()
@@ -750,7 +760,10 @@ func _fill_lab() -> void:
 	_menu_button(left, "Reset effects and targets", func():
 		arena.clear_practice()
 		_arena_magic().reset_cooldowns())
-	_menu_button(left, "End lab", func():
+	var tools := HBoxContainer.new()
+	left.add_child(tools)
+	_menu_button(tools, "Animation Inspector", func(): _show_page("inspect"))
+	_menu_button(tools, "End lab", func():
 		lab.finish()
 		_show_page("arena"))
 	_settings_box_target(right)
