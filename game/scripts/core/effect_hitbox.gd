@@ -42,7 +42,10 @@ var sprite: AnimatedSprite2D
 var visual_sprite: AnimatedSprite2D
 var _frame_shapes: Array = []        ## frame -> Array[CollisionPolygon2D]
 var _travelled := 0.0
-var melee := false
+## Melee frames follow simulated time so a slow display cannot skip a hit shape.
+var melee_ticks := 0
+var _blade_time := 0.0
+var _contact_frames := 0
 var sword_wave := false
 var _origin: Vector2
 
@@ -56,7 +59,7 @@ func can_hit(hurtbox: Area2D) -> bool:
 		return false
 	if is_queued_for_deletion() or not super(hurtbox):
 		return false
-	if not melee and not sword_wave:
+	if melee_ticks == 0 and not sword_wave:
 		return true
 	if not is_instance_valid(source):
 		return false
@@ -65,7 +68,11 @@ func can_hit(hurtbox: Area2D) -> bool:
 	var target := hurtbox.get_parent() as Node2D
 	if not target:
 		return false
-	var start := source.global_position + FOOT_CENTER if melee else _origin
+	var start := source.global_position + FOOT_CENTER if melee_ticks > 0 else _origin
+	# A low hurtbox may overlap the hand even with its feet behind the swing.
+	# Spins and traveling waves do not have a forward-only melee arc.
+	if melee_ticks > 0 and center_on_axis and (target.global_position - source.global_position).dot(transform.x) < -0.01:
+		return false
 	var ray := PhysicsRayQueryParameters2D.create(start, target.global_position + FOOT_CENTER, 1 | 32)
 	if target is CollisionObject2D:
 		ray.exclude = [target.get_rid()]
@@ -107,11 +114,30 @@ func _ready() -> void:
 	_build_shapes()
 	sprite.frame_changed.connect(_on_frame)
 	sprite.animation_finished.connect(_on_finished)
-	sprite.play(&"default")
+	if melee_ticks > 0:
+		# Hurtboxes poll the preceding physics step. Advance only after they
+		# have consumed its overlaps, before the next broad-phase update.
+		process_physics_priority = 100
+		for shapes: Array in _frame_shapes:
+			if shapes.is_empty():
+				break
+			_contact_frames += 1
+		sprite.frame = 0
+	else:
+		sprite.play(&"default")
 	_on_frame()
 
 
 func _physics_process(delta: float) -> void:
+	if melee_ticks > 0:
+		_blade_time += delta
+		var progress := _blade_time * 60.0 / melee_ticks
+		var frame := floori(progress * _contact_frames + 0.00001)
+		if frame >= _frame_shapes.size() or _contact_frames == 0:
+			queue_free()
+		else:
+			sprite.frame = frame
+		return
 	if velocity_local != 0.0:
 		var step := velocity_local * delta
 		var travel := Vector2.RIGHT.rotated(rotation) * step
@@ -195,9 +221,9 @@ func _build_shapes() -> void:
 			list.append(cp)
 		# Bridge the gap between Kiana's hand and the outer crescent during
 		# contact. This stays inside the slash's existing forward reach.
-		if melee and center_on_axis and not list.is_empty():
+		if melee_ticks > 0 and center_on_axis and not list.is_empty():
 			var base := CollisionPolygon2D.new()
-			base.polygon = PackedVector2Array([Vector2(4, -4), Vector2(18, -6), Vector2(18, 6), Vector2(4, 4)])
+			base.polygon = PackedVector2Array([Vector2(4, -6), Vector2(18, -7), Vector2(18, 7), Vector2(4, 6)])
 			base.disabled = true
 			add_child(base)
 			list.append(base)
