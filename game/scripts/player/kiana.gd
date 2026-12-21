@@ -273,8 +273,12 @@ func _clear_blade() -> void:
 
 
 func _sword_aim() -> Vector2:
-	if elements.has_meta(&"lab_aim") or (elements.imbue_left > 0.0 and elements.active()):
+	if elements.has_meta(&"lab_aim"):
 		return _snap8(elements._aim())
+	if elements.imbue_left > 0.0 and elements.active():
+		var aim := elements.explicit_aim()
+		if aim != Vector2.ZERO:
+			return _snap8(aim)
 	var stick := _input_dir()
 	if stick.length() <= 0.1 or absf(facing.angle_to(stick)) <= PI / 8.0 + 0.045:
 		return _snap8(facing)
@@ -324,6 +328,7 @@ func _weapon_aim() -> Vector2:
 
 func _start_attack() -> void:
 	_clear_blade()
+	running = false
 	if _grace <= 0.0:
 		combo = 0
 	combo = combo % 3 + 1
@@ -390,9 +395,7 @@ func _swing() -> void:
 	if not fx.infusion and combo != 2:
 		sprite.frame = 5 if combo == 1 else 6
 	_blade = fx
-	fx.melee = true
-	# Four nonempty 30 Hz masks cover the authored four or five combat ticks.
-	fx.speed = 8.0 / _move.active
+	fx.melee_ticks = _move.active
 	fx.damage = _move.dmg * (2 if _use_counter() else 1)
 	fx.knockback = _move.knock
 	fx.flip_v = combo == 2          # backhand on the 2nd hit, same arc and reach
@@ -506,8 +509,7 @@ func _spin_strike() -> void:
 		if fx.effect == &"spin-hit-kiana" or fx.effect == &"kiana-spin":
 			fx.visual = &"spin-slash-kiana"   # pixelfx spin slash; spin-hit-kiana is traced from it
 		_blade = fx
-		fx.melee = true
-		fx.speed = 12.0 / SPIN.active
+		fx.melee_ticks = SPIN.active
 		fx.damage = SPIN.dmg * (2 if _use_counter() else 1)
 		fx.knockback = SPIN.knock
 		fx.clang_mask = 32

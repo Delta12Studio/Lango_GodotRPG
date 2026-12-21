@@ -211,11 +211,17 @@ func release(how: int) -> bool:
 func _aim() -> Vector2:
 	if has_meta(&"lab_aim") and arena_active(get_tree()):
 		return get_meta(&"lab_aim")
-	var aim := Input.get_vector(&"spell_left", &"spell_right", &"spell_up", &"spell_down")
-	if aim.length() >= 0.45:
-		return aim.normalized()
+	var aim := explicit_aim()
+	if aim != Vector2.ZERO:
+		return aim
 	var f: Vector2 = player.facing
 	return f.normalized() if f.length() > 0.1 else Vector2.DOWN
+
+
+## Separate stick intent from facing so chained strikes can use fresh movement input.
+func explicit_aim() -> Vector2:
+	var aim := Input.get_vector(&"spell_left", &"spell_right", &"spell_up", &"spell_down")
+	return aim.normalized() if aim.length() >= 0.45 else Vector2.ZERO
 
 
 func _self_shock() -> void:

@@ -374,8 +374,20 @@ func _on_hurt(hb: Hitbox) -> void:
 		_stun = 0.04
 	_flash()
 	Audio.sfx(&"hit_heavy" if heavy else &"hit")
-	# spark on the side the blow came from
-	_fx(&"crit-hit" if dmg >= 4 else &"hit-spark", global_position + Vector2(0, -8) - away * 6.0, away.angle() + PI)
+	var effect := &"crit-hit" if dmg >= 4 else &"hit-spark"
+	if hb is EffectHitbox and hb.melee_ticks > 0:
+		# Sword impacts rotate about the flash core, not the sheet's floor pivot.
+		var at := global_position + Vector2(0, -8)
+		for child in hurtbox.get_children():
+			if child is CollisionShape2D and not child.disabled and child.shape:
+				var bounds: Rect2 = child.shape.get_rect()
+				at = child.to_global(bounds.get_center() - away * bounds.size * 0.35)
+				break
+		var spark := VFX.spawn(effect, at.round(), away.angle() + PI)
+		if spark is AnimatedSprite2D:
+			spark.offset = Vector2(-87, -80) if dmg >= 4 else Vector2(-45, -45)
+	else:
+		_fx(effect, global_position + Vector2(0, -8) - away * 6.0, away.angle() + PI)
 	VFX.hitstop(0.1 if heavy else 0.05)
 	if heavy:
 		VFX.shake(1.5, 0.12)

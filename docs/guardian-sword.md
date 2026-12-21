@@ -3,6 +3,31 @@
 This work starts from d80ae4e on guardian-sword, including the merge of PR #41.
 Open game/project.godot in Godot 4.8 and start a new sandbox game.
 
+## Follow-up · contact consistency
+
+Local polish on top of 2bc569c. The previous swipe advanced collision from the
+render animation. At 30 FPS a tap could skip its third mask, and at 60 FPS the
+last mask could disappear before the enemy polled it. EffectHitbox now advances
+melee masks in simulated time after hurtboxes poll the preceding physics step.
+Hit-stop and slow motion still apply. The effective reach of a side of the arc
+that previously missed can increase, even though its outer artwork is unchanged.
+
+A sweep of two hurtbox heights, 16 angles, 37 radii, eight headings and four
+moves produced identical coverage at 30, 60 and 120 FPS. For the six-pixel
+chest probe the sampled straight-ahead tap reached 38 px, compared with 26 px
+at 60 FPS before the fix. The backhand matched it. The finisher reached 42 px.
+Low targets still intersect a different part of the arc depending on direction.
+Spins retain the original perspective ellipse. Forward melee excludes targets
+behind Kiana and the inner polygon widens by one to two pixels to fill the
+short-range gaps on either side of the grip.
+
+Kiana drops sprint at attack start. Imbued combo redirects now respect movement
+unless the aim stick or lab is specifying a direction. The current strike stays
+locked. Enemy melee sparks rotate around their bright cores at the near side
+of the hurtbox. The practice scarecrow inherits a low slime hurtbox, so a hit
+can appear low on its body. The earlier capture data below describes the
+original Guardian Sword pass. No sprites, damage values or save fields changed.
+
 ## Play
 
 Aim with movement and tap the usual attack button. The swing locks its heading.
