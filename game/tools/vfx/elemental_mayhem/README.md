@@ -49,9 +49,20 @@ Three pictures are drawn at a time, at the lowest priority. For more, set `JOBS`
 2. Follow the `GUIDE_*.md` rules and look at it with `look.py` while drawing (in `source/`, usage in `source/look.py`), then run `python build.py <name>` and check the contact sheet and GIF next to Kiana.
 3. From the repository root, `python scripts/pack_builder.py reactions/<name>` puts it into the game. `DirectionalPart` plays it.
 
+## Animate a character or an enemy
+
+`source/animate.py` makes new animations out of the sprites a character already has in the game. In `source/`:
+
+```
+python -X utf8 animate.py wolf_howl            draws it
+python -X utf8 animate.py wolf_howl install    also copies the frames into the game
+```
+
+Results go to `characters/`, `contact_sheets/` and `previews/`. The two scripts in `source/characters/` are worked examples: a wolf howl (parts turned at the joints) and a victory salute for Kiana (an arm from another action and a hand-drawn blade). `source/lib/puppet.py` explains the parts. It cannot invent a figure that has no sprite.
+
 ## In this repository
 
-This is the Lead Designer's builder (delivered 2026-12-21). Changed since the delivery: `source/lib/slot.py` also runs on Linux and macOS, `tools/build_gallery.py` prints one line instead of one per undrawn animation, and this file. Everything it draws is ignored by git.
+This is the Lead Designer's builder (delivered 2026-12-21). Changed since the delivery: `source/lib/slot.py` also runs on Linux and macOS, `tools/build_gallery.py` prints one line instead of one per undrawn animation, and this file. Added: `source/animate.py`, `source/lib/puppet.py` and `source/characters/`. Everything it draws is ignored by git.
 
 `source/kiana/` and `source/enemies/` hold sprites from the game. The previews show them, and some scripts use her outline to keep effects off her. They are never drawn into the spell files.
 

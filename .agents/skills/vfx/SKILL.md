@@ -4,7 +4,7 @@ description: "Make or change any visual effect or effect animation (spells, hits
 ---
 
 Goal: every new effect looks like it came from the same hand as the 38 spells. Draw it with the
-builder in `game/tools/vfx/elemental_mayhem`, not with PixelLab, pixelfx or a new script. Kiana,
+builder in `game/tools/vfx/elemental_mayhem`, never with PixelLab or pixelfx. Kiana,
 enemies, tiles, props and UI are not effects: use the pixel-art skill for those.
 
 1. **Set up** (once per machine): make a Python 3.12+ virtual environment outside the repository and

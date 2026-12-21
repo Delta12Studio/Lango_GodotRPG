@@ -1,6 +1,7 @@
 # What the builder draws. Finished parts go into the game with scripts/pack_builder.py
 /spells/
 /reactions/
+/characters/
 /shared/
 /previews/*
 !/previews/gallery.html

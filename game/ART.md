@@ -1,6 +1,6 @@
 # Strive | Art direction for The Legend of Kiana
 
-The Art Lead owns PixelLab and reviews all incoming visuals, including hand edits
+The Art Lead reviews all incoming visuals, including hand edits
 and assets supplied by other teams. The Lead Designer decides changes in style.
 
 ## Style rule (Lead Designer, binding)
@@ -10,9 +10,9 @@ the game: the same pixel resolution, sprite size, palette, outline style, shadin
 and proportions as Kiana and the existing tiles. This applies to every task unless
 the Lead Designer states in that task that they want something different.
 
-- Draw every new effect with the [Elemental Mayhem builder](#new-effects).
-- Create every other new asset with PixelLab, using existing sprites as style references
-  (Kiana v2 as `style_character_id`, or an approved in-game sprite or tile as the reference image).
+- Draw new effects, character animations and enemy animations with the
+  [Elemental Mayhem builder](#new-art). Draw tiles, props and UI in code from existing art.
+- Don't use PixelLab or another image generator (Lead Designer, 2026-12-21).
 - Never mix in other styles, higher-resolution art or placeholder art in the final build.
 - Compare each new asset side by side with existing art at native scale before using it,
   and redo anything that doesn't match. A mismatch is a **revise** verdict, never ready.
@@ -47,12 +47,22 @@ set overlapped, the designer atlases win. The native-size sheets in `assets/vfx/
 (rendered by `tools/vfx/element_fx.mjs`) stay in the repo but the game does not play them.
 The five HUD element icons (`assets/ui/elements/`, PixelLab pixen 16x16) follow the normal rule.
 
-## New effects
+## New art
 
-Lead Designer decision (2026-12-21): new effects and effect animations are drawn with the Lead
+Lead Designer decision (2026-12-21): PixelLab is no longer used. What it made earlier stays in the
+game as the style reference.
+
+**Characters and enemies.** The builder's `source/lib/puppet.py` makes new animations from the
+sprites a character already has: it cuts them into parts, turns the parts at the joints, borrows
+parts from other frames and adds hand-placed pixels, all in the character's own colours. The
+[pixel-art skill](../.claude/skills/pixel-art/SKILL.md) has the steps. It needs an existing sprite
+of that direction. A figure that doesn't exist yet has to be drawn pixel by pixel in code first:
+show the Lead Designer one still before animating it.
+
+**Effects.** New effects and effect animations are drawn with the Lead
 Designer's own [Elemental Mayhem builder](tools/vfx/elemental_mayhem/README.md), which drew the
 directional spell set, so new work has the same palettes, outlines, light and 1x scale. Don't
-generate effects with PixelLab or take new ones from pixelfx. Its `source/GUIDE_*.md` files are the
+take new ones from pixelfx. Its `source/GUIDE_*.md` files are the
 drawing rules. Soft alpha belongs only in the light, shadow, ground-stain and mist layers, as those guides say.
 The [vfx skill](../.claude/skills/vfx/SKILL.md) has the steps from script to game.
 
@@ -72,22 +82,16 @@ touched and remove them from `KNOWN_DEBT` in the lint. Partial alpha: `props/sec
 | ![Kiana](assets/characters/kiana/rotations/south.png) | ![Hilda](assets/characters/npcs/hilda/rotations/south.png) | ![Tobi](assets/characters/npcs/tobi/rotations/south.png) |
 | Style and adult scale | Adult NPC | Smaller character |
 
-Use PixelLab **Kiana v2** (`2747829d-ba3f-42ad-8429-956ad6e83f3a`).
-The older entry named Kiana is retired. Match the low top-down view, selective
+**Kiana v2** is the reference. Match the low top-down view, selective
 dark outlines, compact shadow shapes and small, crisp highlights. Give each
 character a distinct silhouette and palette. Reserve Kiana's costume for her.
 
-## Before generating
+## Before drawing
 
-1. Check the [asset inventory](STUDIO.md), local files, PixelLab library and
-   pending jobs. Reuse an approved asset when it fits. Record job IDs to avoid
-   duplicate submissions.
-2. Choose a matching in-game example. For humanoids use Kiana v2 as
-   `style_character_id` where supported. For other tools use category references
-   and compare the result in a scene with Kiana.
-3. Check cost against the assigned budget. Review one representative pose,
-   tile patch or effect before commissioning a full set. Keep candidates outside
-   the game until reviewed. Preserve approved originals.
+1. Check the local files and the [asset inventory](STUDIO.md). Reuse an approved asset when it fits.
+2. Choose a matching in-game example and compare the result in a scene with Kiana.
+3. Review one representative pose, tile patch or effect before drawing a full set. Keep
+   candidates outside the game until reviewed. Preserve approved originals.
 
 ## Review before integration
 
@@ -106,7 +110,7 @@ If the in-game check is unavailable, mark it **unverified**.
 
 ## Handoff
 
-Record the asset path, source or PixelLab ID, comparison screenshot, checks and
+Record the asset path, the script that drew it, comparison screenshot, checks and
 verdict on the production task. **Ready** means it passed the relevant checks.
 **Revise** includes a specific correction. **Unverified** identifies missing
 evidence. The director integrates ready assets and QA checks the playable scene.

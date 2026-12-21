@@ -12,7 +12,7 @@ something, give one recommendation with its tradeoff.
 Approved direction and what it implies: [DECISIONS.md](DECISIONS.md). The brief:
 [DESIGN.md](DESIGN.md). What exists in the world: [WORLD.md](WORLD.md). The current goal and
 next playtest: the top of [PRODUCTION.md](PRODUCTION.md). Contracts the code relies on
-(combat frame data, physics layers, room maths, autoloads, PixelLab inventory):
+(combat frame data, physics layers, room maths, autoloads, art inventory):
 [game/STUDIO.md](game/STUDIO.md). Record new design decisions in DECISIONS.md with their scope
 and what they replace.
 
@@ -51,17 +51,18 @@ While it is on:
 ## Art style rule (Lead Designer, binding)
 
 New art must match Kiana and the existing tiles in pixel resolution, sprite size, palette,
-outlines, shading and proportions, and is made with PixelLab using existing sprites as style
-references. Mixed fidelity is the most visible flaw a pixel-art game can have, so nothing
+outlines, shading and proportions, and is drawn from the existing sprites. Mixed fidelity is the most visible flaw a pixel-art game can have, so nothing
 placeholder, higher-resolution or off-style ships. The measured reference, the review steps and
 the only approved exception (element magic effects) are in
 [game/ART.md](game/ART.md#style-rule-lead-designer-binding). The Lead Designer can waive the rule
 for a task. `game/tools/qa/art_lint.py` checks the measurable part (alpha, palette, size); the
 side-by-side look still needs an eye.
 
-New or changed effects and their animations are drawn with the Lead Designer's Elemental Mayhem
-builder ([game/tools/vfx/elemental_mayhem](game/tools/vfx/elemental_mayhem/README.md)) instead, so
-they match the spells. Steps: the [vfx skill](.claude/skills/vfx/SKILL.md).
+Don't use PixelLab or any other image generator (Lead Designer, 2026-12-21). New effects, character
+animations and enemy animations are drawn with the Lead Designer's Elemental Mayhem builder
+([game/tools/vfx/elemental_mayhem](game/tools/vfx/elemental_mayhem/README.md)). Steps: the
+[vfx skill](.claude/skills/vfx/SKILL.md) for effects, the
+[pixel-art skill](.claude/skills/pixel-art/SKILL.md) for everything else.
 
 ## QA gate (Lead Designer, binding)
 
@@ -82,8 +83,7 @@ so its findings are fixed by whoever owns the change. When you add a test suite,
 ## Boundaries
 
 - Work on a branch and open a pull request. Merging to `main`, deploying the web build
-  (`game/tools/deploy_web.sh`, which publishes to GitHub Pages), PixelLab spending beyond the
-  task's allowance, and anything else public need the Lead Designer's OK.
+  (`game/tools/deploy_web.sh`, which publishes to GitHub Pages), and anything else public need the Lead Designer's OK.
 - The tests, `game/tools/qa/`, `scripts/check.sh` and `.github/` decide what passes. Don't change
   them to make a failure go away; if one looks wrong, say so in the pull request.
 - Keep old saves loading: a new field in `GameState.to_dict()` needs a default in `from_dict()`.

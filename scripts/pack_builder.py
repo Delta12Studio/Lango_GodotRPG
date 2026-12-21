@@ -1,11 +1,11 @@
 """Put effects drawn by the Elemental Mayhem builder into the game. Python 3.11+, Pillow.
 
-python scripts/pack_builder.py reactions/heal_bloom        a new effect: catalog heal_bloom
+python scripts/pack_builder.py reactions/leaf_burst        a new effect: catalog leaf_burst
 python scripts/pack_builder.py spells/T3_FFF/sword --replace    one mode of a spell: catalog FFF_sword
 
 The names are folders the builder wrote (game/tools/vfx/elemental_mayhem). Each becomes one
 JSON catalog and its atlas pages, in the format of scripts/pack_directional.py, which
-DirectionalPart plays: DirectionalPart.play(parent, at, "heal_bloom", "", "loop").
+DirectionalPart plays: DirectionalPart.play(parent, at, "leaf_burst", "", "loop").
 An existing catalog is only overwritten with --replace, and then all its parts must be drawn.
 The 14 delivered reactions share the catalog "reactions"; a redrawn one gets a catalog of its own.
 """
