@@ -86,6 +86,29 @@ func _run() -> void:
 	await _wait(110)
 	_check(events.has(&"arrow") and gs.item_count(&"arrows") == ammo, "bow and ammo")
 	_check(is_equal_approx(Engine.time_scale, 0.5), "slow motion")
+	# Inspect a physical and an infused chain with the same arena controls.
+	for mode in [4, 5, 6, 7, 8, 9, 10, 11, 12]:
+		lab.reopen()
+		lab.mode = mode
+		lab.aim = 7
+		lab.speed = 3
+		hero.position = Vector2(220, 136)
+		events.clear()
+		lab.run()
+		var saw_live := false
+		for i in 106:
+			await physics_frame
+			if not saw_live and lab._readout.text.contains("LIVE"):
+				saw_live = true
+				_check(hero.facing.dot(Vector2(1, -1).normalized()) > 0.999, "lab sword heading")
+				_check(hero.STEEL.blade(hero.sprite) != Vector4.ZERO, "measured blade anchors")
+				_check((hero.elements.imbue_left > 0.0) == (mode >= 9), "lab weapon coating")
+				if mode in [4, 8, 11]:
+					await _shot("weapon_%d" % mode)
+		_check(saw_live, "active frames mode %d" % mode)
+		var count := 3 if mode in [7, 11] else 1
+		var strike := &"spin" if mode in [8, 12] else &"slash"
+		_check(events.count(strike) == count, "lab strike count %d" % mode)
 	lab.reopen()
 	lab.mode = 1
 	lab.speed = 3

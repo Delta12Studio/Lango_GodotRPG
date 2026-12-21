@@ -12,6 +12,9 @@ const ALPHA_CUT := 0.5
 const MIN_AREA := 10.0
 const EPSILON := 1.0
 const STRIP := 16
+# Trace at the center of Kiana's 12 × 8 floor collider, not at the bottom
+# of the sprite where the adjacent row of props may overlap her feet.
+const FOOT_CENTER := Vector2(0, -3)
 
 static var _poly_cache: Dictionary = {}   ## key -> Array (per frame) of Array[PackedVector2Array]
 
@@ -39,6 +42,9 @@ var sprite: AnimatedSprite2D
 var visual_sprite: AnimatedSprite2D
 var _frame_shapes: Array = []        ## frame -> Array[CollisionPolygon2D]
 var _travelled := 0.0
+var melee := false
+var sword_wave := false
+var _origin: Vector2
 
 
 static func available(name: StringName, dir: String) -> bool:
@@ -48,11 +54,28 @@ static func available(name: StringName, dir: String) -> bool:
 func can_hit(hurtbox: Area2D) -> bool:
 	if is_in_group(&"mayhem_bonus_wave") and not hurtbox.get_parent() is Enemy:
 		return false
-	return super(hurtbox)
+	if is_queued_for_deletion() or not super(hurtbox):
+		return false
+	if not melee and not sword_wave:
+		return true
+	if not is_instance_valid(source):
+		return false
+	# Project the contact onto the floor. An attackable solid prop may itself
+	# occupy the endpoint, but another solid between it and the blade blocks it.
+	var target := hurtbox.get_parent() as Node2D
+	if not target:
+		return false
+	var start := source.global_position + FOOT_CENTER if melee else _origin
+	var ray := PhysicsRayQueryParameters2D.create(start, target.global_position + FOOT_CENTER, 1 | 32)
+	if target is CollisionObject2D:
+		ray.exclude = [target.get_rid()]
+	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 func _ready() -> void:
 	super()
+	if sword_wave:
+		_origin = source.global_position + FOOT_CENTER
 	hit_once = true
 	monitorable = true
 	collision_layer = 8          # player_attack
@@ -91,7 +114,13 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if velocity_local != 0.0:
 		var step := velocity_local * delta
-		position += Vector2.RIGHT.rotated(rotation) * step
+		var travel := Vector2.RIGHT.rotated(rotation) * step
+		if sword_wave:
+			var ray := PhysicsRayQueryParameters2D.create(_origin, global_position + travel + Vector2(0, 14) + FOOT_CENTER, 1 | 32)
+			if not get_world_2d().direct_space_state.intersect_ray(ray).is_empty():
+				queue_free()
+				return
+		position += travel
 		_travelled += absf(step)
 		if max_distance > 0.0 and _travelled >= max_distance:
 			queue_free()
@@ -164,6 +193,14 @@ func _build_shapes() -> void:
 			cp.disabled = true
 			add_child(cp)
 			list.append(cp)
+		# Bridge the gap between Kiana's hand and the outer crescent during
+		# contact. This stays inside the slash's existing forward reach.
+		if melee and center_on_axis and not list.is_empty():
+			var base := CollisionPolygon2D.new()
+			base.polygon = PackedVector2Array([Vector2(4, -4), Vector2(18, -6), Vector2(18, 6), Vector2(4, 4)])
+			base.disabled = true
+			add_child(base)
+			list.append(base)
 		_frame_shapes.append(list)
 
 
