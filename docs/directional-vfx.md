@@ -20,8 +20,8 @@ python scripts/import_mayhem_poses.py "$ZIP"
 
 The measured full pack took 7.61 seconds. The final native suite's Godot import
 step took 8.6 seconds with existing caches. Fresh imports can take longer.
-The inventory records counts and pages per mode. Source code from the delivery
-is reference material only. Source frames and previews stay out of the game.
+The inventory records counts and pages per mode. Its source code is now
+the [builder](../game/tools/vfx/elemental_mayhem/README.md) for new effects. Source frames and previews stay out of the game.
 
 ## Coverage
 

@@ -286,6 +286,8 @@ Guardian regression tests set `ElementMagic.disabled = true`. Mana upgrades rema
   clear the arena). Damage numbers: `scripts/vfx/damage_numbers.gd`.
 - Designer casts use `scripts/vfx/spell_layers.gd` and the [layer inventory](../docs/spell-layers.md).
   PixelFX remains for secondary effects. See ART.md "Element magic effects".
+- New effects: `tools/vfx/elemental_mayhem` draws them and `../scripts/pack_builder.py` packs them into
+  `assets/vfx/mayhem/directional/<name>.json` for `DirectionalPart`. See ART.md "New effects".
 - Elemental Mayhem (what each combo does, reactions, limits: [spells](../docs/elemental-mayhem.md),
   [imbues](../docs/mayhem-weapons.md)):
   `scripts/player/mayhem_wave.gd` (fronts, rings, blasts), `scripts/items/mayhem_field.gd` (ground

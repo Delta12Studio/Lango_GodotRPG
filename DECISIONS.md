@@ -8,6 +8,7 @@
 | Kiana begins as an apprentice training to become a village guardian (Option B) | No mentor or plot details have been approved yet. |
 | Guardian Sword uses eight directions for standard and imbued combat | Replace cardinal standard swings with the shared authored poses. Steel keeps metallic trails and a tip glint. Reserve elemental overlays for infusions. Keep attack values and recovery windows. |
 | Elemental Mayhem uses the supplied eight-direction collection | Replace scaled primary spell visuals with native-size directional art. Keep live sigils and mouth-origin Fire Breath with locked aim while moving. Preserve the earlier artwork. |
+| New effects are drawn with the Elemental Mayhem builder (2026-12-21) | Every new or redrawn effect and effect animation comes from `game/tools/vfx/elemental_mayhem`, not PixelLab or pixelfx, so it matches the spells. Characters, enemies, tiles, props and UI stay with PixelLab. Effects already in the game stay until they are redrawn. |
 | Kiana is a Spellblade Guardian | Swordplay and magic share the spotlight. The revised starter spells are Healing Bloom, Fire Breath, Ice Spikes and Divine Shield. |
 | Secrets reward careful observation (desert and dungeons only since 2026-12-17) | Use subtle environmental clues that players can discover without explicit directions. |
 | The Living World begins in Willowbrook and Sunleaf Woods | Leave the desert for a later pass. |

@@ -4,7 +4,7 @@ description: "Plan PixelLab generation, reuse or review of Strive visual assets 
 ---
 
 Goal: every new or changed visual matches Kiana v2 and the existing tiles, and costs no more
-PixelLab units than it needs. The rule, measured reference and review table are in game/ART.md.
+PixelLab units than it needs. Effects are not made here: use the vfx skill. The rule, measured reference and review table are in game/ART.md.
 
 - Reuse before generating: check game/STUDIO.md's PixelLab inventory, the local art, the PixelLab
   library and pending jobs. A review-only task spends nothing.

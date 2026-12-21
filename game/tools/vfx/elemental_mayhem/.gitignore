@@ -1,0 +1,12 @@
+# What the builder draws. Finished parts go into the game with scripts/pack_builder.py
+/spells/
+/reactions/
+/shared/
+/previews/*
+!/previews/gallery.html
+!/previews/gallery.js
+/contact_sheets/
+/manifest.json
+/animation_events.json
+/coverage_report.csv
+/tools/validation_report.json

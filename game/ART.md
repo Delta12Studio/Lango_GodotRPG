@@ -10,7 +10,8 @@ the game: the same pixel resolution, sprite size, palette, outline style, shadin
 and proportions as Kiana and the existing tiles. This applies to every task unless
 the Lead Designer states in that task that they want something different.
 
-- Create every new asset with PixelLab, using existing sprites as style references
+- Draw every new effect with the [Elemental Mayhem builder](#new-effects).
+- Create every other new asset with PixelLab, using existing sprites as style references
   (Kiana v2 as `style_character_id`, or an approved in-game sprite or tile as the reference image).
 - Never mix in other styles, higher-resolution art or placeholder art in the final build.
 - Compare each new asset side by side with existing art at native scale before using it,
@@ -45,6 +46,15 @@ Lead Designer decision (2026-12-20): where the designer atlases and the native-s
 set overlapped, the designer atlases win. The native-size sheets in `assets/vfx/pixelfx/element/`
 (rendered by `tools/vfx/element_fx.mjs`) stay in the repo but the game does not play them.
 The five HUD element icons (`assets/ui/elements/`, PixelLab pixen 16x16) follow the normal rule.
+
+## New effects
+
+Lead Designer decision (2026-12-21): new effects and effect animations are drawn with the Lead
+Designer's own [Elemental Mayhem builder](tools/vfx/elemental_mayhem/README.md), which drew the
+directional spell set, so new work has the same palettes, outlines, light and 1x scale. Don't
+generate effects with PixelLab or take new ones from pixelfx. Its `source/GUIDE_*.md` files are the
+drawing rules. Soft alpha belongs only in the light, shadow, ground-stain and mist layers, as those guides say.
+The [vfx skill](../.claude/skills/vfx/SKILL.md) has the steps from script to game.
 
 ## Known art debt
 

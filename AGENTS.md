@@ -59,6 +59,10 @@ the only approved exception (element magic effects) are in
 for a task. `game/tools/qa/art_lint.py` checks the measurable part (alpha, palette, size); the
 side-by-side look still needs an eye.
 
+New or changed effects and their animations are drawn with the Lead Designer's Elemental Mayhem
+builder ([game/tools/vfx/elemental_mayhem](game/tools/vfx/elemental_mayhem/README.md)) instead, so
+they match the spells. Steps: the [vfx skill](.claude/skills/vfx/SKILL.md).
+
 ## QA gate (Lead Designer, binding)
 
 Two independent checks stand between a change and `main`:

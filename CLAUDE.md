@@ -14,6 +14,8 @@ For Claude in particular:
 - Run the `qa-tester` subagent once before opening a pull request, and put its report in the
   PR description. Run it again only if game code, scenes or art changed after that report.
 - Ask the `world-logic` subagent to review new or changed puzzles, secrets and routes.
-- New art follows [game/ART.md](game/ART.md#style-rule-lead-designer-binding), made with PixelLab
+- New or changed effects and effect animations are drawn with the Elemental Mayhem builder: use the
+  [vfx skill](.claude/skills/vfx/SKILL.md).
+- Other new art follows [game/ART.md](game/ART.md#style-rule-lead-designer-binding), made with PixelLab
   from existing sprites as references; the Lead Designer can waive it for a task.
 - Pull requests are reviewed against [REVIEW.md](REVIEW.md).
