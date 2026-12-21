@@ -1,0 +1,1257 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/east/frame_000.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/east/frame_001.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/east/frame_002.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/east/frame_000.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/east/frame_001.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/east/frame_002.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/east/frame_003.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_hold/east/frame_001.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/east/frame_000.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/east/frame_001.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/east/frame_002.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/east/frame_000.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/east/frame_000.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/east/frame_001.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/east/frame_002.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/east/frame_003.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/east/frame_004.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/east/frame_005.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/east/frame_006.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/east/frame_007.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_000.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_001.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_002.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_003.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_004.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/east/frame_005.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_000.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_001.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_002.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_003.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_004.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_005.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_006.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/east/frame_007.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_000.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_001.png" id="36"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/east/frame_005.png" id="37"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/south/frame_000.png" id="38"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/south/frame_001.png" id="39"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/south/frame_002.png" id="40"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/south/frame_000.png" id="41"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/south/frame_001.png" id="42"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/south/frame_002.png" id="43"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/south/frame_003.png" id="44"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_hold/south/frame_001.png" id="45"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/south/frame_000.png" id="46"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/south/frame_001.png" id="47"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/south/frame_002.png" id="48"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/south/frame_000.png" id="49"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/south/frame_000.png" id="50"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/south/frame_001.png" id="51"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/south/frame_002.png" id="52"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/south/frame_003.png" id="53"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/south/frame_004.png" id="54"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/south/frame_005.png" id="55"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/south/frame_006.png" id="56"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/south/frame_007.png" id="57"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_000.png" id="58"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_001.png" id="59"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_002.png" id="60"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_003.png" id="61"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_004.png" id="62"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/south/frame_005.png" id="63"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_000.png" id="64"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_001.png" id="65"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_002.png" id="66"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_003.png" id="67"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_004.png" id="68"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_005.png" id="69"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_006.png" id="70"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/south/frame_007.png" id="71"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/SE/frame_000.png" id="72"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/SE/frame_001.png" id="73"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/SE/frame_005.png" id="74"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_charge/S/frame_000.png" id="75"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_charge/S/frame_001.png" id="76"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/S/frame_000.png" id="77"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/S/frame_002.png" id="78"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/S/frame_003.png" id="79"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/S/frame_000.png" id="80"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/S/frame_001.png" id="81"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/S/frame_002.png" id="82"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/S/frame_003.png" id="83"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/S/frame_004.png" id="84"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/S/frame_005.png" id="85"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/S/frame_006.png" id="86"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/S/frame_007.png" id="87"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_raise/S/frame_000.png" id="88"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_raise/S/frame_001.png" id="89"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_raise/S/frame_002.png" id="90"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/S/frame_000.png" id="91"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/S/frame_001.png" id="92"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/S/frame_002.png" id="93"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/S/frame_003.png" id="94"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/S/frame_004.png" id="95"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/S/frame_005.png" id="96"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/S/frame_000.png" id="97"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/S/frame_001.png" id="98"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/S/frame_005.png" id="99"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_charge/SW/frame_000.png" id="100"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_charge/SW/frame_001.png" id="101"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_charge/SW/frame_002.png" id="102"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/SW/frame_000.png" id="103"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/SW/frame_001.png" id="104"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/SW/frame_002.png" id="105"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/SW/frame_003.png" id="106"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_hold/SW/frame_001.png" id="107"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_area/SW/frame_000.png" id="108"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_area/SW/frame_001.png" id="109"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_area/SW/frame_002.png" id="110"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_area/SW/frame_007.png" id="111"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/SW/frame_000.png" id="112"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/SW/frame_001.png" id="113"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/SW/frame_002.png" id="114"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/SW/frame_003.png" id="115"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/SW/frame_004.png" id="116"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/SW/frame_005.png" id="117"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/SW/frame_006.png" id="118"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/SW/frame_007.png" id="119"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/SW/frame_000.png" id="120"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/SW/frame_001.png" id="121"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/SW/frame_002.png" id="122"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/SW/frame_003.png" id="123"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/SW/frame_004.png" id="124"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/SW/frame_005.png" id="125"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/SW/frame_000.png" id="126"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/SW/frame_001.png" id="127"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/SW/frame_002.png" id="128"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/SW/frame_003.png" id="129"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/SW/frame_004.png" id="130"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/SW/frame_005.png" id="131"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/SW/frame_006.png" id="132"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/SW/frame_007.png" id="133"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/SW/frame_000.png" id="134"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/SW/frame_001.png" id="135"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/SW/frame_005.png" id="136"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/west/frame_000.png" id="137"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/west/frame_001.png" id="138"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/west/frame_002.png" id="139"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/W/frame_000.png" id="140"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/W/frame_001.png" id="141"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/W/frame_002.png" id="142"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/W/frame_003.png" id="143"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_hold/W/frame_001.png" id="144"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/west/frame_000.png" id="145"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/west/frame_001.png" id="146"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/west/frame_002.png" id="147"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/west/frame_000.png" id="148"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/west/frame_000.png" id="149"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/west/frame_001.png" id="150"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/west/frame_002.png" id="151"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/west/frame_003.png" id="152"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/west/frame_004.png" id="153"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/west/frame_005.png" id="154"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/west/frame_006.png" id="155"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/west/frame_007.png" id="156"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_000.png" id="157"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_001.png" id="158"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_002.png" id="159"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_003.png" id="160"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_004.png" id="161"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/west/frame_005.png" id="162"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_000.png" id="163"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_001.png" id="164"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_002.png" id="165"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_003.png" id="166"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_004.png" id="167"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_005.png" id="168"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_006.png" id="169"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/west/frame_007.png" id="170"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_000.png" id="171"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_001.png" id="172"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/bow/west/frame_005.png" id="173"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/north/frame_000.png" id="174"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/north/frame_001.png" id="175"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_charge/north/frame_002.png" id="176"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/NW/frame_001.png" id="177"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/NW/frame_003.png" id="178"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_hold/NW/frame_001.png" id="179"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/north/frame_000.png" id="180"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/north/frame_001.png" id="181"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_raise/north/frame_002.png" id="182"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/idle/north/frame_000.png" id="183"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/north/frame_000.png" id="184"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/north/frame_001.png" id="185"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/north/frame_002.png" id="186"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/north/frame_003.png" id="187"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/north/frame_004.png" id="188"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/north/frame_005.png" id="189"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/north/frame_006.png" id="190"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/imbue_sword/north/frame_007.png" id="191"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_000.png" id="192"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_001.png" id="193"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/NW/frame_002.png" id="194"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/NW/frame_003.png" id="195"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_004.png" id="196"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/attack/north/frame_005.png" id="197"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_000.png" id="198"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_001.png" id="199"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_002.png" id="200"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_003.png" id="201"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_004.png" id="202"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_005.png" id="203"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_006.png" id="204"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/spin/north/frame_007.png" id="205"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/NW/frame_000.png" id="206"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/NW/frame_001.png" id="207"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/NW/frame_005.png" id="208"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/north/frame_003.png" id="209"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_hold/north/frame_001.png" id="210"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/N/frame_000.png" id="211"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/animations/cast_forward/north/frame_002.png" id="212"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/N/frame_000.png" id="213"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/N/frame_001.png" id="214"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/N/frame_002.png" id="215"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/N/frame_003.png" id="216"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/N/frame_004.png" id="217"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/N/frame_005.png" id="218"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/N/frame_006.png" id="219"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/N/frame_007.png" id="220"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_raise/N/frame_000.png" id="221"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_raise/N/frame_001.png" id="222"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_raise/N/frame_002.png" id="223"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/N/frame_000.png" id="224"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/N/frame_001.png" id="225"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/N/frame_002.png" id="226"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/N/frame_003.png" id="227"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/N/frame_004.png" id="228"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/N/frame_005.png" id="229"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/N/frame_000.png" id="230"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/N/frame_001.png" id="231"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/N/frame_005.png" id="232"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_charge/NE/frame_000.png" id="233"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_charge/NE/frame_001.png" id="234"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_charge/NE/frame_002.png" id="235"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/NE/frame_001.png" id="236"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_forward/NE/frame_003.png" id="237"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_hold/NE/frame_001.png" id="238"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_area/NE/frame_000.png" id="239"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_area/NE/frame_001.png" id="240"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_area/NE/frame_002.png" id="241"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/cast_area/NE/frame_007.png" id="242"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/NE/frame_000.png" id="243"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/NE/frame_001.png" id="244"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/NE/frame_002.png" id="245"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/NE/frame_003.png" id="246"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/NE/frame_004.png" id="247"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/NE/frame_005.png" id="248"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/NE/frame_006.png" id="249"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/imbue_sword/NE/frame_007.png" id="250"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/NE/frame_000.png" id="251"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/NE/frame_001.png" id="252"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/NE/frame_002.png" id="253"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/NE/frame_003.png" id="254"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/NE/frame_004.png" id="255"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/attack/NE/frame_005.png" id="256"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/NE/frame_000.png" id="257"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/NE/frame_001.png" id="258"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/NE/frame_002.png" id="259"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/NE/frame_003.png" id="260"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/NE/frame_004.png" id="261"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/NE/frame_005.png" id="262"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/NE/frame_006.png" id="263"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/spin/NE/frame_007.png" id="264"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/NE/frame_000.png" id="265"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/NE/frame_001.png" id="266"]
+[ext_resource type="Texture2D" path="res://assets/characters/kiana/directional/bow/NE/frame_005.png" id="267"]
+
+[resource]
+animations = [
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("1")},
+{"duration": 1.0, "texture": ExtResource("2")},
+{"duration": 1.0, "texture": ExtResource("3")},
+{"duration": 1.0, "texture": ExtResource("2")}
+], "loop": 1, "name": &"magic_cast_charge_E", "speed": 8.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("4")},
+{"duration": 1.0, "texture": ExtResource("5")},
+{"duration": 1.0, "texture": ExtResource("6")},
+{"duration": 1.0, "texture": ExtResource("7")}
+], "loop": 0, "name": &"magic_cast_forward_E", "speed": 20.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("7")},
+{"duration": 1.0, "texture": ExtResource("8")}
+], "loop": 1, "name": &"magic_cast_hold_E", "speed": 6.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("9")},
+{"duration": 1.0, "texture": ExtResource("10")},
+{"duration": 1.0, "texture": ExtResource("11")},
+{"duration": 1.0, "texture": ExtResource("2")},
+{"duration": 1.0, "texture": ExtResource("6")},
+{"duration": 1.0, "texture": ExtResource("7")},
+{"duration": 1.0, "texture": ExtResource("8")},
+{"duration": 1.0, "texture": ExtResource("12")}
+], "loop": 0, "name": &"magic_cast_area_E", "speed": 18.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("13")},
+{"duration": 1.0, "texture": ExtResource("14")},
+{"duration": 1.0, "texture": ExtResource("15")},
+{"duration": 1.0, "texture": ExtResource("16")},
+{"duration": 1.0, "texture": ExtResource("17")},
+{"duration": 1.0, "texture": ExtResource("18")},
+{"duration": 1.0, "texture": ExtResource("19")},
+{"duration": 1.0, "texture": ExtResource("20")}
+], "loop": 0, "name": &"magic_imbue_sword_E", "speed": 16.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("9")},
+{"duration": 1.0, "texture": ExtResource("10")},
+{"duration": 1.0, "texture": ExtResource("11")}
+], "loop": 0, "name": &"magic_cast_raise_E", "speed": 16.0},
+{"frames": [
+{"duration": 29.0, "texture": ExtResource("21")},
+{"duration": 29.0, "texture": ExtResource("21")},
+{"duration": 25.0, "texture": ExtResource("22")},
+{"duration": 17.0, "texture": ExtResource("22")},
+{"duration": 17.0, "texture": ExtResource("22")},
+{"duration": 16.0, "texture": ExtResource("23")},
+{"duration": 17.0, "texture": ExtResource("23")},
+{"duration": 25.0, "texture": ExtResource("23")},
+{"duration": 29.0, "texture": ExtResource("24")},
+{"duration": 29.0, "texture": ExtResource("24")},
+{"duration": 29.0, "texture": ExtResource("25")},
+{"duration": 30.0, "texture": ExtResource("25")},
+{"duration": 28.0, "texture": ExtResource("26")},
+{"duration": 30.0, "texture": ExtResource("26")}
+], "loop": 0, "name": &"magic_slash_1_E", "speed": 1000.0},
+{"frames": [
+{"duration": 42.0, "texture": ExtResource("26")},
+{"duration": 41.0, "texture": ExtResource("25")},
+{"duration": 17.0, "texture": ExtResource("24")},
+{"duration": 17.0, "texture": ExtResource("23")},
+{"duration": 16.0, "texture": ExtResource("23")},
+{"duration": 17.0, "texture": ExtResource("22")},
+{"duration": 25.0, "texture": ExtResource("22")},
+{"duration": 29.0, "texture": ExtResource("22")},
+{"duration": 29.0, "texture": ExtResource("22")},
+{"duration": 29.0, "texture": ExtResource("21")},
+{"duration": 30.0, "texture": ExtResource("21")},
+{"duration": 29.0, "texture": ExtResource("21")},
+{"duration": 30.0, "texture": ExtResource("26")},
+{"duration": 32.0, "texture": ExtResource("26")}
+], "loop": 0, "name": &"magic_slash_2_E", "speed": 1000.0},
+{"frames": [
+{"duration": 50.0, "texture": ExtResource("21")},
+{"duration": 50.0, "texture": ExtResource("21")},
+{"duration": 50.0, "texture": ExtResource("22")},
+{"duration": 17.0, "texture": ExtResource("22")},
+{"duration": 16.0, "texture": ExtResource("22")},
+{"duration": 17.0, "texture": ExtResource("22")},
+{"duration": 17.0, "texture": ExtResource("23")},
+{"duration": 16.0, "texture": ExtResource("23")},
+{"duration": 34.0, "texture": ExtResource("23")},
+{"duration": 33.0, "texture": ExtResource("23")},
+{"duration": 33.0, "texture": ExtResource("24")},
+{"duration": 34.0, "texture": ExtResource("24")},
+{"duration": 33.0, "texture": ExtResource("24")},
+{"duration": 33.0, "texture": ExtResource("25")},
+{"duration": 34.0, "texture": ExtResource("25")},
+{"duration": 33.0, "texture": ExtResource("25")},
+{"duration": 50.0, "texture": ExtResource("26")},
+{"duration": 50.0, "texture": ExtResource("26")}
+], "loop": 0, "name": &"magic_slash_3_E", "speed": 1000.0},
+{"frames": [
+{"duration": 33.0, "texture": ExtResource("27")},
+{"duration": 34.0, "texture": ExtResource("27")},
+{"duration": 16.0, "texture": ExtResource("27")},
+{"duration": 17.0, "texture": ExtResource("28")},
+{"duration": 17.0, "texture": ExtResource("28")},
+{"duration": 16.0, "texture": ExtResource("28")},
+{"duration": 17.0, "texture": ExtResource("28")},
+{"duration": 17.0, "texture": ExtResource("28")},
+{"duration": 16.0, "texture": ExtResource("29")},
+{"duration": 17.0, "texture": ExtResource("29")},
+{"duration": 17.0, "texture": ExtResource("29")},
+{"duration": 16.0, "texture": ExtResource("29")},
+{"duration": 42.0, "texture": ExtResource("30")},
+{"duration": 42.0, "texture": ExtResource("30")},
+{"duration": 41.0, "texture": ExtResource("31")},
+{"duration": 42.0, "texture": ExtResource("31")},
+{"duration": 42.0, "texture": ExtResource("32")},
+{"duration": 41.0, "texture": ExtResource("32")},
+{"duration": 34.0, "texture": ExtResource("33")},
+{"duration": 33.0, "texture": ExtResource("33")},
+{"duration": 42.0, "texture": ExtResource("34")},
+{"duration": 41.0, "texture": ExtResource("34")}
+], "loop": 0, "name": &"magic_spin_E", "speed": 1000.0},
+{"frames": [
+{"duration": 60.0, "texture": ExtResource("35")},
+{"duration": 60.0, "texture": ExtResource("36")},
+{"duration": 80.0, "texture": ExtResource("37")},
+{"duration": 160.0, "texture": ExtResource("36")}
+], "loop": 0, "name": &"magic_bow_E", "speed": 1000.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("38")},
+{"duration": 1.0, "texture": ExtResource("39")},
+{"duration": 1.0, "texture": ExtResource("40")},
+{"duration": 1.0, "texture": ExtResource("39")}
+], "loop": 1, "name": &"magic_cast_charge_SE", "speed": 8.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("41")},
+{"duration": 1.0, "texture": ExtResource("42")},
+{"duration": 1.0, "texture": ExtResource("43")},
+{"duration": 1.0, "texture": ExtResource("44")}
+], "loop": 0, "name": &"magic_cast_forward_SE", "speed": 20.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("44")},
+{"duration": 1.0, "texture": ExtResource("45")}
+], "loop": 1, "name": &"magic_cast_hold_SE", "speed": 6.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("46")},
+{"duration": 1.0, "texture": ExtResource("47")},
+{"duration": 1.0, "texture": ExtResource("48")},
+{"duration": 1.0, "texture": ExtResource("39")},
+{"duration": 1.0, "texture": ExtResource("43")},
+{"duration": 1.0, "texture": ExtResource("44")},
+{"duration": 1.0, "texture": ExtResource("45")},
+{"duration": 1.0, "texture": ExtResource("49")}
+], "loop": 0, "name": &"magic_cast_area_SE", "speed": 18.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("50")},
+{"duration": 1.0, "texture": ExtResource("51")},
+{"duration": 1.0, "texture": ExtResource("52")},
+{"duration": 1.0, "texture": ExtResource("53")},
+{"duration": 1.0, "texture": ExtResource("54")},
+{"duration": 1.0, "texture": ExtResource("55")},
+{"duration": 1.0, "texture": ExtResource("56")},
+{"duration": 1.0, "texture": ExtResource("57")}
+], "loop": 0, "name": &"magic_imbue_sword_SE", "speed": 16.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("46")},
+{"duration": 1.0, "texture": ExtResource("47")},
+{"duration": 1.0, "texture": ExtResource("48")}
+], "loop": 0, "name": &"magic_cast_raise_SE", "speed": 16.0},
+{"frames": [
+{"duration": 29.0, "texture": ExtResource("58")},
+{"duration": 29.0, "texture": ExtResource("58")},
+{"duration": 25.0, "texture": ExtResource("59")},
+{"duration": 17.0, "texture": ExtResource("59")},
+{"duration": 17.0, "texture": ExtResource("59")},
+{"duration": 16.0, "texture": ExtResource("60")},
+{"duration": 17.0, "texture": ExtResource("60")},
+{"duration": 25.0, "texture": ExtResource("60")},
+{"duration": 29.0, "texture": ExtResource("61")},
+{"duration": 29.0, "texture": ExtResource("61")},
+{"duration": 29.0, "texture": ExtResource("62")},
+{"duration": 30.0, "texture": ExtResource("62")},
+{"duration": 28.0, "texture": ExtResource("63")},
+{"duration": 30.0, "texture": ExtResource("63")}
+], "loop": 0, "name": &"magic_slash_1_SE", "speed": 1000.0},
+{"frames": [
+{"duration": 42.0, "texture": ExtResource("63")},
+{"duration": 41.0, "texture": ExtResource("62")},
+{"duration": 17.0, "texture": ExtResource("61")},
+{"duration": 17.0, "texture": ExtResource("60")},
+{"duration": 16.0, "texture": ExtResource("60")},
+{"duration": 17.0, "texture": ExtResource("59")},
+{"duration": 25.0, "texture": ExtResource("59")},
+{"duration": 29.0, "texture": ExtResource("59")},
+{"duration": 29.0, "texture": ExtResource("59")},
+{"duration": 29.0, "texture": ExtResource("58")},
+{"duration": 30.0, "texture": ExtResource("58")},
+{"duration": 29.0, "texture": ExtResource("58")},
+{"duration": 30.0, "texture": ExtResource("63")},
+{"duration": 32.0, "texture": ExtResource("63")}
+], "loop": 0, "name": &"magic_slash_2_SE", "speed": 1000.0},
+{"frames": [
+{"duration": 50.0, "texture": ExtResource("58")},
+{"duration": 50.0, "texture": ExtResource("58")},
+{"duration": 50.0, "texture": ExtResource("59")},
+{"duration": 17.0, "texture": ExtResource("59")},
+{"duration": 16.0, "texture": ExtResource("59")},
+{"duration": 17.0, "texture": ExtResource("59")},
+{"duration": 17.0, "texture": ExtResource("60")},
+{"duration": 16.0, "texture": ExtResource("60")},
+{"duration": 34.0, "texture": ExtResource("60")},
+{"duration": 33.0, "texture": ExtResource("60")},
+{"duration": 33.0, "texture": ExtResource("61")},
+{"duration": 34.0, "texture": ExtResource("61")},
+{"duration": 33.0, "texture": ExtResource("61")},
+{"duration": 33.0, "texture": ExtResource("62")},
+{"duration": 34.0, "texture": ExtResource("62")},
+{"duration": 33.0, "texture": ExtResource("62")},
+{"duration": 50.0, "texture": ExtResource("63")},
+{"duration": 50.0, "texture": ExtResource("63")}
+], "loop": 0, "name": &"magic_slash_3_SE", "speed": 1000.0},
+{"frames": [
+{"duration": 33.0, "texture": ExtResource("64")},
+{"duration": 34.0, "texture": ExtResource("64")},
+{"duration": 16.0, "texture": ExtResource("64")},
+{"duration": 17.0, "texture": ExtResource("65")},
+{"duration": 17.0, "texture": ExtResource("65")},
+{"duration": 16.0, "texture": ExtResource("65")},
+{"duration": 17.0, "texture": ExtResource("65")},
+{"duration": 17.0, "texture": ExtResource("65")},
+{"duration": 16.0, "texture": ExtResource("66")},
+{"duration": 17.0, "texture": ExtResource("66")},
+{"duration": 17.0, "texture": ExtResource("66")},
+{"duration": 16.0, "texture": ExtResource("66")},
+{"duration": 42.0, "texture": ExtResource("67")},
+{"duration": 42.0, "texture": ExtResource("67")},
+{"duration": 41.0, "texture": ExtResource("68")},
+{"duration": 42.0, "texture": ExtResource("68")},
+{"duration": 42.0, "texture": ExtResource("69")},
+{"duration": 41.0, "texture": ExtResource("69")},
+{"duration": 34.0, "texture": ExtResource("70")},
+{"duration": 33.0, "texture": ExtResource("70")},
+{"duration": 42.0, "texture": ExtResource("71")},
+{"duration": 41.0, "texture": ExtResource("71")}
+], "loop": 0, "name": &"magic_spin_SE", "speed": 1000.0},
+{"frames": [
+{"duration": 60.0, "texture": ExtResource("72")},
+{"duration": 60.0, "texture": ExtResource("73")},
+{"duration": 80.0, "texture": ExtResource("74")},
+{"duration": 160.0, "texture": ExtResource("73")}
+], "loop": 0, "name": &"magic_bow_SE", "speed": 1000.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("75")},
+{"duration": 1.0, "texture": ExtResource("76")},
+{"duration": 1.0, "texture": ExtResource("75")},
+{"duration": 1.0, "texture": ExtResource("76")}
+], "loop": 1, "name": &"magic_cast_charge_S", "speed": 8.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("77")},
+{"duration": 1.0, "texture": ExtResource("75")},
+{"duration": 1.0, "texture": ExtResource("78")},
+{"duration": 1.0, "texture": ExtResource("79")}
+], "loop": 0, "name": &"magic_cast_forward_S", "speed": 20.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("79")},
+{"duration": 1.0, "texture": ExtResource("78")}
+], "loop": 1, "name": &"magic_cast_hold_S", "speed": 6.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("77")},
+{"duration": 1.0, "texture": ExtResource("75")},
+{"duration": 1.0, "texture": ExtResource("75")},
+{"duration": 1.0, "texture": ExtResource("76")},
+{"duration": 1.0, "texture": ExtResource("78")},
+{"duration": 1.0, "texture": ExtResource("79")},
+{"duration": 1.0, "texture": ExtResource("78")},
+{"duration": 1.0, "texture": ExtResource("77")}
+], "loop": 0, "name": &"magic_cast_area_S", "speed": 18.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("80")},
+{"duration": 1.0, "texture": ExtResource("81")},
+{"duration": 1.0, "texture": ExtResource("82")},
+{"duration": 1.0, "texture": ExtResource("83")},
+{"duration": 1.0, "texture": ExtResource("84")},
+{"duration": 1.0, "texture": ExtResource("85")},
+{"duration": 1.0, "texture": ExtResource("86")},
+{"duration": 1.0, "texture": ExtResource("87")}
+], "loop": 0, "name": &"magic_imbue_sword_S", "speed": 16.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("88")},
+{"duration": 1.0, "texture": ExtResource("89")},
+{"duration": 1.0, "texture": ExtResource("90")}
+], "loop": 0, "name": &"magic_cast_raise_S", "speed": 16.0},
+{"frames": [
+{"duration": 29.0, "texture": ExtResource("91")},
+{"duration": 29.0, "texture": ExtResource("91")},
+{"duration": 25.0, "texture": ExtResource("92")},
+{"duration": 17.0, "texture": ExtResource("92")},
+{"duration": 17.0, "texture": ExtResource("92")},
+{"duration": 16.0, "texture": ExtResource("93")},
+{"duration": 17.0, "texture": ExtResource("93")},
+{"duration": 25.0, "texture": ExtResource("93")},
+{"duration": 29.0, "texture": ExtResource("94")},
+{"duration": 29.0, "texture": ExtResource("94")},
+{"duration": 29.0, "texture": ExtResource("95")},
+{"duration": 30.0, "texture": ExtResource("95")},
+{"duration": 28.0, "texture": ExtResource("96")},
+{"duration": 30.0, "texture": ExtResource("96")}
+], "loop": 0, "name": &"magic_slash_1_S", "speed": 1000.0},
+{"frames": [
+{"duration": 42.0, "texture": ExtResource("96")},
+{"duration": 41.0, "texture": ExtResource("95")},
+{"duration": 17.0, "texture": ExtResource("94")},
+{"duration": 17.0, "texture": ExtResource("93")},
+{"duration": 16.0, "texture": ExtResource("93")},
+{"duration": 17.0, "texture": ExtResource("92")},
+{"duration": 25.0, "texture": ExtResource("92")},
+{"duration": 29.0, "texture": ExtResource("92")},
+{"duration": 29.0, "texture": ExtResource("92")},
+{"duration": 29.0, "texture": ExtResource("91")},
+{"duration": 30.0, "texture": ExtResource("91")},
+{"duration": 29.0, "texture": ExtResource("91")},
+{"duration": 30.0, "texture": ExtResource("96")},
+{"duration": 32.0, "texture": ExtResource("96")}
+], "loop": 0, "name": &"magic_slash_2_S", "speed": 1000.0},
+{"frames": [
+{"duration": 50.0, "texture": ExtResource("91")},
+{"duration": 50.0, "texture": ExtResource("91")},
+{"duration": 50.0, "texture": ExtResource("92")},
+{"duration": 17.0, "texture": ExtResource("92")},
+{"duration": 16.0, "texture": ExtResource("92")},
+{"duration": 17.0, "texture": ExtResource("92")},
+{"duration": 17.0, "texture": ExtResource("93")},
+{"duration": 16.0, "texture": ExtResource("93")},
+{"duration": 34.0, "texture": ExtResource("93")},
+{"duration": 33.0, "texture": ExtResource("93")},
+{"duration": 33.0, "texture": ExtResource("94")},
+{"duration": 34.0, "texture": ExtResource("94")},
+{"duration": 33.0, "texture": ExtResource("94")},
+{"duration": 33.0, "texture": ExtResource("95")},
+{"duration": 34.0, "texture": ExtResource("95")},
+{"duration": 33.0, "texture": ExtResource("95")},
+{"duration": 50.0, "texture": ExtResource("96")},
+{"duration": 50.0, "texture": ExtResource("96")}
+], "loop": 0, "name": &"magic_slash_3_S", "speed": 1000.0},
+{"frames": [
+{"duration": 33.0, "texture": ExtResource("64")},
+{"duration": 34.0, "texture": ExtResource("64")},
+{"duration": 16.0, "texture": ExtResource("64")},
+{"duration": 17.0, "texture": ExtResource("65")},
+{"duration": 17.0, "texture": ExtResource("65")},
+{"duration": 16.0, "texture": ExtResource("65")},
+{"duration": 17.0, "texture": ExtResource("65")},
+{"duration": 17.0, "texture": ExtResource("65")},
+{"duration": 16.0, "texture": ExtResource("66")},
+{"duration": 17.0, "texture": ExtResource("66")},
+{"duration": 17.0, "texture": ExtResource("66")},
+{"duration": 16.0, "texture": ExtResource("66")},
+{"duration": 42.0, "texture": ExtResource("67")},
+{"duration": 42.0, "texture": ExtResource("67")},
+{"duration": 41.0, "texture": ExtResource("68")},
+{"duration": 42.0, "texture": ExtResource("68")},
+{"duration": 42.0, "texture": ExtResource("69")},
+{"duration": 41.0, "texture": ExtResource("69")},
+{"duration": 34.0, "texture": ExtResource("70")},
+{"duration": 33.0, "texture": ExtResource("70")},
+{"duration": 42.0, "texture": ExtResource("71")},
+{"duration": 41.0, "texture": ExtResource("71")}
+], "loop": 0, "name": &"magic_spin_S", "speed": 1000.0},
+{"frames": [
+{"duration": 60.0, "texture": ExtResource("97")},
+{"duration": 60.0, "texture": ExtResource("98")},
+{"duration": 80.0, "texture": ExtResource("99")},
+{"duration": 160.0, "texture": ExtResource("98")}
+], "loop": 0, "name": &"magic_bow_S", "speed": 1000.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("100")},
+{"duration": 1.0, "texture": ExtResource("101")},
+{"duration": 1.0, "texture": ExtResource("102")},
+{"duration": 1.0, "texture": ExtResource("101")}
+], "loop": 1, "name": &"magic_cast_charge_SW", "speed": 8.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("103")},
+{"duration": 1.0, "texture": ExtResource("104")},
+{"duration": 1.0, "texture": ExtResource("105")},
+{"duration": 1.0, "texture": ExtResource("106")}
+], "loop": 0, "name": &"magic_cast_forward_SW", "speed": 20.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("106")},
+{"duration": 1.0, "texture": ExtResource("107")}
+], "loop": 1, "name": &"magic_cast_hold_SW", "speed": 6.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("108")},
+{"duration": 1.0, "texture": ExtResource("109")},
+{"duration": 1.0, "texture": ExtResource("110")},
+{"duration": 1.0, "texture": ExtResource("101")},
+{"duration": 1.0, "texture": ExtResource("105")},
+{"duration": 1.0, "texture": ExtResource("106")},
+{"duration": 1.0, "texture": ExtResource("107")},
+{"duration": 1.0, "texture": ExtResource("111")}
+], "loop": 0, "name": &"magic_cast_area_SW", "speed": 18.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("112")},
+{"duration": 1.0, "texture": ExtResource("113")},
+{"duration": 1.0, "texture": ExtResource("114")},
+{"duration": 1.0, "texture": ExtResource("115")},
+{"duration": 1.0, "texture": ExtResource("116")},
+{"duration": 1.0, "texture": ExtResource("117")},
+{"duration": 1.0, "texture": ExtResource("118")},
+{"duration": 1.0, "texture": ExtResource("119")}
+], "loop": 0, "name": &"magic_imbue_sword_SW", "speed": 16.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("108")},
+{"duration": 1.0, "texture": ExtResource("109")},
+{"duration": 1.0, "texture": ExtResource("110")}
+], "loop": 0, "name": &"magic_cast_raise_SW", "speed": 16.0},
+{"frames": [
+{"duration": 29.0, "texture": ExtResource("120")},
+{"duration": 29.0, "texture": ExtResource("120")},
+{"duration": 25.0, "texture": ExtResource("121")},
+{"duration": 17.0, "texture": ExtResource("121")},
+{"duration": 17.0, "texture": ExtResource("121")},
+{"duration": 16.0, "texture": ExtResource("122")},
+{"duration": 17.0, "texture": ExtResource("122")},
+{"duration": 25.0, "texture": ExtResource("122")},
+{"duration": 29.0, "texture": ExtResource("123")},
+{"duration": 29.0, "texture": ExtResource("123")},
+{"duration": 29.0, "texture": ExtResource("124")},
+{"duration": 30.0, "texture": ExtResource("124")},
+{"duration": 28.0, "texture": ExtResource("125")},
+{"duration": 30.0, "texture": ExtResource("125")}
+], "loop": 0, "name": &"magic_slash_1_SW", "speed": 1000.0},
+{"frames": [
+{"duration": 42.0, "texture": ExtResource("125")},
+{"duration": 41.0, "texture": ExtResource("124")},
+{"duration": 17.0, "texture": ExtResource("123")},
+{"duration": 17.0, "texture": ExtResource("122")},
+{"duration": 16.0, "texture": ExtResource("122")},
+{"duration": 17.0, "texture": ExtResource("121")},
+{"duration": 25.0, "texture": ExtResource("121")},
+{"duration": 29.0, "texture": ExtResource("121")},
+{"duration": 29.0, "texture": ExtResource("121")},
+{"duration": 29.0, "texture": ExtResource("120")},
+{"duration": 30.0, "texture": ExtResource("120")},
+{"duration": 29.0, "texture": ExtResource("120")},
+{"duration": 30.0, "texture": ExtResource("125")},
+{"duration": 32.0, "texture": ExtResource("125")}
+], "loop": 0, "name": &"magic_slash_2_SW", "speed": 1000.0},
+{"frames": [
+{"duration": 50.0, "texture": ExtResource("120")},
+{"duration": 50.0, "texture": ExtResource("120")},
+{"duration": 50.0, "texture": ExtResource("121")},
+{"duration": 17.0, "texture": ExtResource("121")},
+{"duration": 16.0, "texture": ExtResource("121")},
+{"duration": 17.0, "texture": ExtResource("121")},
+{"duration": 17.0, "texture": ExtResource("122")},
+{"duration": 16.0, "texture": ExtResource("122")},
+{"duration": 34.0, "texture": ExtResource("122")},
+{"duration": 33.0, "texture": ExtResource("122")},
+{"duration": 33.0, "texture": ExtResource("123")},
+{"duration": 34.0, "texture": ExtResource("123")},
+{"duration": 33.0, "texture": ExtResource("123")},
+{"duration": 33.0, "texture": ExtResource("124")},
+{"duration": 34.0, "texture": ExtResource("124")},
+{"duration": 33.0, "texture": ExtResource("124")},
+{"duration": 50.0, "texture": ExtResource("125")},
+{"duration": 50.0, "texture": ExtResource("125")}
+], "loop": 0, "name": &"magic_slash_3_SW", "speed": 1000.0},
+{"frames": [
+{"duration": 33.0, "texture": ExtResource("126")},
+{"duration": 34.0, "texture": ExtResource("126")},
+{"duration": 16.0, "texture": ExtResource("126")},
+{"duration": 17.0, "texture": ExtResource("127")},
+{"duration": 17.0, "texture": ExtResource("127")},
+{"duration": 16.0, "texture": ExtResource("127")},
+{"duration": 17.0, "texture": ExtResource("127")},
+{"duration": 17.0, "texture": ExtResource("127")},
+{"duration": 16.0, "texture": ExtResource("128")},
+{"duration": 17.0, "texture": ExtResource("128")},
+{"duration": 17.0, "texture": ExtResource("128")},
+{"duration": 16.0, "texture": ExtResource("128")},
+{"duration": 42.0, "texture": ExtResource("129")},
+{"duration": 42.0, "texture": ExtResource("129")},
+{"duration": 41.0, "texture": ExtResource("130")},
+{"duration": 42.0, "texture": ExtResource("130")},
+{"duration": 42.0, "texture": ExtResource("131")},
+{"duration": 41.0, "texture": ExtResource("131")},
+{"duration": 34.0, "texture": ExtResource("132")},
+{"duration": 33.0, "texture": ExtResource("132")},
+{"duration": 42.0, "texture": ExtResource("133")},
+{"duration": 41.0, "texture": ExtResource("133")}
+], "loop": 0, "name": &"magic_spin_SW", "speed": 1000.0},
+{"frames": [
+{"duration": 60.0, "texture": ExtResource("134")},
+{"duration": 60.0, "texture": ExtResource("135")},
+{"duration": 80.0, "texture": ExtResource("136")},
+{"duration": 160.0, "texture": ExtResource("135")}
+], "loop": 0, "name": &"magic_bow_SW", "speed": 1000.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("137")},
+{"duration": 1.0, "texture": ExtResource("138")},
+{"duration": 1.0, "texture": ExtResource("139")},
+{"duration": 1.0, "texture": ExtResource("138")}
+], "loop": 1, "name": &"magic_cast_charge_W", "speed": 8.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("140")},
+{"duration": 1.0, "texture": ExtResource("141")},
+{"duration": 1.0, "texture": ExtResource("142")},
+{"duration": 1.0, "texture": ExtResource("143")}
+], "loop": 0, "name": &"magic_cast_forward_W", "speed": 20.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("143")},
+{"duration": 1.0, "texture": ExtResource("144")}
+], "loop": 1, "name": &"magic_cast_hold_W", "speed": 6.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("145")},
+{"duration": 1.0, "texture": ExtResource("146")},
+{"duration": 1.0, "texture": ExtResource("147")},
+{"duration": 1.0, "texture": ExtResource("138")},
+{"duration": 1.0, "texture": ExtResource("142")},
+{"duration": 1.0, "texture": ExtResource("143")},
+{"duration": 1.0, "texture": ExtResource("144")},
+{"duration": 1.0, "texture": ExtResource("148")}
+], "loop": 0, "name": &"magic_cast_area_W", "speed": 18.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("149")},
+{"duration": 1.0, "texture": ExtResource("150")},
+{"duration": 1.0, "texture": ExtResource("151")},
+{"duration": 1.0, "texture": ExtResource("152")},
+{"duration": 1.0, "texture": ExtResource("153")},
+{"duration": 1.0, "texture": ExtResource("154")},
+{"duration": 1.0, "texture": ExtResource("155")},
+{"duration": 1.0, "texture": ExtResource("156")}
+], "loop": 0, "name": &"magic_imbue_sword_W", "speed": 16.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("145")},
+{"duration": 1.0, "texture": ExtResource("146")},
+{"duration": 1.0, "texture": ExtResource("147")}
+], "loop": 0, "name": &"magic_cast_raise_W", "speed": 16.0},
+{"frames": [
+{"duration": 29.0, "texture": ExtResource("157")},
+{"duration": 29.0, "texture": ExtResource("157")},
+{"duration": 25.0, "texture": ExtResource("158")},
+{"duration": 17.0, "texture": ExtResource("158")},
+{"duration": 17.0, "texture": ExtResource("158")},
+{"duration": 16.0, "texture": ExtResource("159")},
+{"duration": 17.0, "texture": ExtResource("159")},
+{"duration": 25.0, "texture": ExtResource("159")},
+{"duration": 29.0, "texture": ExtResource("160")},
+{"duration": 29.0, "texture": ExtResource("160")},
+{"duration": 29.0, "texture": ExtResource("161")},
+{"duration": 30.0, "texture": ExtResource("161")},
+{"duration": 28.0, "texture": ExtResource("162")},
+{"duration": 30.0, "texture": ExtResource("162")}
+], "loop": 0, "name": &"magic_slash_1_W", "speed": 1000.0},
+{"frames": [
+{"duration": 42.0, "texture": ExtResource("162")},
+{"duration": 41.0, "texture": ExtResource("161")},
+{"duration": 17.0, "texture": ExtResource("160")},
+{"duration": 17.0, "texture": ExtResource("159")},
+{"duration": 16.0, "texture": ExtResource("159")},
+{"duration": 17.0, "texture": ExtResource("158")},
+{"duration": 25.0, "texture": ExtResource("158")},
+{"duration": 29.0, "texture": ExtResource("158")},
+{"duration": 29.0, "texture": ExtResource("158")},
+{"duration": 29.0, "texture": ExtResource("157")},
+{"duration": 30.0, "texture": ExtResource("157")},
+{"duration": 29.0, "texture": ExtResource("157")},
+{"duration": 30.0, "texture": ExtResource("162")},
+{"duration": 32.0, "texture": ExtResource("162")}
+], "loop": 0, "name": &"magic_slash_2_W", "speed": 1000.0},
+{"frames": [
+{"duration": 50.0, "texture": ExtResource("157")},
+{"duration": 50.0, "texture": ExtResource("157")},
+{"duration": 50.0, "texture": ExtResource("158")},
+{"duration": 17.0, "texture": ExtResource("158")},
+{"duration": 16.0, "texture": ExtResource("158")},
+{"duration": 17.0, "texture": ExtResource("158")},
+{"duration": 17.0, "texture": ExtResource("159")},
+{"duration": 16.0, "texture": ExtResource("159")},
+{"duration": 34.0, "texture": ExtResource("159")},
+{"duration": 33.0, "texture": ExtResource("159")},
+{"duration": 33.0, "texture": ExtResource("160")},
+{"duration": 34.0, "texture": ExtResource("160")},
+{"duration": 33.0, "texture": ExtResource("160")},
+{"duration": 33.0, "texture": ExtResource("161")},
+{"duration": 34.0, "texture": ExtResource("161")},
+{"duration": 33.0, "texture": ExtResource("161")},
+{"duration": 50.0, "texture": ExtResource("162")},
+{"duration": 50.0, "texture": ExtResource("162")}
+], "loop": 0, "name": &"magic_slash_3_W", "speed": 1000.0},
+{"frames": [
+{"duration": 33.0, "texture": ExtResource("163")},
+{"duration": 34.0, "texture": ExtResource("163")},
+{"duration": 16.0, "texture": ExtResource("163")},
+{"duration": 17.0, "texture": ExtResource("164")},
+{"duration": 17.0, "texture": ExtResource("164")},
+{"duration": 16.0, "texture": ExtResource("164")},
+{"duration": 17.0, "texture": ExtResource("164")},
+{"duration": 17.0, "texture": ExtResource("164")},
+{"duration": 16.0, "texture": ExtResource("165")},
+{"duration": 17.0, "texture": ExtResource("165")},
+{"duration": 17.0, "texture": ExtResource("165")},
+{"duration": 16.0, "texture": ExtResource("165")},
+{"duration": 42.0, "texture": ExtResource("166")},
+{"duration": 42.0, "texture": ExtResource("166")},
+{"duration": 41.0, "texture": ExtResource("167")},
+{"duration": 42.0, "texture": ExtResource("167")},
+{"duration": 42.0, "texture": ExtResource("168")},
+{"duration": 41.0, "texture": ExtResource("168")},
+{"duration": 34.0, "texture": ExtResource("169")},
+{"duration": 33.0, "texture": ExtResource("169")},
+{"duration": 42.0, "texture": ExtResource("170")},
+{"duration": 41.0, "texture": ExtResource("170")}
+], "loop": 0, "name": &"magic_spin_W", "speed": 1000.0},
+{"frames": [
+{"duration": 60.0, "texture": ExtResource("171")},
+{"duration": 60.0, "texture": ExtResource("172")},
+{"duration": 80.0, "texture": ExtResource("173")},
+{"duration": 160.0, "texture": ExtResource("172")}
+], "loop": 0, "name": &"magic_bow_W", "speed": 1000.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("174")},
+{"duration": 1.0, "texture": ExtResource("175")},
+{"duration": 1.0, "texture": ExtResource("176")},
+{"duration": 1.0, "texture": ExtResource("175")}
+], "loop": 1, "name": &"magic_cast_charge_NW", "speed": 8.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("174")},
+{"duration": 1.0, "texture": ExtResource("177")},
+{"duration": 1.0, "texture": ExtResource("177")},
+{"duration": 1.0, "texture": ExtResource("178")}
+], "loop": 0, "name": &"magic_cast_forward_NW", "speed": 20.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("178")},
+{"duration": 1.0, "texture": ExtResource("179")}
+], "loop": 1, "name": &"magic_cast_hold_NW", "speed": 6.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("180")},
+{"duration": 1.0, "texture": ExtResource("181")},
+{"duration": 1.0, "texture": ExtResource("182")},
+{"duration": 1.0, "texture": ExtResource("175")},
+{"duration": 1.0, "texture": ExtResource("177")},
+{"duration": 1.0, "texture": ExtResource("178")},
+{"duration": 1.0, "texture": ExtResource("179")},
+{"duration": 1.0, "texture": ExtResource("183")}
+], "loop": 0, "name": &"magic_cast_area_NW", "speed": 18.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("184")},
+{"duration": 1.0, "texture": ExtResource("185")},
+{"duration": 1.0, "texture": ExtResource("186")},
+{"duration": 1.0, "texture": ExtResource("187")},
+{"duration": 1.0, "texture": ExtResource("188")},
+{"duration": 1.0, "texture": ExtResource("189")},
+{"duration": 1.0, "texture": ExtResource("190")},
+{"duration": 1.0, "texture": ExtResource("191")}
+], "loop": 0, "name": &"magic_imbue_sword_NW", "speed": 16.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("180")},
+{"duration": 1.0, "texture": ExtResource("181")},
+{"duration": 1.0, "texture": ExtResource("182")}
+], "loop": 0, "name": &"magic_cast_raise_NW", "speed": 16.0},
+{"frames": [
+{"duration": 29.0, "texture": ExtResource("192")},
+{"duration": 29.0, "texture": ExtResource("192")},
+{"duration": 25.0, "texture": ExtResource("193")},
+{"duration": 17.0, "texture": ExtResource("193")},
+{"duration": 17.0, "texture": ExtResource("193")},
+{"duration": 16.0, "texture": ExtResource("194")},
+{"duration": 17.0, "texture": ExtResource("194")},
+{"duration": 25.0, "texture": ExtResource("194")},
+{"duration": 29.0, "texture": ExtResource("195")},
+{"duration": 29.0, "texture": ExtResource("195")},
+{"duration": 29.0, "texture": ExtResource("196")},
+{"duration": 30.0, "texture": ExtResource("196")},
+{"duration": 28.0, "texture": ExtResource("197")},
+{"duration": 30.0, "texture": ExtResource("197")}
+], "loop": 0, "name": &"magic_slash_1_NW", "speed": 1000.0},
+{"frames": [
+{"duration": 42.0, "texture": ExtResource("197")},
+{"duration": 41.0, "texture": ExtResource("196")},
+{"duration": 17.0, "texture": ExtResource("195")},
+{"duration": 17.0, "texture": ExtResource("194")},
+{"duration": 16.0, "texture": ExtResource("194")},
+{"duration": 17.0, "texture": ExtResource("193")},
+{"duration": 25.0, "texture": ExtResource("193")},
+{"duration": 29.0, "texture": ExtResource("193")},
+{"duration": 29.0, "texture": ExtResource("193")},
+{"duration": 29.0, "texture": ExtResource("192")},
+{"duration": 30.0, "texture": ExtResource("192")},
+{"duration": 29.0, "texture": ExtResource("192")},
+{"duration": 30.0, "texture": ExtResource("197")},
+{"duration": 32.0, "texture": ExtResource("197")}
+], "loop": 0, "name": &"magic_slash_2_NW", "speed": 1000.0},
+{"frames": [
+{"duration": 50.0, "texture": ExtResource("192")},
+{"duration": 50.0, "texture": ExtResource("192")},
+{"duration": 50.0, "texture": ExtResource("193")},
+{"duration": 17.0, "texture": ExtResource("193")},
+{"duration": 16.0, "texture": ExtResource("193")},
+{"duration": 17.0, "texture": ExtResource("193")},
+{"duration": 17.0, "texture": ExtResource("194")},
+{"duration": 16.0, "texture": ExtResource("194")},
+{"duration": 34.0, "texture": ExtResource("194")},
+{"duration": 33.0, "texture": ExtResource("194")},
+{"duration": 33.0, "texture": ExtResource("195")},
+{"duration": 34.0, "texture": ExtResource("195")},
+{"duration": 33.0, "texture": ExtResource("195")},
+{"duration": 33.0, "texture": ExtResource("196")},
+{"duration": 34.0, "texture": ExtResource("196")},
+{"duration": 33.0, "texture": ExtResource("196")},
+{"duration": 50.0, "texture": ExtResource("197")},
+{"duration": 50.0, "texture": ExtResource("197")}
+], "loop": 0, "name": &"magic_slash_3_NW", "speed": 1000.0},
+{"frames": [
+{"duration": 33.0, "texture": ExtResource("198")},
+{"duration": 34.0, "texture": ExtResource("198")},
+{"duration": 16.0, "texture": ExtResource("198")},
+{"duration": 17.0, "texture": ExtResource("199")},
+{"duration": 17.0, "texture": ExtResource("199")},
+{"duration": 16.0, "texture": ExtResource("199")},
+{"duration": 17.0, "texture": ExtResource("199")},
+{"duration": 17.0, "texture": ExtResource("199")},
+{"duration": 16.0, "texture": ExtResource("200")},
+{"duration": 17.0, "texture": ExtResource("200")},
+{"duration": 17.0, "texture": ExtResource("200")},
+{"duration": 16.0, "texture": ExtResource("200")},
+{"duration": 42.0, "texture": ExtResource("201")},
+{"duration": 42.0, "texture": ExtResource("201")},
+{"duration": 41.0, "texture": ExtResource("202")},
+{"duration": 42.0, "texture": ExtResource("202")},
+{"duration": 42.0, "texture": ExtResource("203")},
+{"duration": 41.0, "texture": ExtResource("203")},
+{"duration": 34.0, "texture": ExtResource("204")},
+{"duration": 33.0, "texture": ExtResource("204")},
+{"duration": 42.0, "texture": ExtResource("205")},
+{"duration": 41.0, "texture": ExtResource("205")}
+], "loop": 0, "name": &"magic_spin_NW", "speed": 1000.0},
+{"frames": [
+{"duration": 60.0, "texture": ExtResource("206")},
+{"duration": 60.0, "texture": ExtResource("207")},
+{"duration": 80.0, "texture": ExtResource("208")},
+{"duration": 160.0, "texture": ExtResource("207")}
+], "loop": 0, "name": &"magic_bow_NW", "speed": 1000.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("209")},
+{"duration": 1.0, "texture": ExtResource("209")},
+{"duration": 1.0, "texture": ExtResource("210")},
+{"duration": 1.0, "texture": ExtResource("209")}
+], "loop": 1, "name": &"magic_cast_charge_N", "speed": 8.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("211")},
+{"duration": 1.0, "texture": ExtResource("212")},
+{"duration": 1.0, "texture": ExtResource("209")},
+{"duration": 1.0, "texture": ExtResource("209")}
+], "loop": 0, "name": &"magic_cast_forward_N", "speed": 20.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("209")},
+{"duration": 1.0, "texture": ExtResource("210")}
+], "loop": 1, "name": &"magic_cast_hold_N", "speed": 6.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("211")},
+{"duration": 1.0, "texture": ExtResource("212")},
+{"duration": 1.0, "texture": ExtResource("209")},
+{"duration": 1.0, "texture": ExtResource("209")},
+{"duration": 1.0, "texture": ExtResource("209")},
+{"duration": 1.0, "texture": ExtResource("209")},
+{"duration": 1.0, "texture": ExtResource("210")},
+{"duration": 1.0, "texture": ExtResource("211")}
+], "loop": 0, "name": &"magic_cast_area_N", "speed": 18.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("213")},
+{"duration": 1.0, "texture": ExtResource("214")},
+{"duration": 1.0, "texture": ExtResource("215")},
+{"duration": 1.0, "texture": ExtResource("216")},
+{"duration": 1.0, "texture": ExtResource("217")},
+{"duration": 1.0, "texture": ExtResource("218")},
+{"duration": 1.0, "texture": ExtResource("219")},
+{"duration": 1.0, "texture": ExtResource("220")}
+], "loop": 0, "name": &"magic_imbue_sword_N", "speed": 16.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("221")},
+{"duration": 1.0, "texture": ExtResource("222")},
+{"duration": 1.0, "texture": ExtResource("223")}
+], "loop": 0, "name": &"magic_cast_raise_N", "speed": 16.0},
+{"frames": [
+{"duration": 29.0, "texture": ExtResource("224")},
+{"duration": 29.0, "texture": ExtResource("224")},
+{"duration": 25.0, "texture": ExtResource("225")},
+{"duration": 17.0, "texture": ExtResource("225")},
+{"duration": 17.0, "texture": ExtResource("225")},
+{"duration": 16.0, "texture": ExtResource("226")},
+{"duration": 17.0, "texture": ExtResource("226")},
+{"duration": 25.0, "texture": ExtResource("226")},
+{"duration": 29.0, "texture": ExtResource("227")},
+{"duration": 29.0, "texture": ExtResource("227")},
+{"duration": 29.0, "texture": ExtResource("228")},
+{"duration": 30.0, "texture": ExtResource("228")},
+{"duration": 28.0, "texture": ExtResource("229")},
+{"duration": 30.0, "texture": ExtResource("229")}
+], "loop": 0, "name": &"magic_slash_1_N", "speed": 1000.0},
+{"frames": [
+{"duration": 42.0, "texture": ExtResource("229")},
+{"duration": 41.0, "texture": ExtResource("228")},
+{"duration": 17.0, "texture": ExtResource("227")},
+{"duration": 17.0, "texture": ExtResource("226")},
+{"duration": 16.0, "texture": ExtResource("226")},
+{"duration": 17.0, "texture": ExtResource("225")},
+{"duration": 25.0, "texture": ExtResource("225")},
+{"duration": 29.0, "texture": ExtResource("225")},
+{"duration": 29.0, "texture": ExtResource("225")},
+{"duration": 29.0, "texture": ExtResource("224")},
+{"duration": 30.0, "texture": ExtResource("224")},
+{"duration": 29.0, "texture": ExtResource("224")},
+{"duration": 30.0, "texture": ExtResource("229")},
+{"duration": 32.0, "texture": ExtResource("229")}
+], "loop": 0, "name": &"magic_slash_2_N", "speed": 1000.0},
+{"frames": [
+{"duration": 50.0, "texture": ExtResource("224")},
+{"duration": 50.0, "texture": ExtResource("224")},
+{"duration": 50.0, "texture": ExtResource("225")},
+{"duration": 17.0, "texture": ExtResource("225")},
+{"duration": 16.0, "texture": ExtResource("225")},
+{"duration": 17.0, "texture": ExtResource("225")},
+{"duration": 17.0, "texture": ExtResource("226")},
+{"duration": 16.0, "texture": ExtResource("226")},
+{"duration": 34.0, "texture": ExtResource("226")},
+{"duration": 33.0, "texture": ExtResource("226")},
+{"duration": 33.0, "texture": ExtResource("227")},
+{"duration": 34.0, "texture": ExtResource("227")},
+{"duration": 33.0, "texture": ExtResource("227")},
+{"duration": 33.0, "texture": ExtResource("228")},
+{"duration": 34.0, "texture": ExtResource("228")},
+{"duration": 33.0, "texture": ExtResource("228")},
+{"duration": 50.0, "texture": ExtResource("229")},
+{"duration": 50.0, "texture": ExtResource("229")}
+], "loop": 0, "name": &"magic_slash_3_N", "speed": 1000.0},
+{"frames": [
+{"duration": 33.0, "texture": ExtResource("198")},
+{"duration": 34.0, "texture": ExtResource("198")},
+{"duration": 16.0, "texture": ExtResource("198")},
+{"duration": 17.0, "texture": ExtResource("199")},
+{"duration": 17.0, "texture": ExtResource("199")},
+{"duration": 16.0, "texture": ExtResource("199")},
+{"duration": 17.0, "texture": ExtResource("199")},
+{"duration": 17.0, "texture": ExtResource("199")},
+{"duration": 16.0, "texture": ExtResource("200")},
+{"duration": 17.0, "texture": ExtResource("200")},
+{"duration": 17.0, "texture": ExtResource("200")},
+{"duration": 16.0, "texture": ExtResource("200")},
+{"duration": 42.0, "texture": ExtResource("201")},
+{"duration": 42.0, "texture": ExtResource("201")},
+{"duration": 41.0, "texture": ExtResource("202")},
+{"duration": 42.0, "texture": ExtResource("202")},
+{"duration": 42.0, "texture": ExtResource("203")},
+{"duration": 41.0, "texture": ExtResource("203")},
+{"duration": 34.0, "texture": ExtResource("204")},
+{"duration": 33.0, "texture": ExtResource("204")},
+{"duration": 42.0, "texture": ExtResource("205")},
+{"duration": 41.0, "texture": ExtResource("205")}
+], "loop": 0, "name": &"magic_spin_N", "speed": 1000.0},
+{"frames": [
+{"duration": 60.0, "texture": ExtResource("230")},
+{"duration": 60.0, "texture": ExtResource("231")},
+{"duration": 80.0, "texture": ExtResource("232")},
+{"duration": 160.0, "texture": ExtResource("231")}
+], "loop": 0, "name": &"magic_bow_N", "speed": 1000.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("233")},
+{"duration": 1.0, "texture": ExtResource("234")},
+{"duration": 1.0, "texture": ExtResource("235")},
+{"duration": 1.0, "texture": ExtResource("234")}
+], "loop": 1, "name": &"magic_cast_charge_NE", "speed": 8.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("233")},
+{"duration": 1.0, "texture": ExtResource("236")},
+{"duration": 1.0, "texture": ExtResource("236")},
+{"duration": 1.0, "texture": ExtResource("237")}
+], "loop": 0, "name": &"magic_cast_forward_NE", "speed": 20.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("237")},
+{"duration": 1.0, "texture": ExtResource("238")}
+], "loop": 1, "name": &"magic_cast_hold_NE", "speed": 6.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("239")},
+{"duration": 1.0, "texture": ExtResource("240")},
+{"duration": 1.0, "texture": ExtResource("241")},
+{"duration": 1.0, "texture": ExtResource("234")},
+{"duration": 1.0, "texture": ExtResource("236")},
+{"duration": 1.0, "texture": ExtResource("237")},
+{"duration": 1.0, "texture": ExtResource("238")},
+{"duration": 1.0, "texture": ExtResource("242")}
+], "loop": 0, "name": &"magic_cast_area_NE", "speed": 18.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("243")},
+{"duration": 1.0, "texture": ExtResource("244")},
+{"duration": 1.0, "texture": ExtResource("245")},
+{"duration": 1.0, "texture": ExtResource("246")},
+{"duration": 1.0, "texture": ExtResource("247")},
+{"duration": 1.0, "texture": ExtResource("248")},
+{"duration": 1.0, "texture": ExtResource("249")},
+{"duration": 1.0, "texture": ExtResource("250")}
+], "loop": 0, "name": &"magic_imbue_sword_NE", "speed": 16.0},
+{"frames": [
+{"duration": 1.0, "texture": ExtResource("239")},
+{"duration": 1.0, "texture": ExtResource("240")},
+{"duration": 1.0, "texture": ExtResource("241")}
+], "loop": 0, "name": &"magic_cast_raise_NE", "speed": 16.0},
+{"frames": [
+{"duration": 29.0, "texture": ExtResource("251")},
+{"duration": 29.0, "texture": ExtResource("251")},
+{"duration": 25.0, "texture": ExtResource("252")},
+{"duration": 17.0, "texture": ExtResource("252")},
+{"duration": 17.0, "texture": ExtResource("252")},
+{"duration": 16.0, "texture": ExtResource("253")},
+{"duration": 17.0, "texture": ExtResource("253")},
+{"duration": 25.0, "texture": ExtResource("253")},
+{"duration": 29.0, "texture": ExtResource("254")},
+{"duration": 29.0, "texture": ExtResource("254")},
+{"duration": 29.0, "texture": ExtResource("255")},
+{"duration": 30.0, "texture": ExtResource("255")},
+{"duration": 28.0, "texture": ExtResource("256")},
+{"duration": 30.0, "texture": ExtResource("256")}
+], "loop": 0, "name": &"magic_slash_1_NE", "speed": 1000.0},
+{"frames": [
+{"duration": 42.0, "texture": ExtResource("256")},
+{"duration": 41.0, "texture": ExtResource("255")},
+{"duration": 17.0, "texture": ExtResource("254")},
+{"duration": 17.0, "texture": ExtResource("253")},
+{"duration": 16.0, "texture": ExtResource("253")},
+{"duration": 17.0, "texture": ExtResource("252")},
+{"duration": 25.0, "texture": ExtResource("252")},
+{"duration": 29.0, "texture": ExtResource("252")},
+{"duration": 29.0, "texture": ExtResource("252")},
+{"duration": 29.0, "texture": ExtResource("251")},
+{"duration": 30.0, "texture": ExtResource("251")},
+{"duration": 29.0, "texture": ExtResource("251")},
+{"duration": 30.0, "texture": ExtResource("256")},
+{"duration": 32.0, "texture": ExtResource("256")}
+], "loop": 0, "name": &"magic_slash_2_NE", "speed": 1000.0},
+{"frames": [
+{"duration": 50.0, "texture": ExtResource("251")},
+{"duration": 50.0, "texture": ExtResource("251")},
+{"duration": 50.0, "texture": ExtResource("252")},
+{"duration": 17.0, "texture": ExtResource("252")},
+{"duration": 16.0, "texture": ExtResource("252")},
+{"duration": 17.0, "texture": ExtResource("252")},
+{"duration": 17.0, "texture": ExtResource("253")},
+{"duration": 16.0, "texture": ExtResource("253")},
+{"duration": 34.0, "texture": ExtResource("253")},
+{"duration": 33.0, "texture": ExtResource("253")},
+{"duration": 33.0, "texture": ExtResource("254")},
+{"duration": 34.0, "texture": ExtResource("254")},
+{"duration": 33.0, "texture": ExtResource("254")},
+{"duration": 33.0, "texture": ExtResource("255")},
+{"duration": 34.0, "texture": ExtResource("255")},
+{"duration": 33.0, "texture": ExtResource("255")},
+{"duration": 50.0, "texture": ExtResource("256")},
+{"duration": 50.0, "texture": ExtResource("256")}
+], "loop": 0, "name": &"magic_slash_3_NE", "speed": 1000.0},
+{"frames": [
+{"duration": 33.0, "texture": ExtResource("257")},
+{"duration": 34.0, "texture": ExtResource("257")},
+{"duration": 16.0, "texture": ExtResource("257")},
+{"duration": 17.0, "texture": ExtResource("258")},
+{"duration": 17.0, "texture": ExtResource("258")},
+{"duration": 16.0, "texture": ExtResource("258")},
+{"duration": 17.0, "texture": ExtResource("258")},
+{"duration": 17.0, "texture": ExtResource("258")},
+{"duration": 16.0, "texture": ExtResource("259")},
+{"duration": 17.0, "texture": ExtResource("259")},
+{"duration": 17.0, "texture": ExtResource("259")},
+{"duration": 16.0, "texture": ExtResource("259")},
+{"duration": 42.0, "texture": ExtResource("260")},
+{"duration": 42.0, "texture": ExtResource("260")},
+{"duration": 41.0, "texture": ExtResource("261")},
+{"duration": 42.0, "texture": ExtResource("261")},
+{"duration": 42.0, "texture": ExtResource("262")},
+{"duration": 41.0, "texture": ExtResource("262")},
+{"duration": 34.0, "texture": ExtResource("263")},
+{"duration": 33.0, "texture": ExtResource("263")},
+{"duration": 42.0, "texture": ExtResource("264")},
+{"duration": 41.0, "texture": ExtResource("264")}
+], "loop": 0, "name": &"magic_spin_NE", "speed": 1000.0},
+{"frames": [
+{"duration": 60.0, "texture": ExtResource("265")},
+{"duration": 60.0, "texture": ExtResource("266")},
+{"duration": 80.0, "texture": ExtResource("267")},
+{"duration": 160.0, "texture": ExtResource("266")}
+], "loop": 0, "name": &"magic_bow_NE", "speed": 1000.0}
+]
