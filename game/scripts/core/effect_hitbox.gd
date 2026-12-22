@@ -191,10 +191,17 @@ func active_polygons() -> Array:
 	return _frame_shapes[f] if f < _frame_shapes.size() else []
 
 
+## Traces an effect's hit polygons ahead of its first use.
+static func prepare(name: StringName, dir: String) -> void:
+	var key := dir + String(name)
+	if not _poly_cache.has(key):
+		_poly_cache[key] = _trace(name, dir)
+	SheetFrames.get_frames(name, dir)
+
+
 func _build_shapes() -> void:
 	var key := String(root) + String(effect)
-	if not _poly_cache.has(key):
-		_poly_cache[key] = _trace(effect, root)
+	prepare(effect, root)
 	var pivot := _pivot_px()
 	if center_on_axis:
 		var lo := INF

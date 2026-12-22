@@ -10,6 +10,8 @@ rule in game/ART.md. Treat those as Important even when the change looks small.
   must still load (`save_test.gd`).
 - Combat: every enemy attack keeps its white or red wind-up, the parry window and a way to
   dodge; at most two enemies attack at once (game/STUDIO.md "Combat").
+- Arena mode (`docs/arena-mode.md`): the game must still start in the arena, stay inside it and restart
+  there, and `game_mode="full"` must still give the original game.
 - Menus and dialogue: A confirms, B goes back, and closing calls `GameState.guard_menu_input()`.
 - Levels: a scene under `game/scenes/levels/` changes together with its `game/tools/gen_*.py`
   generator, or the next regeneration loses the change.

@@ -1,6 +1,7 @@
 extends Node2D
 ## Weapon phases follow real inputs. No sword playback on an arrow or vice versa.
 const PART := preload("res://scripts/vfx/directional_part.gd")
+const FLAME := preload("res://scripts/player/held_flame.gd")
 var hero: Node2D
 var bolt: Node2D
 var recipe := ""
@@ -32,12 +33,15 @@ func _switch(phase: String, dir: Vector2) -> void:
 	if not visible:
 		return
 	var mode := "bow" if bolt or phase == "charge" else "sword"
-	var path := PART.resolve(recipe, mode, dir, phase)
+	var path := FLAME.fit(recipe, dir, phase) if mode == "sword" else PART.resolve(recipe, mode, dir, phase)
 	active = PART.play(self, global_position, recipe, mode, path)
+	if active and phase in FLAME.SWINGS:
+		active.led = true
 
 
 func _ready() -> void:
 	top_level = true
+	process_priority = 1   # after Kiana's sprite has turned its page
 	visible = false
 	if bolt:
 		_switch("arrow_start", bolt.direction)
@@ -59,6 +63,13 @@ func _align_draw() -> void:
 		frame = 2 if frame in [2, 3, 4] else 1
 	active.visible = frame in [1, 2]
 	active.position = active.anchor("bow_hand") - active.anchor("bow_release") if frame == 1 else Vector2.ZERO
+
+
+## A swing's art and Kiana's body have the same frames. Following her page instead of a second
+## clock changes both on the same drawn frame.
+func _process(_delta: float) -> void:
+	if not bolt and is_instance_valid(active) and active.led and hero.sprite.animation.begins_with("magic_" + current):
+		active.show_frame(hero.sprite.frame)
 
 
 func _physics_process(_delta: float) -> void:

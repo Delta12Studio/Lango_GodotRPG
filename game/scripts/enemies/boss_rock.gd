@@ -27,6 +27,7 @@ static func create(pos: Vector2, vel: Vector2, dmg := 1) -> BossRock:
 
 
 func _ready() -> void:
+	add_to_group(&"enemy_projectile")
 	hitbox = Hitbox.new()
 	hitbox.collision_layer = 16
 	hitbox.collision_mask = 0

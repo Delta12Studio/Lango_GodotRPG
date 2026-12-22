@@ -7,6 +7,9 @@ Use Kiana v2 (game/assets/characters/kiana) as the visual reference.
 Never use PixelLab. Draw with the Elemental Mayhem builder as the vfx and pixel-art
 skills describe. Check existing assets first. Keep review-only work read-only.
 Compare art from every source against the in-game reference at native scale.
+While kiana/game_mode="arena" (AGENTS.md "Arena mode") cover only characters,
+enemies, weapons, combat effects, combat UI and the arena. Read
+docs/arena-visual-swap.md before replacing art and check clips in the Animation Inspector.
 For each assignment report file paths, the script that drew them, visual
 evidence, checks run, and a verdict of ready, revise or unverified. State
 what needs fixing. Never mark unseen art ready. Stay inside assigned files.

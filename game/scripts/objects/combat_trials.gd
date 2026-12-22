@@ -50,6 +50,8 @@ const TRIALS := [
 	{name = "Banshee Reaper", piece = &"", waves = [[FURY % "banshee_reaper"]]},
 ]
 ## Bosses spar in the middle of the floor, under a health bar.
+const RANKS := [100, 140, 60, 176]   ## y and x of the places foes can appear in
+const FILES := [240, 196, 284, 152, 328, 108, 372, 64, 416]
 const BOSS_SPOT := Vector2(240, 96)
 ## Element magic practice (pause menu "Arena tools"): any foe or boss on demand.
 const PRACTICE := [
@@ -80,7 +82,22 @@ var _combo_t := 0.0
 var _bar: BossBar
 var infinite_player := false
 var infinite_enemy := false
+var infinite_ammo := false
+var damage_dealt := 1.0      ## multiplies damage foes take
+var damage_taken := 1.0      ## multiplies damage Kiana takes
 var shake_scale := 1.0
+## Slow motion for ordinary play. The Spell Laboratory has its own speed while it runs.
+var game_speed := 1.0:
+	set(v):
+		game_speed = v
+		if not lab.active:
+			lab._set_speed(v)
+var show_frames := false     ## FPS and frame timing (ArenaDiagnostics)
+var show_counts := false     ## live enemies and effects (ArenaDiagnostics)
+## Developer tools a restart keeps in arena mode (ArenaMode.tools).
+const TOOLS: Array[StringName] = [&"infinite_player", &"infinite_enemy", &"infinite_ammo", &"damage_dealt",
+		&"damage_taken", &"shake_scale", &"game_speed", &"show_dps", &"show_frames", &"show_counts"]
+var _run := 0                ## grows with every trial started or stopped: late timers check it
 var lab := preload("res://scripts/systems/spell_lab.gd").new()
 var show_dps := true
 var dps := 0
@@ -108,6 +125,14 @@ func _ready() -> void:
 	# Element magic replaces Guardian magic here, with damage numbers on (ElementMagic).
 	add_to_group(&"element_arena")
 	DamageNumbers.enabled = SaveManager.settings.get("arena_damage_numbers", true)
+	add_child(ArenaDiagnostics.new())
+	add_child(CollisionDebug.new())
+	if GameMode.is_arena():
+		for tool in ArenaMode.tools:
+			if tool in TOOLS:
+				set(tool, ArenaMode.tools[tool])
+		ElementMagic.no_cooldowns = ArenaMode.tools.get(&"no_cooldowns", false)
+		Enemy.ai_frozen = ArenaMode.tools.get(&"ai_frozen", false)
 	DialogueManager.dialogue_event.connect(_on_dialogue_event)
 	_readout = Label.new()
 	_readout.add_theme_font_size_override("font_size", 8)
@@ -132,6 +157,14 @@ func _hook_player() -> void:
 
 
 func _exit_tree() -> void:
+	if GameMode.is_arena():
+		for tool in TOOLS:
+			ArenaMode.tools[tool] = get(tool)
+		ArenaMode.tools[&"no_cooldowns"] = ElementMagic.no_cooldowns
+		ArenaMode.tools[&"ai_frozen"] = Enemy.ai_frozen
+	if game_speed != 1.0:
+		lab._set_speed(1.0)
+	Enemy.ai_frozen = false
 	ElementMagic.no_cooldowns = false
 	DamageNumbers.enabled = false
 	if DialogueManager.dialogue_event.is_connected(_on_dialogue_event):
@@ -152,9 +185,13 @@ func start_trial(index: int) -> void:
 		return
 	lab.finish()
 	clear_practice()   # a trial starts on an empty arena, so no practice foe outlives it
-	infinite_enemy = false
-	ElementMagic.no_cooldowns = false
-	infinite_player = false
+	if not GameMode.is_arena():   # trials pay heart pieces there, so practice tools are off
+		infinite_enemy = false
+		ElementMagic.no_cooldowns = false
+		infinite_player = false
+	_run += 1
+	var run := _run
+	ArenaMode.encounter = {"trial": index}
 	_close_for_practice = false
 	_hook_player()
 	current = index
@@ -166,7 +203,30 @@ func start_trial(index: int) -> void:
 	_toast("Trial %d: %s" % [index + 1, TRIALS[index].name])
 	trial_started.emit(index)
 	await get_tree().create_timer(1.0, false).timeout
-	_next_wave()
+	if run == _run:
+		_next_wave()
+
+
+## Ends a trial without a result (arena mode: "Remove all enemies", another encounter).
+func stop_trial() -> void:
+	if not is_running():
+		return
+	_run += 1
+	current = -1
+	for e in get_tree().get_nodes_in_group(&"trial_enemy"):
+		e.queue_free()
+	remove_foes()   # what a boss summoned is not a trial enemy
+	var g := get_node_or_null(gate)
+	if g and g.has_method(&"open"):
+		g.open()
+
+
+## Brings an encounter back after a restart (ArenaMode.encounter).
+func replay(encounter: Dictionary) -> void:
+	if encounter.has("trial"):
+		start_trial(encounter.trial)
+	for foe: Array in encounter.get("foes", []).duplicate():
+		spawn_practice(foe[0], _free_spot(foe[1], 40.0), foe[2])
 
 
 func _next_wave() -> void:
@@ -184,7 +244,7 @@ func _next_wave() -> void:
 	for i in list.size():
 		var e: Node2D = load(list[i]).instantiate()
 		var boss := e.has_signal(&"defeated")
-		e.position = position + (BOSS_SPOT if boss else spawn_points[i % spawn_points.size()])
+		e.position = position + _free_spot(BOSS_SPOT if boss else spawn_points[i % spawn_points.size()])
 		parent.add_child(e)
 		_track_enemy(e)
 		if boss:
@@ -197,6 +257,8 @@ func _next_wave() -> void:
 func spawn_practice(index: int, spot := Vector2.ZERO, dummy := false) -> Node2D:
 	if index < 0 or index >= PRACTICE.size() or is_running():
 		return null
+	if get_tree().get_nodes_in_group(&"practice_enemy").all(func(foe): return foe.is_queued_for_deletion()):
+		ArenaMode.encounter = {"foes": []}   # the floor is empty: this is a new encounter
 	var entities := get_parent().get_node_or_null(^"Entities")
 	var parent: Node = entities if entities else get_parent()
 	var e: Node2D = load(PRACTICE[index][1]).instantiate()
@@ -206,10 +268,13 @@ func spawn_practice(index: int, spot := Vector2.ZERO, dummy := false) -> Node2D:
 		e.add_to_group(&"practice_dummy")
 	var boss := e.has_signal(&"defeated")
 	var n := get_tree().get_nodes_in_group(&"practice_enemy").size()
-	e.position = position + (BOSS_SPOT if boss else spawn_points[n % spawn_points.size()])
 	if spot != Vector2.ZERO:
 		e.position = position + spot
+	else:
+		e.position = position + _free_spot(BOSS_SPOT if boss else spawn_points[n % spawn_points.size()])
 	e.add_to_group(&"practice_enemy")
+	if ArenaMode.encounter.has("foes"):
+		ArenaMode.encounter.foes.append([index, e.position - position, dummy])
 	parent.add_child(e)
 	# Keep practice foes (and Kiana) in the arena: the gate stays shut while any are left.
 	# It waits for Kiana to be inside, so it never shuts her out.
@@ -218,11 +283,37 @@ func spawn_practice(index: int, spot := Vector2.ZERO, dummy := false) -> Node2D:
 	e.tree_exited.connect(_practice_left)
 	if boss:
 		_show_boss_bar(e)
-		e.died.connect(func(_x): if is_instance_valid(_bar): _bar.queue_free(), CONNECT_ONE_SHOT)
+		var bar := _bar
+		e.died.connect(func(_x): if is_instance_valid(bar): bar.queue_free(), CONNECT_ONE_SHOT)
 	# A simultaneous burst over every slot obscures attack cues for the first half-second.
 	if spot == Vector2.ZERO:
 		VFX.spawn(&"poof", e.global_position + Vector2(0, -6)).add_to_group(&"mayhem_effect")
 	return e
+
+
+## `want` when nobody stands there, else the first free place in the ranks. Nothing appears on
+## Kiana (`clear` px) or on another foe.
+func _free_spot(want: Vector2, clear := 70.0) -> Vector2:
+	if _is_free(want, clear):
+		return want
+	for y in RANKS:
+		for x in FILES:
+			if _is_free(Vector2(x, y), clear):
+				return Vector2(x, y)
+	return want
+
+
+func has_room() -> bool:
+	return RANKS.any(func(y): return FILES.any(func(x): return _is_free(Vector2(x, y))))
+
+
+func _is_free(spot: Vector2, clear := 70.0) -> bool:
+	var world := to_global(spot)
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	if player and player.global_position.distance_to(world) < clear:
+		return false
+	return not get_tree().get_nodes_in_group(&"enemies").any(func(foe):
+		return not foe.is_queued_for_deletion() and foe.global_position.distance_to(world) < 34.0)
 
 
 ## Fill the middle ranks first, leaving the gate, signposts and an escape lane clear.
@@ -231,16 +322,11 @@ func spawn_group(index: int, count: int, mixed := false, dummy := false) -> int:
 		return 0
 	if not mixed and not dummy and PRACTICE[index][0].ends_with("(boss)"):
 		return 0
-	var player := get_tree().get_first_node_in_group(&"player") as Node2D
-	var occupied := get_tree().get_nodes_in_group(&"enemies")
 	var spots: Array[Vector2] = []
-	for y in [100, 140, 60, 176]:
-		for x in [240, 196, 284, 152, 328, 108, 372, 64, 416]:
+	for y in RANKS:
+		for x in FILES:
 			var spot := Vector2(x, y)
-			var world := to_global(spot)
-			if player and player.global_position.distance_to(world) < 70.0:
-				continue
-			if occupied.any(func(foe): return foe.global_position.distance_to(world) < 34.0):
+			if not _is_free(spot):
 				continue
 			spots.append(spot)
 			if spots.size() == count:
@@ -266,6 +352,12 @@ func clear_practice() -> void:
 	get_tree().call_group(&"mayhem_effect", &"queue_free")
 	_hits.clear()
 	dps = 0
+	remove_foes()
+
+
+## Frees every foe outside a trial, their summons, shots and boss bar.
+func remove_foes() -> void:
+	get_tree().call_group(&"enemy_projectile", &"queue_free")
 	for e in get_tree().get_nodes_in_group(&"enemies"):
 		if e is Enemy and not e.is_in_group(&"trial_enemy"):
 			e.queue_free()
@@ -311,8 +403,9 @@ func _track_enemy(e: Node) -> void:
 func _on_enemy_died(_e: Node) -> void:
 	_alive -= 1
 	if _alive <= 0 and is_running():
+		var run := _run
 		await get_tree().create_timer(0.8, false).timeout
-		if is_running():
+		if is_running() and run == _run:
 			_next_wave()
 
 
@@ -322,8 +415,9 @@ func _show_boss_bar(boss: Node) -> void:
 	_bar = BossBar.new()
 	add_child(_bar)
 	_bar.show_for(boss.display_name, boss.hp, boss.max_hp)
-	boss.health_changed.connect(func(hp, mx): if is_instance_valid(_bar): _bar.set_health(hp, mx))
-	boss.phase_changed.connect(func(_p): if is_instance_valid(_bar): _bar.set_rage(true))
+	var bar := _bar   # a later boss gets its own
+	boss.health_changed.connect(func(hp, mx): if is_instance_valid(bar): bar.set_health(hp, mx))
+	boss.phase_changed.connect(func(_p): if is_instance_valid(bar): bar.set_rage(true))
 	boss.awaken()
 
 

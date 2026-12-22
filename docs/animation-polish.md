@@ -35,6 +35,10 @@ never advances the player's combat clock.
 - `weapon_poses.gd` picks existing right-hand exposures and
   `sword_steel.gd` uses the matching grip and tip. Hit polygons and spell
   sheets keep their eight directional tracks. The source PNGs are unchanged.
+- `held_flame.gd` fits infused swings to those poses. Each frame takes the art
+  on the blade (layers `cast` and `cast_back`) from the heading whose pose is
+  on screen. The held charge wears the first spin frames, which share its pose.
+  The swing arc, sparks, timing and hits stay with the heading Kiana faces.
 
 ## Limits and verification
 

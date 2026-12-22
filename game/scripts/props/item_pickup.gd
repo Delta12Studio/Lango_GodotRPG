@@ -15,6 +15,7 @@ const TEXTURES := {
 
 
 func _ready() -> void:
+	add_to_group(&"pickup")
 	collision_layer = 64
 	collision_mask = 2
 	if flag != &"" and GameState.get_flag(flag):

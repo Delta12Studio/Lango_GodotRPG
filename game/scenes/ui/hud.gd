@@ -226,6 +226,7 @@ func _build() -> void:
 	_spell_label = _label("")
 	_magic_key = _action_hint(&"magic")
 	_spell_chip.add_child(_spell_label)
+	money.visible = not GameMode.is_arena()   # no shops, no locked doors
 	_stats.resized.connect(func(): _spell_chip.position = MARGIN + Vector2(0, _stats.size.y + 2))
 
 	# The active weapon element persists when the equipped spell changes.

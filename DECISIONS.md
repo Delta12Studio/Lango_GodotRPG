@@ -3,6 +3,7 @@
 | Approved direction | Implication |
 | --- | --- |
 | Strive develops a compact 5–10 hour adventure | Estimate the time a new mandatory objective adds. |
+| Strive is developed Arena-only (2026-12-21, replaces the Willowbrook combat sandbox) | The training ground is the only place in the game until the Lead Designer reopens the world. Combat, animation and enemy quality come before new content. Everything else is kept and comes back with `game_mode="full"`. Combat numbers did not change. |
 | Kiana v2 sets the visual style | The Art Lead reviews all changed visuals in context. |
 | Kiana begins at her Willowbrook home and can return to rest | New games start there. Keep existing checkpoints playable. |
 | Kiana begins as an apprentice training to become a village guardian (Option B) | No mentor or plot details have been approved yet. |

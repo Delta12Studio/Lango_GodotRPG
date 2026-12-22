@@ -83,6 +83,84 @@ func _heading(index: int) -> void:
 	_pose("idle")
 
 
+## Every infusion, heading and exposure: the art on the blade is where the drawn blade is.
+func _flames() -> void:
+	var fit := preload("res://scripts/player/held_flame.gd")
+	var part := preload("res://scripts/vfx/directional_part.gd")
+	var tracks: Dictionary = hero.STEEL.TRACKS
+	var keys := []
+	for file in ResourceLoader.list_directory(part.ROOT):
+		if file.ends_with("_sword.json"):
+			keys.append(file.trim_suffix("_sword.json"))
+	_expect(keys.size() == 38, "38 infusions, not %d" % keys.size())
+	for key: String in keys:
+		for index in 8:
+			var direction := Vector2.RIGHT.rotated(index * PI / 4.0)
+			for phase in ["slash_1", "slash_2", "slash_3", "spin", "spin_charge"]:
+				var data: Dictionary = part.catalog(key, "sword")[fit.fit(key, direction, phase)]
+				var feet := Vector2(data.anchors.caster_feet[0], data.anchors.caster_feet[1])
+				var clip := StringName("magic_%s_%s" % [phase.trim_suffix("_charge"), hero.MAGIC_DIRS[index]])
+				var worst := 0.0
+				for frame in int(data.frame_count):
+					var pose := 0 if phase == "spin_charge" else frame
+					var edge: Vector4 = tracks[preload("res://scripts/player/weapon_poses.gd").source_clip(clip, pose)][pose]
+					var middle := Vector2(edge.x + edge.z, edge.y + edge.w) / 2.0
+					var cover := Rect2()
+					for layer in data.layers:
+						if layer.id == "cast" and not layer.frames[frame].is_empty():
+							var r: Array = layer.frames[frame]
+							cover = Rect2(Vector2(r[5], r[6]) - feet, Vector2(r[3], r[4]))
+					if cover.has_area():
+						worst = maxf(worst, middle.distance_to(middle.clamp(cover.position, cover.end)))
+				if phase == "spin_charge":   # all the blade's cover, also the part behind her back
+					var spin: Dictionary = part.catalog(key, "sword")[fit.fit(key, direction, "spin")]
+					for id in fit.ON_BLADE:
+						var cover: Dictionary = fit._layer(spin, id)
+						if cover.is_empty() or cover.frames[0].is_empty():
+							continue
+						_expect(data.layers.any(func(l): return l.id == id and l.frames[0].slice(0, 5) == cover.frames[0].slice(0, 5)),
+								"%s %s charge wears the spin's %s" % [key, hero.MAGIC_DIRS[index], id])
+				_expect(worst <= 6.0, "%s %s %s art %.1f px off the blade" % [key, hero.MAGIC_DIRS[index], phase, worst])
+
+
+## The art follows the body page by page while really fighting.
+func _infused(index: int) -> void:
+	hero.elements.imbue_key = "FFF"
+	hero.elements.imbue_left = 30.0
+	hero.position = Vector2(220, 135)
+	hero.velocity = Vector2.ZERO
+	hero.facing = Vector2.RIGHT.rotated(index * PI / 4.0)
+	var aura: Node2D = hero.elements.get_node("WeaponAura")
+	for step in 5:
+		if step == 3:
+			hero._start_charge()
+		elif step == 4:
+			hero._start_spin()
+		else:
+			hero.combo = step
+			hero._grace = 1.0
+			hero._start_attack()
+		Input.action_press("attack")   # keeps the charge up
+		var off := 0
+		var seen := 0
+		for tick in 20:
+			await process_frame   # what the last frame drew
+			var edge: Vector4 = hero.STEEL.blade(hero.sprite)
+			if edge == Vector4.ZERO or not is_instance_valid(aura.active):
+				continue
+			seen += 1
+			var grip: Vector2 = aura.active.anchor("sword_grip") - aura.active.anchor("caster_feet")
+			off += int(grip.distance_to(Vector2(edge.x, edge.y)) > 1.0)
+		Input.action_release("attack")
+		_expect(seen > 10 and off == 0, "infused move %d heading %d: %d of %d ticks off" % [step, index, off, seen])
+		hero.state = hero.State.MOVE
+		hero._clear_blade()
+		hero._end_charge()
+		await _wait(2)
+	hero.elements.imbue_left = 0.0
+	hero.elements.imbue_key = ""
+
+
 func _run() -> void:
 	root.get_node("SaveManager").autosave_enabled = false
 	var gs := root.get_node("GameState")
@@ -95,6 +173,9 @@ func _run() -> void:
 	gs.give_item(&"arrows", 30)
 	for index in 8:
 		await _heading(index)
+	_flames()
+	for index in 8:
+		await _infused(index)
 	print("Animation checks ", checks)
 	print("ANIMATION CONSISTENCY TEST ", "PASS" if failures == 0 else "FAIL")
 	quit(0 if failures == 0 else 1)

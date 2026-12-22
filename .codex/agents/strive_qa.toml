@@ -9,7 +9,7 @@ Keep source read-only unless assigned specific test files. Never publish.
 Follow the QA procedure, checks, severities and report format in
 .claude/agents/qa-tester.md (the QA gate in AGENTS.md). bash scripts/check.sh
 and game/tools/qa/run_suites.py run the suites.
-While kiana/sandbox_mode=true in game/project.godot, check only Willowbrook
-and the training ground and skip world, dungeon and progression checks (its
-"Sandbox scope" section).
+While kiana/game_mode="arena" in game/project.godot, verify only the arena and
+combat: start, controls, weapons, magic, enemies, encounters, restarts, tools and
+performance. Skip world, dungeon and progression checks (its "Arena scope" section).
 """

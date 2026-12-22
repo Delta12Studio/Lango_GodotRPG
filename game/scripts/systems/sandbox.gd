@@ -2,9 +2,7 @@ class_name Sandbox
 extends RefCounted
 ## Combat sandbox mode (Lead Designer, 2026-12-18): a cut-down game for focused combat work.
 ##
-## Switch: the project setting `kiana/sandbox_mode` in game/project.godot (on for now).
-## The environment variable KIANA_SANDBOX=0 or 1 overrides it for one process (the test
-## runner turns it off for the full-game suites and on for the sandbox suite).
+## Switch: `kiana/game_mode="sandbox"` in game/project.godot (scripts/systems/game_mode.gd).
 ##
 ## While it is on:
 ##   * New Game starts in Willowbrook with everything unlocked (start_run below).
@@ -15,7 +13,6 @@ extends RefCounted
 ##   * Saves go to their own folder (SAVE_DIR), so the real slots are never touched.
 ## With it off, nothing here runs and the game plays as before.
 
-const SETTING := "kiana/sandbox_mode"
 const TOWN := "res://scenes/levels/village.tscn"
 const ARENA := "res://scenes/levels/training_ground.tscn"
 const TOWN_SPAWN := &"sandbox"
@@ -33,24 +30,13 @@ const LOADOUT: Array[StringName] = [&"bow", &"sword", &"shield", &"hook", &"bomb
 const AMMO: Array[StringName] = [&"arrows", &"bomb", &"potion"]
 const BARRIER_TEXT := "The road is closed while Willowbrook is a training camp. Open the pause menu and pick To Arena to reach the training ground."
 
-static var _enabled: Variant = null
-
-
 static func enabled() -> bool:
-	if _enabled == null:
-		var env := OS.get_environment("KIANA_SANDBOX").to_lower()
-		if env in ["0", "false", "off"]:
-			_enabled = false
-		elif env in ["1", "true", "on"]:
-			_enabled = true
-		else:
-			_enabled = bool(ProjectSettings.get_setting(SETTING, false))
-	return _enabled
+	return GameMode.current() == GameMode.SANDBOX
 
 
 ## Tests only: switch for the rest of the process.
 static func set_enabled(on: bool) -> void:
-	_enabled = on
+	GameMode.set_mode(GameMode.SANDBOX if on else GameMode.FULL)
 
 
 ## The other place Travel goes to from `area_path`, or "" where Travel is not offered.
@@ -74,6 +60,12 @@ static func start_run() -> void:
 	gs.spawn_area = TOWN
 	gs.spawn_point = TOWN_SPAWN
 	gs.set_flag(FLAG)
+	unlock_all()
+
+
+## Every weapon, item and upgrade, all full (also used by ArenaMode).
+static func unlock_all() -> void:
+	var gs := GameState
 	gs.max_glimmers = WALLET
 	for id in LOADOUT:
 		gs.give_item(id)
@@ -91,13 +83,16 @@ static func start_run() -> void:
 
 ## Full hearts, mana, arrows, bombs and potions.
 static func refill() -> void:
-	var gs := GameState
+	refill_ammo()
+	GameState.restore_mana()
+	GameState.heal(GameState.max_health)
+
+
+static func refill_ammo() -> void:
 	for id in AMMO:
-		if gs.has_item(id):
-			gs.item_counts[String(id)] = gs.max_count(id)
-	gs.items_changed.emit()
-	gs.restore_mana()
-	gs.heal(gs.max_health)
+		if GameState.has_item(id):
+			GameState.item_counts[String(id)] = GameState.max_count(id)
+	GameState.items_changed.emit()
 
 
 ## Called by Main on each area it loads, before the area enters the tree.

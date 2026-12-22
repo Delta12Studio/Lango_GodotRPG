@@ -2,13 +2,12 @@
 """QA runner for The Legend of Kiana: every Godot test suite plus a native startup check.
 
     python3 game/tools/qa/run_suites.py --godot /path/to/godot --out /tmp/qa [--only combat,items]
-                                        [--scope sandbox|full]
+                                        [--scope arena|sandbox|full]
 
-Scope: while the combat sandbox is on (game/project.godot, kiana/sandbox_mode=true) only the
-suites for Willowbrook, the training ground and combat systems run (SANDBOX_SUITES); world,
-dungeon and progression suites are skipped and listed as such. --scope full runs them all.
-Every suite except "sandbox" runs with KIANA_SANDBOX=0, the full game, as it always has;
-"sandbox" runs with KIANA_SANDBOX=1.
+Scope: follows kiana/game_mode in game/project.godot. "arena" runs every combat suite and the
+arena's own (ARENA_SUITES), "sandbox" adds Willowbrook (SANDBOX_SUITES); the world, dungeon and
+progression suites are then skipped and listed as such. --scope full runs them all.
+Each suite gets its game mode through KIANA_MODE (suite_mode()).
 
 Run from the repository root. Each suite gets its own empty HOME (so saves and settings
 never touch a real profile), runs under xvfb with a renderer when xvfb-run exists (so
@@ -45,6 +44,11 @@ SUITES = {
     "mayhem_puzzle": ("MAYHEM PUZZLE TEST PASS", False, []),
     "mayhem": ("MAYHEM TEST PASS", False, []),
     "mayhem_imbue": ("MAYHEM IMBUE TEST PASS", False, []),
+    "arena_mode": ("ARENA MODE TEST PASS", True, []),
+    "arena_controls": ("ARENA CONTROLS TEST PASS", True, []),
+    "arena_perf": ("ARENA PERF TEST PASS", False, []),
+    "arena_visual_swap": ("ARENA VISUAL SWAP TEST PASS", True, []),
+    "animation_inspector": ("ANIMATION INSPECTOR TEST PASS", True, []),
     "arena_tools": ("ARENA TOOLS TEST PASS", True, []),
     "fury": ("FURY TEST PASS", False, []),
     "infusion": ("INFUSION TEST PASS", True, []),
@@ -71,6 +75,15 @@ SANDBOX_SUITES = {"animation_consistency", "guardian_sword", "directional_assets
                   "arena_tools", "audio_shutdown", "collision", "combat", "element_magic", "fury", "infusion",
                   "item_get", "magic", "mayhem", "mayhem_imbue", "sandbox", "save", "save_picker", "spin_run",
                   "trial_rewards", "village", "scene_load_check"}
+# Arena-only scope: the same combat coverage without the town, plus the arena's own suites, the
+# boss fight and the item weapons.
+# Suites that only make sense in arena mode, whatever the scope.
+ARENA_ONLY = {"arena_mode", "arena_controls", "arena_perf", "arena_visual_swap", "animation_inspector"}
+ARENA_SUITES = SANDBOX_SUITES - {"village"} | ARENA_ONLY | {"boss", "items"}
+# Combat suites that play in the arena scene: in the arena scope they run in the mode people
+# play. The rest need other rooms or the old Arena Tools page, so they keep the full game.
+ARENA_PLAYED = {"animation_consistency", "audio_shutdown", "collision", "combat", "directional_assets", "fury", "guardian_sword", "infusion",
+                "mayhem", "mayhem_imbue", "spell_environment", "spell_matrix"}
 NOT_TESTS = {"scene_load_check", "qa_playthrough"}      # scripts named without the _test suffix
 ERROR = re.compile(r"SCRIPT ERROR|^\s*ERROR:|USER ERROR|^\s*WARNING:|USER WARNING|"
                    r"\bLEAKED\b|resources still in use|\bFAIL\b", re.M)
@@ -83,11 +96,21 @@ EXPECTED = {
 }
 
 
-def sandbox_mode():
-    """kiana/sandbox_mode in game/project.godot (scripts/systems/sandbox.gd)."""
+def game_mode():
+    """kiana/game_mode in game/project.godot (scripts/systems/game_mode.gd): arena, sandbox or full."""
     text = Path("game/project.godot").read_text(errors="replace")
     section = re.search(r"^\[kiana\]$(.*?)(?=^\[|\Z)", text, re.M | re.S)
-    return bool(section and re.search(r"^sandbox_mode\s*=\s*true\s*$", section.group(1), re.M))
+    mode = section and re.search(r'^game_mode\s*=\s*"(arena|sandbox|full)"\s*$', section.group(1), re.M)
+    if not mode:
+        sys.exit("game/project.godot: [kiana] game_mode must be \"arena\", \"sandbox\" or \"full\"")
+    return mode.group(1)
+
+
+def suite_mode(name, scope):
+    """The game mode a suite runs in (KIANA_MODE)."""
+    if name in ARENA_ONLY or (scope == "arena" and name in ARENA_PLAYED):
+        return "arena"
+    return "sandbox" if name == "sandbox" else "full"
 
 
 def problems(text, suite=""):
@@ -131,8 +154,8 @@ def main():
     ap.add_argument("--only", default="", help="comma-separated suite names")
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--headless", action="store_true", help="never use xvfb (no screenshots)")
-    ap.add_argument("--scope", choices=["sandbox", "full"], default=None,
-                    help="default: sandbox while kiana/sandbox_mode=true in game/project.godot")
+    ap.add_argument("--scope", choices=["arena", "sandbox", "full"], default=None,
+                    help="default: kiana/game_mode in game/project.godot")
     args = ap.parse_args()
     if not Path("game/project.godot").is_file():
         ap.error("run from the repository root")
@@ -144,9 +167,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     found = sorted(p.stem for p in Path("game/tools").glob("*_test.gd"))
     unknown = [s for s in found if s.removesuffix("_test") not in SUITES]
-    scope = args.scope or ("sandbox" if sandbox_mode() else "full")
+    scope = args.scope or game_mode()
+    in_scope = {"arena": ARENA_SUITES, "sandbox": SANDBOX_SUITES}.get(scope, set(SUITES))
     names = [n for n in SUITES if not args.only or n in args.only.split(",")]
-    skipped = [n for n in names if scope == "sandbox" and n not in SANDBOX_SUITES and not args.only]
+    skipped = [n for n in names if n not in in_scope and not args.only]
     names = [n for n in names if n not in skipped]
     print(f"scope: {scope}" + (f" (skipped: {', '.join(skipped)})" if skipped else ""), flush=True)
     results = {}
@@ -175,7 +199,7 @@ def main():
         script = f"res://tools/{name}.gd" if name in NOT_TESTS else f"res://tools/{name}_test.gd"
         d = out / name
         env = profile_env(d / "home")
-        env["KIANA_SANDBOX"] = "1" if name == "sandbox" else "0"
+        env["KIANA_MODE"] = suite_mode(name, scope)
         cmd = [godot, "--path", "game", "--fixed-fps", "60", "--script", script]
         if name == "audio_shutdown":
             cmd.insert(1, "--verbose")

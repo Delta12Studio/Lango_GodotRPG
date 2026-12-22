@@ -35,29 +35,28 @@ problems, not fix them**. You read the code, run the tests, launch the game and 
    GitHub releases; it prints the `GODOT` and `QA_HOME` to use). `xvfb-run` gives a display for
    screenshots; Playwright and Chromium run the web build.
 
-## Sandbox scope (check this first)
+## Arena scope (check this first)
 
-If `game/project.godot` has `sandbox_mode=true` under `[kiana]`, the game is a combat sandbox
-(`game/scripts/systems/sandbox.gd`, AGENTS.md "Combat sandbox mode"): New Game starts in
-Willowbrook with everything unlocked, and the training ground is the only other place
-(pause menu "To Arena" / "To Town"). Then test **only Willowbrook and the training ground**:
-- The runner picks the sandbox suites by itself and prints what it skipped; do not run the
-  skipped ones and do not report them as failures. List them once under "Not checked
-  (sandbox scope)".
-- Skip the scripted full playthrough, the world checks (8) outside the town and arena, the
-  old-save check of world progression (6: check instead that a sandbox save loads, and that
-  `save_test` passes), and any dungeon, desert, temple, woods, interior, world map, secret or
-  quest-progression check.
-- Play the town and the arena yourself with a probe: New Game from the title screen, the
-  closed roads and doors, pause-menu travel both ways, and fights in the arena with keyboard
-  and gamepad.
-- Web: `web_check.js` still works (New Game lands in Willowbrook).
-If the setting is false, ignore this section.
+If `game/project.godot` has `game_mode="arena"` under `[kiana]`, the game is Arena-only
+(AGENTS.md "Arena mode", `docs/arena-mode.md`). Then test **only the arena and combat**:
+- The runner picks the arena suites by itself and prints what it skipped. Do not run the skipped ones
+  or report them as failures, unless the change touches code the original game shares or you were asked
+  to: then run `--scope full` too. List them once under "Not checked (arena scope)".
+- Skip the scripted full playthrough and every check of the world: levels, dungeons, dialogue,
+  quests, map, secrets, progression.
+- Play it yourself with a probe, keyboard and gamepad: direct start, movement in eight directions, sword,
+  shield, bow, magic, infusions, each Arena menu tab, the Animation Inspector, the Spell Laboratory,
+  spawning and removing groups, death, repeated restarts, pause.
+- Saves: an arena save loads, and nothing is written to `user://saves` or `user://saves_sandbox`.
+- Look for what a suite can't judge: readable attacks, menus that fit and make sense, effects that
+  hide the fight, animation glitches between clips.
+- Web: `web_check.js` recognises an arena build by itself.
+With `game_mode="sandbox"` test only Willowbrook and the arena. With `"full"` ignore this section.
 
 ## The checks
 
 CI runs `scripts/check.sh` and the web checks on every pull request, so your value is in what
-a script can't judge: playing the change, controls, visuals and world logic. Scale to the diff (inside the sandbox scope above, which wins where they differ):
+a script can't judge: playing the change, controls, visuals and world logic. Scale to the diff (inside the arena scope above, which wins where they differ):
 any change under `game/` gets at least checks 1, 3, 4 and 7; run the others when the diff
 touches their area (saves, combat, levels, web or performance). For a change outside `game/`
 (docs, tooling), check 1 alone is enough. List what you skipped and why under "Not checked".

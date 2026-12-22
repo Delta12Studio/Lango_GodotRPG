@@ -3,7 +3,18 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
-## Previous handoff | 18 Guardian Sword
+## 19 Kiana animation polish
+
+Check [weapon poses and transitions](../animation-polish.md) in Willowbrook
+and the Training Ground. Use the Spell Laboratory's Animation Inspector to
+step the charge walk and compare it with idle. Existing source art stays intact.
+
+**Next playtest** — Hold attack, walk backward, strafe into a wall, then dodge.
+Imbue the bow with three Fire elements, wait for the glow to clear, shoot
+diagonally and check the first few pixels of flight at normal speed.
+Check whether the shared front and rear poses read clearly on diagonal attacks.
+
+## 18 Guardian Sword
 
 Playtest [eight-direction sword combat](../guardian-sword.md) in Willowbrook
 and the Training Ground. Standard and infused attacks share the supplied body
@@ -17,6 +28,22 @@ near side of the target for the impact spark.
 point-blank range. Hold through the blade glint and release for a spin. Compare
 Steel combo and Imbued combo in the arena's Spell Laboratory. Check close hits
 against small enemies and the visibility of the charged tip at native size.
+
+### Design review waiting for the world to reopen
+
+**Should Hilda send Kiana to prove the buried shrine exists, or should the player
+discover it independently?** The director recommends independent discovery.
+Let Hilda acknowledge the victory when Kiana returns to Willowbrook. This gives
+players a reason to revisit her while preserving the mystery of the desert.
+
+### Proposed world work (suspended)
+
+These are candidates for the next milestone. No gameplay changes have been approved.
+
+| Priority | Owner | Player outcome | Acceptance check |
+| --- | --- | --- | --- |
+| 1 | World and narrative | Hilda responds to Kiana's victory | Check first and repeat conversations before and after `sunscar_boss_defeated`, including after reload. Keep the original rumor before victory. |
+| 2 | QA and release | Browser saves survive a refresh | Verify the primary and recovered slots in the web build after reloading the page. |
 
 ## Previous handoff | 17 Elemental Mayhem · Directional VFX
 

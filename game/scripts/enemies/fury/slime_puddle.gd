@@ -1,15 +1,15 @@
 extends Node2D
 ## Sticky green puddle left by the Slime Girl's grab: Kiana moves at 55 % speed
-## while she stands in it. Dries up after `life` seconds.
+## while she stands in it, in one or several. Dries up after `life` seconds.
 
 var life := 2.5
 var radius := 13.0
 var _kiana: Node2D
-var _base := 0.0
 
 
 func _ready() -> void:
 	add_to_group(&"room_entity")
+	add_to_group(&"enemy_projectile")
 	z_index = -4
 	z_as_relative = false
 
@@ -20,12 +20,13 @@ func _physics_process(delta: float) -> void:
 	var inside := k != null and life > 0.0 and ((k.global_position - global_position) * Vector2(1, 2)).length() < radius
 	if inside and _kiana == null:
 		_kiana = k
-		_base = k.get(&"speed")
-		k.set(&"speed", _base * 0.55)
+		var n: int = k.get_meta(&"puddles", 0)
+		if n == 0:
+			k.set_meta(&"puddle_base", k.get(&"speed"))
+			k.set(&"speed", k.get(&"speed") * 0.55)
+		k.set_meta(&"puddles", n + 1)
 	elif not inside and _kiana != null:
-		if is_instance_valid(_kiana):
-			_kiana.set(&"speed", _base)
-		_kiana = null
+		_leave()
 	modulate.a = clampf(life / 0.6, 0.0, 1.0)
 	queue_redraw()
 	if life <= 0.0 and _kiana == null:
@@ -33,8 +34,17 @@ func _physics_process(delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	_leave()
+
+
+## Her speed comes back when she is out of the last puddle, whichever dries first.
+func _leave() -> void:
 	if is_instance_valid(_kiana):
-		_kiana.set(&"speed", _base)
+		var n: int = _kiana.get_meta(&"puddles", 1) - 1
+		_kiana.set_meta(&"puddles", n)
+		if n == 0:
+			_kiana.set(&"speed", _kiana.get_meta(&"puddle_base"))
+	_kiana = null
 
 
 func _draw() -> void:

@@ -52,6 +52,8 @@ var _before_ice_contact: bool
 
 const MAX_ATTACKERS := 2
 static var _attackers: Array = []
+## Arena tool: foes stand still and never attack, but still react to hits and statuses.
+static var ai_frozen := false
 var staggered := 0.0            ## > 0 after a parry: open, cannot attack
 var _poise_hits := 0
 var _poise_t := 0.0
@@ -130,6 +132,9 @@ func _physics_process(delta: float) -> void:
 		_knock = _knock.move_toward(Vector2.ZERO, 800.0 * delta)
 		move_and_slide()
 		return
+	if ai_frozen:
+		velocity = Vector2.ZERO
+		return
 	_ai(delta)
 	if speed_mult != 1.0:
 		velocity *= speed_mult
@@ -158,6 +163,21 @@ func request_attack() -> bool:
 
 func release_attack() -> void:
 	_attackers.erase(self)
+
+
+## Turns the arena's AI freeze on or off. Attacks under way are dropped, not held.
+static func freeze_ai(tree: SceneTree, on: bool) -> void:
+	ai_frozen = on
+	if not on:
+		return
+	for e in tree.get_nodes_in_group(&"enemies"):
+		if e is Enemy and not e.is_queued_for_deletion():
+			e.release_attack()
+			e.end_windup()
+			e.strike(false)
+			e._interrupted()
+	# Bolts and thrown rocks already in the air would still land.
+	tree.call_group(&"enemy_projectile", &"queue_free")
 
 
 static func attackers() -> int:
@@ -340,6 +360,8 @@ func _spell_damage(hb: Hitbox, crystal_scale := 0.45) -> int:
 		damage += 2
 	if hb.infusion:
 		damage += hb.infusion.on_hit(self, hb, crystal_scale)
+	if arena and arena.damage_dealt != 1.0:
+		damage = maxi(1, roundi(damage * arena.damage_dealt))
 	if DamageNumbers.enabled:
 		DamageNumbers.show(self, damage)
 	if arena:
@@ -421,7 +443,7 @@ func _die() -> void:
 		p.lifetime = 12.0
 		p.position = position
 		get_parent().call_deferred(&"add_child", p)
-	elif randf() < glimmer_drop_chance:
+	elif randf() < glimmer_drop_chance and not GameMode.is_arena():   # no money there
 		GlimmerPickup.drop(get_parent(), position, 5 if randf() < 0.2 else 1)
 	died.emit(self)
 	queue_free()

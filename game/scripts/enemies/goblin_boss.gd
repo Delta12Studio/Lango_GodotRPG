@@ -140,6 +140,10 @@ func _to_chase(time := -1.0) -> void:
 
 
 func _state_chase() -> void:
+	if ai_frozen:   # arena tool: an attack under way finishes, the next one waits
+		velocity = Vector2.ZERO
+		_play(&"idle")
+		return
 	_chase_time += get_physics_process_delta_time()
 	var p := player()
 	if p == null:

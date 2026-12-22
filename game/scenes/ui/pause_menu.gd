@@ -29,6 +29,11 @@ var _inspector := preload("res://scripts/systems/animation_inspector.gd").new()
 var _spawn_index := 0
 ## Sandbox mode only (scripts/systems/sandbox.gd): Willowbrook <-> training ground.
 var _travel_button: Button
+## Arena mode (scripts/systems/arena_mode.gd): its own main page and the five-tab tool menu.
+var arena_menu: ArenaMenu
+var arena_inspector: AnimationInspector
+## Where B goes from a page. Everything else goes back to the main page.
+const PARENT_PAGE := {"lab": "arena", "inspector": "arena", "combos": "arena", "inspect": "lab"}
 
 
 func _ready() -> void:
@@ -57,6 +62,10 @@ func open() -> void:
 	visible = true
 	Audio.sfx(&"pause_open")
 	_status.text = ""
+	if GameMode.is_arena():
+		_show_page("main")
+		opened.emit()
+		return
 	_arena_buttons[0].visible = ElementMagic.world_active(get_tree())
 	_arena_buttons[1].visible = ElementMagic.arena_active(get_tree())
 	var target := Sandbox.travel_target(_area_path())
@@ -89,7 +98,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	# like pad B. Start (pause only) still closes the whole menu.
 	if visible and _current_page != "main" and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
-		_show_page("lab" if _current_page == "inspect" else "main")
+		_go_back()
+		return
+	if GameMode.is_arena() and event.is_action_pressed(&"world_map"):
+		# No map here: M / Back is the shortcut to the tools, and closes them again.
+		get_viewport().set_input_as_handled()
+		if visible:
+			close()
+		else:
+			ArenaMode.open_menu(get_tree(), "arena")
 		return
 	if InputMap.has_action(&"pause") and event.is_action_pressed(&"pause") and (visible or can_open()):
 		# Only take the key when the menu can really open or close: during a dialogue
@@ -101,7 +118,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _current_page == "main":
 			close()
 		else:
-			_show_page("main")
+			_go_back()
+
+
+func _go_back() -> void:
+	if GameMode.is_arena():
+		_show_page(PARENT_PAGE.get(_current_page, "main"))
+	else:
+		_show_page("lab" if _current_page == "inspect" else "main")
 
 
 # ------------------------------------------------------------------ build
@@ -123,17 +147,10 @@ func _build() -> void:
 	menu.custom_minimum_size.x = 108
 	menu.add_theme_constant_override("separation", 3)
 	cols.add_child(menu)
-	_menu_button(menu, "Resume", close)
-	_travel_button = _menu_button(menu, "Travel", _on_travel)
-	_menu_button(menu, "Quests", func(): _show_page("quests"))
-	_menu_button(menu, "Collection", func(): _show_page("collection"))
-	_menu_button(menu, "Settings", func(): _show_page("settings"))
-	_arena_buttons = [_menu_button(menu, "Combos", func(): _show_page("combos")),
-			_menu_button(menu, "Arena Tools", func(): _show_page("arena"))]
-	_menu_button(menu, "Save", _on_save)
-	_menu_button(menu, "Title Screen", _on_title)
-	if not OS.has_feature("web") and not OS.has_feature("mobile"):
-		_menu_button(menu, "Quit Game", func(): get_tree().quit())
+	if GameMode.is_arena():
+		_build_arena_main(menu)
+	else:
+		_build_main(menu)
 	var vline := ColorRect.new()
 	vline.color = UIStyle.LINE
 	vline.custom_minimum_size = Vector2(1, 0)
@@ -150,6 +167,62 @@ func _build() -> void:
 	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	main.get_child(main.get_child_count() - 1).add_child(_status)
 
+	if GameMode.is_arena():
+		_build_arena_pages(center)
+	else:
+		_build_world_pages(center)
+	_build_shared_pages(center)
+
+
+func _build_main(menu: VBoxContainer) -> void:
+	_menu_button(menu, "Resume", close)
+	_travel_button = _menu_button(menu, "Travel", _on_travel)
+	_menu_button(menu, "Quests", func(): _show_page("quests"))
+	_menu_button(menu, "Collection", func(): _show_page("collection"))
+	_menu_button(menu, "Settings", func(): _show_page("settings"))
+	_arena_buttons = [_menu_button(menu, "Combos", func(): _show_page("combos")),
+			_menu_button(menu, "Arena Tools", func(): _show_page("arena"))]
+	_menu_button(menu, "Save", _on_save)
+	_menu_button(menu, "Title Screen", _on_title)
+	if not OS.has_feature("web") and not OS.has_feature("mobile"):
+		_menu_button(menu, "Quit Game", func(): get_tree().quit())
+
+
+func _build_arena_main(menu: VBoxContainer) -> void:
+	_menu_button(menu, "Resume", close)
+	_menu_button(menu, "Restart Encounter", restart_encounter)
+	_menu_button(menu, "Arena Menu", func(): _show_page("arena"))
+	_menu_button(menu, "Controls", func(): _show_page("controls"))
+	_menu_button(menu, "Settings", func(): _show_page("settings"))
+	_menu_button(menu, "Save", _on_save)
+	if not OS.has_feature("web") and not OS.has_feature("mobile"):
+		_menu_button(menu, "Quit Game", func(): get_tree().quit())
+
+
+## Closes the menu and starts the last encounter again (ArenaMode.encounter).
+func restart_encounter() -> void:
+	close()
+	get_tree().get_first_node_in_group(&"main").restart_arena()
+
+
+func _build_arena_pages(center: CenterContainer) -> void:
+	var tools := _page("arena", "Arena Menu", center)
+	tools.add_theme_constant_override("separation", 4)
+	arena_menu = ArenaMenu.new()
+	tools.add_child(arena_menu)
+	arena_menu.setup(self)
+	_footer(tools, "LB / RB  Tab   Left / Right  Change   A  Select   B  Back")
+	var inspector := _page("inspector", "Animation Inspector", center)
+	arena_inspector = AnimationInspector.new()
+	inspector.add_child(arena_inspector)
+	arena_inspector.setup()
+	var controls := _page("controls", "Controls", center)
+	controls.add_theme_constant_override("separation", 3)
+	ControlsList.fill(controls, ControlsList.arena_rows())
+	_back_row(controls)
+
+
+func _build_world_pages(center: CenterContainer) -> void:
 	var quests := _page("quests", "Quests", center)
 	_quest_list = VBoxContainer.new()
 	_quest_list.custom_minimum_size = Vector2(260, 0)
@@ -164,22 +237,26 @@ func _build() -> void:
 	collection.add_child(_collection_box)
 	_back_row(collection)
 
+	var arena := _page("arena", "Arena Tools", center)
+	_arena_box = VBoxContainer.new()
+	_arena_box.add_theme_constant_override("separation", 3)
+	arena.add_child(_arena_box)
+	_back_row(arena)
+
+
+func _build_shared_pages(center: CenterContainer) -> void:
 	var combos := _page("combos", "Combos", center)
 	_combo_box = VBoxContainer.new()
 	_combo_box.add_theme_constant_override("separation", 1)
 	combos.add_child(_combo_box)
 	_back_row(combos)
 
-	var arena := _page("arena", "Arena Tools", center)
-	_arena_box = VBoxContainer.new()
-	_arena_box.add_theme_constant_override("separation", 3)
-	arena.add_child(_arena_box)
-	_back_row(arena)
 	var lab_page := _page("lab", "Spell Laboratory", center)
 	_lab_box = VBoxContainer.new()
 	lab_page.add_child(_lab_box)
 	_footer(lab_page, "Left / right to browse    F6 Pause    F7 Step    F8 Lab")
-	var inspect_page := _page("inspect", "Animation Inspector", center)
+	# The arena menu has an inspector for every fighter: this one compares poses beside the lab.
+	var inspect_page := _page("inspect", _pose_page_name(), center)
 	inspect_page.add_child(_inspector)
 	_footer(inspect_page, "Left / right to browse    F6 Play / pause    F7 Next frame")
 
@@ -188,6 +265,10 @@ func _build() -> void:
 	_settings_box.add_theme_constant_override("separation", 3)
 	settings.add_child(_settings_box)
 	_back_row(settings)
+
+
+func _pose_page_name() -> String:
+	return "Pose Comparison" if GameMode.is_arena() else "Animation Inspector"
 
 
 func _page(id: String, title: String, parent: Control) -> VBoxContainer:
@@ -217,7 +298,7 @@ func _back_row(parent: Control) -> void:
 	parent.add_child(UIStyle.divider())
 	var row := HBoxContainer.new()
 	parent.add_child(row)
-	var b := _menu_button(row, "Back", func(): _show_page("main"))
+	var b := _menu_button(row, "Back", _go_back)
 	b.custom_minimum_size.x = 60
 	var hint := UIStyle.label("B  Back", UIStyle.MUTED)
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -257,11 +338,24 @@ func _menu_button(parent: Control, text: String, cb: Callable) -> Button:
 	return b
 
 
+## Left and right walk through a row of buttons. Left to the engine, the nearest button by
+## position wins and a short one next to a long one can never be reached on a gamepad.
+func _link_row(row: Control) -> void:
+	for i in row.get_child_count() - 1:
+		var a := row.get_child(i) as Control
+		var b := row.get_child(i + 1) as Control
+		a.focus_neighbor_right = a.get_path_to(b)
+		b.focus_neighbor_left = b.get_path_to(a)
+
+
 # ------------------------------------------------------------------ main page summary
 func _fill_summary() -> void:
 	for c in _summary.get_children():
 		_summary.remove_child(c)
 		c.queue_free()
+	if GameMode.is_arena():
+		_fill_arena_summary()
+		return
 	var active := ""
 	var step := ""
 	for qid in GameState.quests:
@@ -305,6 +399,25 @@ func _fill_summary() -> void:
 	_summary.add_child(time_row)
 
 
+func _fill_arena_summary() -> void:
+	var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
+	if trials == null:
+		return
+	var what := "Free practice"
+	if trials.is_running():
+		what = CombatTrials.TRIALS[trials.current].name
+	var on := PackedStringArray()
+	for tool in [["Invincible", trials.infinite_player], ["Infinite ammunition", trials.infinite_ammo],
+			["Infinite enemy health", trials.infinite_enemy], ["Enemy AI frozen", Enemy.ai_frozen],
+			["No cooldowns", ElementMagic.no_cooldowns], ["Slow motion", trials.game_speed != 1.0]]:
+		if tool[1]:
+			on.append(tool[0])
+	for pair in [["Encounter", what], ["Enemies left", str(ArenaDiagnostics.enemy_count(get_tree()))],
+			["Tools on", "\n".join(on) if not on.is_empty() else "None"]]:
+		_summary.add_child(UIStyle.label(pair[0], UIStyle.MUTED))
+		_summary.add_child(_wrapped(pair[1], UIStyle.CREAM))
+
+
 func _wrapped(text: String, color: Color) -> Label:
 	var l := UIStyle.label(text, color)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -326,6 +439,16 @@ func _show_page(id: String) -> void:
 		_fill_collection()
 	elif id == "combos":
 		_fill_combos()
+	elif id == "arena" and GameMode.is_arena():
+		# The lab keeps settings of its own while it runs: the tools here would fight it.
+		var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
+		if trials:
+			trials.lab.finish()   # closing the menu with Run or Esc keeps it going
+		arena_menu.open()
+		return   # it focuses its own first row
+	elif id == "inspector":
+		arena_inspector.open()
+		return
 	elif id == "arena":
 		_fill_arena()
 	elif id == "lab":
@@ -436,7 +559,8 @@ func _fill_settings() -> void:
 		_settings_box.remove_child(c)   # now, so focus lands on the new buttons
 		c.queue_free()
 	var s: Dictionary = SaveManager.settings
-	_toggle_row("Autosave", s.get("autosave", true), func(v): SaveManager.set_setting("autosave", v))
+	if not GameMode.is_arena():   # nothing to lose there: Save writes on request
+		_toggle_row("Autosave", s.get("autosave", true), func(v): SaveManager.set_setting("autosave", v))
 	_option_row("Touch controls", ["Auto", "On", "Off"], int(s.get("touch_controls", 0)),
 			func(i): SaveManager.set_setting("touch_controls", i))
 	_volume_row("Music", "music_volume", "Music")
@@ -757,15 +881,17 @@ func _fill_lab() -> void:
 	left.add_child(targets)
 	_menu_button(targets, "+ Dummy", func(): _spawn(arena, 1, false, true))
 	_menu_button(targets, "+ Moving", func(): _spawn(arena, 1, true))
+	_link_row(targets)
 	_menu_button(left, "Reset effects and targets", func():
 		arena.clear_practice()
 		_arena_magic().reset_cooldowns())
 	var tools := HBoxContainer.new()
 	left.add_child(tools)
-	_menu_button(tools, "Animation Inspector", func(): _show_page("inspect"))
+	_menu_button(tools, _pose_page_name(), func(): _show_page("inspect"))
 	_menu_button(tools, "End lab", func():
 		lab.finish()
 		_show_page("arena"))
+	_link_row(tools)
 	_settings_box_target(right)
 	_toggle_row("Infinite player health", arena.infinite_player, func(v): arena.infinite_player = v)
 	_toggle_row("Infinite enemy health", arena.infinite_enemy, func(v): arena.infinite_enemy = v)
