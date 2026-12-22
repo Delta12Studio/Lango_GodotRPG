@@ -643,6 +643,10 @@ func _diagnostics() -> void:
 	_check(Diagnostics.enemy_count(self) == 5, "counts enemies")
 	_check(Diagnostics.effect_count(self) > 0, "counts effects")
 	var panel: Node = _trials().find_children("*", "ArenaDiagnostics", false, false)[0]
+	# The readout refreshes in real time, and 20 frames can pass sooner than that on a fast machine.
+	var asked := Time.get_ticks_usec()
+	while Time.get_ticks_usec() - asked <= Diagnostics.REFRESH_USEC * 2:
+		await _frames(1)
 	_check(panel._panel.visible and panel._label.text.contains("FPS") and panel._label.text.contains("Enemies 5"), "readout: " + panel._label.text.replace("\n", ", "))
 	var lines: Node = _trials().find_children("*", "CollisionDebug", false, false)[0]
 	_check(lines._walls.size() > 20 and lines._bodies.size() >= 6, "collision: %d walls, %d bodies" % [lines._walls.size(), lines._bodies.size()])
