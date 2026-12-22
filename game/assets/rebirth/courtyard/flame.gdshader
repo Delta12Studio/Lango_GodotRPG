@@ -1,17 +1,35 @@
 shader_type canvas_item;
+render_mode unshaded;
 
-uniform vec2 hearth;
 uniform float phase;
+uniform int layer;
 
 void fragment() {
-	vec2 p = UV / TEXTURE_PIXEL_SIZE - hearth;
-	float t = floor(TIME * 10.0) + phase;
-	float heat = sin(t * 0.58) + 0.4 * cos(t * 1.4);
-	if (abs(p.x) < 15.0 && p.y < 2.0 && p.y > -39.0) {
-		float reach = smoothstep(0.0, 25.0, -p.y);
-		vec2 flicker = vec2(2.0 * sin(t + p.y * 0.18), 2.0 * heat);
-		COLOR = texture(TEXTURE, UV + round(flicker * reach) * TEXTURE_PIXEL_SIZE);
+	vec2 size = vec2(32., 40.);
+	vec2 p = floor(UV * size);
+	float tick = floor(TIME * 12.) + phase;
+	float heat = sin(tick * .58) + .4 * cos(tick * 1.4);
+	if (layer == 0) {
+		// Move only the loose upper plume. The base stays seated in the coals.
+		float rise = smoothstep(0., 22., 37. - p.y);
+		vec2 sway = vec2(2.4 * sin(tick * .65 + p.y * .24), 2.5 + 1.9 * heat);
+		vec2 source = p + round(sway * rise);
+		COLOR = texture(TEXTURE, (source + .5) / size);
+		if (source.y >= size.y || source.x < 0. || source.x >= size.x) {
+			COLOR = vec4(0.);
+		}
+	} else if (layer == 1) {
+		COLOR = vec4(0.);
+		for (int i = 0; i < 3; i++) {
+			float life = mod(tick + float(i) * 7., 22.) / 22.;
+			float drift = 5. * sin(tick * .31 + float(i)) + 6. * float(i - 1);
+			vec2 spark = floor(vec2(16. + drift, 32. - life * 31.));
+			if (all(equal(p, spark))) {
+				COLOR = vec4(1., .86 - life * .32, .2, 1. - life * .78);
+			}
+		}
+	} else {
+		// Warm pulse is confined to the source plume, never the metal rim.
+		COLOR = vec4(1., .83, .23, COLOR.a * (.13 + heat * .085));
 	}
-	float light = 1.0 - smoothstep(4.0, 25.0, length(p));
-	COLOR.rgb += vec3(1.0, 0.54, 0.11) * light * (0.12 + 0.07 * heat);
 }

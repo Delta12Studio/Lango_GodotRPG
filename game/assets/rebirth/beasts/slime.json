@@ -1,0 +1,122 @@
+{
+  "res://assets/characters/enemies/slime/animations/death/south/frame_000.png": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/death/south/frame_001.png": [
+    64,
+    0,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/death/south/frame_002.png": [
+    128,
+    0,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/death/south/frame_003.png": [
+    192,
+    0,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/death/south/frame_004.png": [
+    256,
+    0,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/death/south/frame_005.png": [
+    320,
+    0,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/hop/south/frame_000.png": [
+    384,
+    0,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/hop/south/frame_001.png": [
+    448,
+    0,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/hop/south/frame_002.png": [
+    0,
+    64,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/hop/south/frame_003.png": [
+    64,
+    64,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/hop/south/frame_004.png": [
+    128,
+    64,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/animations/hop/south/frame_005.png": [
+    192,
+    64,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/frame_000.png": [
+    256,
+    64,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/frame_001.png": [
+    320,
+    64,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/frame_002.png": [
+    384,
+    64,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/frame_003.png": [
+    448,
+    64,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/frame_004.png": [
+    0,
+    128,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/frame_005.png": [
+    64,
+    128,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/frame_006.png": [
+    128,
+    128,
+    64,
+    64
+  ],
+  "res://assets/characters/enemies/slime/frame_007.png": [
+    192,
+    128,
+    64,
+    64
+  ]
+}

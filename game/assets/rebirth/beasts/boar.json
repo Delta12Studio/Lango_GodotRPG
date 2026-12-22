@@ -1,0 +1,194 @@
+{
+  "res://assets/characters/enemies/boar/rotations/east.png": [
+    0,
+    0,
+    128,
+    128
+  ],
+  "res://assets/characters/enemies/boar/rotations/north.png": [
+    176,
+    0,
+    128,
+    128
+  ],
+  "res://assets/characters/enemies/boar/rotations/north-east.png": [
+    352,
+    0,
+    128,
+    128
+  ],
+  "res://assets/characters/enemies/boar/rotations/north-west.png": [
+    528,
+    0,
+    128,
+    128
+  ],
+  "res://assets/characters/enemies/boar/rotations/south.png": [
+    704,
+    0,
+    128,
+    128
+  ],
+  "res://assets/characters/enemies/boar/rotations/south-east.png": [
+    880,
+    0,
+    128,
+    128
+  ],
+  "res://assets/characters/enemies/boar/rotations/south-west.png": [
+    1056,
+    0,
+    128,
+    128
+  ],
+  "res://assets/characters/enemies/boar/rotations/west.png": [
+    1232,
+    0,
+    128,
+    128
+  ],
+  "res://assets/characters/enemies/boar/animations/run/east/frame_000.png": [
+    0,
+    176,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/east/frame_001.png": [
+    176,
+    176,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/east/frame_002.png": [
+    352,
+    176,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/east/frame_003.png": [
+    528,
+    176,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/east/frame_004.png": [
+    704,
+    176,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/east/frame_005.png": [
+    880,
+    176,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/north/frame_000.png": [
+    1056,
+    176,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/north/frame_001.png": [
+    1232,
+    176,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/north/frame_002.png": [
+    0,
+    352,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/north/frame_003.png": [
+    176,
+    352,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/north/frame_004.png": [
+    352,
+    352,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/north/frame_005.png": [
+    528,
+    352,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/south/frame_000.png": [
+    704,
+    352,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/south/frame_001.png": [
+    880,
+    352,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/south/frame_002.png": [
+    1056,
+    352,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/south/frame_003.png": [
+    1232,
+    352,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/south/frame_004.png": [
+    0,
+    528,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/south/frame_005.png": [
+    176,
+    528,
+    136,
+    136
+  ],
+  "res://assets/characters/enemies/boar/animations/run/west/frame_000.png": [
+    352,
+    528,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/west/frame_001.png": [
+    528,
+    528,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/west/frame_002.png": [
+    704,
+    528,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/west/frame_003.png": [
+    880,
+    528,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/west/frame_004.png": [
+    1056,
+    528,
+    152,
+    152
+  ],
+  "res://assets/characters/enemies/boar/animations/run/west/frame_005.png": [
+    1232,
+    528,
+    152,
+    152
+  ]
+}

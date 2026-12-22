@@ -67,7 +67,7 @@ def motion(img, dx, dy):
     # Chest and neck share lift. Keep both heels planted through the shift.
     result = blank()
     for y in range(128):
-        f = min(1, max(0, (94-y)/36))
+        f = min(1, max(0, (89-y)/20))
         row = round(y + dy*f)
         result.paste(img.crop((0, row, 128, row+1)), (round(dx*f),y))
     return result
@@ -82,13 +82,26 @@ def cloth(img, i, amplitude):
         if distance <= 15:
             continue
         dy = round(amplitude*min(1,(distance-15)/18))
-        result.paste(img.crop((x,8,x+1,75)),(x,8+dy))
+        result.paste((0,0,0,0),(x,8,x+1,73))
+        result.paste(img.crop((x,8,x+1,73)),(x,8+dy))
     return result
 
 
 def idle(i, frame):
-    image = motion(sprites[i],0,[0,1,2,1][frame])
-    return cloth(image,i,[0,1,0,-1][frame])
+    image = sprites[i].copy()
+    if frame == 8:
+        blink(image,i)
+    return cloth(motion(image,0,[0,0,1,1,1,1,0,0,0,0][frame]),i,
+                 [-1,0,1,1,0,0,-1,-1,-1,-1][frame])
+
+
+def blink(img,i):
+    eyes = [[(66,36)],[(65,37),(70,36)],[(61,40),(68,39)],[(57,39),(64,39)],
+            [(61,38)],[],[],[]]
+    d=ImageDraw.Draw(img)
+    for x,y in eyes[i]:
+        d.rectangle((x-1,y,x+1,y+1),(237,148,94))
+        d.line((x-1,y+1,x+1,y+1),DARK)
 
 
 def sheet(action, count, draw):
@@ -106,7 +119,7 @@ def sheet(action, count, draw):
         dest.write_bytes(buffer.getvalue())
 
 
-sheet("idle",4,idle)
+sheet("idle",10,idle)
 
 
 # Hand-registered shoulder, elbow and glove routes on the eight masters.
@@ -189,9 +202,11 @@ def arm_layer(shoulder, hand, side, open_hand=False):
     disk(u-1,v-1,2,HIDE)
     draw.line((u-2,v,u+2,v),BRONZE,2)
     draw.line((u-2,v,u+1,v),GOLD,1)
+    draw.point((u-2,v),LIT)
     disk(a,b,3,LEATHER)
-    draw.line((a-2,b-2,a+2,b-2),GOLD,1)
-    disk(a,b,2,SKIN)
+    draw.line((a-2,b-2,a+2,b-2),BRONZE,1)
+    disk(a,b+1,2,HIDE)
+    disk(a,b,1,SKIN)
     draw.line((a-1,b-1,a+1,b-1),LIT)
     if open_hand:
         for j in [-2,0,2]:
@@ -203,25 +218,46 @@ def arm_layer(shoulder, hand, side, open_hand=False):
 def legs(i, image, phase, speed):
     if not speed:
         return image
-    result=image.copy()
-    result.paste((0,0,0,0),(0,92,128,128))
-    # Split the boots at the knee, stride on the facing axis. The near
-    # boot takes the foreground. Profile poses have one occluded foot.
+    # Keep both boots rigid. Move the knee above the ankle, tuck the
+    # trailing shin on the return and let the loose pant cuff cover it.
+    profile=i in (0,4)
+    result=blank()
     for sign in ((1,-1) if i in (0,1,7) else (-1,1)):
-        lo,hi=(0,128) if i in (0,4) else ((0,64) if sign<0 else (64,128))
+        lo,hi=(0,128) if profile else ((0,64) if sign<0 else (64,128))
+        foot=image.crop((lo,93,hi,108))
+        if profile and sign==(1 if i==0 else -1):
+            shade=Image.new("RGBA",foot.size,(16,9,38,100))
+            foot=Image.blend(foot,shade,0.28)
+            foot.putalpha(image.crop((lo,93,hi,108)).getchannel("A"))
+        pivot=63 if profile else 64+sign*10
         swing=math.sin(phase)*sign
-        lift=round(max(0,math.cos(phase)*sign)*speed*7)
-        dx=round((COS[i]*12+SIN[i]*2)*speed*swing)
-        dy=round(SIN[i]*4*swing-lift)
-        boot=image.crop((lo,89,hi,110))
-        if i in (0,4) and sign==1:
-            dark=Image.new("RGBA",boot.size,(16,9,38,100))
-            boot=Image.blend(boot,dark,0.28)
-            boot.putalpha(image.crop((lo,89,hi,110)).getchannel("A"))
-        for j in range(89,109+dy):
-            t=(j-89)/(20+dy)
-            y=round(t*19)
-            result.alpha_composite(boot.crop((0,y,hi-lo,y+1)),(lo+round(dx*t),j))
+        returning=max(0,math.cos(phase)*sign)
+        lift=round(returning*speed*6)
+        dx=round((COS[i]*(12 if profile else 9)+SIN[i]*1.4)*speed*swing)
+        dy=round(SIN[i]*4*speed*swing-lift)
+        knee=pivot+round(.8*dx+5*COS[i]*returning),86+round(dy*.45)
+        hip=64+(0 if profile else 7*sign),76
+        ankle=(pivot+dx,91+dy)
+        p=ImageDraw.Draw(result)
+        path=[hip,knee,ankle]
+        for width,c in ((14,INK),(10,(46,38,66)),(6,(58,48,75))):
+            p.line(path,fill=c,width=width,joint="curve")
+            u,v=knee
+            r=width//2
+            p.ellipse((u-r,v-r,u+r,v+r),c)
+        p.line((knee[0]-4,knee[1]+1,knee[0],knee[1]-2),(74,62,93),2)
+        result.alpha_composite(foot,(lo+dx,93+dy))
+    # Keep the gold skirt trim over the articulated thighs.
+    coat=image.crop((0,0,128,95))
+    mask=ImageDraw.Draw(coat)
+    if profile:
+        mask.rectangle((55,87,72,94),(0,0,0,0))
+    else:
+        hem = ([(49,94),(51,84),(60,81),(64,85),(69,82),(76,85),(80,94)] if i<4 else
+               [(51,94),(52,87),(62,89),(64,83),(70,89),(76,87),(78,94)])
+        mask.polygon(hem,(0,0,0,0))
+        mask.rectangle((46,93,83,94),(0,0,0,0))
+    result.alpha_composite(coat)
     return result
 
 
@@ -243,25 +279,39 @@ def rig(i, phase=0, speed=0, lean=0, lift=0, wave=0, hands=None, opened=False):
         if explicit:
             a,b=hands[k]
         else:
-            a+=round(dx-COS[i]*swing*speed*9+sign*speed)
-            b-=round(dy+speed*(abs(swing)*4+3+2*(swing+1)))
+            a+=round(dx-COS[i]*swing*speed*9+sign*speed*.6)
+            b-=round(dy+speed*(abs(swing)*2+1+2*(swing+1)))
         arm=arm_layer((x+dx,y-dy),(a,b),sign,opened and explicit)
         layer=front if k in COVER[i] or (explicit and SIN[i]>0) else back
+        if explicit and i==6:
+            # From the rear we still see the elbows either side of the cloak.
+            # Draw just the outer portion over the cape. Keep the glove behind.
+            edge = (0,0,x,128) if k==0 else (x,0,128,128)
+            front.alpha_composite(arm.crop(edge), (edge[0],0))
+            layer=back
         layer.alpha_composite(arm)
     back.alpha_composite(torso)
     back.alpha_composite(front)
     return back
 
 
-def locomotion(i,f,speed):
-    t=f*math.pi/4
-    return rig(i,t,speed,5*speed,round(3*abs(math.cos(t))*speed),round(4*math.cos(t)))
+def gait(t,speed):
+    return t,speed,round(3*speed),round(1.7*math.cos(2*t)*speed),round(3*math.cos(t-.6)*speed)
 
 
-sheet("walk",8,lambda i,f:locomotion(i,f,0.82))
-sheet("run",8,lambda i,f:locomotion(i,f,1.35))
-sheet("dash",4,lambda i,f:rig(i,f*1.5,1.38,[3,10,9,5][f],[-2,-6,-5,-2][f],[0,-5,-2,3][f]))
-sheet("stop",4,lambda i,f:rig(i,0.65,1-f/3,[-5,-4,-1,0][f],[-3,-2,0,0][f],f-2))
+for action,count,rate in [("walk",12,.92),("run",14,1.22),("sprint",16,1.45)]:
+    sheet(action,count,lambda i,f:rig(i,*gait(f*math.tau/count,rate)))
+
+
+def dodge(f):
+    return (f*.63,1.2,[1,3,6,9,10,10,8,6,4,2][f],
+            [-1,-3,-5,-6,-5,-4,-3,-2,-1,0][f],round(-4*math.sin(f*.54)))
+
+
+sheet("dash",10,lambda i,f:rig(i,*dodge(f)))
+sheet("start",4,lambda i,f:rig(i,f*.4,(f+1)*.23,1+f,[0,-2,-2,-1][f],-f))
+sheet("turn",3,lambda i,f:rig(i,f*.72,.65,[0,-2,2][f],-1,2-f))
+sheet("stop",5,lambda i,f:rig(i,.65,1-f/4,[-4,-3,-2,0,0][f],[-2,-1,0,1,0][f],f-2))
 
 
 # Derive sockets from the actual directional tracks, measured relative to feet.
@@ -458,6 +508,165 @@ for name,n in dict(death=6,respawn=6,cast_area=8,cast_charge=4,cast_forward=4,
                    item_get=3,push=6,self_shock=8).items():
     gesture(name,n)
 
+# Conjured weapons. Coordinates in this section are body-relative, with
+# half-height projection for forward reach. Anticipation, contact and the
+# recovery are timed to combat ticks by the Arena controller, never by FPS.
+WEAPONS = ("fire", "ice", "lightning", "earth", "water")
+CLIPS = dict(idle=10, walk=12, run=14, dash=10, charge=8, charge_walk=12,
+             strike1=12, strike2=12, strike3=12, release=12, summon=8)
+WINDUP = [0, .32, .76, 1, .42, 0, 0, 0, 0, 0, 0, 0]
+IMPACT = [0, 0, 0, 0, .63, 1, 1, .82, .56, .28, .10, 0]
+FOLLOW = [0, 0, 0, 0, 0, 0, .56, 1, .87, .43, .22, 0]
+
+
+def armed_pose(element, clip, count, i, f):
+    angle=f*math.tau/count
+    phase=speed=lean=lift=wave=0
+    main=right(i) if element!="water" else 1-right(i)
+    x,y=COS[i],SIN[i]
+    attack=clip.startswith("strike") or clip=="release"
+    wind=WINDUP[f] if attack else 0
+    hit=IMPACT[f] if attack else 0
+    follow=FOLLOW[f] if attack else 0
+    fast=element=="lightning"
+    heavy=element in ("fire","earth")
+    smash=heavy and clip in ("strike3","release")
+    charge=0
+    rising=0
+    direction=-1 if clip=="strike2" else 1
+
+    if clip in ("walk","run","charge_walk"):
+        phase,speed,lean,lift,wave=gait(angle,{"walk":.92,"run":1.22,"charge_walk":.75}[clip])
+    elif clip=="idle":
+        wave=round(math.sin(angle))
+        lift=round(.6+.65*math.sin(angle-.7))
+    elif clip=="dash":
+        phase,speed,lean,lift,wave=dodge(f)
+    elif clip=="summon":
+        rising=[0,.18,.65,1,1,.62,.31,0][f]
+        wave=round(4*math.sin(angle))
+        lift=round(2*rising)
+    elif attack:
+        phase=math.pi/2
+        speed=(.44*wind+.73*hit+.12*follow) * (1.3 if element=="ice" else 1)
+        lean=round(-4*wind+hit*(8 if element=="ice" or fast else 5)+2*follow)
+        lift=round((3 if smash else -2)*wind-(5 if heavy else 2)*hit-2*follow)
+        if clip=="release":
+            lean+=round(3*(hit-wind))
+            lift+=round(3*wind-2*follow)
+        elif clip=="strike2":
+            speed*=1.17
+            lean+=round(2*(hit+follow))
+        elif clip=="strike4":
+            lean+=round(4*hit)
+            lift+=round(3*wind)
+        if element=="water":
+            # Reverse weight shift when the string lets go.
+            lean=round(3*wind-(6 if clip in ("strike3","release") else 3)*follow)
+            lift+=round(direction*2*follow)
+        wave=round(4*math.sin(angle-.4))
+    if clip in ("charge","charge_walk"):
+        charge=[0,.1,.32,.6,.81,.94,1,1][f] if clip=="charge" else 1
+        lift-=round(3*charge)
+        lean-=round(2*charge)
+        wave+=round(3*math.sin(angle))
+
+    def point(depth,lateral,height):
+        return (round(64+x*depth-y*lateral),round(63+y*.5*depth+x*.45*lateral+height-lift))
+
+    # Hands share the moving weapon axis. The leading grip extends first.
+    if heavy:
+        across=direction*(1 if element=="fire" else -1)
+        swing=wind-follow
+        reach_z=12-9*wind+14*hit-5*follow-7*charge
+        side=6*(1-hit)+across*17*swing+11*charge
+        up=(4 if element=="earth" else 1)-17*rising-11*charge
+        if smash:
+            up+=-24*wind+7*follow
+            side=side*.4+11*wind
+        else:
+            up+=(-10 if direction==1 else 6)*swing
+        hand=point(reach_z,side,up)
+
+    elif element=="ice":
+        thrust=wind+charge
+        side=6*(1-hit)
+        if clip=="strike3":
+            side+=17*(wind-follow)
+        reach_z=16-12*thrust+10*hit
+        up=-4*thrust-16*rising-4*follow
+        hand=point(reach_z,side,up)
+
+    elif fast:
+        pair=clip in ("strike3","strike4","release")
+        def dagger(which):
+            active=pair or which==direction
+            d=hit if active else -hit*.48
+            wide=16+6*charge+5*wind-8*hit
+            if pair and clip=="strike3":
+                wide-=16*follow
+            h=5-12*rising-7*wind-5*hit+4*follow-8*charge
+            return point(5+21*d-9*wind,which*wide,h-which*3)
+        hand,other=dagger(1),dagger(-1)
+    else:
+        draw=max(charge,([0,.33,.74,1,1,0,0,0,0,0,0,0][f] if attack else 0))
+        extension=max(draw,hit)
+        depth=15+11*extension
+        up=4*(1-extension)-14*rising
+        if clip=="strike2":
+            up+=4*draw
+        elif clip in ("strike3","release"):
+            up-=5*(draw+follow)
+        hand=point(depth,-6*(1-extension),up)
+        other=point(depth-6-24*draw,5*(1-extension),up)
+    hand=reach(i,hand,lean,lift,main)
+    if heavy or element=="ice":
+        # Match the back grip to the painted handle. The renderer projects
+        # its 32 authored angles onto a slightly foreshortened vertical axis.
+        sign=-1 if i in (2,3,4,5) else 1
+        if attack:
+            facing=i*math.pi/4
+            if smash:
+                start=-math.pi/2+sign*.35
+                h=max(0,min(1,(f-2)/3))
+                a=start+((facing-start+math.pi)%math.tau-math.pi)*h*h*(3-2*h)
+            elif element=="ice" and clip!="strike3":
+                a=facing
+            else:
+                sweep=[-1,-1.2,-1.35,-1.12,-.6,0,.65,1.12,1.38,1.23,.85,.42]
+                a=facing+sign*direction*sweep[f]
+        elif element=="ice":
+            a=math.atan2(-1.55,sign)
+        else:
+            a=math.atan2(-.75 if charge or clip=="summon" else .45,sign)
+        a=round(a*16/math.pi)*math.pi/16
+        distance=16 if element=="ice" else 8
+        other=(hand[0]-distance*math.cos(a),hand[1]-distance*math.sin(a)*(1-.19*abs(math.sin(a))))
+    other=reach(i,other,lean,lift,1-main)
+    image=rig(i,phase,speed,lean,lift,wave,{main:hand,1-main:other})
+    if clip=="idle" and f==8:
+        # Eye pixels move with the chest in the idle loop.
+        blink(image,i)
+    return image,hand,other
+
+
+def armed(element, clip, count):
+    name=f"arsenal_{element}_{clip}"
+    sockets[name]=[[] for _ in DIRS]
+    sockets[name+"_off"]=[[] for _ in DIRS]
+
+    def draw(i,f):
+        image,hand,other=armed_pose(element,clip,count,i,f)
+        sockets[name][i].append(hand)
+        sockets[name+"_off"][i].append(other)
+        return image
+
+    sheet(name,count,draw)
+
+
+for element in WEAPONS:
+    for clip,count in CLIPS.items():
+        armed(element,clip,count)
+armed("lightning","strike4",12)
+
 (OUT/"sockets.json").write_text(json.dumps(sockets, separators=(",",":"))+"\n")
-
-
