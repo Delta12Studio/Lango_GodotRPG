@@ -15,6 +15,7 @@ var _shown_usec := 0
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS   # to step aside for the menu
 	layer = 11   # above the HUD, below the lab bar and the fade
 	_panel = PanelContainer.new()
 	_panel.theme = preload("res://scenes/ui/theme/kiana_theme.tres")
@@ -32,7 +33,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var arena := get_parent() as CombatTrials
-	_panel.visible = arena.show_frames or arena.show_counts
+	var menu := get_tree().get_first_node_in_group(&"pause_menu")
+	_panel.visible = (arena.show_frames or arena.show_counts) and not (menu and menu.is_open())
 	if not _panel.visible:
 		_last_usec = 0
 		return

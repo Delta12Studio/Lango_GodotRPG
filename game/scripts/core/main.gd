@@ -75,6 +75,9 @@ func _fade_to(a: float) -> void:
 func restart_arena() -> void:
 	if _busy:
 		return
+	var menu := get_tree().get_first_node_in_group(&"pause_menu")
+	if menu:
+		menu.close()   # its rows belong to the arena that is about to go
 	get_tree().paused = false
 	Sandbox.refill()
 	var old := player
@@ -90,8 +93,10 @@ func restart_arena() -> void:
 
 func _on_player_died() -> void:
 	if GameMode.is_arena():
-		await get_tree().create_timer(ArenaMode.DEATH_PAUSE).timeout
-		if GameState.health <= 0:   # not restarted by hand in the meantime
+		# Waits while a menu is open. Real time, so slow motion does not stretch it.
+		var fallen := player
+		await get_tree().create_timer(ArenaMode.DEATH_PAUSE, false, false, true).timeout
+		if is_instance_valid(fallen) and player == fallen:   # not restarted by hand in the meantime
 			restart_arena()
 		return
 	await get_tree().create_timer(1.4).timeout

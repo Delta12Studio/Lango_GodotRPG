@@ -13,6 +13,7 @@ var _chaining := false
 var _contact := -1
 var _watch: EffectHitbox
 const DIRECTIONS := ["East", "South-east", "South", "South-west", "West", "North-west", "North", "North-east"]
+const LOOKS: Array[StringName] = [&"hide_sigils", &"hide_spell_light"]
 const LOOPS := ["Once", "8 directions", "38 combos", "All 304"]
 const SPEEDS := [0.25, 0.5, 0.75, 1.0]
 var keys := ElementSpells.all_keys()
@@ -37,6 +38,7 @@ var _menu: Control
 var _old_boxes: bool
 var _old_speed := 1.0
 var _old_shake := 1.0
+var _old_looks := {}   ## sigils and lighting switches as they were
 var _serial := 0
 var _weapon := -1
 var _weapon_aim := 0
@@ -87,6 +89,8 @@ func prepare(menu: Control) -> void:
 		_old_boxes = HitboxDebug.enabled
 		_old_speed = VFX._normal_speed
 		_old_shake = get_parent().shake_scale
+		for tag in LOOKS:
+			_old_looks[tag] = get_tree().root.get_meta(tag, false)
 		active = true
 	_menu = menu
 	if not menu.opened.is_connected(_menu_open):
@@ -130,8 +134,11 @@ func finish() -> void:
 	HitboxDebug.enabled = _old_boxes
 	get_parent().shake_scale = _old_shake
 	_set_speed(_old_speed)
-	for tag in [&"hide_sigils", &"hide_spell_light"]:
-		get_tree().root.remove_meta(tag)
+	for tag in LOOKS:
+		if _old_looks[tag]:
+			get_tree().root.set_meta(tag, true)
+		else:
+			get_tree().root.remove_meta(tag)
 	if is_instance_valid(_menu):
 		_menu.opened.disconnect(_menu_open)
 		_menu.closed.disconnect(_menu_close)
@@ -162,6 +169,8 @@ func _input(event: InputEvent) -> void:
 		KEY_F6: toggle()
 		KEY_F7: step()
 		KEY_F8: reopen()
+		KEY_R when frozen and GameMode.is_arena():
+			get_tree().get_first_node_in_group(&"main").restart_arena()
 		_: return
 	get_viewport().set_input_as_handled()
 

@@ -155,6 +155,8 @@ func _run() -> void:
 	await _character()
 	await _encounters()
 	await _death_and_restart()
+	await _menu_during_a_fall()
+	await _lab_and_tools()
 	await _magic_tab()
 	await _diagnostics()
 	await _saves()
@@ -519,6 +521,79 @@ func _death_and_restart() -> void:
 	_check(_foes().is_empty(), "after Remove all, a restart gives an empty arena")
 
 
+## Opening the menu while Kiana falls: the restart waits, and always comes.
+func _menu_during_a_fall() -> void:
+	for what in ["wait", "heal", "encounter", "slow"]:
+		await _close()
+		if what == "slow":
+			_trials().game_speed = 0.1
+		var old := _hero()
+		gs.damage(99)
+		await _frames(5)
+		if what != "slow":
+			await _pad(JOY_BUTTON_BACK)
+			await _frames(80)
+			_check(_hero() == old and paused, "%s: the restart waits for the menu" % what)
+			_trials().show_counts = false   # the rows still belong to this arena
+		if what == "heal":
+			await _use("Character", "Restore health and resources")
+		if what == "encounter":
+			await _use("Enemies", "Start this encounter")
+		await _close()
+		var took := await _wait_restart(old, 900 if what == "slow" else 120)
+		_check(took >= 0 and _hero().state == _hero().State.MOVE and _hero().modulate.a > 0.9 and gs.health > 0,
+				"%s: then she is back (%d frames)" % [what, took])
+		if what == "encounter":
+			await _frames(100)
+			_check(_trials().is_running() and _foes().size() > 0, "with the encounter just chosen")
+			_menu().arena_menu.remove_enemies()
+		_trials().game_speed = 1.0
+	# A restart from anywhere closes the menu first.
+	await _row("Diagnostics", "Collision")
+	var before := _hero()
+	main.restart_arena()
+	await _wait_restart(before)
+	_check(not _menu().is_open() and not paused, "a restart closes the menu")
+
+
+func _lab_and_tools() -> void:
+	await _choose("Magic", "Magic sigils", "Off")
+	await _use("Magic", "Spell Laboratory")
+	await _close()
+	_check(_trials().lab.active, "the lab runs on after the menu closes")
+	await _choose("Animation", "Game speed", "25%")
+	await _choose("Diagnostics", "Camera shake", "Off")
+	await _close()
+	_check(not _trials().lab.active and is_equal_approx(Engine.time_scale, 0.25) and _trials().shake_scale == 0.0,
+			"tools set over a running lab hold")
+	_check(root.get_meta(&"hide_sigils", false), "and the lab gives the sigil switch back as it was")
+	await _choose("Magic", "Magic sigils", "On")
+	await _choose("Animation", "Game speed", "100%")
+	await _choose("Diagnostics", "Camera shake", "100%")
+	# Overlapping puddles: the full speed comes back whichever goes first.
+	var speed: float = _hero().speed
+	for i in 2:
+		var puddle: Node2D = load("res://scripts/enemies/fury/slime_puddle.gd").new()
+		puddle.position = _hero().position
+		main.area.entities().add_child(puddle)
+	await _close()
+	await _frames(4)
+	_check(is_equal_approx(_hero().speed, speed * 0.55), "two puddles slow her once")
+	_menu().arena_menu.remove_enemies()
+	await _frames(4)
+	_check(is_equal_approx(_hero().speed, speed), "and she is herself again")
+	# A full floor says so instead of stacking.
+	for i in 60:
+		if _trials().has_room():
+			_trials().spawn_practice(0)
+	var full := _foes().size()
+	await _choose("Enemies", "How many", "1")
+	await _use("Enemies", "Spawn this enemy")
+	_check(_foes().size() == full and _menu().is_open(), "a full floor (%d) refuses more" % full)
+	await _use("Enemies", "Remove all enemies")
+	await _close()
+
+
 func _magic_tab() -> void:
 	var magic: Node = _hero().elements
 	await _choose("Magic", "Weapon infusion", _spell_name("F"))
@@ -579,6 +654,8 @@ func _diagnostics() -> void:
 func _saves() -> void:
 	_check(sm.slot_path(0).begins_with("user://saves_arena/"), "arena saves have their own folder")
 	_check(not FileAccess.file_exists("user://saves_arena/slot_0.json"), "restarts and fights write nothing")
+	await _choose("Character", "Maximum hearts", "4")
+	await _close()
 	gs.equip_item(&"hook")
 	await _key(KEY_ESCAPE)
 	for b in _menu()._pages["main"].find_children("*", "Button", true, false):
@@ -598,7 +675,7 @@ func _saves() -> void:
 		if main and main.player and not main._busy:
 			break
 		await physics_frame
-	_check(gs.equipped_item == &"hook" and gs.has_item(&"shield") and gs.max_health == 16, "the save comes back complete")
+	_check(gs.equipped_item == &"hook" and gs.has_item(&"shield") and gs.max_health == 8 and gs.health == 8, "the save comes back complete, hearts included")
 	# A save that points elsewhere still lands in the arena.
 	gs.spawn_area = "res://scenes/levels/dungeon.tscn"
 	sm.save_game(0)

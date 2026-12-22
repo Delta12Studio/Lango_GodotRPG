@@ -101,7 +101,7 @@ func _character() -> void:
 	var arena := _arena()
 	_do("Restore health and resources", func():
 		Sandbox.refill()
-		_say("Hearts, arrows, bombs and potions are full"))
+		_say("Everything is full"))
 	_add(OptionRow.toggle("Invincible", func(): return arena.infinite_player, func(v): arena.infinite_player = v))
 	_add(OptionRow.toggle("Infinite ammunition", func(): return arena.infinite_ammo, func(v):
 		arena.infinite_ammo = v
@@ -207,10 +207,13 @@ func _spawn(mixed: bool, dummy: bool) -> void:
 		if get_tree().get_nodes_in_group(&"practice_enemy").any(func(e): return e.has_signal(&"defeated")):
 			arena.remove_foes()   # bosses come one at a time
 		arena.spawn_practice(foe)
+	elif not arena.has_room():
+		_say("No room: remove enemies first")
+		return
 	elif count == 1 and not mixed and not dummy:
 		arena.spawn_practice(foe)
 	elif arena.spawn_group(0 if dummy else foe, count, mixed, dummy) == 0:
-		_say("No room for that many. Remove enemies first.")
+		_say("No room: remove enemies first")
 		return
 	menu.close()
 

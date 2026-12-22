@@ -32,11 +32,16 @@ static func begin_session() -> void:
 	if started:
 		return
 	started = true
-	if not SaveManager.load_game_quietly(SLOT):
+	var loaded: bool = SaveManager.load_game_quietly(SLOT)
+	var hearts: int = GameState.max_health
+	if not loaded:
 		SaveManager.new_game(SLOT)
 		if SaveManager.is_slot_protected(SLOT):
 			SaveManager.current_slot = -1   # a newer build's save: play without saving over it
 	unlock_all()
+	if loaded:   # the Arena menu's "Maximum hearts"
+		GameState.max_health = hearts
+		GameState.health = hearts
 
 
 ## New Game in arena mode (SaveManager.new_game).

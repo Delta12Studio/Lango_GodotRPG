@@ -35,7 +35,7 @@ The signs by the gate open the Arena menu and the controls. Death, restart and l
 the arena. The encounter comes back with them: a set encounter from its first wave, or everything you spawned since
 the floor was last empty. Tool settings stay too. After "Remove all enemies" a
 restart gives an empty arena. The game never saves by itself here: Save in the pause menu keeps
-the chosen weapon and settings for the next start.
+the chosen weapon and maximum hearts for the next start.
 
 ## The Arena menu
 

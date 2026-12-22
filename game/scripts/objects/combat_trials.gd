@@ -303,6 +303,10 @@ func _free_spot(want: Vector2, clear := 70.0) -> Vector2:
 	return want
 
 
+func has_room() -> bool:
+	return RANKS.any(func(y): return FILES.any(func(x): return _is_free(Vector2(x, y))))
+
+
 func _is_free(spot: Vector2, clear := 70.0) -> bool:
 	var world := to_global(spot)
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D

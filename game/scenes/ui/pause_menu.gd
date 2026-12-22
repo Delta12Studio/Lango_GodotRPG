@@ -121,10 +121,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _go_back() -> void:
-	if GameMode.is_arena() and _current_page == "lab":
-		var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
-		if trials:
-			trials.lab.finish()   # Run and Esc keep it going
 	_show_page(PARENT_PAGE.get(_current_page, "main") if GameMode.is_arena() else "main")
 
 
@@ -422,6 +418,10 @@ func _show_page(id: String) -> void:
 	elif id == "combos":
 		_fill_combos()
 	elif id == "arena" and GameMode.is_arena():
+		# The lab keeps settings of its own while it runs: the tools here would fight it.
+		var trials := get_tree().get_first_node_in_group(&"combat_trials") as CombatTrials
+		if trials:
+			trials.lab.finish()   # closing the menu with Run or Esc keeps it going
 		arena_menu.open()
 		return   # it focuses its own first row
 	elif id == "inspector":
