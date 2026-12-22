@@ -11,6 +11,7 @@ tick for tick. The art rule in [game/ART.md](../game/ART.md) still applies.
 | Enemies | `Sprite` in `scenes/enemies/*.tscn` and its frames | every frame, same clip names | Clip names. Body, hurtbox and contact shapes are separate nodes. |
 | Props | the signs, dummies and gate in the arena scene | all | Their own collision shapes. |
 | Sword | `scripts/vfx/sword_steel.gd`, track in `scripts/player/sword_anchors.gd` | colour, trail, glint | **The grip and tip track is the hit area.** If a redrawn swing moves the blade, update the track and check it in the Animation Inspector. |
+| Sword infusion | `scripts/player/held_flame.gd`, catalogs in `assets/vfx/mayhem/directional/*_sword.json` | anything drawn on the blade or in the arc | Keep the layer names `cast` and `cast_back` for the art on the blade: they follow the pose, the other layers follow the heading. |
 | Spells | `assets/vfx/mayhem/` and the directional atlases | colour and detail inside the same silhouette | **The drawn pixels are the damage area.** A bigger flame hits further. Run `spell_matrix`, `mayhem` and `directional_assets`. |
 | Combat HUD | `scenes/ui/hud.gd`, `scenes/ui/theme/` | all | Nothing. |
 | Light | lights made in `scripts/vfx/vfx_plus.gd` and `fx_loop.gd`; the arena itself has none | all | Nothing. |

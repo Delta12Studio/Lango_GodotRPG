@@ -60,15 +60,19 @@ func change_area(path: String, spawn: StringName, with_fade := true) -> void:
 	GameState.spawn_point = spawn
 	area.begin(player, camera)
 	Audio.enter_area(area)
+	if GameMode.is_arena():
+		await ArenaMode.warm_up(player)
 	await _fade_to(0.0)
 	player.lock(false)
 	_busy = false
 
 
 func _fade_to(a: float) -> void:
+	fade.show()
 	var tw := create_tween()
 	tw.tween_property(fade, "color:a", a, ArenaMode.FADE if GameMode.is_arena() else 0.3)
 	await tw.finished
+	fade.visible = a > 0.0   # a clear layer still costs a full screen of drawing every frame
 
 
 ## Arena mode: a fresh arena and a fresh Kiana, then the last encounter again.

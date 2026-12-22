@@ -31,6 +31,9 @@ or art file was changed or removed.
 | Change menu tab | Page Up / Page Down | LB / RB | tap the tab |
 | Change a value | Left / Right | Left / Right | tap the row |
 
+The common hit effects load while the screen is still black (`ArenaMode.warm_up`), so the first hit does not
+stutter. Boss-sized explosions still load when they first appear.
+
 The signs by the gate open the Arena menu and the controls. Death, restart and loading all lead back to
 the arena. The encounter comes back with them: a set encounter from its first wave, or everything you spawned since
 the floor was last empty. Tool settings stay too. After "Remove all enemies" a

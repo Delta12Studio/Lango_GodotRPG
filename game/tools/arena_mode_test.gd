@@ -197,6 +197,9 @@ func _start() -> void:
 func _loadout() -> void:
 	var loadout: Array = load("res://scripts/systems/sandbox.gd").LOADOUT
 	_check(loadout.all(func(id): return gs.has_item(id)), "every weapon, item and upgrade")
+	var warm: Array = load("res://scripts/systems/arena_mode.gd").FIRST_HITS.filter(func(id): return not VfxParticles.has_preset(id))
+	_check(warm.all(func(id): return SheetFrames._cache.has(id)) and not main.fade.visible,
+			"common combat effects are loaded before play, and the clear fade is not drawn")
 	_check(gs.health == 16 and gs.max_health == 16 and gs.item_count(&"arrows") == 50, "full hearts and arrows")
 	_check(gs.quests.is_empty(), "no quests")
 

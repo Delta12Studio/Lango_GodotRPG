@@ -18,6 +18,15 @@ const FLAG := &"arena_run"
 const UI_SCENES := ["res://scenes/ui/hud.tscn", "res://scenes/ui/touch_controls.tscn",
 		"res://scenes/ui/pause_menu.tscn"]
 const FADE := 0.1          ## seconds, each way (the full game uses 0.3)
+## Effects of an ordinary exchange of blows. Read from disk on first use, each held up the first
+## hit of a session for up to a quarter of a second. The boss-sized explosions (27 to 48 MB) are
+## left out: they still load when a boss or bomber first needs them.
+const FIRST_HITS: Array[StringName] = [&"hit-spark", &"crit-hit", &"blunt-hit", &"poof", &"parry", &"shield-block",
+		&"collect-burst", &"bomb-explosion", &"dust", &"run-dust"]
+const FIRST_SWINGS: Array[StringName] = [&"kiana-slash", &"spin-hit-kiana", &"sword-wave"]
+const STEEL := preload("res://assets/vfx/shaders/sword_steel.gdshader")   ## the finish on the first two
+const FIRST_SHADERS := ["res://assets/vfx/shaders/flash.gdshader",
+		"res://assets/vfx/shaders/directional.gdshader", "res://assets/vfx/shaders/directional_light.gdshader"]
 const DEATH_PAUSE := 0.7   ## long enough to read the fall, short enough to try again
 
 ## Developer tools that survive a restart (CombatTrials.TOOLS), and the encounter to bring
@@ -25,6 +34,7 @@ const DEATH_PAUSE := 0.7   ## long enough to read the fall, short enough to try 
 static var tools := {}
 static var encounter := {}
 static var started := false
+static var _warm := false
 
 
 ## Called once by Main before the first area loads.
@@ -42,6 +52,38 @@ static func begin_session() -> void:
 	if loaded:   # the Arena menu's "Maximum hearts"
 		GameState.max_health = hearts
 		GameState.health = hearts
+
+
+## Called by Main while the screen is still black. The first time, it loads the common combat
+## effects and draws each for a moment, so their textures and shaders are ready before the first
+## hit. Beside Kiana, because the arena's lights need their own version of every shader.
+static func warm_up(kiana: Node2D) -> void:
+	if _warm:
+		return
+	_warm = true
+	var stage := Node2D.new()
+	kiana.add_sibling(stage)
+	stage.global_position = kiana.global_position
+	for effect in FIRST_HITS:
+		stage.add_child(VFX.make(effect, false))
+	for effect in FIRST_SWINGS:
+		EffectHitbox.prepare(effect, "res://assets/vfx/kiana/")
+		var swing := AnimatedSprite2D.new()
+		swing.sprite_frames = SheetFrames.get_frames(effect)
+		swing.play(&"default")
+		if effect != &"sword-wave":
+			swing.material = ShaderMaterial.new()
+			swing.material.shader = STEEL
+		stage.add_child(swing)
+	for path: String in FIRST_SHADERS:
+		var patch := Sprite2D.new()
+		patch.texture = preload("res://assets/vfx/particles/puff.png")
+		patch.material = ShaderMaterial.new()
+		patch.material.shader = load(path)
+		stage.add_child(patch)
+	for i in 3:   # the camera arrives, then everything is drawn
+		await kiana.get_tree().process_frame
+	stage.queue_free()
 
 
 ## New Game in arena mode (SaveManager.new_game).
