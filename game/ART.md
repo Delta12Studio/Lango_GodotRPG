@@ -17,7 +17,13 @@ the Lead Designer states in that task that they want something different.
 
 - Draw new effects, character animations and enemy animations with the
   [Elemental Mayhem builder](#new-art). Draw tiles, props and UI in code from existing art.
-- Don't use PixelLab or another image generator (Lead Designer, 2026-12-21).
+- Don't make game art with PixelLab or another image generator (Lead Designer, 2026-12-21).
+- GPT image generation is allowed for concept art (Lead Designer, 2026-12-22). Keep the images in
+  `export/concepts/` as references. Don't import them into the game: draw the final art with the
+  builder or in code.
+- One exception (Lead Designer, 2026-12-23): standalone illustrations (title, loading and story
+  screens, store page) may use GPT images once the Lead Designer approves each one. Sprites,
+  animations, effects, tiles, props and UI never do.
 - Never mix in other styles, higher-resolution art or placeholder art in the final build.
 - Compare each new asset side by side with existing art at native scale before using it,
   and redo anything that doesn't match. A mismatch is a **revise** verdict, never ready.

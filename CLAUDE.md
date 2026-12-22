@@ -18,4 +18,6 @@ For Claude in particular:
 - New art follows [game/ART.md](game/ART.md#style-rule-lead-designer-binding) and is drawn with the
   Elemental Mayhem builder, never PixelLab: the [vfx skill](.claude/skills/vfx/SKILL.md) for effects,
   the [pixel-art skill](.claude/skills/pixel-art/SKILL.md) for characters, enemies and other art.
+  GPT images are allowed for concept art, kept in `export/concepts/`, and for standalone
+  illustrations the Lead Designer approves one by one.
 - Pull requests are reviewed against [REVIEW.md](REVIEW.md).

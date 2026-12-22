@@ -3,8 +3,9 @@ name: pixel-art
 description: "Make, change or review character and enemy animations, sprites, tiles, props and UI art for The Legend of Kiana with the Elemental Mayhem builder and code, matched to Version C in Arena mode and Kiana v2 elsewhere. No PixelLab."
 ---
 
-In Arena mode use docs/visual-rebirth.md and compare every asset with the female mage at 960×540. Original modes retain Kiana v2 and the existing tiles. Never use PixelLab or
-another image generator (Lead Designer, 2026-12-21). Effects: use the vfx skill. The rule, the
+In Arena mode use docs/visual-rebirth.md and compare every asset with the female mage at 960×540. Original modes retain Kiana v2 and the existing tiles. Never make sprites, animations, tiles, props or UI with PixelLab or
+another image generator (Lead Designer, 2026-12-21). GPT images are allowed for concept art, kept in
+`export/concepts/`, and for standalone illustrations the Lead Designer approves one by one. Effects: use the vfx skill. The rule, the
 measured reference and the review table are in game/ART.md.
 
 ## Character and enemy animations

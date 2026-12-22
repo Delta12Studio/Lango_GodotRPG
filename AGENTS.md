@@ -80,7 +80,10 @@ the only approved exception (element magic effects) are in
 for a task. `game/tools/qa/art_lint.py` checks the measurable part (alpha, palette, size); the
 side-by-side look still needs an eye.
 
-Don't use PixelLab or any other image generator (Lead Designer, 2026-12-21). New effects, character
+GPT image generation is allowed for concept art (Lead Designer, 2026-12-22). Keep the images in
+`export/concepts/`, outside the game, and use them only as references. Standalone illustrations
+(title, loading and story screens, store page) may use GPT images once the Lead Designer approves
+each one (2026-12-23). For all other art that goes in the game, don't use PixelLab or any other image generator (Lead Designer, 2026-12-21). New effects, character
 animations and enemy animations are drawn with the Lead Designer's Elemental Mayhem builder
 ([game/tools/vfx/elemental_mayhem](game/tools/vfx/elemental_mayhem/README.md)). Steps: the
 [vfx skill](.claude/skills/vfx/SKILL.md) for effects, the
