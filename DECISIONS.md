@@ -3,7 +3,9 @@
 | Approved direction | Implication |
 | --- | --- |
 | Strive develops a compact 5–10 hour adventure | Estimate the time a new mandatory objective adds. |
-| Strive is developed Arena-only (2026-12-21, replaces the Willowbrook combat sandbox) | The training ground is the only place in the game until the Lead Designer reopens the world. Combat, animation and enemy quality come before new content. Everything else is kept and comes back with `game_mode="full"`. Combat numbers did not change. |
+| Strive is developed Arena-only (2026-12-21, replaces the Willowbrook combat sandbox) | The training ground is the only place in the game until the Lead Designer reopens the world. Combat, animation and enemy quality come before new content. Everything else is kept and comes back with `game_mode="full"`. Arena balancing now follows Visual Rebirth II. |
+| Visual Rebirth II makes the Arena Mage a conjurer | Start unarmed. One element plus Imbue summons one of five persistent weapons. Replace physical item slots, ammunition, guard and timed infusions in Arena only. Casting keeps the weapon. Equipment, progression and saves outside Arena stay separate. |
+| Arena elemental roles and reactions | Fire burns, Ice controls, Lightning chains, Earth staggers and protects, Water heals and primes. Double Area targets self. Keep the 38 spell recipes. Combination weapons are deferred. |
 | Arena First uses Version C and one unnamed female mage | Replace the Arena visual reference with the 960×540 courtyard and 128×128 mage cells. Review each new asset beside her at gameplay scale. No story change. |
 | Kiana v2 sets the visual style outside Arena mode | The Art Lead reviews all changed visuals in context. |
 | Kiana begins at her Willowbrook home and can return to rest | New games start there. Keep existing checkpoints playable. |

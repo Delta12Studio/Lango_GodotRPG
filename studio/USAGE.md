@@ -6,6 +6,7 @@ the pass allowance until their status is known.
 
 | Pass | Specialists used | PixelLab allowance | Units used | Codex usage | Evidence |
 | --- | --- | --- | --- | --- | --- |
+| Visual Rebirth II · The Conjured Arsenal | Art, Engineering, World, World Logic, QA | 0 | 0 | Unmeasured | [Playtest guide](../docs/conjured-arsenal.md) |
 | Arena First · Visual Rebirth | Art, Engineering, World, World Logic, QA | 0 | 0 | Unmeasured | [Version C](../docs/visual-rebirth.md) |
 | Kiana animation polish | Art, Engineering, World, World Logic, QA | 0 | 0 | Unmeasured | [Pose review](../docs/animation-polish.md) |
 | Guardian Sword contact polish | Art, World Logic, QA | 0 | 0 | Unmeasured | [Frame rate and contact checks](../docs/guardian-sword.md) |

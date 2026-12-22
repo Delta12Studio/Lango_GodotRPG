@@ -10,7 +10,7 @@ game_mode="arena"
 
 | `game_mode` | What runs | Saves |
 | --- | --- | --- |
-| `arena` | Starts in the arena with everything unlocked. No title screen, travel, quests or dialogue. | `user://saves_arena` |
+| `arena` | Starts unarmed in the courtyard with all elements available. No title screen, travel, quests or dialogue. | `user://saves_arena` |
 | `sandbox` | Title screen, Willowbrook and the arena, everything unlocked. | `user://saves_sandbox` |
 | `full` | The original game: story, world, progression. | `user://saves` |
 
@@ -23,6 +23,8 @@ is different in the arena, `scripts/core/boot.gd` picks the first scene. [Visual
 Arena mode only. Existing world and character assets remain available.
 
 ## Playing
+
+See [The Conjured Arsenal](conjured-arsenal.md) for all weapon controls, switching and tests.
 
 | | Keyboard | Gamepad | Touch |
 | --- | --- | --- | --- |
@@ -38,15 +40,14 @@ The signs by the gate open the Arena menu and the controls. Death, restart and l
 the arena. The encounter comes back with them: a set encounter from its first wave, or everything you spawned since
 the floor was last empty. Tool settings stay too. After "Remove all enemies" a
 restart gives an empty arena. The game never saves by itself here: Save in the pause menu keeps
-the chosen weapon and maximum hearts for the next start.
+maximum hearts. Every new run starts unarmed.
 
 ## The Arena menu
 
-- **Character**: restore, invincible, infinite ammunition, item weapon, damage dealt and taken,
-  hearts, shield and quiver.
+- **Character** offers healing, invincibility, conjuration, damage multipliers, heart capacity, target profiles and status setup.
 - **Enemies**: one enemy or groups of 1, 5, 10 or 20, a mixed group, dummies, the set encounters
   and bosses (one at a time), restart, remove all, freeze AI, infinite enemy health.
-- **Magic**: Spell Laboratory, all 38 combos, weapon infusion, cooldowns, spell queue, sigils, lighting.
+- **Magic** opens Combat Lab, all 38 combos, combat metrics, cooldowns, spell queue, sigils and lighting.
 - **Animation**: Animation Inspector, live attacks step by step, game speed.
 - **Diagnostics**: FPS and frame timing, enemy and effect counts, damage numbers, damage per second,
   hitboxes and hurtboxes, collision, camera shake.
@@ -55,10 +56,10 @@ The damage settings scale results. They never change the combat tables, and 100%
 
 **Animation Inspector.** Pick Kiana or any enemy, a clip and a direction, or all eight at once. Step
 frame by frame, slow it down, zoom, and choose a second clip under "Then" to see the transition. The guide
-marks the feet and the grip and tip of the sword. A `~` after a direction means it has no art of its own and
+marks the feet and both hand sockets. The Layer selector includes onion skin and idle reference views. A `~` after a direction means it has no art of its own and
 borrows the nearest one.
 
-**Pose Comparison** (Spell Laboratory) puts one of Kiana's poses beside her idle, and "Inspect live
+**Pose Comparison** (Combat Lab) puts one of Kiana's poses beside her idle, and "Inspect live
 actions" shows her clip, facing and weapon during a real fight. See [animation-polish.md](animation-polish.md).
 
 ## What is preserved and off
@@ -77,11 +78,10 @@ starts in the mode the setting says. It still contains the world's files.
 
 ## Testing
 
-`bash scripts/check.sh` follows the setting. In the arena scope it runs every combat suite and
-these: `arena_mode` (start, no way out, menus, encounters, death, restarts, saves, the other modes),
+`bash scripts/check.sh` follows the setting. Arena coverage includes `conjured_arsenal`, `arena_elements`, `spell_matrix`, `spell_environment`, `fury`, `arena_mode` (start, no way out, menus, encounters, death, restarts and saves),
 `arena_controls` (every control on keyboard, gamepad and touch), `animation_inspector`,
 `arena_visual_swap`, and `arena_perf` (1, 5, 10 and 20 enemies).
 World suites are listed as skipped.
-Run `--scope full` before a change to anything the original game shares.
+Only run `--scope full` when the designer opens testing outside the Arena. That scope includes the original mode restoration, equipment and world checks.
 
 Changing the look: [arena-visual-swap.md](arena-visual-swap.md).
