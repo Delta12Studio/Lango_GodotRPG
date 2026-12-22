@@ -63,7 +63,8 @@ func _run() -> void:
 
 func _trial(number: int) -> void:
 	gs.reset_run()
-	gs.give_item(&"shield")
+	if not load("res://scripts/systems/game_mode.gd").is_arena():
+		gs.give_item(&"shield")
 	gs.spawn_area = "res://scenes/levels/training_ground.tscn"
 	gs.spawn_point = &"start"
 	change_scene_to_file("res://scenes/core/main.tscn")
@@ -74,6 +75,10 @@ func _trial(number: int) -> void:
 	await _frames(10)
 	var trials = main.area.get_node("Trials")
 	var tname: String = trials.TRIALS[number - 1].name
+	if player.arsenal:
+		await _conjure()
+		if player.arsenal.weapon != "F":
+			fails.append("%s: could not summon the greatsword" % tname)
 	trials.start_trial(number - 1)
 	await _frames(90)
 	var foes := get_nodes_in_group(&"trial_enemy")
@@ -131,8 +136,24 @@ func _trial(number: int) -> void:
 		fails.append("%s: not cleared in %d s" % [tname, limit / 60])
 	if strikes == 0:
 		fails.append("%s: never attacked" % tname)
+	if player.arsenal and player.arsenal.strikes == 0:
+		fails.append("%s: no conjured weapon strikes" % tname)
 	print("trial %d %s: attacks=%d cleared=%s parries=%d dodges=%d" % [number, tname, strikes,
 			str(not trials.is_running()), player.parries, player.perfect_dodges])
+
+
+func _conjure() -> void:
+	# Run the actual queue and Imbue inputs before the first wave.
+	_release_all()
+	Input.action_press(&"element_hold")
+	await _frames(3)
+	for action in [&"element_fire", &"element_imbue"]:
+		Input.action_press(action)
+		await _frames(2)
+		Input.action_release(action)
+		await _frames(2)
+	Input.action_release(&"element_hold")
+	await _frames(16)
 
 
 func _release_all() -> void:
@@ -171,7 +192,7 @@ func _bot() -> void:
 	for e in foes:
 		var dist: float = e.global_position.distance_to(player.global_position)
 		if e.contact.active and dist < 46.0:
-			if e.contact.unblockable:
+			if player.arsenal or e.contact.unblockable:
 				if player.state == player.State.MOVE and _cool <= 0:
 					_face(e.global_position - player.global_position)
 					var side: Vector2 = (e.global_position - player.global_position).orthogonal().normalized()
@@ -189,8 +210,23 @@ func _bot() -> void:
 	Input.action_release(&"shield")
 	if _passive:
 		_face(to)
-		if d < 40.0:
+		# Let short-range enemies commit to their wind-up. The new
+		# greatsword can otherwise finish them from outside grab range.
+		if d < (25.0 if player.arsenal else 40.0):
 			_move(-to.normalized())
+		elif player.arsenal and d > 85.0:
+			_move(to.normalized())
+		return
+	if player.arsenal:
+		# Close to just inside the first cleave. Tap on recovery to chain
+		# without accidentally holding through to the charged stance.
+		if d > 42.0:
+			_move(to.normalized())
+		elif _cool <= 0 and (player.state == player.State.MOVE or (
+				player.state == player.State.ATTACK and player.arsenal.progress >= 0.68)):
+			_move(to.normalized())
+			Input.action_press(&"attack")
+			_cool = 6
 		return
 	# offence: punish an opening
 	var open: bool = near.staggered > 0.0 or near._stun > 0.0 or (near.has_method(&"is_flipped") and near.is_flipped())

@@ -1,8 +1,8 @@
 extends SceneTree
 ## Every combat control in the arena on a real keyboard, a real gamepad and a real touch screen:
 ## the bound events are sent, never the actions. Eight directions, walk, run, dash, three-hit
-## combo, charged spin, shield, perfect parry, bow, bombs, hook, item switch, casting forward,
-## area and infusion, clearing the queue, pause.
+## combo, charged release, Tidal Bow, unarmed input, switching, casting forward,
+## area and conjuration, clearing the queue, pause.
 ##   KIANA_MODE=arena xvfb-run godot --path game --fixed-fps 60 --script res://tools/arena_controls_test.gd -- /tmp/controls
 ## Prints "ARENA CONTROLS TEST PASS" / "ARENA CONTROLS TEST FAIL: ...".
 
@@ -173,9 +173,7 @@ func _run() -> void:
 		touch.visible = d == "touch"
 		await _frames(3)
 		await _movement()
-		await _sword()
-		await _guard()
-		await _items()
+		await _arsenal()
 		await _spells()
 		await _pause()
 		for a in InputMap.get_actions():
@@ -228,81 +226,42 @@ func _movement() -> void:
 	await _frames(30)
 
 
-func _sword() -> void:
-	await _ready_up()
-	var most := 0
-	for i in 3:
-		_send(&"attack", true)
-		await _frames(2)
-		_send(&"attack", false)
-		for f in 12:
-			await physics_frame
-			most = maxi(most, hero.combo)
-	_check(most == 3, "three-hit combo (%d)" % most)
-	await _frames(40)
-	await _ready_up()
-	_send(&"attack", true)
-	await _frames(75)
-	_check(hero.state == hero.State.CHARGE_SPIN and hero._charged, "holding the sword charges")
-	_send(&"attack", false)
-	await _frames(4)
-	_check(hero._spinning, "letting go spins")
-	await _frames(50)
-
-
-## Something an enemy would hit with, from the east.
-func _strike() -> void:
-	var hit: Area2D = load("res://scripts/core/hitbox.gd").new()
-	hit.damage = 2
-	hit.global_position = hero.global_position + Vector2(14, 0)
-	hero._on_hurt(hit)
-	hit.free()
-
-
-func _guard() -> void:
-	await _ready_up()
-	await _frames(40)   # the parry has its own recharge
-	var parries: int = hero.parries
-	_send(&"shield", true)
+func _conjure(action: StringName) -> void:
+	_send(&"element_hold",true)
 	await _frames(3)
-	_check(hero.state == hero.State.SHIELD, "raises the shield")
-	_strike()
-	_check(hero.parries == parries + 1 and gs.health == gs.max_health, "a hit right away is a perfect parry")
-	await _frames(30)   # past the parry window a held shield stops projectiles
-	var art: SpriteFrames = hero.sprite.sprite_frames
-	var bolt: Node2D = load("res://scripts/enemies/enemy_bolt.gd").create(HOME + Vector2(60, -10), Vector2(-120, 0), art)
-	main.area.entities().add_child(bolt)
-	var blocked := []
-	var note := func(what): blocked.append(what)
-	hero.attacked.connect(note)
-	await _frames(40)
-	hero.attacked.disconnect(note)
-	_check(blocked == [&"block"] and gs.health == gs.max_health, "later it blocks a bolt %s" % [blocked])
-	_send(&"shield", false)
-	await _frames(10)
-	_check(hero.state == hero.State.MOVE, "and lowers it")
+	if action != &"":
+		await _tap(action)
+	await _tap(&"element_imbue")
+	_send(&"element_hold",false)
+	await _frames(18)
 
 
-func _items() -> void:
-	for item in [[&"bow", &"arrows"], [&"bomb", &"bomb"]]:
-		await _ready_up()
-		gs.equip_item(item[0])
-		await _frames(2)
-		var had: int = gs.item_count(item[1])
-		await _tap(&"use_item", 3, 35)
-		_check(gs.item_count(item[1]) == had - 1, "uses the %s" % item[0])
-		await _frames(20)
+func _arsenal() -> void:
 	await _ready_up()
-	gs.equip_item(&"hook")
-	await _frames(2)
-	_send(&"use_item", true)
-	await _frames(4)
-	_check(hero.state == hero.State.HOOK, "throws the Sunhook")
-	_send(&"use_item", false)
-	await _frames(60)
-	var now: StringName = gs.equipped_item
-	await _tap(&"item_cycle")
-	_check(gs.equipped_item != now, "switches item (%s to %s)" % [now, gs.equipped_item])
+	_check(hero.arsenal.weapon == "" and gs.equipped_item == &"", "unarmed")
+	await _tap(&"attack")
+	_check(hero.state == hero.State.MOVE,"no legacy attack")
+	await _conjure(&"element_fire")
+	_check(hero.arsenal.weapon == "F","greatsword")
+	var hits: int = hero.arsenal.strikes
+	for i in 3:
+		await _tap(&"attack",3,26)
+		_check(hero.arsenal.stage == i, "combo stage %d" % i)
+	_check(hero.arsenal.strikes == hits+3, "three strikes")
+	await _frames(40)
+	_send(&"attack",true)
+	await _frames(80)
+	_check(hero.state == hero.State.CHARGE_SPIN and hero._charged, "held attack charges")
+	_send(&"attack",false)
+	await _frames(5)
+	_check(hero.arsenal.phase == "special","charged release")
+	await _frames(56)
+	await _conjure(&"element_water")
+	_check(hero.arsenal.weapon == "W","switch to bow")
+	await _tap(&"attack",3,35)
+	_check(hero.arsenal.strikes == hits+6 and gs.item_count(&"arrows")==0, "bow fires without ammo")
+	await _conjure(&"")
+	_check(hero.arsenal.weapon == "", "dismiss")
 
 
 func _spells() -> void:
@@ -342,10 +301,9 @@ func _spells() -> void:
 	await _tap(&"element_imbue")
 	_send(&"element_hold", false)
 	await _frames(8)
-	_check(magic.imbue_key == "I" and magic.imbue_left > 0.0, "infuses the weapons")
+	_check(hero.arsenal.weapon == "I" and magic.imbue_left == 0.0, "conjures spear")
 	await _frames(40)
-	magic.imbue_key = ""
-	magic.imbue_left = 0.0
+	await _conjure(&"")
 
 
 func _pause() -> void:

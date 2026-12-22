@@ -4,8 +4,8 @@
     python3 game/tools/qa/run_suites.py --godot /path/to/godot --out /tmp/qa [--only combat,items]
                                         [--scope arena|sandbox|full]
 
-Scope: follows kiana/game_mode in game/project.godot. "arena" runs every combat suite and the
-arena's own (ARENA_SUITES), "sandbox" adds Willowbrook (SANDBOX_SUITES); the world, dungeon and
+Scope: follows kiana/game_mode in game/project.godot. "arena" runs the courtyard checks
+(ARENA_SUITES), "sandbox" runs the old sandbox checks (SANDBOX_SUITES); the world, dungeon and
 progression suites are then skipped and listed as such. --scope full runs them all.
 Each suite gets its game mode through KIANA_MODE (suite_mode()).
 
@@ -44,6 +44,8 @@ SUITES = {
     "mayhem_puzzle": ("MAYHEM PUZZLE TEST PASS", False, []),
     "mayhem": ("MAYHEM TEST PASS", False, []),
     "mayhem_imbue": ("MAYHEM IMBUE TEST PASS", False, []),
+    "conjured_arsenal": ("CONJURED ARSENAL TEST PASS", True, []),
+    "arena_elements": ("ARENA ELEMENTS TEST PASS", True, []),
     "arena_mode": ("ARENA MODE TEST PASS", True, []),
     "arena_controls": ("ARENA CONTROLS TEST PASS", True, []),
     "arena_perf": ("ARENA PERF TEST PASS", False, []),
@@ -75,15 +77,11 @@ SANDBOX_SUITES = {"animation_consistency", "guardian_sword", "directional_assets
                   "arena_tools", "audio_shutdown", "collision", "combat", "element_magic", "fury", "infusion",
                   "item_get", "magic", "mayhem", "mayhem_imbue", "sandbox", "save", "save_picker", "spin_run",
                   "trial_rewards", "village", "scene_load_check"}
-# Arena-only scope: the same combat coverage without the town, plus the arena's own suites, the
-# boss fight and the item weapons.
 # Suites that only make sense in arena mode, whatever the scope.
-ARENA_ONLY = {"arena_mode", "arena_controls", "arena_perf", "arena_visual_swap", "animation_inspector"}
-ARENA_SUITES = SANDBOX_SUITES - {"village"} | ARENA_ONLY | {"boss", "items"}
-# Combat suites that play in the arena scene: in the arena scope they run in the mode people
-# play. The rest need other rooms or the old Arena Tools page, so they keep the full game.
-ARENA_PLAYED = {"animation_consistency", "audio_shutdown", "collision", "combat", "directional_assets", "fury", "guardian_sword", "infusion",
-                "mayhem", "mayhem_imbue", "spell_environment", "spell_matrix"}
+ARENA_ONLY = {"conjured_arsenal", "arena_elements", "arena_mode", "arena_controls", "arena_perf", "arena_visual_swap", "animation_inspector"}
+# The archived sword, item and story checks still run with --scope full.
+ARENA_PLAYED = {"audio_shutdown", "collision", "directional_assets", "fury", "spell_environment", "spell_matrix"}
+ARENA_SUITES = ARENA_ONLY | ARENA_PLAYED
 NOT_TESTS = {"scene_load_check", "qa_playthrough"}      # scripts named without the _test suffix
 ERROR = re.compile(r"SCRIPT ERROR|^\s*ERROR:|USER ERROR|^\s*WARNING:|USER WARNING|"
                    r"\bLEAKED\b|resources still in use|\bFAIL\b", re.M)
@@ -200,6 +198,7 @@ def main():
         d = out / name
         env = profile_env(d / "home")
         env["KIANA_MODE"] = suite_mode(name, scope)
+        env["STRIVE_SCOPE"] = scope
         cmd = [godot, "--path", "game", "--fixed-fps", "60", "--script", script]
         if name == "audio_shutdown":
             cmd.insert(1, "--verbose")

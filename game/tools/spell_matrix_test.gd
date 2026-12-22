@@ -46,7 +46,23 @@ func _one(key: String, mode: int, i: int) -> void:
 	var label := "%s_%s_%d" % [key, MODES[mode], i]
 	magic.queue.assign(spells.elements_of(key))
 	magic.queue_changed.emit()
-	if mode == 4:
+	if hero.arsenal != null and mode in [2,3]:
+		if mode == 2:
+			label = label.replace("sword","self")
+			_expect(magic.release(3), label)
+			await _wait(8)
+			for letter in key:
+				_expect(magic.support.timers[letter] > 0, label + " support")
+		else:
+			label = label.replace("bow","conjure")
+			var old: String = hero.arsenal.weapon
+			if key == old:
+				hero.arsenal.conjure("")
+				await _wait(14)
+			_expect(magic.release(2) == (key.length()==1), label)
+			await _wait(14)
+			_expect(hero.arsenal.weapon == (key if key.length()==1 else old), label + " weapon")
+	elif mode == 4:
 		await _wait(16)
 		var ring = magic.get_node("MagicSigil")
 		_expect(ring.visible and ring.key == key and ring.global_position.distance_to(hero.global_position) < 2, label)
@@ -119,7 +135,7 @@ func _run() -> void:
 				continue
 			for i in (1 if mode in [1,4] else 8):
 				await _one(key, mode, i)
-		print(MODES[mode], " cumulative cases ", total)
+		print((["forward","area","self","conjure","sigil"] if hero.arsenal != null else MODES)[mode], " cumulative cases ", total)
 	arena.clear_practice()
 	await _wait(40)
 	_expect(total == 988 if only == "" else total > 0, "matrix count")
