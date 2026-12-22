@@ -71,9 +71,12 @@ func _ready() -> void:
 		library.set_animation_loop(dest, MAGIC_POSES.get_animation_loop(clip))
 		for i in MAGIC_POSES.get_frame_count(clip):
 			library.add_frame(dest, MAGIC_POSES.get_frame_texture(clip, i), MAGIC_POSES.get_frame_duration(clip, i))
-	preload("res://scripts/player/kiana_equipment.gd").apply(library)
-	preload("res://scripts/player/weapon_poses.gd").install(library, MAGIC_POSES, DIRS, MAGIC_DIRS)
-	sprite.sprite_frames = library
+	if GameMode.is_arena():
+		preload("res://scripts/player/arena_hero.gd").install(sprite, library, DIRS, MAGIC_DIRS)
+	else:
+		preload("res://scripts/player/kiana_equipment.gd").apply(library)
+		preload("res://scripts/player/weapon_poses.gd").install(library, MAGIC_POSES, DIRS, MAGIC_DIRS)
+		sprite.sprite_frames = library
 	sprite.frame_changed.connect(_refresh_edge)
 	add_child(magic)
 	add_child(elements)
@@ -196,6 +199,9 @@ func _state_move(delta: float) -> void:
 		running = false
 		sprite.speed_scale = 1.0
 		velocity = Vector2.ZERO
+		if GameMode.is_arena() and _stand_action() == &"idle" and (
+				sprite.animation.begins_with("run_") or sprite.animation.begins_with("walk_")):
+			cast_pose(&"stop")
 		_play(_stand_action())
 	move_and_slide()
 	if state != State.MOVE or get_real_velocity().length() < 10.0:
@@ -674,6 +680,7 @@ func _spawn_ghost() -> void:
 	g.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	g.global_position = sprite.global_position
 	g.offset = sprite.offset
+	g.scale = sprite.scale
 	g.flip_h = sprite.flip_h
 	g.modulate = Color(0.55, 0.85, 1.0, 0.55)
 	g.z_index = -1
@@ -739,6 +746,9 @@ func _on_died() -> void:
 	elements.stop_spray()
 	state = State.DEAD
 	velocity = Vector2.ZERO
+	if GameMode.is_arena():
+		_play(&"death", true)
+		return
 	_play(&"hurt", true)
 	var tw := create_tween()
 	tw.tween_property(sprite, "rotation", PI * 0.5, 0.4)
@@ -815,7 +825,7 @@ func item_get_pose(stage: StringName) -> void:
 			_play(&"idle", true)
 		&"raise":
 			if sprite.sprite_frames.has_animation(&"item_get_south"):
-				sprite.offset = ITEM_GET_OFFSET
+				sprite.offset = Vector2.ZERO if GameMode.is_arena() else ITEM_GET_OFFSET
 				sprite.play(&"item_get_south")
 		&"lower":
 			if sprite.animation == &"item_get_south":
@@ -933,6 +943,8 @@ func _state_shield(delta: float) -> void:
 	if not _wants_shield():
 		_parry_cd = PARRY_RECHARGE
 		state = State.MOVE
+		if GameMode.is_arena():
+			cast_pose(&"shield_lower")
 		return
 	var dir := _input_dir()
 	velocity = _strafe_velocity(dir)
@@ -940,7 +952,9 @@ func _state_shield(delta: float) -> void:
 	_shield_push = _shield_push.move_toward(Vector2.ZERO, 600.0 * delta)
 	move_and_slide()
 	facing = facing4
-	if dir.length() > 0.1 and _has_action(&"shield_walk"):
+	if sprite.is_playing() and (sprite.animation.begins_with("parry_") or sprite.animation.begins_with("shield_hit_")):
+		pass # let impact finish while retaining movement and cancel windows
+	elif dir.length() > 0.1 and _has_action(&"shield_walk"):
 		_play(&"shield_walk")      # shield stays raised, legs walk
 	elif sprite.animation.begins_with("shield_walk"):
 		_play(&"shield", true)
@@ -989,6 +1003,8 @@ func _block(hb: Hitbox) -> bool:
 		attacked.emit(&"late_parry")
 		return false
 	_fx(&"hit-spark", front, facing4.angle() + PI)
+	if GameMode.is_arena():
+		_play(&"shield_hit", true)
 	Audio.sfx(&"shield_block")
 	if facing4.x != 0.0:
 		var dome: Node2D = VFX.spawn_dir(&"shield-block", global_position, facing4)
@@ -1007,6 +1023,8 @@ func _block(hb: Hitbox) -> bool:
 
 ## Perfect parry: the attacker reels, projectiles fly back, riposte opens.
 func _parry(hb: Hitbox, attacker: Node, front: Vector2) -> void:
+	if GameMode.is_arena():
+		_play(&"parry", true)
 	parries += 1
 	_counter_t = COUNTER_WINDOW
 	GameState.gain_mana(5.0)

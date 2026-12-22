@@ -66,7 +66,13 @@ Who does what (Claude and Codex roles alike):
 
 ## Art style rule (Lead Designer, binding)
 
-New art must match Kiana and the existing tiles in pixel resolution, sprite size, palette,
+In Arena mode the approved [Version C standard](docs/visual-rebirth.md) supersedes Kiana v2.
+Compare every asset beside the female mage in the running courtyard at 960×540.
+Engineering owns scaling, sockets and input. Art reviews all eight directions. World
+checks menus and encounters. World Logic checks sight lines and collision. QA checks
+restorability, browser and native combat, including touch.
+
+In original modes new art must match Kiana and the existing tiles in pixel resolution, sprite size, palette,
 outlines, shading and proportions, and is drawn from the existing sprites. Mixed fidelity is the most visible flaw a pixel-art game can have, so nothing
 placeholder, higher-resolution or off-style ships. The measured reference, the review steps and
 the only approved exception (element magic effects) are in

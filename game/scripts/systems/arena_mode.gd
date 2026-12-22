@@ -10,6 +10,8 @@ extends RefCounted
 ## No scene file changes and nothing here runs in the other modes.
 
 const AREA := "res://scenes/levels/training_ground.tscn"
+const DISPLAY_SIZE := Vector2i(960, 540)
+const ART_SCALE := Vector2(2, 2)
 const SPAWN := &"start"
 const SAVE_DIR := "user://saves_arena"
 const SLOT := 0
@@ -37,6 +39,14 @@ static var started := false
 static var _warm := false
 
 
+## CanvasLayer children anchor against the entire viewport before layer scale.
+## Give the root a logical size so nested full-rect menus and buttons still fit.
+static func fit_ui(panel: Control) -> void:
+	panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	panel.size = Vector2(DISPLAY_SIZE) / ART_SCALE
+	panel.position = Vector2.ZERO
+
+
 ## Called once by Main before the first area loads.
 static func begin_session() -> void:
 	if started:
@@ -61,6 +71,8 @@ static func warm_up(kiana: Node2D) -> void:
 	if _warm:
 		return
 	_warm = true
+	# Create the shared enemy shader before the encounter RNG is seeded.
+	Enemy.arena_material()
 	var stage := Node2D.new()
 	kiana.add_sibling(stage)
 	stage.global_position = kiana.global_position
@@ -97,6 +109,7 @@ static func unlock_all() -> void:
 
 ## Called by Main on the arena before it enters the tree.
 static func prepare_area(area: Node) -> void:
+	area.add_child(load("res://scripts/systems/courtyard.gd").new())
 	for warp in Sandbox._warps(area):
 		warp.get_parent().remove_child(warp)
 		warp.free()

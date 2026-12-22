@@ -1,9 +1,9 @@
 ---
 name: pixel-art
-description: "Make, change or review character and enemy animations, sprites, tiles, props and UI art for The Legend of Kiana with the Elemental Mayhem builder and code, matched to Kiana v2. No PixelLab."
+description: "Make, change or review character and enemy animations, sprites, tiles, props and UI art for The Legend of Kiana with the Elemental Mayhem builder and code, matched to Version C in Arena mode and Kiana v2 elsewhere. No PixelLab."
 ---
 
-Goal: every new or changed visual matches Kiana v2 and the existing tiles. Never use PixelLab or
+In Arena mode use docs/visual-rebirth.md and compare every asset with the female mage at 960×540. Original modes retain Kiana v2 and the existing tiles. Never use PixelLab or
 another image generator (Lead Designer, 2026-12-21). Effects: use the vfx skill. The rule, the
 measured reference and the review table are in game/ART.md.
 
@@ -35,5 +35,5 @@ Draw them in code from existing art, like the `game/tools/make_*_art.py` scripts
 
 - Try one sample at native size before a full set, and keep candidates outside `game/assets`.
 - Run `python3 game/tools/qa/art_lint.py <files>` from the repository root, then compare side by side
-  with Kiana in a 480x270 in-game capture: grounding, occlusion, outlines, loops.
+  with the active protagonist at the native game resolution: grounding, occlusion, outlines, loops.
 - Report the verdict (ready, revise or unverified), the file paths and the script that drew them.

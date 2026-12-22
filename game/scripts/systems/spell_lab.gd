@@ -53,6 +53,8 @@ func _ready() -> void:
 	z_index = 3999
 	z_as_relative = false
 	_hud = CanvasLayer.new()
+	if GameMode.is_arena():
+		_hud.scale = ArenaMode.ART_SCALE
 	_hud.layer = 48
 	add_child(_hud)
 	_hud.visible = false

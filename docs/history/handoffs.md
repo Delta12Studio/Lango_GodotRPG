@@ -3,6 +3,18 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
+## 20 Arena First
+
+Strive is Arena-only ([docs/arena-mode.md](../arena-mode.md)): it opens in the training ground with
+everything unlocked, restarts in a fraction of a second, and has its development tools in one five-tab menu.
+The original game is one setting away and its saves are untouched. Combat numbers and art did not change.
+
+World development, including the open question about Hilda and the shrine, is suspended. It is kept
+with handoffs 18 and 19 in the history file.
+
+**Next playtest**: open the Arena menu with Back or M, fight a mixed group of 10, fall and restart, then look
+at Kiana's walk, run, dash and shield in the Animation Inspector with "All eight".
+
 ## 19 Kiana animation polish
 
 Check [weapon poses and transitions](../animation-polish.md) in Willowbrook

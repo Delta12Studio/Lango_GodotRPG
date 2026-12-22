@@ -59,6 +59,7 @@ func show_tab(index: int) -> void:
 	for i in _tabs.size():
 		_tabs[i].modulate = Color.WHITE if i == tab else Color(1, 1, 1, 0.55)
 		_tabs[i].theme_type_variation = &"" if i == tab else &"DisabledButton"
+		_tabs[i].add_theme_color_override("font_color", UIStyle.GOLD if i == tab else UIStyle.CREAM)
 	for child in _box.get_children():
 		_box.remove_child(child)   # now, so focus lands on the new rows
 		child.queue_free()

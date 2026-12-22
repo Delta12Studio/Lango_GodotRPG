@@ -51,7 +51,7 @@ func _draw() -> void:
 	if _dps >= 0:
 		_text_chip(Vector2(w + 3, 0), "%d DPS" % _dps, UIStyle.TEAL)
 	UIStyle.draw_frame(self, Rect2(0, 0, w, h), Color(UIStyle.FILL, UIStyle.PANEL_ALPHA),
-			UIStyle.TEAL if ElementMagic.holding else UIStyle.LINE)
+			UIStyle.TEAL if ElementMagic.holding else (Color("bd884f") if GameMode.is_arena() else UIStyle.LINE))
 	var key := magic.queue_key()
 	var wait := magic.cooldown_left(key) if key != "" else 0.0
 	for i in 3:
@@ -89,6 +89,10 @@ func _draw() -> void:
 		draw_texture(ICONS[ElementSpells.dominant(k)], r.position + Vector2(0.5, 0.5).floor())
 		var dark := ceilf((SLOT - 2) * frac)
 		draw_rect(Rect2(r.position + Vector2(1, 1), Vector2(SLOT - 2, dark)), Color(UIStyle.INK, 0.72))
+		if GameMode.is_arena():
+			var ready := floorf((SLOT - 2) * (1.0 - frac))
+			draw_rect(Rect2(r.position + Vector2(1, SLOT - 1), Vector2(ready, 1)),
+					ElementSpells.COLORS[ElementSpells.dominant(k)])
 		# one dot per element in the combo
 		for d in k.length():
 			draw_rect(Rect2(r.position + Vector2(2 + d * 3, SLOT - 3), Vector2(2, 1)), UIStyle.CREAM)

@@ -24,6 +24,10 @@ func _ready() -> void:
 	_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_panel.position = Vector2(-4, 38)   # under the item slot
+	if GameMode.is_arena():
+		scale = ArenaMode.ART_SCALE
+		_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		_panel.position = Vector2(ArenaMode.DISPLAY_SIZE.x / scale.x - 4, 38)
 	add_child(_panel)
 	_label = UIStyle.label("", UIStyle.TEAL)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -53,6 +57,9 @@ func _process(_delta: float) -> void:
 	var lines := PackedStringArray()
 	if arena.show_frames:
 		lines.append("%d FPS" % Engine.get_frames_per_second())
+		var memory := OS.get_static_memory_usage()
+		if memory > 0:
+			lines.append("Heap %.1f MiB" % (memory / 1048576.0))
 		lines.append("%.1f ms, worst %.1f" % [average_ms(), worst_ms()])
 		lines.append("Logic %.1f ms" % ((Performance.get_monitor(Performance.TIME_PROCESS)
 				+ Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0))

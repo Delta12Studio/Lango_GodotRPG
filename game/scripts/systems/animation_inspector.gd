@@ -111,9 +111,11 @@ func _copy(preview: Control, hero: Kiana, x: int) -> AnimatedSprite2D:
 	var copy := AnimatedSprite2D.new()
 	copy.sprite_frames = hero.sprite.sprite_frames
 	copy.position = Vector2(x, 56)
-	copy.scale = Vector2(2, 2)
+	copy.scale = hero.sprite.scale * 2
 	copy.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	preview.add_child(copy)
+	if GameMode.is_arena():
+		preload("res://scripts/player/arena_gear.gd").mount(copy)
 	return copy
 
 

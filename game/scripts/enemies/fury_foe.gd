@@ -85,6 +85,8 @@ func _die() -> void:
 	var anim := StringName("death_" + _dir4())
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(anim) and get_parent():
 		var corpse := AnimatedSprite2D.new()
+		if GameMode.is_arena():
+			corpse.material = arena_material()
 		corpse.sprite_frames = sprite.sprite_frames
 		corpse.position = position + sprite.position
 		corpse.flip_h = sprite.flip_h

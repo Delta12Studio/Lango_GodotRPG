@@ -5,7 +5,12 @@ and assets supplied by other teams. The Lead Designer decides changes in style.
 
 ## Style rule (Lead Designer, binding)
 
-Only create or use art that exactly matches the current art style and fidelity of
+**Arena mode uses [Version C](../docs/visual-rebirth.md).** Compare all new assets
+with the mage at 960×540 in Godot. Use 128×128 cells with feet at (64, 108)
+for the player. Keep weapons and magic on separate layers. The character and
+courtyard masters in the builder are approved design references.
+
+**Original modes** — Only create or use art that exactly matches the current art style and fidelity of
 the game: the same pixel resolution, sprite size, palette, outline style, shading
 and proportions as Kiana and the existing tiles. This applies to every task unless
 the Lead Designer states in that task that they want something different.
@@ -17,7 +22,7 @@ the Lead Designer states in that task that they want something different.
 - Compare each new asset side by side with existing art at native scale before using it,
   and redo anything that doesn't match. A mismatch is a **revise** verdict, never ready.
 
-The reference style, as measured in the repo:
+The original Kiana v2 reference style, as measured in the repo:
 
 | Trait | Reference |
 | --- | --- |

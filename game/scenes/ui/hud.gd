@@ -15,6 +15,7 @@ const BIG_KEY := preload("res://assets/ui/boss_key.png")
 const BIG_KEYS := {&"sunscar_big_key": &"sunscar_boss_defeated"}
 
 const HEARTS_PER_ROW := 10
+const BADGES := preload("res://scenes/ui/arena_badges.gd")
 const MARGIN := Vector2(4, 4)
 const SLOT_SIZE := Vector2(34, 30)
 
@@ -145,6 +146,9 @@ func set_health(current: int, maximum: int) -> void:
 	while _hearts_box.get_child_count() < heart_count:
 		var t := TextureRect.new()
 		t.texture = HEART_EMPTY
+		if GameMode.is_arena():
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.custom_minimum_size = Vector2(11, 10)
 		t.pivot_offset = Vector2(5.5, 5)
 		_hearts_box.add_child(t)
 	while _hearts_box.get_child_count() > heart_count:
@@ -163,6 +167,8 @@ func set_health(current: int, maximum: int) -> void:
 
 
 func _heart_texture(fill: int) -> Texture2D:
+	if GameMode.is_arena():
+		return BADGES.heart(roundi(4.0 * fill / hp_per_heart))
 	if fill <= 0:
 		return HEART_EMPTY
 	if fill >= hp_per_heart:
@@ -180,6 +186,8 @@ func _build() -> void:
 	# Stats card, top-left: hearts, mana, Glimmers and keys on one flat panel.
 	_stats = PanelContainer.new()
 	_stats.add_theme_stylebox_override(&"panel", UIStyle.panel_box(4, 4))
+	if GameMode.is_arena():
+		BADGES.trim(_stats)
 	_stats.position = MARGIN
 	_stats.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_stats)
@@ -252,6 +260,8 @@ func _build() -> void:
 	# Item slot, top-right: a 30 px frame with the item, its count and the key to use it.
 	_slot = Panel.new()
 	_slot.add_theme_stylebox_override(&"panel", UIStyle.panel_box(0, 0))
+	if GameMode.is_arena():
+		BADGES.trim(_slot)
 	_slot.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_slot.position = Vector2(-MARGIN.x - SLOT_SIZE.x, MARGIN.y)
 	_slot.size = SLOT_SIZE
@@ -261,6 +271,9 @@ func _build() -> void:
 	_item_icon.position = Vector2(3, 3)
 	_item_icon.size = Vector2(16, 16)
 	_item_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	if GameMode.is_arena():
+		_item_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_item_icon.stretch_mode = TextureRect.STRETCH_SCALE
 	_slot.add_child(_item_icon)
 	_item_count = _label("")
 	_item_count.position = Vector2(0, SLOT_SIZE.y - 15)
@@ -285,6 +298,10 @@ func _build() -> void:
 	_shield_icon.position = Vector2(-MARGIN.x - SLOT_SIZE.x - 18, MARGIN.y + 16)
 	_shield_icon.size = Vector2(16, 16)
 	_shield_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	if GameMode.is_arena():
+		_shield_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_shield_icon.stretch_mode = TextureRect.STRETCH_SCALE
+		_shield_icon.texture = BADGES.item(&"shield")
 	_shield_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_shield_icon)
 
@@ -483,7 +500,10 @@ func _refresh_item() -> void:
 	var id := GameState.equipped_item
 	var data := GameState.get_item(id)
 	var icon_path: String = data.get("icon", "")
-	_item_icon.texture = load(icon_path) if icon_path != "" and ResourceLoader.exists(icon_path) else null
+	if GameMode.is_arena() and BADGES.ICONS.has(id):
+		_item_icon.texture = BADGES.item(id)
+	else:
+		_item_icon.texture = load(icon_path) if icon_path != "" and ResourceLoader.exists(icon_path) else null
 	var count_id: String = data.get("ammo", id if data.get("stackable", false) else "")
 	_item_count.text = str(GameState.item_count(StringName(count_id))) if count_id != "" else ""
 	_slot.modulate.a = 1.0 if id != &"" else 0.6

@@ -66,8 +66,19 @@ var _parry_fx: Node2D
 
 const HEART_SCENE := "res://scenes/props/heart_pickup.tscn"
 
+static var _arena_material: ShaderMaterial
+
+
+static func arena_material() -> ShaderMaterial:
+	if not _arena_material:
+		_arena_material = ShaderMaterial.new()
+		_arena_material.shader = load("res://assets/vfx/shaders/arena_enemy.gdshader")
+	return _arena_material
+
 
 func _ready() -> void:
+	if GameMode.is_arena() and not sprite.material:
+		sprite.material = arena_material()
 	add_to_group(&"enemies")
 	add_to_group(&"room_entity")
 	hp = max_hp

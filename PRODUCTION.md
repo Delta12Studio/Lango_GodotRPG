@@ -6,17 +6,16 @@ PixelLab IDs are in [docs/history/handoffs.md](docs/history/handoffs.md).
 At a milestone change, move the current handoff to the top of that file and write the new
 one here: goal, approved scope, what was verified, gaps, and the next thing to playtest.
 
-## Current handoff | 20 Arena First
+## Current handoff | 21 Arena First · Visual Rebirth
 
-Strive is Arena-only ([docs/arena-mode.md](docs/arena-mode.md)): it opens in the training ground with
-everything unlocked, restarts in a fraction of a second, and has its development tools in one five-tab menu.
-The original game is one setting away and its saves are untouched. Combat numbers and art did not change.
+The [Version C courtyard](docs/visual-rebirth.md) opens directly with one
+unnamed female mage. Test movement and combat here. The original modes keep
+their existing art, quests and saves. World work remains suspended.
 
-World development, including the open question about Hilda and the shrine, is suspended. It is kept
-with handoffs 18 and 19 in the history file.
-
-**Next playtest**: open the Arena menu with Back or M, fight a mixed group of 10, fall and restart, then look
-at Kiana's walk, run, dash and shield in the Animation Inspector with "All eight".
+**Next playtest** — Hold a charged sword facing south, strafe in both directions,
+then guard facing north. Check the blade and shield silhouette. Cast a fire
+infusion on the bow, fire diagonally and reset a group with R. Compare the
+same poses under M → Animation → Animation Inspector at normal and slow speed.
 
 ## Proposed work
 

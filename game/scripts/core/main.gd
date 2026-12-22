@@ -20,10 +20,28 @@ func _ready() -> void:
 	add_to_group(&"main")
 	world.add_sibling(HitboxDebug.new())
 	if GameMode.is_arena():
+		# Keep gameplay and UI layout in original units. The viewport samples two
+		# art pixels per unit, even in a small browser or a resized window.
+		var window := get_window()
+		window.content_scale_size = ArenaMode.DISPLAY_SIZE
+		window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+		camera.zoom = ArenaMode.ART_SCALE
+		$UI.scale = ArenaMode.ART_SCALE
 		ArenaMode.begin_session()
 	for p in ArenaMode.UI_SCENES if GameMode.is_arena() else UI_SCENES:
 		if ResourceLoader.exists(p):
-			$UI.add_child(load(p).instantiate())
+			var panel := load(p).instantiate() as Control
+			if GameMode.is_arena():
+				ArenaMode.fit_ui(panel)
+			if GameMode.is_arena() and p.ends_with("/touch_controls.tscn"):
+				# Keep touch hit targets in viewport space, including global_rect.
+				var touch := CanvasLayer.new()
+				touch.layer = $UI.layer + 1
+				add_child(touch)
+				panel.scale = ArenaMode.ART_SCALE
+				touch.add_child(panel)
+			else:
+				$UI.add_child(panel)
 	GameState.player_died.connect(_on_player_died)
 	await change_area(GameState.spawn_area, GameState.spawn_point, false)
 
@@ -64,6 +82,8 @@ func change_area(path: String, spawn: StringName, with_fade := true) -> void:
 		await ArenaMode.warm_up(player)
 	await _fade_to(0.0)
 	player.lock(false)
+	if GameMode.is_arena() and with_fade:
+		player.cast_pose(&"respawn")
 	_busy = false
 
 

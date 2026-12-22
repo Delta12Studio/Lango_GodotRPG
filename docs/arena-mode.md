@@ -19,8 +19,8 @@ only, set the environment variable `KIANA_MODE=full` instead. The three save fol
 so original saves are where they were.
 
 Code: `scripts/systems/game_mode.gd` reads the setting, `scripts/systems/arena_mode.gd` holds what
-is different in the arena, `scripts/core/boot.gd` picks the first scene. No level, quest, dialogue
-or art file was changed or removed.
+is different in the arena, `scripts/core/boot.gd` picks the first scene. [Visual Rebirth](visual-rebirth.md) supplies the mage, courtyard and HUD in
+Arena mode only. Existing world and character assets remain available.
 
 ## Playing
 

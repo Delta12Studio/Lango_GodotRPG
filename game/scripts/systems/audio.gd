@@ -174,6 +174,10 @@ func _exit_tree() -> void:
 
 # ------------------------------------------------------------------ sound effects
 
+## Sound cooldowns use wall time. Pitch variance must never advance combat RNG.
+var _pitch_rng := RandomNumberGenerator.new()
+
+
 ## Plays a one-shot sound. pitch multiplies the per-sound random spread.
 func sfx(sound: StringName, pitch := 1.0, volume_db := 0.0) -> void:
 	var stream := _load(SFX_DIR, sound, "wav")
@@ -187,7 +191,7 @@ func sfx(sound: StringName, pitch := 1.0, volume_db := 0.0) -> void:
 	var p := _free_voice()
 	p.stream = stream
 	var spread := float(mix.get("pitch", 0.0))
-	p.pitch_scale = pitch * (1.0 + randf_range(-spread, spread))
+	p.pitch_scale = pitch * (1.0 + _pitch_rng.randf_range(-spread, spread))
 	p.volume_db = float(mix.get("db", -6.0)) + volume_db
 	p.play()
 	if sound in JINGLES:

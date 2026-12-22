@@ -68,7 +68,7 @@ func close() -> void:
 
 
 func _build() -> void:
-	_add(OptionRow.option("Who", func(): return "Kiana" if subject == 0 else CombatTrials.PRACTICE[subject - 1][0].trim_suffix(" (boss)"),
+	_add(OptionRow.option("Who", func(): return "Mage" if subject == 0 else CombatTrials.PRACTICE[subject - 1][0].trim_suffix(" (boss)"),
 			func(by):
 				subject = wrapi(subject + by, 0, CombatTrials.PRACTICE.size() + 1)
 				_load_subject()))
@@ -101,6 +101,7 @@ func _add(r: OptionRow) -> void:
 # ------------------------------------------------------------------ clips
 
 func _load_subject() -> void:
+	_stage.material = Enemy.arena_material() if subject != 0 and GameMode.is_arena() else null
 	var keep := actions[action] if action < actions.size() else "idle"
 	_frames = null
 	if subject == 0:
@@ -268,7 +269,13 @@ func _draw_clip(direction: int, feet: Vector2, scale_by: int) -> void:
 	if art == null:
 		return
 	_stage.draw_set_transform(feet, 0.0, Vector2.ONE * scale_by)
-	_stage.draw_texture(art, (_offset - art.get_size() / 2.0).floor())
+	var size := art.get_size() * (0.5 if subject == 0 else 1.0)
+	const GEAR := preload("res://scripts/player/arena_gear.gd")
+	if subject == 0 and GEAR.behind(art):
+		GEAR.paint(_stage, art, weapon(clip, i))
+	_stage.draw_texture_rect(art, Rect2((_offset - size / 2.0).floor(), size), false)
+	if subject == 0 and not GEAR.behind(art):
+		GEAR.paint(_stage, art, weapon(clip, i))
 	if guide:
 		_stage.draw_line(Vector2(-10, 0), Vector2(10, 0), Color(UIStyle.TEAL, 0.7))
 		_stage.draw_line(Vector2(0, -3), Vector2(0, 3), Color(UIStyle.TEAL, 0.7))

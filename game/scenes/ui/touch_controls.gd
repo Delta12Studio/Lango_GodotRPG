@@ -51,7 +51,8 @@ var _run_on := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	if not GameMode.is_arena():
+		set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
 	_set_stick_visible(false)
@@ -95,7 +96,7 @@ func _build() -> void:
 		l.position = Vector2(0, -1)
 		t.add_child(l)
 		add_child(t)
-		_buttons.append({"action": b["action"], "node": t, "radius": radius + 4, "toggle": b.get("toggle", false)})
+		_buttons.append({"action": b["action"], "node": t, "radius": radius * scale.x + 4, "toggle": b.get("toggle", false)})
 	_pause_button = Button.new()
 	_pause_button.text = "II"
 	_pause_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -197,9 +198,9 @@ func _on_touch_down(index: int, pos: Vector2) -> void:
 	if action != null:
 		_press_action(index, action)
 		get_viewport().set_input_as_handled()
-	elif pos.x < size.x * 0.5 and _stick_touch == -1 and get_tree().get_first_node_in_group("player"):
+	elif pos.x < size.x * scale.x * 0.5 and _stick_touch == -1 and get_tree().get_first_node_in_group("player"):
 		_stick_touch = index
-		_stick_origin = pos
+		_stick_origin = pos / scale
 		_set_stick_visible(true)
 		_update_stick(pos)
 		get_viewport().set_input_as_handled()
@@ -282,6 +283,7 @@ func _release_all() -> void:
 
 
 func _update_stick(pos: Vector2) -> void:
+	pos /= scale
 	var offset := pos - _stick_origin
 	# Floating stick: drag the base along when the thumb goes past the rim.
 	if offset.length() > STICK_RADIUS:
@@ -289,7 +291,8 @@ func _update_stick(pos: Vector2) -> void:
 		offset = pos - _stick_origin
 	_stick_base.position = _stick_origin - STICK_BASE.get_size() / 2
 	_stick_knob.position = _stick_origin + offset - STICK_KNOB.get_size() / 2
-	var v := offset / STICK_RADIUS
+	# Preserve full deflection at 24 screen pixels on the doubled Arena canvas.
+	var v := (offset * scale / STICK_RADIUS).limit_length(1.0)
 	if v.length() < DEADZONE:
 		v = Vector2.ZERO
 	_set_axis(move_actions[0], move_actions[1], v.x)

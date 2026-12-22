@@ -4,6 +4,12 @@ Godot **4.8** project (this `game/` folder). The repo root still holds the old G
 "Lango" base; `game/.gdignore` keeps that old project from importing our files. Open
 `game/project.godot` in Godot 4.8.
 
+## Arena presentation
+
+Use [Visual Rebirth](../docs/visual-rebirth.md) for all Arena art and screen
+measurements. Gameplay coordinates in this document remain 480×270. Arena
+renders at 960×540, with two presentation pixels per world unit.
+
 ## Branches
 - Branch from `main` and keep PRs focused. "Done", the QA gate and the boundaries are in
   [AGENTS.md](../AGENTS.md); `bash scripts/check.sh` runs every check.
