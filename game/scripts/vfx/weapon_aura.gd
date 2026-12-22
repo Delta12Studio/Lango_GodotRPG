@@ -1,6 +1,7 @@
 extends Node2D
 ## Weapon phases follow real inputs. No sword playback on an arrow or vice versa.
 const PART := preload("res://scripts/vfx/directional_part.gd")
+const FLAME := preload("res://scripts/player/held_flame.gd")
 var hero: Node2D
 var bolt: Node2D
 var recipe := ""
@@ -32,7 +33,7 @@ func _switch(phase: String, dir: Vector2) -> void:
 	if not visible:
 		return
 	var mode := "bow" if bolt or phase == "charge" else "sword"
-	var path := PART.resolve(recipe, mode, dir, phase)
+	var path := FLAME.fit(recipe, dir, phase) if mode == "sword" else PART.resolve(recipe, mode, dir, phase)
 	active = PART.play(self, global_position, recipe, mode, path)
 
 
