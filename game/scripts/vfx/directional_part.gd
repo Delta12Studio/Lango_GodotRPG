@@ -14,6 +14,7 @@ var path: String
 var frame := -1
 var elapsed := 0.0
 var manual := false
+var led := false   ## the owner turns the pages (show_frame); the clock only ends the part
 var sprites: Array[Sprite2D] = []
 var _mask: Dictionary
 var _hidden_light := false
@@ -165,6 +166,11 @@ func seek(ms: float) -> void:
 	while index < durations.size() - 1 and ms >= durations[index]:
 		ms -= durations[index]
 		index += 1
+	show_frame(index)
+
+
+func show_frame(index: int) -> void:
+	index = clampi(index, 0, data.frame_durations_ms.size() - 1)
 	var hidden := bool(get_tree().root.get_meta(&"hide_spell_light", false))
 	if index == frame and hidden == _hidden_light:
 		return
@@ -188,5 +194,5 @@ func _physics_process(delta: float) -> void:
 	elapsed += delta * 1000.0
 	if not data.loop.enabled and elapsed >= data.total_ms:
 		queue_free()
-	else:
+	elif not led:
 		seek(elapsed)

@@ -112,10 +112,18 @@ func _flames() -> void:
 							cover = Rect2(Vector2(r[5], r[6]) - feet, Vector2(r[3], r[4]))
 					if cover.has_area():
 						worst = maxf(worst, middle.distance_to(middle.clamp(cover.position, cover.end)))
+				if phase == "spin_charge":   # all the blade's cover, also the part behind her back
+					var spin: Dictionary = part.catalog(key, "sword")[fit.fit(key, direction, "spin")]
+					for id in fit.ON_BLADE:
+						var cover: Dictionary = fit._layer(spin, id)
+						if cover.is_empty() or cover.frames[0].is_empty():
+							continue
+						_expect(data.layers.any(func(l): return l.id == id and l.frames[0].slice(0, 5) == cover.frames[0].slice(0, 5)),
+								"%s %s charge wears the spin's %s" % [key, hero.MAGIC_DIRS[index], id])
 				_expect(worst <= 6.0, "%s %s %s art %.1f px off the blade" % [key, hero.MAGIC_DIRS[index], phase, worst])
 
 
-## The body and the art on it are two clocks: they must agree while really fighting.
+## The art follows the body page by page while really fighting.
 func _infused(index: int) -> void:
 	hero.elements.imbue_key = "FFF"
 	hero.elements.imbue_left = 30.0
@@ -136,7 +144,7 @@ func _infused(index: int) -> void:
 		var off := 0
 		var seen := 0
 		for tick in 20:
-			await physics_frame
+			await process_frame   # what the last frame drew
 			var edge: Vector4 = hero.STEEL.blade(hero.sprite)
 			if edge == Vector4.ZERO or not is_instance_valid(aura.active):
 				continue
@@ -144,8 +152,7 @@ func _infused(index: int) -> void:
 			var grip: Vector2 = aura.active.anchor("sword_grip") - aura.active.anchor("caster_feet")
 			off += int(grip.distance_to(Vector2(edge.x, edge.y)) > 1.0)
 		Input.action_release("attack")
-		# The two clocks may turn a page one tick apart.
-		_expect(seen > 10 and off <= 5, "infused move %d heading %d: %d of %d ticks off" % [step, index, off, seen])
+		_expect(seen > 10 and off == 0, "infused move %d heading %d: %d of %d ticks off" % [step, index, off, seen])
 		hero.state = hero.State.MOVE
 		hero._clear_blade()
 		hero._end_charge()

@@ -105,4 +105,11 @@ static func _charge(entries: Dictionary, heading: String) -> Dictionary:
 			var shift := Vector2(drift.x, 0) if layer.id == "light" else drift
 			moved.frames = layer.frames.map(func(frame): return _moved(frame, shift))
 		fitted.layers.append(moved)
+	# Facing west the blade is over her shoulder: its cover is drawn behind the body.
+	var behind := _layer(spin, "cast_back")
+	if not behind.is_empty():
+		var cover: Array = behind.frames
+		behind = behind.duplicate()
+		behind.frames = range(int(own.frame_count)).map(func(i): return _moved(cover[CHARGE_LOOP[i % 4]], by))
+		fitted.layers.append(behind)
 	return fitted
