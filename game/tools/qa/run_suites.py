@@ -35,6 +35,7 @@ SUITES = {
     "desert": ("DESERT TEST PASS", True, []),
     "element_magic": ("ELEMENT MAGIC TEST PASS", True, []),
     "spell_layers": ("SPELL LAYERS TEST PASS", False, []),
+    "animation_consistency": ("ANIMATION CONSISTENCY TEST PASS", False, []),
     "guardian_sword": ("GUARDIAN SWORD TEST PASS", True, []),
     "spell_lab": ("SPELL LAB TEST PASS", True, []),
     "spell_environment": ("SPELL ENVIRONMENT TEST PASS", True, []),
@@ -70,7 +71,7 @@ SUITES = {
     "qa_playthrough": ("QA PLAYTHROUGH PASS", True, []),   # tools/qa_playthrough.gd, real key + pad events
 }
 # The combat sandbox scope: the town, the arena, combat systems, saves and UI basics.
-SANDBOX_SUITES = {"guardian_sword", "directional_assets", "spell_lab", "spell_environment", "spell_matrix",
+SANDBOX_SUITES = {"animation_consistency", "guardian_sword", "directional_assets", "spell_lab", "spell_environment", "spell_matrix",
                   "arena_tools", "audio_shutdown", "collision", "combat", "element_magic", "fury", "infusion",
                   "item_get", "magic", "mayhem", "mayhem_imbue", "sandbox", "save", "save_picker", "spin_run",
                   "trial_rewards", "village", "scene_load_check"}
@@ -81,7 +82,7 @@ ARENA_ONLY = {"arena_mode", "arena_controls", "arena_perf", "arena_visual_swap",
 ARENA_SUITES = SANDBOX_SUITES - {"village"} | ARENA_ONLY | {"boss", "items"}
 # Combat suites that play in the arena scene: in the arena scope they run in the mode people
 # play. The rest need other rooms or the old Arena Tools page, so they keep the full game.
-ARENA_PLAYED = {"audio_shutdown", "collision", "combat", "directional_assets", "fury", "guardian_sword", "infusion",
+ARENA_PLAYED = {"animation_consistency", "audio_shutdown", "collision", "combat", "directional_assets", "fury", "guardian_sword", "infusion",
                 "mayhem", "mayhem_imbue", "spell_environment", "spell_matrix"}
 NOT_TESTS = {"scene_load_check", "qa_playthrough"}      # scripts named without the _test suffix
 ERROR = re.compile(r"SCRIPT ERROR|^\s*ERROR:|USER ERROR|^\s*WARNING:|USER WARNING|"

@@ -43,6 +43,8 @@ var _serial := 0
 var _weapon := -1
 var _weapon_aim := 0
 var _last := ""
+var inspect_live := false
+var _telemetry: Label
 
 
 func _ready() -> void:
@@ -54,6 +56,12 @@ func _ready() -> void:
 	_hud.layer = 48
 	add_child(_hud)
 	_hud.visible = false
+	_telemetry = UIStyle.label("", UIStyle.CREAM)
+	_telemetry.position = Vector2(9, 196)
+	_telemetry.add_theme_color_override("font_outline_color", Color.BLACK)
+	_telemetry.add_theme_constant_override("outline_size", 4)
+	_telemetry.add_theme_constant_override("line_spacing", 0)
+	_hud.add_child(_telemetry)
 	var bar := PanelContainer.new()
 	bar.theme = preload("res://scenes/ui/theme/kiana_theme.tres")
 	bar.position = Vector2(6, 244)
@@ -145,6 +153,8 @@ func finish() -> void:
 
 
 func clear() -> void:
+	inspect_live = false
+	_telemetry.text = ""
 	_remaining = 0
 	_weapon = -1
 	_chaining = false
@@ -159,7 +169,7 @@ func clear() -> void:
 func reopen() -> void:
 	if _menu.can_open():
 		_menu.open()
-		_menu._show_page("lab")
+		_menu._show_page("inspect" if inspect_live else "lab")
 
 
 func _input(event: InputEvent) -> void:
@@ -196,6 +206,7 @@ func step() -> void:
 func run() -> void:
 	if get_parent().is_running():
 		return
+	inspect_live = false
 	_remaining = [1, 8, keys.size(), keys.size() * 8][cycle]
 	if _steel():
 		_remaining = 8 if cycle in [1, 3] else 1
@@ -245,7 +256,9 @@ func _physics_process(delta: float) -> void:
 			var clip: Node = clips.back()
 			frame_text = "   %d/%d" % [clip.frame + 1, clip.data.frames]
 	_readout.text = (_last if _last != "" else "Lab") + frame_text
-	if mode == 2 or mode >= STEEL_FIRST:
+	if inspect_live:
+		_readout.text = "Live  %d%%" % roundi(SPEEDS[speed] * 100.0)
+	if inspect_live or mode == 2 or mode >= STEEL_FIRST:
 		if hero.state == hero.State.ATTACK:
 			if is_instance_valid(hero._blade) and hero._blade != _watch:
 				_watch = hero._blade
@@ -259,10 +272,31 @@ func _physics_process(delta: float) -> void:
 				if _contact >= 0:
 					_readout.text += "  Hit %d" % _contact
 		queue_redraw()
+	_telemetry.visible = inspect_live
+	if inspect_live:
+		var spr := hero.sprite
+		var moving := _heading(hero.velocity) if hero.velocity.length_squared() > 0.1 else "still"
+		var gear := "Free"
+		match hero.state:
+			hero.State.ATTACK, hero.State.CHARGE_SPIN: gear = "Sword"
+			hero.State.BOW: gear = "Bow"
+			hero.State.SHIELD: gear = "Shield"
+			hero.State.HOOK: gear = "Hook"
+		if spr.animation.begins_with("imbue_"):
+			gear = "Bow" if spr.animation.contains("bow") else "Sword"
+		var key := hero.elements.imbue_key
+		_telemetry.text = "%s  %d/%d   Face %s   Move %s\n%s   Infusion %s" % [
+			spr.animation, spr.frame + 1, spr.sprite_frames.get_frame_count(spr.animation),
+			_heading(hero.facing), moving, gear, key if key != "" else "none"]
+		queue_redraw()
 	if _step:
 		_step = false
 		_freeze(true)
 		_set_speed(SPEEDS[speed])
+
+
+func _heading(dir: Vector2) -> String:
+	return Kiana.MAGIC_DIRS[wrapi(roundi(dir.angle() / (PI / 4.0)), 0, 8)]
 
 
 func _on_contact(_box: Area2D) -> void:
@@ -347,18 +381,21 @@ func record_zone(at: Vector2, radius: float, dir: Vector2, cone: float) -> void:
 
 
 func _draw() -> void:
-	if not active or not zones:
+	if not active or not (zones or inspect_live):
 		return
 	var hero := get_tree().get_first_node_in_group(&"player") as Kiana
-	if hero and hero.state == hero.State.ATTACK:
+	if hero and inspect_live:
+		draw_circle(to_local(hero.global_position), 2, Color.GREEN)
+	if hero and hero.state in [hero.State.ATTACK, hero.State.CHARGE_SPIN]:
 		var edge := hero.STEEL.blade(hero.sprite)
-		var grip := to_local(hero.global_position + Vector2(edge.x, edge.y))
-		var tip := to_local(hero.global_position + Vector2(edge.z, edge.w))
-		draw_line(grip, tip, Color.WHITE)
-		draw_circle(grip, 2, Color.CYAN)
-		draw_circle(tip, 2, Color.GOLD)
+		if edge != Vector4.ZERO:
+			var grip := to_local(hero.global_position + Vector2(edge.x, edge.y))
+			var tip := to_local(hero.global_position + Vector2(edge.z, edge.w))
+			draw_line(grip, tip, Color.WHITE)
+			draw_circle(grip, 2, Color.CYAN)
+			draw_circle(tip, 2, Color.GOLD)
 		var blade := hero._blade
-		if is_instance_valid(blade) and blade.active:
+		if zones and is_instance_valid(blade) and blade.active:
 			for poly: CollisionPolygon2D in blade.active_polygons():
 				var points := (global_transform.affine_inverse() * poly.global_transform) * poly.polygon
 				draw_colored_polygon(points, Color(1, 0.66, 0.1, 0.45))

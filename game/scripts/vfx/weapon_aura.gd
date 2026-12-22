@@ -6,7 +6,6 @@ var bolt: Node2D
 var recipe := ""
 var active: Node2D
 var current := ""
-var bow_ready := false
 var finishing := false
 var aim := Vector2.RIGHT
 
@@ -15,18 +14,22 @@ static func begin(player: Node2D, phase: String, dir: Vector2) -> void:
 	var aura = player.elements.get_node_or_null("WeaponAura")
 	if aura:
 		aura.recipe = player.elements.imbue_key
-		aura.bow_ready = phase == "charge"
 		aura.finishing = false
+		aura.global_position = player.global_position.round()
 		aura._switch(phase, dir)
+		if phase == "charge":
+			aura._align_draw()
 
 
 func _switch(phase: String, dir: Vector2) -> void:
 	if is_instance_valid(active):
 		active.hide()
 		active.queue_free()
+	active = null
 	current = phase
 	aim = dir
-	if phase == "" or recipe == "":
+	visible = phase != "" and recipe != ""
+	if not visible:
 		return
 	var mode := "bow" if bolt or phase == "charge" else "sword"
 	var path := PART.resolve(recipe, mode, dir, phase)
@@ -35,46 +38,72 @@ func _switch(phase: String, dir: Vector2) -> void:
 
 func _ready() -> void:
 	top_level = true
+	visible = false
 	if bolt:
-		global_position = bolt.global_position.round()
 		_switch("arrow_start", bolt.direction)
+		_follow_arrow()
+
+
+func _follow_arrow() -> void:
+	if is_instance_valid(active):
+		var tip: Vector2 = active.anchor("projectile_tip") - active.anchor("projectile_center")
+		global_position = (bolt.global_position + bolt.launch_offset(tip)).round()
+
+
+func _align_draw() -> void:
+	if not is_instance_valid(active):
+		return
+	# Imbuing uses draw frames 1,1,2,2,2,1. A shot uses 0,1,2,3.
+	var frame: int = hero.sprite.frame
+	if hero.state != hero.State.BOW:
+		frame = 2 if frame in [2, 3, 4] else 1
+	active.visible = frame in [1, 2]
+	active.position = active.anchor("bow_hand") - active.anchor("bow_release") if frame == 1 else Vector2.ZERO
 
 
 func _physics_process(_delta: float) -> void:
 	if bolt:
-		global_position = bolt.global_position.round()
 		if not is_instance_valid(active) and current == "arrow_start":
 			_switch("arrow", bolt.direction)
+		_follow_arrow()
 		return
 	global_position = hero.global_position.round()
 	var key: String = hero.elements.imbue_key
-	visible = hero.elements.active() and hero.state != hero.State.DEAD
+	var enabled: bool = hero.elements.active() and hero.state != hero.State.DEAD
 	# An already released blade carries its payload through the contact window.
 	# Expiration during startup still lets the physical swing take over.
-	if visible and key == "" and hero.state == hero.State.ATTACK and is_instance_valid(hero._blade):
+	if enabled and key == "" and hero.state == hero.State.ATTACK and is_instance_valid(hero._blade):
 		if hero._blade.active and hero._blade.infusion:
 			return
-	if key == "" or not visible:
+	if key == "" or not enabled:
 		if recipe != "":
-			_switch("expire" if visible and hero.elements.imbue_left <= 0.0 else "", aim)
+			_switch("", aim)
 			recipe = ""
 		return
 	if recipe != key:
+		_switch("", aim)
 		recipe = key
-		_switch("charge" if bow_ready else "infuse", hero.facing)
 	if hero.state == hero.State.ATTACK:
 		if current == "slash_3" and not finishing and hero._swung and hero._t >= 0.20:
 			finish_at(hero, hero.global_position + aim * 40)
 		return
-	if hero.state == hero.State.BOW:
-		if hero._bow_fired and current == "charge":
-			_switch("", aim)
-		return
-	if current == "infuse" and is_instance_valid(active):
-		return
-	var next := "spin_charge" if hero.state == hero.State.CHARGE_SPIN else ("charge" if bow_ready else "aura")
-	if current != next or PART.heading(aim) != PART.heading(hero.facing) or not is_instance_valid(active):
+	# An imbue can outlive its weapon pose. Keep its gameplay timer independent
+	# of what is actually in Kiana's hands, including interrupted casts.
+	var next := ""
+	if hero.state == hero.State.BOW and not hero._bow_fired:
+		next = "charge"
+	elif hero.state == hero.State.CHARGE_SPIN:
+		next = "spin_charge"
+	elif hero.state in [hero.State.MOVE, hero.State.CAST] and hero._pose_left > 0.0:
+		var animation := String(hero.sprite.animation)
+		if animation.begins_with("imbue_bow_"):
+			next = "charge"
+		elif animation.begins_with("imbue_sword_"):
+			next = "infuse"
+	if current != next or (next != "" and PART.heading(aim) != PART.heading(hero.facing)):
 		_switch(next, hero.facing)
+	if next == "charge":
+		_align_draw()
 
 
 static func finish_at(player: Node2D, at: Vector2) -> void:

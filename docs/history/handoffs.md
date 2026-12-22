@@ -3,6 +3,17 @@
 Moved out of [PRODUCTION.md](../../PRODUCTION.md) on 2026-12-18 so threads only read the current goal.
 Newest first. Asset paths and PixelLab IDs here are still valid references.
 
+## 19 Kiana animation polish
+
+Check [weapon poses and transitions](../animation-polish.md) in Willowbrook
+and the Training Ground. Use the Spell Laboratory's Animation Inspector to
+step the charge walk and compare it with idle. Existing source art stays intact.
+
+**Next playtest** — Hold attack, walk backward, strafe into a wall, then dodge.
+Imbue the bow with three Fire elements, wait for the glow to clear, shoot
+diagonally and check the first few pixels of flight at normal speed.
+Check whether the shared front and rear poses read clearly on diagonal attacks.
+
 ## 18 Guardian Sword
 
 Playtest [eight-direction sword combat](../guardian-sword.md) in Willowbrook

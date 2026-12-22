@@ -55,6 +55,9 @@ frame by frame, slow it down, zoom, and choose a second clip under "Then" to see
 marks the feet and the grip and tip of the sword. A `~` after a direction means it has no art of its own and
 borrows the nearest one.
 
+**Pose Comparison** (Spell Laboratory) puts one of Kiana's poses beside her idle, and "Inspect live
+actions" shows her clip, facing and weapon during a real fight. See [animation-polish.md](animation-polish.md).
+
 ## What is preserved and off
 
 Everything below is still in the project, unloaded and tested with

@@ -75,7 +75,7 @@ func _run() -> void:
 	if not _check(menu._current_page == "inspector", "opens from the Animation tab"):
 		quit(1)
 		return
-	tool = menu._inspector
+	tool = menu.arena_inspector
 	_check(menu._pages["inspector"].size.y <= 266 and menu._pages["inspector"].size.x <= 476, "fits the screen (%s)" % menu._pages["inspector"].size)
 	for i in tool.rows.size():
 		_check(root.gui_get_focus_owner() == tool.rows[i], "row %d has the focus" % i)
