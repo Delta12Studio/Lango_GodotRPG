@@ -75,6 +75,7 @@ func prepare(menu: Control, lab: Node) -> void:
 	menu._menu_button(row, "Prev", _step.bind(-1))
 	_play = menu._menu_button(row, "Pause" if playing else "Play", _toggle)
 	menu._menu_button(row, "Next", _step.bind(1))
+	menu._link_row(row)
 	menu._menu_button(controls, "Inspect live actions", func():
 		lab.inspect_live = true
 		menu.close())

@@ -373,3 +373,30 @@ func _pause() -> void:
 	await _tap(&"pause")
 	_check(not menu.is_open() and not paused, "resumes")
 	await _frames(5)
+	if device == "gamepad":
+		menu.open()
+		for page in ["lab", "inspect", "inspector"]:
+			menu._show_page(page)
+			await _frames(5)
+			var missed := _unreachable(menu)
+			_check(missed.is_empty(), "every button on the %s page can be reached %s" % [page, missed])
+		menu.close()
+		await _frames(5)
+
+
+## The visible buttons the directions never get to from the one that has the focus.
+func _unreachable(menu: Control) -> Array:
+	var seen := [root.gui_get_focus_owner()]
+	if seen[0] == null:
+		return ["nothing has the focus"]
+	for at in seen:   # grows while it is walked
+		var sides := [SIDE_TOP, SIDE_BOTTOM]
+		if not (at is Button and at.text.begins_with("<")):   # those change their value sideways
+			sides += [SIDE_LEFT, SIDE_RIGHT]
+		for side in sides:
+			var to: Control = at.find_valid_focus_neighbor(side)
+			if to and to not in seen:
+				seen.append(to)
+	return menu.find_children("*", "Button", true, false).filter(func(b):
+		return b.is_visible_in_tree() and b.focus_mode == Control.FOCUS_ALL and b not in seen
+	).map(func(b): return b.text)

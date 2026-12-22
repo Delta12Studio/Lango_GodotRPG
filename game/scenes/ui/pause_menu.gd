@@ -338,6 +338,16 @@ func _menu_button(parent: Control, text: String, cb: Callable) -> Button:
 	return b
 
 
+## Left and right walk through a row of buttons. Left to the engine, the nearest button by
+## position wins and a short one next to a long one can never be reached on a gamepad.
+func _link_row(row: Control) -> void:
+	for i in row.get_child_count() - 1:
+		var a := row.get_child(i) as Control
+		var b := row.get_child(i + 1) as Control
+		a.focus_neighbor_right = a.get_path_to(b)
+		b.focus_neighbor_left = b.get_path_to(a)
+
+
 # ------------------------------------------------------------------ main page summary
 func _fill_summary() -> void:
 	for c in _summary.get_children():
@@ -871,6 +881,7 @@ func _fill_lab() -> void:
 	left.add_child(targets)
 	_menu_button(targets, "+ Dummy", func(): _spawn(arena, 1, false, true))
 	_menu_button(targets, "+ Moving", func(): _spawn(arena, 1, true))
+	_link_row(targets)
 	_menu_button(left, "Reset effects and targets", func():
 		arena.clear_practice()
 		_arena_magic().reset_cooldowns())
@@ -880,6 +891,7 @@ func _fill_lab() -> void:
 	_menu_button(tools, "End lab", func():
 		lab.finish()
 		_show_page("arena"))
+	_link_row(tools)
 	_settings_box_target(right)
 	_toggle_row("Infinite player health", arena.infinite_player, func(v): arena.infinite_player = v)
 	_toggle_row("Infinite enemy health", arena.infinite_enemy, func(v): arena.infinite_enemy = v)

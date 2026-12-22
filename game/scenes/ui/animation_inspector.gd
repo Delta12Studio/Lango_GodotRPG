@@ -87,6 +87,10 @@ func _build() -> void:
 	_add(OptionRow.option("Zoom", func(): return "%dx" % zoom, func(by): zoom = wrapi(zoom + by - 1, 0, 4) + 1))
 	_add(OptionRow.toggle("Weapon and feet guide", func(): return guide, func(v): guide = v))
 	_add(OptionRow.action("From the start", restart))
+	# Up on the first row wraps to the last, and back.
+	for i in rows.size():
+		rows[i].focus_neighbor_top = rows[wrapi(i - 1, 0, rows.size())].get_path()
+		rows[i].focus_neighbor_bottom = rows[wrapi(i + 1, 0, rows.size())].get_path()
 
 
 func _add(r: OptionRow) -> void:
