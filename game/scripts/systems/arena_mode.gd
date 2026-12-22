@@ -2,7 +2,7 @@ class_name ArenaMode
 extends RefCounted
 ## Arena-only play (GameMode "arena"): everything that differs from the original game.
 ##
-##   * The game starts in the training ground with every weapon, item and upgrade.
+##   * The game starts in the training ground unarmed, with access to every element.
 ##   * Main.change_area always lands here, whatever asks for another place.
 ##   * The exit is gone, the gate stays shut, the board opens the Arena menu.
 ##   * Falling or restarting reloads the arena and brings the last encounter back.
@@ -104,7 +104,14 @@ static func unlock_all() -> void:
 	GameState.set_flag(&"arena_gate_open", false)
 	GameState.spawn_area = AREA
 	GameState.spawn_point = SPAWN
-	Sandbox.unlock_all()
+	# Retire old Arena loadouts on reload, leaving the full-game profile intact.
+	for id in Sandbox.LOADOUT:
+		GameState.owned_items.erase(id)
+		GameState.item_counts.erase(String(id))
+	GameState.equipped_item = &""
+	GameState.max_health = Sandbox.MAX_HEALTH
+	GameState.restore_mana()
+	GameState.heal(GameState.max_health)
 
 
 ## Called by Main on the arena before it enters the tree.

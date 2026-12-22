@@ -49,6 +49,18 @@ static func resolve(key: String, mode: String, dir: Vector2, phase: String) -> S
 	return "any/" + phase if entries.has("any/" + phase) else ""
 
 
+## Practice resets end a cast's lifetime. Keep shared status art warm while
+## dropping the cache's references to large, recipe-specific texture pages.
+## Visible parts still own their textures until their own teardown.
+static func reset_encounter() -> void:
+	for id: String in _pages.keys():
+		if not id.begins_with("reactions_"):
+			var page: Texture2D = _pages[id]
+			_pixels -= page.get_width() * page.get_height()
+			_pages.erase(id)
+	_rays.clear()
+
+
 static func _page(id: String) -> Texture2D:
 	var page: Texture2D = _pages.get(id)
 	if page:

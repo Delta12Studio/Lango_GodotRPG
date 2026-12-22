@@ -101,12 +101,16 @@ var _run := 0                ## grows with every trial started or stopped: late 
 var lab := preload("res://scripts/systems/spell_lab.gd").new()
 var show_dps := true
 var dps := 0
+var last_hit := 0
+var max_hit := 0
 var _elapsed := 0.0
 var _hits: Array[Vector2] = []
 
 
 func record_damage(amount: int) -> void:
 	if amount > 0:
+		last_hit = amount
+		max_hit = maxi(amount,max_hit)
 		_hits.append(Vector2(_elapsed, amount))
 		dps += amount
 
@@ -347,10 +351,16 @@ func clear_practice() -> void:
 	if magic:
 		magic.cancel()
 		magic.stop_spray()
+		if GameMode.is_arena():
+			magic.support.clear()
 		magic.imbue_left = 0.0
 		magic.imbue_key = ""
 	get_tree().call_group(&"mayhem_effect", &"queue_free")
+	if GameMode.is_arena():
+		preload("res://scripts/vfx/directional_part.gd").reset_encounter()
 	_hits.clear()
+	last_hit = 0
+	max_hit = 0
 	dps = 0
 	remove_foes()
 
@@ -437,6 +447,9 @@ func _win() -> void:
 
 
 func _restore_rewards() -> void:
+	# Arena heart capacity is chosen in Combat Lab. Campaign prizes stay in their saves.
+	if GameMode.is_arena():
+		return
 	# Older saves can have the win flag without the pickup. Keep live drops
 	# separate too, in case the player starts another trial before collecting.
 	var entities := get_parent().get_node(^"Entities")
@@ -494,7 +507,7 @@ func _show(text: String, color: Color) -> void:
 func _on_kiana(kind: StringName) -> void:
 	var k := get_tree().get_first_node_in_group(&"player")
 	match kind:
-		&"slash", &"spin":
+		&"slash", &"spin", &"conjured":
 			_combo = _combo + 1 if _combo_t > 0.0 else 1
 			_combo_t = 0.9
 			if _combo >= 2:

@@ -36,6 +36,7 @@ var old_key := ""
 var time := 0.0
 var age := 0.0
 var releasing := false
+var release_mode := 0
 var next_frame := 0.0
 
 
@@ -62,6 +63,7 @@ func _queue_changed() -> void:
 
 
 func _release(combo: String, _mode: int) -> void:
+	release_mode = _mode if GameMode.is_arena() else 0
 	old_key = combo
 	key = ""
 	_start(true)
@@ -107,7 +109,12 @@ func _draw() -> void:
 		var t := age / 0.27
 		var amount := 1.0 - t
 		if releasing:
-			_seal(old_key, 1.0 + 0.36 * t, amount, 1.0 - smoothstep(0.0, 0.19, age))
+			var size := 1.0 + 0.36*t
+			if release_mode == 2:
+				size = 1.15 - t*0.9
+			elif release_mode == 3:
+				size = 1.0 + 0.12*sin(t*PI)
+			_seal(old_key, size, amount, 1.0 - smoothstep(0.0, 0.19, age))
 		elif key.is_empty() or key.length() < old_key.length():
 			_seal(old_key, 1.0 - 0.42 * t, amount, 0.0)
 	if key.is_empty():
@@ -162,6 +169,14 @@ func _seal(combo: String, factor: float, opacity: float, flash: float) -> void:
 				draw_circle(jewel, 1.4, Color(1,1,1,opacity))
 			if ring > 0:
 				_rune(SYMBOL[letter], a + pitch * 0.76, track + 1.0, 5.0, accent)
+		if GameMode.is_arena():
+			# Alternating breaks and radial hatch marks read at native scale.
+			for i in count*3:
+				var v := Vector2.from_angle(spin+(i+0.5)*pitch/3)
+				var h := 3.0 if i%3==0 else 1.4
+				draw_line(v*(track-h),v*(track-0.5),accent,0.5)
+				if i%3 == 0:
+					_rune(SYMBOL[letter],v.angle(),track+2.0,4.0,accent)
 	# Emblem, woven chords and flowing beads use a different clock from the rim.
 	var link: int = spec[2]
 	var base := -PI / 2.0 - phase * 0.47

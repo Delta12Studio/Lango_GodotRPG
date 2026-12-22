@@ -79,6 +79,7 @@ static func arena_material() -> ShaderMaterial:
 func _ready() -> void:
 	if GameMode.is_arena() and not sprite.material:
 		sprite.material = arena_material()
+		preload("res://scripts/enemies/arena_beasts.gd").install(sprite)
 	add_to_group(&"enemies")
 	add_to_group(&"room_entity")
 	hp = max_hp

@@ -47,6 +47,48 @@ const COOLDOWN := {
 	"FFF": 7.0, "III": 8.0, "LLL": 8.0, "EEE": 9.0, "WWW": 6.0, "FWW": 6.0, "IWW": 7.0,
 	"FEE": 8.0, "IEE": 8.0, "FEW": 7.0,
 }
+## Arena-only forward, radial and recharge budgets. The third value also
+## gates self-casting. Shard damage is per projectile, spray is per channel.
+const ARSENAL := {
+	"F": [3, 2, 2.0],
+	"I": [2, 1, 2.0],
+	"L": [4, 3, 2.5],
+	"E": [3, 2, 2.5],
+	"W": [1, 1, 2.5],
+	"FF": [6, 4, 3.5],
+	"II": [2, 3, 3.5],
+	"LL": [6, 5, 4.0],
+	"EE": [6, 5, 4.5],
+	"WW": [2, 2, 3.0],
+	"FW": [4, 3, 3.0],
+	"IW": [3, 3, 3.5],
+	"FL": [5, 4, 4.0],
+	"IL": [4, 3, 4.0],
+	"FE": [4, 3, 3.5],
+	"IE": [3, 3, 3.5],
+	"EW": [2, 2, 3.0],
+	"FFF": [9, 7, 7.0],
+	"III": [5, 4, 8.0],
+	"LLL": [11, 9, 8.0],
+	"EEE": [9, 7, 9.0],
+	"WWW": [3, 3, 6.0],
+	"FWW": [6, 5, 6.0],
+	"IWW": [4, 4, 7.0],
+	"FEE": [7, 6, 8.0],
+	"IEE": [6, 5, 8.0],
+	"FEW": [5, 4, 7.0],
+	"FFL": [7, 6, 7.0],
+	"FFE": [8, 6, 7.0],
+	"FFW": [6, 5, 7.0],
+	"FLL": [8, 7, 7.0],
+	"IIL": [5, 4, 7.0],
+	"IIE": [5, 4, 7.0],
+	"IIW": [4, 4, 7.0],
+	"ILL": [7, 6, 7.0],
+	"IEW": [4, 3, 7.0],
+	"EEW": [5, 4, 7.0],
+	"EWW": [4, 4, 7.0],
+}
 const TRIPLE_COOLDOWN := 7.0
 const IMBUE_TIME := [6.0, 8.0, 10.0]
 const AREA_RADIUS := [40.0, 66.0, 104.0]
@@ -123,14 +165,20 @@ static func spell_name(key: String) -> String:
 
 
 static func cooldown(key: String) -> float:
+	if GameMode.is_arena() and ARSENAL.has(key):
+		return ARSENAL[key][2]
 	return COOLDOWN.get(key, TRIPLE_COOLDOWN)
 
 
 static func forward_damage(key: String) -> int:
+	if GameMode.is_arena() and ARSENAL.has(key):
+		return ARSENAL[key][0]
 	return _lookup(FORWARD, key)
 
 
 static func area_damage(key: String) -> int:
+	if GameMode.is_arena() and ARSENAL.has(key):
+		return ARSENAL[key][1]
 	return _lookup(AREA, key)
 
 

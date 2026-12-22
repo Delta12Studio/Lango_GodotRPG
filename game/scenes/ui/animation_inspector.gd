@@ -6,7 +6,7 @@ extends HBoxContainer
 
 const DIR_NAMES := ["East", "South-east", "South", "South-west", "West", "North-west", "North", "North-east"]
 const ALL := 8                  ## `aim` value for the eight-direction view
-const SPEEDS := [0.1, 0.25, 0.5, 1.0]
+const SPEEDS := [0.1, 0.25, 0.5, 1.0, 0.75]
 const STAGE := Vector2(214, 196)
 const STEEL := preload("res://scripts/vfx/sword_steel.gd")
 const HOLD := 0.35              ## seconds on the last frame before a clip or transition repeats
@@ -19,6 +19,8 @@ var speed := 3
 var zoom := 2
 var playing := true
 var guide := true
+var layer := 0
+const LAYERS := ["All", "Onion", "Reference", "Body", "Weapon", "No trail"]
 var frame := 0                  ## frame of the clip on show
 var second := false             ## showing the clip after the transition
 var actions: PackedStringArray = []
@@ -86,7 +88,9 @@ func _build() -> void:
 			func(by): speed = wrapi(speed + by, 0, SPEEDS.size())))
 	_add(OptionRow.option("Zoom", func(): return "%dx" % zoom, func(by): zoom = wrapi(zoom + by - 1, 0, 4) + 1))
 	_add(OptionRow.toggle("Weapon and feet guide", func(): return guide, func(v): guide = v))
-	_add(OptionRow.action("From the start", restart))
+	_add(OptionRow.option("Layer", func(): return LAYERS[layer], func(by):
+		layer = wrapi(layer+by,0,LAYERS.size())
+		_stage.queue_redraw()))
 	# Up on the first row wraps to the last, and back.
 	for i in rows.size():
 		rows[i].focus_neighbor_top = rows[wrapi(i - 1, 0, rows.size())].get_path()
@@ -112,7 +116,11 @@ func _load_subject() -> void:
 	else:
 		var foe: Node = load(CombatTrials.PRACTICE[subject - 1][1]).instantiate()
 		var art := foe.get_node(^"Sprite") as AnimatedSprite2D
+		if GameMode.is_arena():
+			preload("res://scripts/enemies/arena_beasts.gd").install(art)
 		_frames = art.sprite_frames
+		if _frames and _frames.has_meta(&"arena_beast"):
+			_stage.material = null
 		_offset = art.position + art.offset
 		foe.free()
 	_clips = sort_clips(_frames)
@@ -269,16 +277,34 @@ func _draw_clip(direction: int, feet: Vector2, scale_by: int) -> void:
 	if art == null:
 		return
 	_stage.draw_set_transform(feet, 0.0, Vector2.ONE * scale_by)
-	var size := art.get_size() * (0.5 if subject == 0 else 1.0)
+	var size := art.get_size() * (0.5 if subject == 0 or _frames.has_meta(&"arena_beast") else 1.0)
 	const GEAR := preload("res://scripts/player/arena_gear.gd")
-	if subject == 0 and GEAR.behind(art):
-		GEAR.paint(_stage, art, weapon(clip, i))
-	_stage.draw_texture_rect(art, Rect2((_offset - size / 2.0).floor(), size), false)
-	if subject == 0 and not GEAR.behind(art):
-		GEAR.paint(_stage, art, weapon(clip, i))
+	var pos := Rect2((_offset - size/2.0).floor(),size)
+	if layer == 1 and i > 0:
+		_stage.draw_texture_rect(_frames.get_frame_texture(clip,i-1),pos,false,Color(0.5,1,1,0.36))
+	if layer == 2 and subject == 0:
+		var base := clip_for("idle",direction)
+		if base != &"":
+			_stage.draw_texture_rect(_frames.get_frame_texture(base,0),pos,false,Color(1,0.72,0.5,0.6))
+	if subject == 0 and layer != 3 and GEAR.behind(art):
+		GEAR.paint(_stage, art, weapon(clip, i),i,layer != 5)
+	if layer != 4 or subject != 0:
+		_stage.draw_texture_rect(art,pos,false)
+	if subject == 0 and layer != 3 and not GEAR.behind(art):
+		GEAR.paint(_stage, art, weapon(clip, i),i,layer != 5)
 	if guide:
 		_stage.draw_line(Vector2(-10, 0), Vector2(10, 0), Color(UIStyle.TEAL, 0.7))
 		_stage.draw_line(Vector2(0, -3), Vector2(0, 3), Color(UIStyle.TEAL, 0.7))
+		var track: String = art.get_meta(&"gear","")
+		if track.begins_with("arsenal_"):
+			var row: int = art.get_meta(&"row")
+			var column: int = art.get_meta(&"column")
+			for key in [track,track+"_off"]:
+				if GEAR.sockets.has(key):
+					var at := GEAR.grip(key,row,column)
+					_stage.draw_circle(at,1.5,Color.CYAN if key==track else Color.GOLD)
+			if column == 5 and ("strike" in track or "release" in track):
+				_stage.draw_arc(Vector2.ZERO,6,0,TAU,16,Color.RED,1)
 		var edge := weapon(clip, i)
 		if edge != Vector4.ZERO:
 			_stage.draw_line(Vector2(edge.x, edge.y), Vector2(edge.z, edge.w), Color.WHITE)

@@ -50,6 +50,7 @@ var _run_on := false
 
 
 func _ready() -> void:
+	add_to_group(&"touch_pad")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if not GameMode.is_arena():
 		set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -88,6 +89,8 @@ func _build() -> void:
 		t.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 		var radius := 14.0 * s
 		t.position = b["pos"] - Vector2(radius, radius)
+		if GameMode.is_arena():
+			t.position.y -= 16  # leave room for the Combat Lab transport
 		var l := Label.new()
 		l.text = b["label"]
 		l.size = Vector2(28, 28)
@@ -100,14 +103,14 @@ func _build() -> void:
 	_pause_button = Button.new()
 	_pause_button.text = "II"
 	_pause_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_pause_button.position = Vector2(-74, 6)   # left of the HUD item slot
+	_pause_button.position = Vector2(-30 if GameMode.is_arena() else -74, 6)   # left of the HUD item slot
 	_pause_button.focus_mode = Control.FOCUS_NONE
 	_pause_button.pressed.connect(func(): _pause_menu_call(&"toggle"))
 	add_child(_pause_button)
 	_map_button = Button.new()
 	_map_button.text = "Arena" if GameMode.is_arena() else "Map"
 	_map_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_map_button.position = Vector2(-120 if GameMode.is_arena() else -108, 6)   # left of the pause button
+	_map_button.position = Vector2(-76 if GameMode.is_arena() else -108, 6)   # left of the pause button
 	_map_button.focus_mode = Control.FOCUS_NONE
 	_map_button.pressed.connect(func():
 		if GameMode.is_arena():
@@ -144,6 +147,8 @@ func _process(_delta: float) -> void:
 
 ## Item buttons only show once Kiana has something for them.
 func _button_available(action: StringName) -> bool:
+	if GameMode.is_arena() and action in [&"shield", &"use_item", &"item_cycle"]:
+		return false
 	var elements := ElementMagic.world_active(get_tree())
 	if action == &"element_hold":
 		return elements

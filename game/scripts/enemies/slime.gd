@@ -19,12 +19,14 @@ var _timer: float = 0.0
 var _target: Vector2
 var _pounce_dir: Vector2
 var _base_y: float
+var _base_scale := Vector2.ONE
 var _hop_tw: Tween
 
 
 func _ready() -> void:
 	super()
 	_base_y = sprite.position.y
+	_base_scale = sprite.scale
 	_timer = randf_range(0.3, rest_time)
 
 
@@ -38,7 +40,7 @@ func reset_enemy() -> void:
 func _reset_pose() -> void:
 	if _hop_tw and _hop_tw.is_valid():
 		_hop_tw.kill()
-	sprite.scale = Vector2.ONE
+	sprite.scale = _base_scale
 	sprite.position.y = _base_y
 
 
@@ -91,9 +93,9 @@ func _ai(delta: float) -> void:
 				_timer = stuck_time
 				velocity = Vector2.ZERO
 				Audio.sfx(&"slime_squish")
-				sprite.scale = Vector2(1.25, 0.8)
+				sprite.scale = _base_scale * Vector2(1.25, 0.8)
 				_hop_tw = create_tween()
-				_hop_tw.tween_property(sprite, "scale", Vector2.ONE, stuck_time)
+				_hop_tw.tween_property(sprite, "scale", _base_scale, stuck_time)
 		S.STUCK:
 			velocity = Vector2.ZERO
 			if _timer <= 0.0:
@@ -108,7 +110,7 @@ func _start_windup(at: Vector2) -> void:
 	velocity = Vector2.ZERO
 	_reset_pose()
 	_hop_tw = create_tween()
-	_hop_tw.tween_property(sprite, "scale", Vector2(1.3, 0.7), windup_time * 0.8).set_trans(Tween.TRANS_SINE)
+	_hop_tw.tween_property(sprite, "scale", _base_scale * Vector2(1.3, 0.7), windup_time * 0.8).set_trans(Tween.TRANS_SINE)
 	windup(false, windup_time, &"slime_gurgle")
 
 

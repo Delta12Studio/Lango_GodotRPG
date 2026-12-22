@@ -24,7 +24,12 @@ static func arena_rows() -> Array:
 	var out := []
 	for row in ROWS:
 		match row[0]:
-			"Talk / open": pass
+			"Talk / open", "Use item", "Switch item": pass
+			"Sword (hold: spin)": out.append(["Attack / hold to charge", "J / Z", "A"])
+			"Shield (hold)":
+				out.append(["Conjure / empty to dismiss", "H", "LT"])
+				out.append(["Area / twice for self", "U", "LB"])
+				out.append(["Fire / Ice / Bolt / Earth / Water", "L O I K J", "B RB Y A X"])
 			"World map": out.append(["Arena menu", "M", "Back / Select"])
 			"Pause": out.append_array([row, ["Restart encounter", "R", "Pause menu"]])
 			_: out.append(row)
@@ -48,6 +53,8 @@ static func fill(parent: Control, rows: Array) -> void:
 			grid.add_child(l)
 	parent.add_child(UIStyle.divider())
 	var touch := UIStyle.label("Hold F, RT or touch M. Add up to three elements.\nArea U / LB    Imbue H / LT    Clear N / R3    Pause for Combos", UIStyle.MUTED)
+	if GameMode.is_arena():
+		touch.text = "Hold F, RT or touch M. Queue one element and tap H or LT to conjure. Release to equip. Clear with N or R3."
 	touch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	touch.custom_minimum_size = Vector2(360, 0)
 	parent.add_child(touch)

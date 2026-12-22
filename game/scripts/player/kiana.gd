@@ -46,6 +46,8 @@ var _dust_t: float = 0.0
 var magic := preload("res://scripts/player/guardian_magic.gd").new()
 ## Element magic is the default in all areas. Guardian magic is retained for legacy tests.
 var elements := ElementMagic.new()
+const Arsenal := preload("res://scripts/player/conjured_arsenal.gd")
+var arsenal: Arsenal
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -72,6 +74,8 @@ func _ready() -> void:
 		for i in MAGIC_POSES.get_frame_count(clip):
 			library.add_frame(dest, MAGIC_POSES.get_frame_texture(clip, i), MAGIC_POSES.get_frame_duration(clip, i))
 	if GameMode.is_arena():
+		arsenal = Arsenal.new()
+		add_child(arsenal)
 		preload("res://scripts/player/arena_hero.gd").install(sprite, library, DIRS, MAGIC_DIRS)
 	else:
 		preload("res://scripts/player/kiana_equipment.gd").apply(library)
@@ -107,10 +111,16 @@ func _physics_process(delta: float) -> void:
 	_anim_time += delta
 	_pose_left = maxf(_pose_left - delta, 0.0)
 	_tick_combat(delta)
+	if arsenal:
+		arsenal.tick(delta)
 	match state:
 		State.MOVE: _state_move(delta)
-		State.ATTACK: _state_attack(delta)
-		State.CHARGE_SPIN: _state_charge(delta)
+		State.ATTACK:
+			if arsenal: arsenal.step(delta)
+			else: _state_attack(delta)
+		State.CHARGE_SPIN:
+			if arsenal: arsenal.step(delta)
+			else: _state_charge(delta)
 		State.DASH: _state_dash(delta)
 		State.HURT: _state_hurt(delta)
 		State.PUSH: _state_push(delta)
@@ -158,8 +168,11 @@ func _state_move(delta: float) -> void:
 		# A spray is held in front of her: strafe slowly, facing locked.
 		velocity = _strafe_velocity(dir)
 		move_and_slide()
-		# A strafe keeps the casting hand aligned with the locked spray.
-		_play(_stand_action())
+		# Keep the spray locked and move the legs while strafing.
+		if arsenal and get_position_delta().length() > 0.01:
+			_play(&"walk")
+		else:
+			_play(_stand_action())
 		elements.handle_input()
 		return
 	if not magic.wheel_open and dir.length() > 0.1:
@@ -176,7 +189,7 @@ func _state_move(delta: float) -> void:
 	_was_charging = ElementMagic.holding
 	if state != State.MOVE:
 		return   # Water + Lightning just zapped her: the stagger owns the sprite
-	if not casting_elements and not elements.active() and magic.handle_input(delta, dir):
+	if not arsenal and not casting_elements and not elements.active() and magic.handle_input(delta, dir):
 		velocity = Vector2.ZERO
 		running = false
 		_play(&"idle")
@@ -187,8 +200,14 @@ func _state_move(delta: float) -> void:
 		running = GameState.action_pressed(&"run") and not GameState.action_just_pressed(&"dash") \
 				and dir.length() > 0.5 and not ElementMagic.holding   # B is Fire while queuing
 		var mult := run_multiplier if running else 1.0
+		if arsenal:
+			mult *= elements.support.speed_scale()
 		velocity = dir.normalized() * speed * mult * minf(dir.length() * 1.2, 1.0)
-		if running:
+		if arsenal:
+			arsenal.locomotion(delta, dir)
+			if running:
+				_run_dust(delta)
+		elif running:
 			_play(&"run" if _has_action(&"run") else &"walk")
 			sprite.speed_scale = 1.0 if _has_action(&"run") else run_multiplier
 			_run_dust(delta)
@@ -199,10 +218,10 @@ func _state_move(delta: float) -> void:
 		running = false
 		sprite.speed_scale = 1.0
 		velocity = Vector2.ZERO
-		if GameMode.is_arena() and _stand_action() == &"idle" and (
-				sprite.animation.begins_with("run_") or sprite.animation.begins_with("walk_")):
-			cast_pose(&"stop")
-		_play(_stand_action())
+		if arsenal:
+			arsenal.locomotion(delta, dir)
+		else:
+			_play(_stand_action())
 	move_and_slide()
 	if state != State.MOVE or get_real_velocity().length() < 10.0:
 		running = false
@@ -220,6 +239,8 @@ func _state_move(delta: float) -> void:
 		_start_dash(dir)
 	elif GameState.action_just_pressed(&"interact"):
 		_interact()
+	elif arsenal:
+		return
 	elif _wants_shield():
 		_start_shield()
 	elif InputMap.has_action(&"use_item") and GameState.action_just_pressed(&"use_item"):
@@ -300,6 +321,8 @@ func _refresh_edge() -> void:
 
 
 func _draw() -> void:
+	if arsenal:
+		return
 	if state != State.CHARGE_SPIN and state != State.ATTACK:
 		return
 	if elements.imbue_left > 0.0 or not sprite.visible or (is_instance_valid(_blade) and _blade.infusion):
@@ -325,6 +348,8 @@ func _draw() -> void:
 
 ## Frames since the move's recovery began (negative during startup and active).
 func recovery_frame() -> float:
+	if arsenal:
+		return (arsenal.progress - 0.58) * arsenal.duration / F
 	return (_t - (_move.start + _move.active) * F) / F
 
 
@@ -336,6 +361,9 @@ func _weapon_aim() -> Vector2:
 
 
 func _start_attack() -> void:
+	if arsenal:
+		arsenal.attack()
+		return
 	_clear_blade()
 	running = false
 	if _grace <= 0.0:
@@ -392,6 +420,8 @@ func _state_attack(delta: float) -> void:
 
 ## May a spell be linked out of the current swing right now? (GuardianMagic asks.)
 func spell_link_open() -> bool:
+	if arsenal:
+		return state == State.ATTACK and arsenal.progress >= 0.62
 	return state == State.ATTACK and not _spinning and _move.spell >= 0 and recovery_frame() >= _move.spell
 
 
@@ -450,6 +480,9 @@ var _stride := 0.0
 
 
 func _start_charge() -> void:
+	if arsenal:
+		arsenal.charge()
+		return
 	_stride = 0.0
 	state = State.CHARGE_SPIN
 	_play_body("spin")
@@ -521,6 +554,9 @@ func _end_charge() -> void:
 
 
 func _start_spin() -> void:
+	if arsenal:
+		arsenal.attack(true)
+		return
 	state = State.ATTACK
 	combo = 3
 	_t = 0.0
@@ -694,6 +730,8 @@ func _on_hurt(hb: Hitbox) -> void:
 	if state == State.DEAD or state == State.LOCKED or pulled:
 		return
 	GameState.mark_combat()
+	if arsenal and elements.support.absorb(hb):
+		return
 	if magic.absorb(hb):
 		return
 	magic.cancel()
@@ -708,7 +746,8 @@ func _on_hurt(hb: Hitbox) -> void:
 		return
 	hurtbox.set_invulnerable(invuln_after_hit)
 	var from := hb.global_position
-	_stagger(hb, hurt_time, 1.3)
+	if not arsenal or not arsenal.braced():
+		_stagger(hb, hurt_time, 1.3)
 	Audio.sfx(&"kiana_hurt")
 	Audio.sfx(&"hit_heavy" if hb.damage >= 3 else &"hit", 0.9)
 	_fx(&"hit-spark", global_position + Vector2(0, -14), (from - global_position).angle())
@@ -851,6 +890,8 @@ func _dir_name(v: Vector2) -> StringName:
 
 
 func _play(action: StringName, restart := false) -> void:
+	if arsenal and action in [&"idle", &"run", &"walk", &"dash"]:
+		action = arsenal.pose(action)
 	var dir_idx := wrapi(roundi(facing.angle() / (PI / 4.0)), 0, 8)
 	var frames := sprite.sprite_frames
 	var name := _pick(frames, action, dir_idx)
@@ -925,6 +966,8 @@ func _wants_shield() -> bool:
 
 
 func _start_shield() -> void:
+	if arsenal:
+		return
 	state = State.SHIELD
 	facing = facing4
 	_shield_push = Vector2.ZERO
@@ -1168,6 +1211,8 @@ func _on_counter_landed(_hurt: Area2D) -> void:
 
 
 func _use_item() -> void:
+	if arsenal:
+		return
 	match GameState.equipped_item:
 		&"bow": _start_bow()
 		&"bomb": _place_bomb()
@@ -1181,6 +1226,8 @@ func _toast(text: String) -> void:
 
 
 func _start_bow() -> void:
+	if arsenal:
+		return
 	if GameState.item_count(&"arrows") <= 0:
 		_toast("No arrows")
 		Audio.sfx(&"ui_error")

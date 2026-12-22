@@ -3,6 +3,7 @@ extends Node2D
 ## gen_caves.py still owns the physics tiles, entrances and sorted props.
 const ROOT := "res://assets/rebirth/courtyard/"
 const FLAME := preload("res://assets/rebirth/courtyard/flame.gdshader")
+const POST := "res://assets/rebirth/arena_post.png"
 
 
 func _ready() -> void:
@@ -23,7 +24,10 @@ func _ready() -> void:
 		var actor := entities.get_node(prop) as Node2D
 		var sprite := actor.get_node("Sprite") as Sprite2D
 		var post: bool = prop.begins_with("Practice")
-		sprite.texture = load(ROOT + ("post.png" if post else "board.png"))
+		if post and ResourceLoader.exists(POST):
+			sprite.texture = load(POST)
+		else:
+			sprite.texture = load(ROOT + ("post.png" if post else "board.png"))
 		sprite.scale = scale
 		sprite.offset = Vector2(0, -sprite.texture.get_height() / 2.0 + 5)
 		_shadow(to_local(actor.global_position), 29 if post else 18)
@@ -69,11 +73,31 @@ func _walls() -> void:
 
 
 func _fire(piece: Sprite2D, hearth: Vector2) -> void:
-	var flame := ShaderMaterial.new()
-	flame.shader = FLAME
-	flame.set_shader_parameter("hearth", hearth)
-	flame.set_shader_parameter("phase", piece.position.x * 0.17)
-	piece.material = flame
+	# Reuse only the orange/yellow plume from the builder's approved panels.
+	# The original stone, coals and metal remain on the unshaded Sprite2D.
+	# Never bind architecture to the animated shader, even on an atlas edge.
+	var offset := Vector2i(16, 40)
+	var plume := piece.texture.get_image().get_region(Rect2i(Vector2i(hearth) - offset, Vector2i(32, 40)))
+	plume.convert(Image.FORMAT_RGBA8)
+	for y in 40:
+		for x in 32:
+			var c := plume.get_pixel(x, y)
+			var half_width := 6 if y < 22 else (10 if y < 30 else 12)
+			if abs(x - 16) > half_width or c.r8 < 192 or c.r8 - c.b8 < 118 or c.g8 < 52:
+				plume.set_pixel(x, y, Color.TRANSPARENT)
+	var texture := ImageTexture.create_from_image(plume)
+	for layer in 3:
+		var sprite := Sprite2D.new()
+		sprite.name = ["Flame", "Embers", "Light"][layer]
+		sprite.centered = false
+		sprite.position = hearth - Vector2(offset)
+		sprite.texture = texture
+		var material := ShaderMaterial.new()
+		material.shader = FLAME
+		material.set_shader_parameter("layer", layer)
+		material.set_shader_parameter("phase", piece.position.x * 0.17 + hearth.x)
+		sprite.material = material
+		piece.add_child(sprite)
 
 
 func _shadow(at: Vector2, width: int) -> void:

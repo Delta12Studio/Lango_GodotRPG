@@ -7,7 +7,8 @@ extends Node
 ## matters. Opposites cancel (Fire/Ice, Lightning/Earth); Water + Lightning shocks Kiana.
 ## No mana: every combo has its own cooldown. STUDIO.md "Element magic".
 const E := ElementSpells.E
-enum Cast { FORWARD, AREA, IMBUE }
+enum Cast { FORWARD, AREA, IMBUE, SELF }
+var support := preload("res://scripts/player/arena_support.gd").new()
 const ACTIONS := [&"element_fire", &"element_ice", &"element_lightning", &"element_earth", &"element_water"]
 ## Gameplay actions ignored while element buttons are still held after a release.
 const GUARDED: Array[StringName] = [&"attack", &"dash", &"run", &"interact", &"use_item", &"item_cycle", &"shield"]
@@ -37,6 +38,10 @@ var _was_holding := false
 
 
 func _ready() -> void:
+	if GameMode.is_arena():
+		add_child(support)
+	else:
+		support.free()
 	preload("res://scripts/vfx/magic_sigil.gd").install(self)
 	var aura := preload("res://scripts/vfx/weapon_aura.gd").new()
 	aura.name = "WeaponAura"
@@ -120,7 +125,7 @@ func handle_input() -> bool:
 			if Input.is_action_just_pressed(ACTIONS[i]):
 				add(i)
 		if Input.is_action_just_pressed(&"element_area"):
-			mode = Cast.AREA
+			mode = Cast.SELF if GameMode.is_arena() and mode == Cast.AREA else Cast.AREA
 			Audio.sfx(&"ui_move", 0.8)
 		elif Input.is_action_just_pressed(&"element_imbue"):
 			mode = Cast.IMBUE
@@ -134,7 +139,7 @@ func handle_input() -> bool:
 		_was_holding = false
 		holding = false
 		GameState.guard_actions(GUARDED)
-		if not queue.is_empty():
+		if not queue.is_empty() or (GameMode.is_arena() and mode == Cast.IMBUE):
 			release(mode)
 		mode = Cast.FORWARD
 		return true
@@ -167,6 +172,14 @@ func add(element: int) -> void:
 ## Casts the queued combo. Returns false (queue kept) while it is cooling down.
 func release(how: int) -> bool:
 	var key := queue_key()
+	if GameMode.is_arena() and how == Cast.IMBUE:
+		if not player.arsenal.conjure(key):
+			return false
+		queue.clear()
+		queue_changed.emit()
+		if key != "":
+			cast.emit(key, how)
+		return true
 	if key == "":
 		return false
 	if cooldown_left(key) > 0.0:
@@ -180,8 +193,11 @@ func release(how: int) -> bool:
 	tried[key] = true
 	var dir: Vector2 = _aim()
 	player.facing = dir
-	var clip := preload("res://scripts/vfx/mayhem_fx.gd").release(player, key, dir, ["forward", "area", "imbue"][how])
+	var clip := preload("res://scripts/vfx/mayhem_fx.gd").release(player, key, dir, ["forward", "area", "imbue", "area"][how])
 	match how:
+		Cast.SELF:
+			_pose(&"cast_area")
+			support.cast_buff(key)
 		Cast.AREA:
 			_pose(&"cast_area")
 			ElementCaster.cast_area(key, player, clip.pulses)
@@ -228,6 +244,7 @@ func _self_shock() -> void:
 	queue_changed.emit()
 	VfxPlus.attach(&"zap-hit", player, Vector2(0, -16), 0.45, 0.6)
 	var hb := Hitbox.new()
+	hb.set_meta(&"queue_shock", true)
 	hb.damage = 1
 	hb.knockback = 40.0
 	hb.position = player.global_position + player.facing * 4.0

@@ -251,7 +251,7 @@ func _build_shared_pages(center: CenterContainer) -> void:
 	combos.add_child(_combo_box)
 	_back_row(combos)
 
-	var lab_page := _page("lab", "Spell Laboratory", center)
+	var lab_page := _page("lab", "Combat Lab" if GameMode.is_arena() else "Spell Laboratory", center)
 	_lab_box = VBoxContainer.new()
 	lab_page.add_child(_lab_box)
 	_footer(lab_page, "Left / right to browse    F6 Pause    F7 Step    F8 Lab")
@@ -678,10 +678,10 @@ func _fill_combos() -> void:
 		_first_button(_combo_box).grab_focus())
 	group.custom_minimum_size.x = 110
 	var mode := _menu_button(top, "", func(): pass)
-	var refresh := func(): mode.text = "Cast: %s  >" % ["Forward", "Around", "Imbue"][_preview_mode]
+	var refresh := func(): mode.text = "Cast: %s  >" % ["Forward", "Around", "Conjure" if GameMode.is_arena() else "Imbue", "Self"][_preview_mode]
 	refresh.call()
 	mode.pressed.connect(func():
-		_preview_mode = (_preview_mode + 1) % 3
+		_preview_mode = (_preview_mode + 1) % (4 if GameMode.is_arena() else 3)
 		refresh.call())
 	top.add_child(_small_label("* = cast at least once", UIStyle.MUTED))
 	var keys: Array = pages[_combo_group]
@@ -872,7 +872,7 @@ func _fill_lab() -> void:
 	for key in lab.keys:
 		names.append("%s   %s" % [key, ElementSpells.spell_name(key)])
 	_lab_pick(left, lab, "spell", names)
-	_lab_pick(left, lab, "mode", lab.MODES)
+	_lab_pick(left, lab, "mode", lab.ARSENAL_MODES if GameMode.is_arena() else lab.MODES)
 	_lab_pick(left, lab, "aim", lab.DIRECTIONS)
 	_lab_pick(left, lab, "cycle", lab.LOOPS)
 	_lab_pick(left, lab, "speed", ["Speed 25%", "Speed 50%", "Speed 75%", "Speed 100%"])

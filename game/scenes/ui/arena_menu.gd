@@ -2,7 +2,7 @@ class_name ArenaMenu
 extends VBoxContainer
 ## Every arena development tool in one place, on five tabs. One page of the pause menu
 ## (arena mode). It only calls the tools: CombatTrials (foes, trials, toggles), ElementMagic,
-## the Spell Laboratory, the Animation Inspector and the debug overlays.
+## the Combat Lab, the Animation Inspector and the debug overlays.
 ##
 ## LB / RB (Page Up / Page Down) change tabs, up / down picks a row, left / right changes it.
 
@@ -12,14 +12,18 @@ const PERCENT := ["25%", "50%", "100%", "200%", "400%"]
 const SCALE := [0.25, 0.5, 1.0, 2.0, 4.0]
 const SPEEDS := ["100%", "75%", "50%", "25%", "10%"]
 const SPEED_VALUES := [1.0, 0.75, 0.5, 0.25, 0.1]
-const WEAPONS: Array[StringName] = [&"bow", &"bomb", &"hook"]   ## what the item button can use in a fight
+const KEYS := ["", "F", "I", "L", "E", "W"]
+const NAMES := ["Unarmed", "Inferno Greatsword", "Glacial Spear", "Storm Daggers", "Titan Hammer", "Tidal Bow"]
+const PROFILES := ["natural", "standard", "swift", "armored", "conductive", "boss"]
+var profile := 0
+var status := 1
+const PRIME := ["", "F", "I", "L", "E", "W", "II"]
 
 var menu: Control            ## the pause menu that holds this page
 var tab := 0
 var foe := 0
 var group := 0
 var trial := 0
-var infusion := 0
 var rows: Array[OptionRow] = []
 var _tabs: Array[Button] = []
 var _box: VBoxContainer
@@ -104,20 +108,25 @@ func _character() -> void:
 		Sandbox.refill()
 		_say("Everything is full"))
 	_add(OptionRow.toggle("Invincible", func(): return arena.infinite_player, func(v): arena.infinite_player = v))
-	_add(OptionRow.toggle("Infinite ammunition", func(): return arena.infinite_ammo, func(v):
-		arena.infinite_ammo = v
-		if v:
-			Sandbox.refill_ammo()))
-	_add(OptionRow.choice("Item button weapon", WEAPONS.map(func(id): return GameState.get_item(id).name), WEAPONS,
-			func(): return GameState.equipped_item, GameState.equip_item))
+	_add(OptionRow.choice("Conjure", NAMES, KEYS, func(): return _hero().arsenal.weapon,
+			func(key): _hero().arsenal.conjure(key)))
 	_add(OptionRow.choice("Damage dealt", PERCENT, SCALE, func(): return arena.damage_dealt, func(v): arena.damage_dealt = v))
 	_add(OptionRow.choice("Damage taken", PERCENT, SCALE, func(): return arena.damage_taken, func(v): arena.damage_taken = v))
 	var hearts := range(3, Sandbox.MAX_HEALTH / 2 + 1)
 	_add(OptionRow.choice("Maximum hearts", hearts, hearts, func(): return GameState.max_health / 2, func(v):
 		GameState.max_health = v * 2
 		GameState.heal(GameState.max_health)))
-	_add(OptionRow.toggle("Leaf Shield", func(): return GameState.has_item(&"shield"), _own.bind(&"shield")))
-	_add(OptionRow.toggle("Big Quiver", func(): return GameState.has_item(&"big_quiver"), _own.bind(&"big_quiver")))
+	_add(OptionRow.option("Target profile", func(): return PROFILES[profile].capitalize(),
+			func(by):
+				profile = wrapi(profile+by,0,PROFILES.size())
+				for target in _targets():
+					ElementStatus.of(target).set_profile(PROFILES[profile])))
+	_add(OptionRow.option("Prime targets", func(): return "Frozen" if status == 6 else ElementSpells.ELEMENT_NAMES[status-1],
+			func(by): status = wrapi(status+by,1,7)))
+	_do("Apply to current targets", func():
+		for target in _targets():
+			ElementStatus.of(target).apply_lab(PRIME[status],_hero())
+		_say("%d primed" % _targets().size()))
 
 
 func _enemies() -> void:
@@ -143,16 +152,15 @@ func _enemies() -> void:
 
 
 func _spells() -> void:
-	_do("Spell Laboratory", func():
+	_do("Combat Lab", func():
 		_arena().stop_trial()   # the lab needs the floor
 		menu._show_page("lab"))
 	_do("All 38 combos: pick one to cast", func(): menu._show_page("combos"))
-	var keys: Array = [""] + Array(ElementSpells.all_keys())
-	infusion = maxi(0, keys.find(_magic().imbue_key))
-	_add(OptionRow.option("Weapon infusion", func(): return "None" if infusion == 0 else ElementSpells.spell_name(keys[infusion]),
-			func(by):
-				infusion = wrapi(infusion + by, 0, keys.size())
-				_infuse(keys[infusion])))
+	_add(OptionRow.toggle("Combat metrics", func(): return _hero().has_meta(&"combat_metrics"), func(v):
+		if v:
+			_hero().set_meta(&"combat_metrics", true)
+		else:
+			_hero().remove_meta(&"combat_metrics")))
 	_add(OptionRow.toggle("No cooldowns", func(): return ElementMagic.no_cooldowns, func(v):
 		ElementMagic.no_cooldowns = v
 		if v:
@@ -170,7 +178,7 @@ func _spells() -> void:
 func _animation() -> void:
 	var arena := _arena()
 	_do("Animation Inspector", func(): menu._show_page("inspector"))
-	_do("Live attacks, step by step (Spell Laboratory)", func():
+	_do("Live attacks, step by step (Combat Lab)", func():
 		arena.stop_trial()
 		menu._show_page("lab"))
 	_add(OptionRow.choice("Game speed", SPEEDS, SPEED_VALUES, func(): return arena.game_speed, func(v): arena.game_speed = v))
@@ -216,23 +224,18 @@ func _spawn(mixed: bool, dummy: bool) -> void:
 	elif arena.spawn_group(0 if dummy else foe, count, mixed, dummy) == 0:
 		_say("No room: remove enemies first")
 		return
+	if profile != 0:
+		for target in _targets():
+			ElementStatus.of(target).set_profile(PROFILES[profile])
 	menu.close()
 
 
-func _infuse(key: String) -> void:
-	var magic := _magic()
-	magic.imbue_key = key
-	magic.imbue_left = ElementSpells.IMBUE_TIME[key.length() - 1] if key != "" else 0.0
+func _hero() -> Kiana:
+	return get_tree().get_first_node_in_group(&"player") as Kiana
 
 
-func _own(on: bool, id: StringName) -> void:
-	if on:
-		GameState.give_item(id)
-	else:
-		GameState.owned_items.erase(id)
-		for ammo in Sandbox.AMMO:
-			GameState.item_counts[String(ammo)] = mini(GameState.item_count(ammo), GameState.max_count(ammo))
-		GameState.items_changed.emit()
+func _targets() -> Array:
+	return get_tree().get_nodes_in_group(&"practice_enemy").filter(func(e): return e is Enemy)
 
 
 func _visual(text: String, tag: StringName) -> OptionRow:

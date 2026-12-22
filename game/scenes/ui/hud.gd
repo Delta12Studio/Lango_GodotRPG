@@ -127,7 +127,7 @@ func _physics_process(_delta: float) -> void:
 	# Polled (not _unhandled_input) so the touch button's Input.action_press works too.
 	if get_tree().paused:
 		return
-	if InputMap.has_action(&"item_cycle") and GameState.action_just_pressed(&"item_cycle") and not ElementMagic.holding:
+	if not GameMode.is_arena() and InputMap.has_action(&"item_cycle") and GameState.action_just_pressed(&"item_cycle") and not ElementMagic.holding:
 		GameState.cycle_item(1)
 		_pop(_slot)
 	if _shield_icon and _shield_icon.visible:
@@ -497,6 +497,11 @@ func _refresh_keys() -> void:
 
 
 func _refresh_item() -> void:
+	if GameMode.is_arena():
+		_slot.hide()
+		_item_hint_chip.hide()
+		_shield_icon.hide()
+		return
 	var id := GameState.equipped_item
 	var data := GameState.get_item(id)
 	var icon_path: String = data.get("icon", "")
